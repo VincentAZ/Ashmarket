@@ -189,6 +189,10 @@
   "Crowd/Another woman": {
    "design": "A woman in her twenties in a crowd at a night market, who has just been shoved: a quick, hard, clear American voice, medium pitch with body in it, angry and not afraid. Full, natural and close, with a proper low end, as if recorded a hand's width from the mouth in a quiet room: not thin, not announcing, not through a loudspeaker or a radio, no echo.",
    "design_text": "Hey! Watch it. Easy. Easy. Mind yourself. Do that again. Go on. Christ. Watch where you walk. I am standing here, in case you had not noticed."
+  },
+  "Rotgut Row/Weir": {
+   "design": "A woman in her late forties who gets people out of a desert shanty town in secret: low, level, unhurried, a tired American voice that has given the same instructions many times and wastes no words. Dry, watchful, warm only underneath. She speaks quietly, as somebody does who is used to not being overheard. Full, natural and close, with a proper low end, as if recorded a hand's width from the mouth in a quiet room: not thin, not announcing, not through a loudspeaker or a radio, no echo.",
+   "design_text": "People leave this town by the back of this bus, and nobody ever left it by the front gate. Buy Pell. Walk Pell here on the rope, so nobody looks twice. I will have a tag cut by the time you are back."
   }
  },
  "format_about": "Uncompressed, 44.1 kHz, since the account went to Pro on 2026-11-25 (\"money is not a barrier - we want a AAA game\"): every line was made again in it. 'mp3_44100_128' is what any plan allows.",

@@ -1,0 +1,170 @@
+{
+ "about": "F1, A tag for a stranger (for-review/design/faction-quests.md, 2.4), as far as what is built can carry it. Weir, of the Free Tags, at the bus called Detention on Rotgut Row, wants the medic Pell bought off the Block and walked to the bus. Pell is the last lot of the day's sale while this is in hand (ATownGameMode::GetBookOffers puts the name and the mark 'pell' on that lot): the player bids for Pell at Margin's table like anybody else, and if somebody else's hand is up when the hammer falls, 'pell.sold' is set and the work is lost. Bought, Pell is in tow ('held.pell') and is handed to Weir, or kept. Sold out to Harrow at the Block (an answer of Harrow's, in c1_small_print.json), Weir is gone from the Row. NOT BUILT of the design: cutting Pell off the truck line the night before, jumping the collectors, the tag bought at the Pump office, the tunnel door (Weir speaks of it as something still to be earned), Pell setting up beside the bus afterwards. 26 November.",
+ "key": "f1",
+ "name": "A tag for a stranger",
+ "faction": "freetags",
+ "giver": "Weir, of the Free Tags, by the bus called Detention at the north end of Rotgut Row",
+ "steps": [
+  [
+   2,
+   "Weir wants the medic Pell bought off the Block: Pell is the last lot of the day's sale. Bid at Margin's table while the caller has Pell up; it will not be cheap. Then walk Pell, still on the rope, to Weir at the bus at the north end of Rotgut Row."
+  ],
+  [
+   100,
+   "Pell has a tag, and Weir knows your face."
+  ],
+  [
+   9,
+   "You sold Weir's name and the bus to Harrow."
+  ],
+  [
+   8,
+   "Pell went to somebody else's hand at the Block."
+  ],
+  [
+   7,
+   "You kept Pell for your own yard."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Buy Pell: the last lot at the Block",
+   "when": "held.pell|f1>=100"
+  },
+  {
+   "words": "Walk Pell to Weir, at the bus on Rotgut Row",
+   "when": "f1>=100"
+  }
+ ],
+ "places": {
+  "Rotgut Row": {
+   "people": [
+    {
+     "name": "Weir",
+     "prompt": "Talk to the woman by the bus",
+     "body": "Weir",
+     "cloth": [
+      0.05,
+      0.06,
+      0.05
+     ],
+     "x": -43.2,
+     "y": 336.4,
+     "facing": 200,
+     "stand": "crossed",
+     "of": "freetags",
+     "when": "f1!=9",
+     "bumped": [
+      "Mind.",
+      "Walk round.",
+      "Not here."
+     ],
+     "lines": [
+      {
+       "id": "f1_offer",
+       "opens": true,
+       "when": "!f1",
+       "words": "Somebody said you were at the Block with water in your hand and nobody's name on you. I am Weir. People leave this town by the back of this bus, and nobody ever left it by the front gate. There is a medic called Pell on the truck line. Last lot of the day's sale. Pell set half the bones behind this bus, and nobody has set Pell free. Buy Pell. Walk Pell here on the rope, so nobody looks twice. I will have a tag cut by the time you are back.",
+       "answers": [
+        {
+         "words": "I will bring Pell.",
+         "next": "f1_how",
+         "does": "f1=2",
+         "log": "Told Weir, of the Free Tags, that I would buy the medic Pell off the Block and walk Pell to the bus on Rotgut Row."
+        },
+        {
+         "words": "What do you pay?",
+         "next": "f1_pay"
+        },
+        {
+         "words": "Not my business."
+        }
+       ]
+      },
+      {
+       "id": "f1_pay",
+       "words": "Not water. I have ten litres, filtered, for your walk home, and that is all the water I have. What I pay in is doors. There is one behind this bus. Bring me Pell and you will know it is there. Bring me two more and you will have the key.",
+       "answers": [
+        {
+         "words": "I will bring Pell.",
+         "next": "f1_how",
+         "does": "f1=2",
+         "log": "Told Weir, of the Free Tags, that I would buy the medic Pell off the Block and walk Pell to the bus on Rotgut Row."
+        },
+        {
+         "words": "No."
+        }
+       ]
+      },
+      {
+       "id": "f1_how",
+       "words": "Margin's table, while the caller has Pell up. The Gut wants a cutter and the Pump wants its medic back, so it will not be cheap. Fifty litres, maybe more. If it goes over your head, it goes over your head, and I will know you stood there."
+      },
+      {
+       "id": "f1_waiting",
+       "opens": true,
+       "when": "f1=2 !held.pell !pell.sold",
+       "words": "Last lot of the day. If the Block is swept already, it is tomorrow's last lot. Go."
+      },
+      {
+       "id": "f1_here",
+       "opens": true,
+       "when": "f1=2 held.pell",
+       "words": "That is Pell. Still on the rope. Good. Nobody on the Row looked twice, did they.",
+       "answers": [
+        {
+         "words": "Here. Cut the rope.",
+         "next": "f1_done",
+         "does": "hand:pell f1=100 water+10 st.freetags+10 trust+1",
+         "log": "Walked the medic Pell to Weir at the bus. Pell has a tag now. Ten litres for the walk, and no more."
+        },
+        {
+         "words": "Pell is worth more to me in my yard.",
+         "next": "f1_kept",
+         "does": "f1=7 st.freetags-15",
+         "log": "Kept the medic Pell for my own yard. Weir will remember it."
+        },
+        {
+         "words": "Not yet."
+        }
+       ]
+      },
+      {
+       "id": "f1_done",
+       "words": "Ten litres, filtered. Drink it slowly. Pell will be stitching people behind this bus by morning, and one of them, some night, will be you. Come back when you have slept."
+      },
+      {
+       "id": "f1_kept",
+       "words": "Then you are an owner, and I was wrong about your hands. Do not come to the back of this bus."
+      },
+      {
+       "id": "f1_lost",
+       "opens": true,
+       "when": "f1=2 pell.sold !held.pell",
+       "words": "Pell went under the hammer, and yours was not the hand that was up. I do not want to hear how.",
+       "answers": [
+        {
+         "words": "I was outbid.",
+         "does": "f1=8 st.freetags-5",
+         "log": "Pell went to somebody else at the Block. Weir knows I was sent and did not come back with anybody."
+        }
+       ]
+      },
+      {
+       "id": "f1_after",
+       "opens": true,
+       "when": "f1>=100",
+       "words": "Not tonight. When there is another, there will be a card with a clipped corner on the Last Call's board."
+      },
+      {
+       "id": "f1_cold",
+       "opens": true,
+       "when": "f1=7|f1=8",
+       "words": "I have nothing for you."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

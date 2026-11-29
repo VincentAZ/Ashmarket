@@ -842,6 +842,13 @@ void ATownGameMode::EndAuction()
 
 			GameInstance->BlockSold.Add(Done.Line);
 			GameInstance->BlockSoldTo.Add(To);
+
+			// somebody a piece of work was about has gone to somebody else: the work is told ("pell.sold")
+			if (!Done.Offer.TakenAs.IsNone())
+			{
+				SetMark(FName(*(Done.Offer.TakenAs.ToString() + TEXT(".sold"))), 1);
+			}
+
 			GameInstance->SaveRun();
 		}
 	};

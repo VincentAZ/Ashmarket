@@ -113,7 +113,9 @@ TOWN = {"Rook": ("Walter", "Isaiah"), "Wynn": ("Celeste", "Etta"), "Mash": ("Tuy
         # the Last Call
         "Dolores": ("Vivian", "Etta"),
         # the Chainmen's first piece of work: their chief collector, and the three whose slips are overdue
-        "Harrow": ("Dominic", "Walter"), "Finch": ("Tuya", "Aera"), "Krait": ("Kelvin", "Trey"), "Ansah": ("Sook-ja", "Celeste")}
+        "Harrow": ("Dominic", "Walter"), "Finch": ("Tuya", "Aera"), "Krait": ("Kelvin", "Trey"), "Ansah": ("Sook-ja", "Celeste"),
+        # the Free Tags' first piece of work: Weir, who runs the bus on Rotgut Row that people leave the town by
+        "Weir": ("Ada", "Jelena")}
 MIXES.update(TOWN)
 
 # a medic four days off the salt does not have Celeste's dyed bob: her hair is tied back
@@ -202,6 +204,7 @@ DRESSED = {
     "CrewBoss": (None, [HOODIE, CARGO, BOOTS]),                # who has the crew that is hiding him
     "Dolores": (None, [TECHWEAR]),                             # "Captain" Dolores, who keeps the Last Call
     "Harrow": (None, [VEST, TEE_LONG, CARGO, BOOTS]),          # Harrow, the Chainmen's chief collector
+    "Weir": (None, [HOODIE, CARGO, BOOTS]),                    # Weir, of the Free Tags, at the back of Detention
     "Finch": (None, [TEE_PUSH, JEANS_CUFFED, FLATS]),          # Odalys Finch, who cooks at a grill cart
     "Krait": (None, [SOLDIER]),                                # Benno Krait, a Warden once, who gambles
     "Ansah": (None, [HOODIE, JEANS, HIGHTOPS]),                # "Lamp" Ansah, a Scrapper who makes lamps

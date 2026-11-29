@@ -72,6 +72,13 @@
          "next": "c1_block"
         },
         {
+         "words": "Somebody is taking a lot off your truck line. I can tell you who, and where.",
+         "when": "f1=2 !held.pell",
+         "next": "f1_sold",
+         "does": "water+25 st.chainmen+10 st.freetags-30 f1=9",
+         "log": "Sold Weir's name and the bus on Rotgut Row to Harrow, for 25 L."
+        },
+        {
          "words": "No."
         }
        ]
@@ -177,6 +184,13 @@
          "does": "slip.a=5 st.chainmen-2"
         },
         {
+         "words": "Somebody is taking a lot off your truck line. I can tell you who, and where.",
+         "when": "f1=2 !held.pell",
+         "next": "f1_sold",
+         "does": "water+25 st.chainmen+10 st.freetags-30 f1=9",
+         "log": "Sold Weir's name and the bus on Rotgut Row to Harrow, for 25 L."
+        },
+        {
          "words": "Not yet."
         }
        ]
@@ -231,7 +245,23 @@
        "id": "c1_after",
        "opens": true,
        "when": "c1>=100 c1.caught!=1",
-       "words": "Nothing for you today. Slips come due at the month's end. So do people."
+       "words": "Nothing for you today. Slips come due at the month's end. So do people.",
+       "answers": [
+        {
+         "words": "Somebody is taking a lot off your truck line. I can tell you who, and where.",
+         "when": "f1=2 !held.pell",
+         "next": "f1_sold",
+         "does": "water+25 st.chainmen+10 st.freetags-30 f1=9",
+         "log": "Sold Weir's name and the bus on Rotgut Row to Harrow, for 25 L."
+        },
+        {
+         "words": "Then nothing."
+        }
+       ]
+      },
+      {
+       "id": "f1_sold",
+       "words": "Weir. The bus. I have wanted that name for a year. Twenty-five litres, and you never said it to me."
       }
      ]
     }

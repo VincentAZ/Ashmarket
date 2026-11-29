@@ -5285,6 +5285,33 @@ void ATownGameMode::GetBookOffers(TArray<FGutStableFighter>& OutOffers, TArray<i
 
 		OutLots.Add(Lot);
 	}
+
+	// A piece of work may have somebody of its own on the Block. While the Free Tags' first is in hand ("f1" at 2:
+	// Tools/missions/f1_a_tag.json) the last lot of the day's sale is the medic Pell, under the mark "pell": bid for like
+	// anybody else, the player's if theirs is the hand that is up ("held.pell"), and somebody else's if it is not
+	// ("pell.sold", set where the hammer falls: EndAuction).
+	if (GetMark(FName("f1")) == 2 && GetMark(FName("pell.sold")) == 0 && FindHeld(FName("pell")) == INDEX_NONE)
+	{
+		for (int32 i = OutOffers.Num() - 1; i >= 0; --i)
+		{
+			if (OutOffers[i].bOwned && OutLots.IsValidIndex(i) && OutLots[i] > 0)
+			{
+				FGutStableFighter& Pell = OutOffers[i];
+
+				Pell.FighterName = FText::FromString(UGutSoundSubsystem::WhoIs(this, Pell.Body).bWoman ? TEXT("Joan Pell") : TEXT("Jonah Pell"));
+				Pell.TakenAs = FName("pell");
+				Pell.Billing = FText::FromString(TEXT("A medic. Set bones at the Pump's works until the works had no more use for a medic."));
+				Pell.Strength = 1;
+				Pell.Speed = 1;
+				Pell.Nerve = 2;
+				Pell.Cunning = 3;
+				Pell.Weapon = nullptr;
+				Pell.Price = FMath::Max(Pell.Price, 48.0f);
+
+				break;
+			}
+		}
+	}
 }
 
 TArray<FTownShopLine> ATownGameMode::GetBookLines() const
