@@ -178,9 +178,6 @@ protected:
 
 	int32 HeardSpectators = 0;
 
-	/** A group of this many or fewer is heard as a few people talking, and not as a crowd */
-	static constexpr int32 FewSpectators = 14;
-
 	/** A crowd yelling at a fight, laid under the fight while it lasts: one of them, and a second for a deck that is full */
 	TArray<int32> FightNoise;
 

@@ -37,6 +37,38 @@
     {
      "id": "08",
      "words": "Christ. Watch where you walk."
+    },
+    {
+     "id": "slave1",
+     "words": "Mind yourself, slave."
+    },
+    {
+     "id": "slave2",
+     "words": "Easy there, slave."
+    },
+    {
+     "id": "slave3",
+     "words": "Go round, slave. There's room."
+    },
+    {
+     "id": "slave4",
+     "words": "Watch my toes, slave."
+    },
+    {
+     "id": "fighter1",
+     "words": "Mind yourself, fighter."
+    },
+    {
+     "id": "fighter2",
+     "words": "Easy there, fighter."
+    },
+    {
+     "id": "fighter3",
+     "words": "Go round, fighter. There's room."
+    },
+    {
+     "id": "fighter4",
+     "words": "Watch my toes, fighter."
     }
    ]
   },
@@ -113,6 +145,38 @@
     {
      "id": "08",
      "words": "Christ. Watch where you walk."
+    },
+    {
+     "id": "slave1",
+     "words": "Mind yourself, slave."
+    },
+    {
+     "id": "slave2",
+     "words": "Easy there, slave."
+    },
+    {
+     "id": "slave3",
+     "words": "Go round, slave. There's room."
+    },
+    {
+     "id": "slave4",
+     "words": "Watch my toes, slave."
+    },
+    {
+     "id": "fighter1",
+     "words": "Mind yourself, fighter."
+    },
+    {
+     "id": "fighter2",
+     "words": "Easy there, fighter."
+    },
+    {
+     "id": "fighter3",
+     "words": "Go round, fighter. There's room."
+    },
+    {
+     "id": "fighter4",
+     "words": "Watch my toes, fighter."
     }
    ]
   },

@@ -221,8 +221,12 @@ struct FGutNeeds
 	UPROPERTY(BlueprintReadOnly, Category="Needs")
 	float Hurt = 0.0f;
 
+	/** Rested at the Tin. Spent at the end of the next personal fight. */
+	UPROPERTY(BlueprintReadOnly, Category="Needs")
+	bool bComposed = false;
+
 	/** How fast wind comes back in a fight, against a body that wants for nothing: all of it under forty, three fifths of it at the worst */
-	float GetWind() const { return 1.0f - (0.4f * FMath::Clamp((FMath::Max(Thirst, Hunger * 0.8f) - 40.0f) / 60.0f, 0.0f, 1.0f)); }
+	float GetWind() const { return (bComposed ? 1.1f : 1.0f) * (1.0f - 0.4f * FMath::Clamp((FMath::Max(Thirst, Hunger * 0.8f) - 40.0f) / 60.0f, 0.0f, 1.0f)); }
 
 	/** How much there is to lose in a fight, against a body that is whole: three fifths of it at the worst */
 	float GetHealth() const { return 1.0f - (0.4f * FMath::Clamp(Hurt / 100.0f, 0.0f, 1.0f)); }
@@ -242,7 +246,7 @@ struct FGutNeeds
 	}
 
 	/** What a fight takes out of whoever fought it: Lost is the share of their health that was gone at the end of it */
-	void AfterFight(float Lost) { Add(22.0f, 8.0f, FMath::Clamp(Lost, 0.0f, 1.0f) * 45.0f); }
+	void AfterFight(float Lost) { bComposed = false; Add(11.0f, 4.0f, FMath::Clamp(Lost, 0.0f, 1.0f) * 45.0f); }
 };
 
 /** Where somebody who runs a stable of fighters stands */

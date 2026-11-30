@@ -37,6 +37,12 @@ AGutHUD::AGutHUD()
 	};
 }
 
+void AGutHUD::SetViewportScale()
+{
+	UIScale = FMath::Max(0.01f, FMath::Min(Canvas->SizeY / 1080.0f, Canvas->SizeX / 1700.0f));
+	LastPanel = FBox2D(ForceInit);
+}
+
 void AGutHUD::DrawHUD()
 {
 	Super::DrawHUD();
@@ -48,46 +54,37 @@ void AGutHUD::DrawHUD()
 		return;
 	}
 
+	SetViewportScale();
+
 	// on the way out to the street: nothing of the cage's is drawn, and nothing of the cage is left to look at either. The
 	// picture stands still while the next place is fetched, and what stood there was whatever the cage happened to be
 	// showing: once, a cage opened a moment before with nothing in it ready (25 November).
 	if (const UGutGameInstance* Run = Cast<UGutGameInstance>(GetGameInstance()); Run && Run->bGoingToStreet)
 	{
-		UIScale = Canvas->SizeY / 1080.0f;
-
 		DrawRect(FLinearColor::Black, 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
 		DrawLabelAtScreen(Run->bStableFromYard ? TEXT("Back out by the hatch, to the yard") : TEXT("Back down to the street"), Canvas->SizeX * 0.5f, Canvas->SizeY * 0.47f, 26, GutHUDColors::DimText, true);
 
 		return;
 	}
 
-	// everything is laid out for 1080p and scaled to fit
-	UIScale = Canvas->SizeY / 1080.0f;
-	LastPanel = FBox2D(ForceInit);
-
 	const float LayoutWidth = Canvas->SizeX / UIScale;
+	const float LayoutHeight = Canvas->SizeY / UIScale;
 
-	// a story being told has the screen to itself
-	if (GameMode->IsTellingStory())
+	if (GameMode->IsStopped())
 	{
-		DrawStory(GameMode, LayoutWidth);
-
-		if (GameMode->IsStopped())
+		if (GameMode->IsTellingStory())
 		{
-			DrawStopped(GameMode, LayoutWidth * 0.5f);
+			DrawStory(GameMode, LayoutWidth);
 		}
-
+		DrawPauseMenu(TEXT("STOPPED"), GameMode->GetStoppedLines(), GameMode->GetStoppedChoice(), TEXT("W / S – Choose     Enter – Select     Esc – Resume"));
 		return;
 	}
 
-	// drawn last of all, over everything, when this frame's screen is done
-	ON_SCOPE_EXIT
+	if (GameMode->IsTellingStory())
 	{
-		if (GameMode->IsStopped())
-		{
-			DrawStopped(GameMode, LayoutWidth * 0.5f);
-		}
-	};
+		DrawStory(GameMode, LayoutWidth);
+		return;
+	}
 
 	const AGutFighter* Player = GameMode->GetPlayerFighter();
 	const AGutFighter* Enemy = GameMode->GetEnemyFighter();
@@ -121,6 +118,7 @@ void AGutHUD::DrawHUD()
 	}
 
 	const EGutFightPhase Phase = GameMode->GetPhase();
+	const bool bOver = Phase == EGutFightPhase::PlayerWon || Phase == EGutFightPhase::PlayerLost;
 
 	// the card and the gate are about the ladder, not about the two fighters standing in the cage
 	const bool bBetweenFights = Phase == EGutFightPhase::Card || Phase == EGutFightPhase::Gate;
@@ -140,7 +138,7 @@ void AGutHUD::DrawHUD()
 	else if (!bBetweenFights)
 	{
 		DrawFighterPanel(Enemy, LayoutWidth * 0.5f, 50.0f, 640.0f, true);
-		DrawFighterPanel(Player, 60.0f, 960.0f, 460.0f, false);
+		DrawFighterPanel(Player, 60.0f, LayoutHeight - 120.0f, 460.0f, false);
 	}
 
 	// on a ladder: which fight this is, and the water in hand
@@ -152,14 +150,14 @@ void AGutHUD::DrawHUD()
 		const int32 FightNumber = FMath::Min(State.Rung + ((GameMode->GetSettlement().bSettled && GameMode->GetSettlement().bPlayerWon) ? 0 : 1), GameMode->GetLadder()->Rungs.Num());
 
 		DrawLabel(FString::Printf(TEXT("%s  \u00B7  FIGHT %d OF %d  \u00B7  %.0f L"), *GameMode->GetLadder()->RankName.ToString().ToUpper(), FightNumber, GameMode->GetLadder()->Rungs.Num(), State.Water),
-			60.0f, 926.0f, 16, GutHUDColors::DimText);
+			60.0f, LayoutHeight - 154.0f, 16, GutHUDColors::DimText);
 	}
 
 	// what the crowd wants, along the bottom where nothing else is
 	if (Phase == EGutFightPhase::Fighting && GameMode->IsCrowdCalling())
 	{
-		DrawLabel(GameMode->GetCrowdCall() == EGutFinisherStyle::Slow ? TEXT("THE CROWD WANTS IT SLOW") : TEXT("THE CROWD WANTS IT CLEAN"),
-			LayoutWidth * 0.5f, 1010.0f, 20, GutHUDColors::Warning, true);
+		DrawCaption(GameMode->GetCrowdCall() == EGutFinisherStyle::Slow ? TEXT("THE CROWD WANTS IT SLOW") : TEXT("THE CROWD WANTS IT CLEAN"),
+			LayoutWidth * 0.5f, LayoutHeight - 70.0f, 20, GutHUDColors::Warning);
 	}
 
 	// the fight clock, and the round it is in
@@ -167,7 +165,7 @@ void AGutHUD::DrawHUD()
 	{
 		const int32 Seconds = FMath::FloorToInt32(GameMode->GetFightTime());
 
-		DrawLabel(FString::Printf(TEXT("ROUND %d    %d:%02d"), GameMode->GetRound(), Seconds / 60, Seconds % 60), LayoutWidth * 0.5f, bWatching ? 88.0f : 136.0f, 16, GutHUDColors::DimText, true);
+		DrawCaption(FString::Printf(TEXT("ROUND %d    %d:%02d"), GameMode->GetRound(), Seconds / 60, Seconds % 60), LayoutWidth * 0.5f, bWatching ? 88.0f : 136.0f, 16, GutHUDColors::Text);
 	}
 
 	if (GameMode->GetPhase() == EGutFightPhase::Fighting)
@@ -181,35 +179,35 @@ void AGutHUD::DrawHUD()
 		const EGutBetSide Side = GameMode->GetBetSide();
 		const AGutFighter* Backed = Side == EGutBetSide::Player ? GameMode->GetPlayerFighter() : GameMode->GetEnemyFighter();
 
-		DrawLabel(TEXT("YOU ARE WATCHING"), 60.0f, 944.0f, 22, GutHUDColors::Warning);
+		DrawRect(GutHUDColors::Card, 46.0f * UIScale, (LayoutHeight - 145.0f) * UIScale, 550.0f * UIScale, 110.0f * UIScale);
+		DrawLabel(TEXT("YOU ARE WATCHING"), 60.0f, LayoutHeight - 136.0f, 22, GutHUDColors::Warning);
 
 		DrawLabel((Side == EGutBetSide::None || !Backed || GameMode->GetBetStake() <= 0.0f)
 			? FString(TEXT("Nothing of yours is on this one."))
 			: FString::Printf(TEXT("Your %.0f L is on %s."), GameMode->GetBetStake(), *Backed->GetDisplayName().ToString()),
-			60.0f, 978.0f, 18, GutHUDColors::Text);
+			60.0f, LayoutHeight - 102.0f, 18, GutHUDColors::Text);
 
 		if (Phase == EGutFightPhase::Intro || Phase == EGutFightPhase::Fighting)
 		{
-			DrawLabel(TEXT("Nothing to press until one of them is down."), 60.0f, 1004.0f, 16, GutHUDColors::DimText);
+			DrawLabel(TEXT("Nothing to press until one of them is down."), 60.0f, LayoutHeight - 76.0f, 16, GutHUDColors::DimText);
 		}
 	}
 
-	if (bShowControls && !bScreenUp && !bWatching)
+	if (bShowControls && !bScreenUp && !bWatching && !bOver && !(Phase == EGutFightPhase::Intro && GameMode->IsTaking()))
 	{
-		float LineY = 60.0f;
-
+		const float Left = 38.0f;
+		const float InputsX = Left + 144.0f;
+		const float Room = LayoutWidth * 0.5f - 354.0f - InputsX;
+		float LineY = 50.0f;
+		DrawRect(GutHUDColors::Card, (Left - 12.0f) * UIScale, (LineY - 8.0f) * UIScale,
+			(FMath::Min(Room, 268.0f) + InputsX - Left + 24.0f) * UIScale, (ControlsHelp.Num() * 26.0f + 16.0f) * UIScale);
 		for (const FString& Line : ControlsHelp)
 		{
-			// the action goes in one column and its inputs in the next
-			FString Action = Line;
-			FString Inputs;
-
+			FString Action = Line, Inputs;
 			Line.Split(TEXT("|"), &Action, &Inputs);
-
-			DrawLabel(Action, 60.0f, LineY, 13, GutHUDColors::DimText);
-			DrawLabel(Inputs, 200.0f, LineY, 13, GutHUDColors::DimText);
-
-			LineY += 24.0f;
+			DrawLabel(Action, Left, LineY, 16, GutHUDColors::DimText, false, InputsX - Left - 10.0f);
+			DrawLabel(Inputs, InputsX, LineY, 16, GutHUDColors::Text, false, Room);
+			LineY += 26.0f;
 		}
 	}
 
@@ -222,6 +220,30 @@ void AGutHUD::DrawHUD()
 	const FGutStableSettlement& StableSettlement = GameMode->GetStableSettlement();
 	const FGutSettlement& Settlement = GameMode->GetSettlement();
 	const FGutWindowSettlement& WindowSettlement = GameMode->GetWindowSettlement();
+
+	TArray<FString> ResultRows;
+	if (bOver)
+	{
+		TArray<FString> SettlementLines;
+		if (StableSettlement.bSettled)
+		{
+			SettlementLines = GetStableResult(GameMode);
+		}
+		else if (WindowSettlement.bSettled)
+		{
+			SettlementLines = GetWindowResult(GameMode);
+		}
+		else if (bOnLadder && Settlement.bSettled)
+		{
+			SettlementLines = GetSettlementLines(GameMode);
+		}
+		for (const FString& Line : SettlementLines)
+		{
+			ResultRows.Append(WrapLabel(Line, 20, 1120.0f));
+		}
+		const float Footer = GameMode->CanLeaveForStreet() ? 164.0f : 76.0f;
+		DrawPanel(CenterX, 164.0f, 1200.0f, 132.0f + ResultRows.Num() * 32.0f + Footer);
+	}
 
 	// somebody taken, dead, or gone: the last picture of a taking, whichever way it went. True if that is what this is.
 	const auto DrawTaken = [this, GameMode, Enemy, CenterX]()
@@ -327,6 +349,7 @@ void AGutHUD::DrawHUD()
 
 			const FGutTaking Taking = GameMode->GetTaking();
 
+			DrawPanel(CenterX, 164.0f, 1260.0f, 300.0f);
 			DrawLabel(TEXT("THE DEAD END"), CenterX, 170.0f, 54, GutHUDColors::Text, true);
 
 			if (Taking.Kind == 0)
@@ -344,6 +367,8 @@ void AGutHUD::DrawHUD()
 				DrawLabel(FString::Printf(TEXT("%s wants your water. Beat %s down and keep it."), Who.HeCap(), Who.Him()), CenterX, 250.0f, 24, GutHUDColors::Text, true);
 				DrawLabel(FString::Printf(TEXT("If it is you who goes down, %s takes about %.0f L."), Who.He(), Taking.Risked), CenterX, 284.0f, 20, GutHUDColors::DimText, true);
 			}
+			DrawLabel(TEXT("Left mouse   jab       F   heavy       Hold right mouse   guard       Space   dodge       Tab   lock on"), CenterX, 388.0f, 20, GutHUDColors::Text, true);
+			DrawLabel(TEXT("X   jab       Y   heavy       Hold LB   guard       B   dodge"), CenterX, 422.0f, 18, GutHUDColors::DimText, true);
 			DrawLabel(FString::Printf(TEXT("%d"), FMath::CeilToInt32(GameMode->GetIntroTimeRemaining())), CenterX, 330.0f, 40, GutHUDColors::Warning, true);
 			break;
 		}
@@ -367,7 +392,7 @@ void AGutHUD::DrawHUD()
 
 		if (DrawTaken())
 		{
-			break;
+			return;
 		}
 
 		// a fight that was only watched: who is still standing
@@ -400,7 +425,7 @@ void AGutHUD::DrawHUD()
 
 		if (DrawTaken())
 		{
-			break;
+			return;
 		}
 
 		// beaten as arranged, and left alive as arranged
@@ -419,7 +444,7 @@ void AGutHUD::DrawHUD()
 			break;
 		}
 
-		DrawLabel(TEXT("YOU ARE MEAT"), CenterX, 170.0f, 54, GutHUDColors::Health, true);
+		DrawLabel(TEXT("YOU ARE MEAT"), CenterX, 170.0f, 54, GutHUDColors::DangerText, true);
 		DrawLabel((Player && Player->GetKillingHazard()) ? TEXT("The cage finished you.") : TEXT("The cage's verdict is final."), CenterX, 255.0f, 22, GutHUDColors::DimText, true);
 		break;
 
@@ -427,24 +452,11 @@ void AGutHUD::DrawHUD()
 		break;
 	}
 
-	const bool bOver = Phase == EGutFightPhase::PlayerWon || Phase == EGutFightPhase::PlayerLost;
-
-	// what the fight paid
 	float SettlementBottom = 296.0f;
-
-	if (bOver && bOnLadder && Settlement.bSettled)
+	for (const FString& Line : ResultRows)
 	{
-		SettlementBottom = DrawSettlement(GameMode, CenterX, 296.0f);
-	}
-
-	if (bOver && WindowSettlement.bSettled)
-	{
-		SettlementBottom = DrawWindowResult(GameMode, CenterX);
-	}
-
-	if (bOver && StableSettlement.bSettled)
-	{
-		SettlementBottom = DrawStableResult(GameMode, CenterX);
+		DrawLabel(Line, CenterX, SettlementBottom, 20, GutHUDColors::Text, true);
+		SettlementBottom += 32.0f;
 	}
 
 	if (GameMode->CanRestart())
@@ -535,7 +547,6 @@ void AGutHUD::LoadLook()
 		return MakeShared<FStandaloneCompositeFont>(NAME_None, Path, EFontHinting::Default, EFontLoadingPolicy::LazyLoad);
 	};
 
-	BodyFont = Typeface(TEXT("SpecialElite-Regular.ttf"));
 	HeadFont = Typeface(TEXT("StardosStencil-Bold.ttf"));
 	HandFont = Typeface(TEXT("ArchitectsDaughter-Regular.ttf"));
 }
@@ -567,7 +578,7 @@ void AGutHUD::DrawPanel(float CenterX, float Y, float Width, float Height, EGutP
 	const float V = PanelShape > PictureShape ? PictureShape / PanelShape : 1.0f;
 
 	// darkened, so that pale type reads on the paler patches
-	const float Shade = Kind == EGutPanel::Steel ? 0.6f : (Kind == EGutPanel::Slate ? 0.62f : 0.5f);
+	const float Shade = Kind == EGutPanel::Steel ? 0.21f : (Kind == EGutPanel::Slate ? 0.36f : 0.13f);
 
 	FCanvasTileItem Tile(FVector2D(Left, Top), Surface->GetResource(), FVector2D(Wide, High),
 		FVector2D((1.0f - U) * 0.5f, (1.0f - V) * 0.5f), FVector2D((1.0f + U) * 0.5f, (1.0f + V) * 0.5f), FLinearColor(Shade, Shade, Shade, 1.0f));
@@ -577,35 +588,57 @@ void AGutHUD::DrawPanel(float CenterX, float Y, float Width, float Height, EGutP
 	Canvas->DrawItem(Tile);
 }
 
-void AGutHUD::DrawStopped(const AGutGameMode* GameMode, float CenterX)
+void AGutHUD::DrawPauseMenu(const FString& Title, const TArray<FString>& Choices, int32 Selected, const FString& Hint)
 {
-	const TArray<FString> Lines = GameMode->GetStoppedLines();
-
-	const float LineHeight = 44.0f;
-	const float Top = 330.0f;
-
-	// the rest of the screen stands back
-	if (Canvas)
+	const float ViewHeight = Canvas->SizeY / UIScale;
+	const float CenterX = Canvas->SizeX / (2.0f * UIScale);
+	float Width = 600.0f;
+	for (const FString& Choice : Choices)
 	{
-		DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.55f), 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
+		Width = FMath::Max(Width, MeasureLabel(Choice, 22) + 120.0f);
+	}
+	Width = FMath::Min(Width, 1120.0f);
+	const float Left = CenterX - Width * 0.5f;
+	const float RowRoom = ViewHeight - 220.0f;
+
+	TArray<TArray<FString>> Rows;
+	for (const FString& Choice : Choices)
+	{
+		Rows.Add(WrapLabel(Choice, 22, Width - 120.0f));
+	}
+	const auto RowHeight = [&Rows](int32 Index) { return 12.0f + 32.0f * Rows[Index].Num(); };
+	const int32 Current = FMath::Clamp(Selected, 0, FMath::Max(0, Rows.Num() - 1));
+	int32 First = Current, End = Current;
+	float Used = Rows.IsEmpty() ? 0.0f : RowHeight(Current);
+	while (First > 0 && Used + RowHeight(First - 1) <= RowRoom)
+	{
+		Used += RowHeight(--First);
+	}
+	while (End + 1 < Rows.Num() && Used + RowHeight(End + 1) <= RowRoom)
+	{
+		Used += RowHeight(++End);
 	}
 
-	DrawPanel(CenterX, Top, 620.0f, 150.0f + (Lines.Num() * LineHeight));
-
-	DrawLabel(TEXT("STOPPED"), CenterX, Top + 22.0f, 44, GutHUDColors::Text, true);
-
-	float Y = Top + 104.0f;
-
-	for (int32 i = 0; i < Lines.Num(); ++i)
+	const float Height = 146.0f + Used;
+	const float Top = (ViewHeight - Height) * 0.5f;
+	DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.58f), 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
+	DrawPanel(CenterX, Top, Width, Height);
+	DrawLabel(Title, Left + 42.0f, Top + 18.0f, 36, GutHUDColors::Text);
+	float Y = Top + 86.0f;
+	for (int32 i = First; i < Rows.Num() && i <= End; ++i)
 	{
-		const bool bChosen = i == GameMode->GetStoppedChoice();
-
-		DrawLabel((bChosen ? TEXT(">  ") : TEXT("")) + Lines[i], CenterX, Y, 24, bChosen ? GutHUDColors::Warning : GutHUDColors::Text, true);
-
-		Y += LineHeight;
+		if (i == Current)
+		{
+			DrawLabel(TEXT(">"), Left + 42.0f, Y, 22, GutHUDColors::Warning);
+		}
+		for (const FString& Line : Rows[i])
+		{
+			DrawLabel(Line, Left + 72.0f, Y, 22, i == Current ? GutHUDColors::Warning : GutHUDColors::Text);
+			Y += 32.0f;
+		}
+		Y += 12.0f;
 	}
-
-	DrawLabel(TEXT("W / S: choose        Enter: do it        Esc: go on"), CenterX, Y + 8.0f, 17, GutHUDColors::Text, true);
+	DrawLabel(Hint, Left + 42.0f, Top + Height - 44.0f, 17, GutHUDColors::DimText);
 }
 
 void AGutHUD::DrawStory(const AGutGameMode* GameMode, float LayoutWidth)
@@ -659,7 +692,7 @@ void AGutHUD::DrawStory(const AGutGameMode* GameMode, float LayoutWidth)
 
 	const float LineHeight = 40.0f;
 	const float BandHeight = 76.0f + (Words.Num() * LineHeight);
-	const float BandTop = 1080.0f - BandHeight;
+	const float BandTop = High / UIScale - BandHeight;
 
 	DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 0.72f), 0.0f, BandTop * UIScale, Wide, BandHeight * UIScale);
 
@@ -693,8 +726,13 @@ void AGutHUD::DrawCard(const AGutGameMode* GameMode, float CenterX)
 	const float LineHeight = 32.0f;
 	const float ItemHeight = 28.0f;
 	const float Top = 110.0f;
+	TArray<FString> Story;
+	for (const FText& Line : Rung->Card)
+	{
+		Story.Append(WrapLabel(Line.ToString(), 20, 900.0f));
+	}
 
-	DrawPanel(CenterX, Top, 980.0f, 268.0f + (Rung->Card.Num() * LineHeight) + (Items.Num() * ItemHeight));
+	DrawPanel(CenterX, Top, 980.0f, 268.0f + (Story.Num() * LineHeight) + (Items.Num() * ItemHeight));
 
 	float Y = Top + 24.0f;
 
@@ -703,9 +741,9 @@ void AGutHUD::DrawCard(const AGutGameMode* GameMode, float CenterX)
 	Y += 34.0f;
 
 	// the story so far
-	for (const FText& Line : Rung->Card)
+	for (const FString& Line : Story)
 	{
-		DrawLabel(Line.ToString(), CenterX, Y, 20, GutHUDColors::Text, true);
+		DrawLabel(Line, CenterX, Y, 20, GutHUDColors::Text, true);
 
 		Y += LineHeight;
 	}
@@ -713,7 +751,7 @@ void AGutHUD::DrawCard(const AGutGameMode* GameMode, float CenterX)
 	Y += 14.0f;
 
 	// who is waiting in the cage
-	DrawLabel(Rung->OpponentName.ToString().ToUpper(), CenterX, Y, 44, GutHUDColors::Health, true);
+	DrawLabel(Rung->OpponentName.ToString().ToUpper(), CenterX, Y, 44, GutHUDColors::DangerText, true);
 
 	Y += 66.0f;
 
@@ -932,10 +970,10 @@ void AGutHUD::DrawBettingWindow(const AGutGameMode* GameMode, float CenterX)
 	const float OnEnemy = GameMode->GetReturnPerLitre(EGutBetSide::Opponent, Wanted);
 
 	DrawLabel(FString::Printf(TEXT("ON YOU: %.2f back for a litre"), OnPlayer), CenterX - 230.0f, 248.0f, 18,
-		Side == EGutBetSide::Player ? GutHUDColors::Warning : GutHUDColors::Text, true);
+		Side == EGutBetSide::Player ? GutHUDColors::Warning : GutHUDColors::Text, true, 438.0f);
 
 	DrawLabel(FString::Printf(TEXT("ON %s: %.2f back for a litre"), *EnemyName, OnEnemy), CenterX + 230.0f, 248.0f, 18,
-		Side == EGutBetSide::Opponent ? GutHUDColors::Warning : GutHUDColors::Text, true);
+		Side == EGutBetSide::Opponent ? GutHUDColors::Warning : GutHUDColors::Text, true, 438.0f);
 
 	DrawLabel(TEXT("<  A          WHO ON          D  >"), CenterX, 280.0f, 17, GutHUDColors::Text, true);
 
@@ -966,7 +1004,7 @@ void AGutHUD::DrawBettingWindow(const AGutGameMode* GameMode, float CenterX)
 	// why the other corner can be backed at all: he asked, 21 November
 	if (Side == EGutBetSide::Opponent && !bWalksOut)
 	{
-		DrawLabel(TEXT("Against yourself. It pays only if you lose, and here the beaten are not spared: you will not be there to collect."), CenterX, 478.0f, 16, GutHUDColors::Health, true);
+		DrawLabel(TEXT("Against yourself. It pays only if you lose, and here the beaten are not spared: you will not be there to collect."), CenterX, 478.0f, 16, GutHUDColors::DangerText, true);
 	}
 	else if (Side == EGutBetSide::Opponent)
 	{
@@ -1023,6 +1061,38 @@ void AGutHUD::DrawStableCard(const AGutGameMode* GameMode, float CenterX)
 	for (int32 i = 0; i < Items.Num(); ++i)
 	{
 		Headings += (KindOf(Items[i]) >= 0 && (i == 0 || KindOf(Items[i]) != KindOf(Items[i - 1]))) ? 1 : 0;
+	}
+
+	// whoever stands in the yard has its name at its feet, and the one the choice is on is picked out
+	for (int32 i = 0; i < State.Fighters.Num(); ++i)
+	{
+		const AGutFighter* Body = GameMode->GetYardBody(i);
+
+		if (!Body)
+		{
+			continue;
+		}
+
+		const FVector At = Project(Body->GetActorLocation() - FVector(0.0f, 0.0f, Body->GetSimpleCollisionHalfHeight() + 4.0f), false);
+
+		if (At.Z <= 0.0f || At.X < 0.0f || At.X > Canvas->SizeX || At.Y < 0.0f || At.Y > Canvas->SizeY)
+		{
+			continue;
+		}
+
+		const FGutCardItem Chosen = GameMode->GetCardSelection();
+
+		const bool bPicked = (Page == EGutStablePage::Fighter && GameMode->GetStableFocus() == i)
+			|| (Chosen.Type == EGutCardItemType::Stable && (Chosen.Index == OpenFighter + i || Chosen.Index == SendFighter + i));
+
+		const FString Name = State.Fighters[i].FighterName.ToString().ToUpper();
+		const FString Status = State.Fighters[i].bOwned ? TEXT("collared") : TEXT("signed");
+		const float Half = 12.0f + FMath::Max(MeasureLabel(Name, 22), MeasureLabel(Status, 15)) * 0.5f;
+		const float X = FMath::Clamp(static_cast<float>(At.X / UIScale), Half + 6.0f, CenterX * 2.0f - Half - 6.0f);
+		const float Y = FMath::Min(static_cast<float>(At.Y / UIScale), Canvas->SizeY / UIScale - 62.0f);
+		DrawRect(GutHUDColors::Card, (X - Half) * UIScale, (Y - 3.0f) * UIScale, Half * 2.0f * UIScale, 58.0f * UIScale);
+		DrawLabel(Name, X, Y, 22, bPicked ? GutHUDColors::Warning : GutHUDColors::Text, true);
+		DrawLabel(Status, X, Y + 30.0f, 15, GutHUDColors::DimText, true);
 	}
 
 	DrawPanel(CenterX, Top, 1180.0f, 250.0f + (Items.Num() * ItemHeight) + (Headings * HeadingHeight));
@@ -1126,7 +1196,7 @@ void AGutHUD::DrawStableCard(const AGutGameMode* GameMode, float CenterX)
 	{
 		const FGutStableFighter& Fighter = State.Fighters[GameMode->GetStableFocus()];
 
-		DrawLabel(Describe(Fighter, true), CenterX, Y, 20, GutHUDColors::Health, true);
+		DrawLabel(Describe(Fighter, true), CenterX, Y, 20, GutHUDColors::DangerText, true);
 		DrawLabel(Fighter.Billing.ToString(), CenterX, Y + 30.0f, 15, GutHUDColors::DimText, true);
 
 		if (GameMode->IsTagDue(GameMode->GetStableFocus()))
@@ -1146,7 +1216,7 @@ void AGutHUD::DrawStableCard(const AGutGameMode* GameMode, float CenterX)
 	}
 	else if (Page == EGutStablePage::Body)
 	{
-		DrawLabel(FString::Printf(TEXT("%s is on the pit boss's table, and is yours to see to."), *State.BodyOf.ToString()), CenterX, Y, 20, GutHUDColors::Health, true);
+		DrawLabel(FString::Printf(TEXT("%s is on the pit boss's table, and is yours to see to."), *State.BodyOf.ToString()), CenterX, Y, 20, GutHUDColors::DangerText, true);
 		// said plainly why this page is here and what comes after it: he came to make a fight, was shown this instead with
 		// no word of why, and took it for the game falling over (24 November)
 		DrawLabel(FString::Printf(TEXT("%s died in the cage%s. This is settled before anything else at the hatch%s."),
@@ -1421,7 +1491,11 @@ void AGutHUD::DrawStableCard(const AGutGameMode* GameMode, float CenterX)
 
 			if (!bTable)
 			{
-				DrawLabel((Row.bSelected ? TEXT(">  ") : TEXT("")) + Row.Line, CenterX, Row.Y, 18, Ink, true);
+				if (Row.bSelected)
+				{
+					DrawLabel(TEXT(">"), CenterX - 557.0f, Row.Y, 18, Ink);
+				}
+				DrawLabel(Row.Line, CenterX - 530.0f, Row.Y, 18, Ink, false, 1060.0f);
 				continue;
 			}
 
@@ -1452,36 +1526,10 @@ void AGutHUD::DrawStableCard(const AGutGameMode* GameMode, float CenterX)
 
 	Y += 8.0f;
 
-	DrawLabel(TEXT("W / S or D-pad: choose          Left mouse, Enter or A button: do it          A or D-pad left: back a page"), CenterX, Y, 17, GutHUDColors::Text, true);
-
-	// whoever stands in the yard has its name at its feet, and the one the choice is on is picked out
-	for (int32 i = 0; i < State.Fighters.Num(); ++i)
-	{
-		const AGutFighter* Body = GameMode->GetYardBody(i);
-
-		if (!Body)
-		{
-			continue;
-		}
-
-		const FVector At = Project(Body->GetActorLocation() - FVector(0.0f, 0.0f, Body->GetSimpleCollisionHalfHeight() + 4.0f), false);
-
-		if (At.Z <= 0.0f)
-		{
-			continue;
-		}
-
-		const FGutCardItem Chosen = GameMode->GetCardSelection();
-
-		const bool bPicked = (Page == EGutStablePage::Fighter && GameMode->GetStableFocus() == i)
-			|| (Chosen.Type == EGutCardItemType::Stable && (Chosen.Index == OpenFighter + i || Chosen.Index == SendFighter + i));
-
-		DrawLabelAtScreen(State.Fighters[i].FighterName.ToString().ToUpper(), At.X, At.Y, 22, bPicked ? GutHUDColors::Warning : GutHUDColors::Text, true);
-		DrawLabelAtScreen(State.Fighters[i].bOwned ? TEXT("collared") : TEXT("signed"), At.X, At.Y + (30.0f * UIScale), 15, GutHUDColors::DimText, true);
-	}
+	DrawLabel(TEXT("W / S or D-pad – Choose      Left mouse, Enter or A button – Select      A or D-pad left – Back"), CenterX, Y, 17, GutHUDColors::Text, true);
 }
 
-float AGutHUD::DrawStableResult(const AGutGameMode* GameMode, float CenterX)
+TArray<FString> AGutHUD::GetStableResult(const AGutGameMode* GameMode)
 {
 	const FGutStableSettlement& Result = GameMode->GetStableSettlement();
 	const FGutStableState& State = GameMode->GetStableState();
@@ -1522,16 +1570,7 @@ float AGutHUD::DrawStableResult(const AGutGameMode* GameMode, float CenterX)
 
 	Lines.Add(FString::Printf(TEXT("You hold %.0f L."), State.Water));
 
-	float Y = 296.0f;
-
-	for (const FString& Line : Lines)
-	{
-		DrawLabel(Line, CenterX, Y, 20, GutHUDColors::Text, true);
-
-		Y += 30.0f;
-	}
-
-	return Y;
+	return Lines;
 }
 
 void AGutHUD::DrawDoor(const AGutGameMode* GameMode, float CenterX)
@@ -1547,20 +1586,21 @@ void AGutHUD::DrawDoor(const AGutGameMode* GameMode, float CenterX)
 
 	const float ItemHeight = 34.0f;
 	const float Top = 150.0f;
+	const float Left = CenterX - 525.0f;
 
-	DrawPanel(CenterX, Top, 1320.0f, 268.0f + (Items.Num() * ItemHeight), EGutPanel::Hoarding);
+	DrawPanel(CenterX, Top, 1140.0f, 268.0f + (Items.Num() * ItemHeight), EGutPanel::Hoarding);
 
 	float Y = Top + 22.0f;
 
-	DrawLabel(TEXT("ASHMARKET"), CenterX, Y, 16, GutHUDColors::DimText, true);
+	DrawLabel(TEXT("ASHMARKET"), Left, Y, 16, GutHUDColors::DimText);
 
 	Y += 32.0f;
 
-	DrawLabel(TEXT("THE GUT"), CenterX, Y, 44, GutHUDColors::Text, true);
+	DrawLabel(TEXT("THE GUT"), Left, Y, 44, GutHUDColors::Text);
 
 	Y += 78.0f;
 
-	DrawLabel(TEXT("A drained pool with a cage in it. Every fight ends with one of the two dead. There are three ways in."), CenterX, Y, 18, GutHUDColors::Text, true);
+	DrawLabel(TEXT("A drained pool with a cage in it. Every fight ends with one of the two dead. There are three ways in."), Left, Y, 18, GutHUDColors::Text);
 
 	Y += 52.0f;
 
@@ -1630,15 +1670,19 @@ void AGutHUD::DrawDoor(const AGutGameMode* GameMode, float CenterX)
 
 		const bool bSelected = Item == GameMode->GetCardSelection();
 
-		DrawLabel((bSelected ? TEXT(">  ") : TEXT("")) + Line, CenterX, Y, bAfresh ? 16 : 20,
-			bSelected ? GutHUDColors::Warning : (bAfresh ? GutHUDColors::DimText : GutHUDColors::Text), true);
+		if (bSelected)
+		{
+			DrawLabel(TEXT(">"), Left, Y, 20, GutHUDColors::Warning);
+		}
+		DrawLabel(Line, Left + (bAfresh ? 48.0f : 28.0f), Y, bAfresh ? 17 : 20,
+			bSelected ? GutHUDColors::Warning : (bAfresh ? GutHUDColors::DimText : GutHUDColors::Text));
 
 		Y += ItemHeight;
 	}
 
 	Y += 12.0f;
 
-	DrawLabel(TEXT("W / S or D-pad: choose          Left mouse, Enter or A button: go in"), CenterX, Y, 17, GutHUDColors::Text, true);
+	DrawLabel(TEXT("W / S or D-pad – Choose      Left mouse, Enter or A button – Go in"), Left, Y, 17, GutHUDColors::DimText);
 }
 
 void AGutHUD::DrawWindowCard(const AGutGameMode* GameMode, float CenterX)
@@ -1657,7 +1701,17 @@ void AGutHUD::DrawWindowCard(const AGutGameMode* GameMode, float CenterX)
 	const float ItemHeight = 28.0f;
 	const float Top = 96.0f;
 
-	DrawPanel(CenterX, Top, 1100.0f, 402.0f + (Items.Num() * ItemHeight), EGutPanel::Slate);
+	TArray<FString> Names[2], Billings[2];
+	for (int32 i = 0; i < 2; ++i)
+	{
+		Names[i] = WrapLabel(Corners[i]->OpponentName.ToString().ToUpper(), 34, 414.0f);
+		Billings[i] = WrapLabel(Corners[i]->Billing.ToString(), 17, 472.0f);
+	}
+	const float NameHeight = FMath::Max(Names[0].Num(), Names[1].Num()) * 50.0f;
+	const float BillingHeight = FMath::Max(Billings[0].Num(), Billings[1].Num()) * 26.0f;
+	const float CornerHeight = NameHeight + BillingHeight + 76.0f;
+
+	DrawPanel(CenterX, Top, 1100.0f, 284.0f + CornerHeight + (Items.Num() * ItemHeight), EGutPanel::Slate);
 
 	float Y = Top + 22.0f;
 
@@ -1672,19 +1726,27 @@ void AGutHUD::DrawWindowCard(const AGutGameMode* GameMode, float CenterX)
 		const FGutLadderRung* Rung = Corners[Corner];
 
 		// each in its own half of the slate, clear of the word between them
-		DrawLabel(Rung->OpponentName.ToString().ToUpper(), X, Y, 34, GutHUDColors::Health, true, 440.0f);
-		DrawLabel(Rung->Billing.ToString(), X, Y + 52.0f, 15, GutHUDColors::DimText, true, 500.0f);
-		DrawLabel(FString::Printf(TEXT("%s  \u00B7  %s"), *Ranks[Corner]->RankName.ToString(), Rung->Weapon ? *Rung->Weapon->DisplayName.ToString() : TEXT("Bare hands")), X, Y + 82.0f, 18, GutHUDColors::Text, true);
+		for (int32 i = 0; i < Names[Corner].Num(); ++i)
+		{
+			DrawLabel(Names[Corner][i], X, Y + i * 50.0f, 34, GutHUDColors::DangerText, true);
+		}
+		for (int32 i = 0; i < Billings[Corner].Num(); ++i)
+		{
+			DrawLabel(Billings[Corner][i], X, Y + NameHeight + i * 26.0f, 17, GutHUDColors::DimText, true);
+		}
+		const float DetailY = Y + NameHeight + BillingHeight + 4.0f;
+		DrawLabel(FString::Printf(TEXT("%s  ·  %s"), *Ranks[Corner]->RankName.ToString(), Rung->Weapon ? *Rung->Weapon->DisplayName.ToString() : TEXT("Bare hands")),
+			X, DetailY, 18, GutHUDColors::Text, true, 484.0f);
 		// and what it has won here since the gambler first came: the book has counted those
 		const int32 Won = GameMode->GetCageWins(GameMode->GetWindowCode(Corner));
 
 		DrawLabel(FString::Printf(TEXT("Fighting for %.0f L%s%s"), Rung->Purse, Rung->Armor.IsEmpty() ? TEXT("") : TEXT("  \u00B7  in armor"),
-			Won <= 0 ? TEXT("") : *FString::Printf(TEXT("  \u00B7  has won %d here"), Won)), X, Y + 110.0f, 16, Won > 0 ? GutHUDColors::Text : GutHUDColors::DimText, true);
+			Won <= 0 ? TEXT("") : *FString::Printf(TEXT("  \u00B7  has won %d here"), Won)), X, DetailY + 28.0f, 16, Won > 0 ? GutHUDColors::Text : GutHUDColors::DimText, true, 484.0f);
 	}
 
 	DrawLabel(TEXT("AGAINST"), CenterX, Y + 12.0f, 14, GutHUDColors::DimText, true);
 
-	Y += 150.0f;
+	Y += CornerHeight;
 
 	const float Chance = GameMode->GetWindowBookChance();
 
@@ -1722,13 +1784,17 @@ void AGutHUD::DrawWindowCard(const AGutGameMode* GameMode, float CenterX)
 
 			DrawLabel(TEXT("Or first, help it along. One thing, one fighter. If it is noticed the bet is void and you go into the cage."), CenterX, Y, 15, GutHUDColors::DimText, true);
 
-			Y += 30.0f;
-
+			Y += 34.0f;
+			DrawLabel(TEXT("ARRANGEMENT"), CenterX - 480.0f, Y, 15, GutHUDColors::DimText);
+			DrawLabel(TEXT("COST"), CenterX + 118.0f, Y, 15, GutHUDColors::DimText);
+			DrawLabel(TEXT("CHANCE OF NOTICE"), CenterX + 240.0f, Y, 15, GutHUDColors::DimText);
+			Y += 26.0f;
 			continue;
 		}
 
 		FString Line = TEXT("Back down the stairs to the street, with no bet");
 		bool bAvailable = true;
+		FString Price, Risk;
 
 		if (Item.Type == EGutCardItemType::Fix)
 		{
@@ -1738,18 +1804,20 @@ void AGutHUD::DrawWindowCard(const AGutGameMode* GameMode, float CenterX)
 			const float Cost = GameMode->GetFixCost(Fix, Corner);
 			const float Noticed = GameMode->GetFixDetectChance(Fix) * 100.0f;
 
+			Price = FString::Printf(TEXT("%.0f L"), Cost);
+			Risk = FString::Printf(TEXT("%.0f in 100"), Noticed);
 			switch (Fix)
 			{
 			case EGutFix::Bribe:
-				Line = FString::Printf(TEXT("Pay %s to go down  \u00B7  %.0f L  \u00B7  noticed %.0f times in 100"), *Name, Cost, Noticed);
+				Line = FString::Printf(TEXT("Pay %s to go down"), *Name);
 				break;
 
 			case EGutFix::DrugBucket:
-				Line = FString::Printf(TEXT("Something in %s's water bucket  \u00B7  %.0f L  \u00B7  noticed %.0f times in 100"), *Name, Cost, Noticed);
+				Line = FString::Printf(TEXT("Something in %s's water bucket"), *Name);
 				break;
 
 			default:
-				Line = FString::Printf(TEXT("See to %s's weapon on the rack  \u00B7  %.0f L  \u00B7  noticed %.0f times in 100"), *Name, Cost, Noticed);
+				Line = FString::Printf(TEXT("See to %s's weapon on the rack"), *Name);
 				break;
 			}
 
@@ -1761,15 +1829,21 @@ void AGutHUD::DrawWindowCard(const AGutGameMode* GameMode, float CenterX)
 			}
 		}
 
-		DrawLabel((bSelected ? TEXT(">  ") : TEXT("")) + Line, CenterX, Y, 18,
-			bSelected ? GutHUDColors::Warning : (bAvailable ? GutHUDColors::Text : GutHUDColors::DimText), true);
+		const FLinearColor Ink = bSelected ? GutHUDColors::Warning : (bAvailable ? GutHUDColors::Text : GutHUDColors::DimText);
+		if (bSelected)
+		{
+			DrawLabel(TEXT(">"), CenterX - 506.0f, Y, 18, Ink);
+		}
+		DrawLabel(Line, CenterX - 480.0f, Y, 18, Ink, false, 574.0f);
+		DrawLabel(Price, CenterX + 118.0f, Y, 18, Ink);
+		DrawLabel(Risk, CenterX + 240.0f, Y, 18, Ink);
 
 		Y += ItemHeight;
 	}
 
 	Y += 8.0f;
 
-	DrawLabel(TEXT("W / S or D-pad: move the arrow          Left mouse, Enter or A button: do the line the arrow is on"), CenterX, Y, 17, GutHUDColors::Text, true);
+	DrawLabel(TEXT("W / S or D-pad – Choose      Left mouse, Enter or A button – Select"), CenterX, Y, 17, GutHUDColors::Text, true);
 }
 
 void AGutHUD::DrawWindowBetting(const AGutGameMode* GameMode, float CenterX)
@@ -1807,9 +1881,9 @@ void AGutHUD::DrawWindowBetting(const AGutGameMode* GameMode, float CenterX)
 	const float FirstX = GameMode->IsFirstCornerOnRight() ? 250.0f : -250.0f;
 
 	DrawLabel(FString::Printf(TEXT("ON %s: %.2f back for a litre"), *Names[0], OnFirst), CenterX + FirstX, 244.0f, 18,
-		Side == EGutBetSide::Player ? GutHUDColors::Warning : GutHUDColors::Text, true);
+		Side == EGutBetSide::Player ? GutHUDColors::Warning : GutHUDColors::Text, true, 474.0f);
 	DrawLabel(FString::Printf(TEXT("ON %s: %.2f back for a litre"), *Names[1], OnSecond), CenterX - FirstX, 244.0f, 18,
-		Side == EGutBetSide::Opponent ? GutHUDColors::Warning : GutHUDColors::Text, true);
+		Side == EGutBetSide::Opponent ? GutHUDColors::Warning : GutHUDColors::Text, true, 474.0f);
 
 	DrawLabel(TEXT("<  A          WHO ON          D  >"), CenterX, 276.0f, 17, GutHUDColors::Text, true);
 
@@ -1842,7 +1916,7 @@ void AGutHUD::DrawWindowBetting(const AGutGameMode* GameMode, float CenterX)
 	}
 }
 
-float AGutHUD::DrawWindowResult(const AGutGameMode* GameMode, float CenterX)
+TArray<FString> AGutHUD::GetWindowResult(const AGutGameMode* GameMode)
 {
 	const FGutWindowSettlement& Result = GameMode->GetWindowSettlement();
 	const FGutWindowState& State = GameMode->GetWindowState();
@@ -1918,16 +1992,7 @@ float AGutHUD::DrawWindowResult(const AGutGameMode* GameMode, float CenterX)
 		Lines.Add(FString::Printf(TEXT("You hold %.0f L."), State.Water));
 	}
 
-	float Y = 296.0f;
-
-	for (const FString& Line : Lines)
-	{
-		DrawLabel(Line, CenterX, Y, 20, GutHUDColors::Text, true);
-
-		Y += 30.0f;
-	}
-
-	return Y;
+	return Lines;
 }
 
 void AGutHUD::DrawWindowNight(const AGutGameMode* GameMode, float CenterX)
@@ -1954,7 +2019,7 @@ void AGutHUD::DrawWindowNight(const AGutGameMode* GameMode, float CenterX)
 
 	if (State.Fines > 0.0f)
 	{
-		Sum(TEXT("Taken by the pit boss"), -State.Fines, GutHUDColors::Health);
+		Sum(TEXT("Taken by the pit boss"), -State.Fines, GutHUDColors::DangerText);
 	}
 
 	Y += 10.0f;
@@ -1977,7 +2042,7 @@ void AGutHUD::DrawWindowNight(const AGutGameMode* GameMode, float CenterX)
 	DrawLabel(TEXT("Left mouse, Enter or A button: tomorrow night's bill"), CenterX, Y, 17, GutHUDColors::Text, true);
 }
 
-float AGutHUD::DrawSettlement(const AGutGameMode* GameMode, float CenterX, float Y)
+TArray<FString> AGutHUD::GetSettlementLines(const AGutGameMode* GameMode)
 {
 	const FGutSettlement& Settlement = GameMode->GetSettlement();
 
@@ -2031,14 +2096,7 @@ float AGutHUD::DrawSettlement(const AGutGameMode* GameMode, float CenterX, float
 		Lines.Add(FString::Printf(TEXT("You hold %.0f L."), GameMode->GetLadderState().Water));
 	}
 
-	for (const FString& Line : Lines)
-	{
-		DrawLabel(Line, CenterX, Y, 20, GutHUDColors::Text, true);
-
-		Y += 30.0f;
-	}
-
-	return Y;
+	return Lines;
 }
 
 void AGutHUD::DrawGate(const AGutGameMode* GameMode, float CenterX)
@@ -2055,12 +2113,17 @@ void AGutHUD::DrawGate(const AGutGameMode* GameMode, float CenterX)
 
 	const float LineHeight = 32.0f;
 	const float Top = 100.0f;
+	TArray<FString> Closing;
+	for (const FText& Line : Ending)
+	{
+		Closing.Append(WrapLabel(Line.ToString(), 20, 900.0f));
+	}
 
 	// as tall as the sums that will be listed
 	const int32 NumSums = 4 + (State.Extras > 0.0f ? 1 : 0) + (State.ArmorSpend > 0.0f ? 1 : 0) + (State.DebtPaid > 0.0f ? 1 : 0)
 		+ (Ladder->bBillAtGate ? 2 : (State.Debt > 0.0f ? 1 : 0));
 
-	DrawPanel(CenterX, Top, 980.0f, 190.0f + (Ending.Num() * LineHeight) + (NumSums * 30.0f));
+	DrawPanel(CenterX, Top, 980.0f, 190.0f + (Closing.Num() * LineHeight) + (NumSums * 30.0f));
 
 	float Y = Top + 20.0f;
 
@@ -2068,9 +2131,9 @@ void AGutHUD::DrawGate(const AGutGameMode* GameMode, float CenterX)
 
 	Y += 84.0f;
 
-	for (const FText& Line : Ending)
+	for (const FString& Line : Closing)
 	{
-		DrawLabel(Line.ToString(), CenterX, Y, 20, GutHUDColors::Text, true);
+		DrawLabel(Line, CenterX, Y, 20, GutHUDColors::Text, true);
 
 		Y += LineHeight;
 	}
@@ -2146,34 +2209,39 @@ void AGutHUD::DrawRack(const AGutGameMode* GameMode, float CenterX)
 
 	DrawLabel(TEXT("THE RACK"), CenterX, 146.0f, 34, GutHUDColors::Text, true);
 
-	// one card for each weapon, side by side
+	// Each row holds as many full-size cards as the viewport allows.
 	const float CardWidth = 300.0f;
-	const float CardHeight = 214.0f;
+	const float CardHeight = 230.0f;
 	const float CardGap = 16.0f;
 	const float CardsTop = 206.0f;
 
-	const float TotalWidth = (CardWidth * Weapons.Num()) + (CardGap * (Weapons.Num() - 1));
-
+	const int32 PerRow = FMath::Clamp(FMath::FloorToInt((CenterX * 2.0f - 64.0f + CardGap) / (CardWidth + CardGap)), 1, Weapons.Num());
+	const int32 RowCount = FMath::DivideAndRoundUp(Weapons.Num(), PerRow);
 	for (int32 i = 0; i < Weapons.Num(); ++i)
 	{
-		const float CardX = CenterX - (TotalWidth * 0.5f) + ((CardWidth + CardGap) * i);
-
-		DrawWeaponCard(GameMode, Weapons[i], CardX, CardsTop, CardWidth, CardHeight, i == GameMode->GetPlayerChoice(), i == GameMode->GetEnemyChoice());
+		const int32 Row = i / PerRow;
+		const int32 Count = FMath::Min(Weapons.Num() - Row * PerRow, PerRow);
+		const float RowWidth = Count * (CardWidth + CardGap) - CardGap;
+		const float CardX = CenterX - RowWidth * 0.5f + (i % PerRow) * (CardWidth + CardGap);
+		DrawWeaponCard(GameMode, Weapons[i], CardX, CardsTop + Row * (CardHeight + CardGap), CardWidth, CardHeight,
+			i == GameMode->GetPlayerChoice(), i == GameMode->GetEnemyChoice());
 	}
+	const float CardsEnd = CardsTop + RowCount * (CardHeight + CardGap) - CardGap;
 
-	// how the drawn weapon fights, in a line
-	if (GameMode->GetPlayerFighter() && !GameMode->GetPlayerFighter()->HasWeapon())
+	const float FooterWidth = FMath::Max(1100.0f, PerRow * (CardWidth + CardGap) - CardGap);
+	FString Description, Injury;
+	const bool bUnarmed = GameMode->GetPlayerFighter() && !GameMode->GetPlayerFighter()->HasWeapon();
+	if (bUnarmed)
 	{
-		DrawLabel(TEXT("You have no arm left to hold any of them. You fight with what is left of your hands."), CenterX, CardsTop + CardHeight + 18.0f, 18, GutHUDColors::Health, true);
+		Description = TEXT("You have no arm left to hold any of them. You fight with what is left of your hands.");
 	}
 	else if (Weapons.IsValidIndex(GameMode->GetPlayerChoice()))
 	{
-		DrawLabel(Weapons[GameMode->GetPlayerChoice()]->Description.ToString(), CenterX, CardsTop + CardHeight + 18.0f, 18, GutHUDColors::Text, true);
+		Description = Weapons[GameMode->GetPlayerChoice()]->Description.ToString();
 	}
 
 	// Why the choice will not move along the rack, when it will not: a broken arm holds nothing, and the choice passes over
 	// whatever that arm would have held. Said nowhere, it read as a rack that could not be scrolled (22 November).
-	float KeysY = CardsTop + CardHeight + 52.0f;
 
 	if (const AGutFighter* Chooser = GameMode->GetPlayerFighter())
 	{
@@ -2189,22 +2257,38 @@ void AGutHUD::DrawRack(const AGutGameMode* GameMode, float CenterX)
 
 		if (Held > 0 && Held < Weapons.Num() && (bLeft || bRight))
 		{
-			DrawLabel(FString::Printf(TEXT("Your %s arm is broken, and holds nothing: %s. A limb is mended between fights, for water."),
+			Injury = FString::Printf(TEXT("Your %s arm is broken, and holds nothing: %s. A limb is mended between fights, for water."),
 				bRight ? TEXT("right") : TEXT("left"),
-				Held == 1 ? TEXT("there is one thing on the rack you can still carry") : *FString::Printf(TEXT("%d of these are still yours to choose from"), Held)),
-				CenterX, KeysY, 18, GutHUDColors::Health, true);
-
-			KeysY += 34.0f;
+				Held == 1 ? TEXT("there is one thing on the rack you can still carry") : *FString::Printf(TEXT("%d of these are still yours to choose from"), Held));
 		}
 	}
 
-	// changing the opponent's draw is for trying matchups in single fights. On a ladder its weapon is its own business.
+	const TArray<FString> Summary = WrapLabel(Description, 18, FooterWidth - 80.0f);
+	const TArray<FString> Warnings = WrapLabel(Injury, 18, FooterWidth - 80.0f);
+	const float FooterHeight = 36.0f + (Summary.Num() + Warnings.Num() + (GameMode->IsOnLadder() ? 1 : 2)) * 30.0f;
+	DrawPanel(CenterX, CardsEnd + 6.0f, FooterWidth, FooterHeight, EGutPanel::Slate);
+	float KeysY = CardsEnd + 20.0f;
+	for (const FString& Row : Summary)
+	{
+		DrawLabel(Row, CenterX, KeysY, 18, bUnarmed ? GutHUDColors::DangerText : GutHUDColors::Text, true);
+		KeysY += 30.0f;
+	}
+	for (const FString& Row : Warnings)
+	{
+		DrawLabel(Row, CenterX, KeysY, 18, GutHUDColors::DangerText, true);
+		KeysY += 30.0f;
+	}
+	KeysY += 6.0f;
 	DrawLabel(GameMode->IsOnLadder()
-		? TEXT("A / D or D-pad: choose          Left mouse, Enter or A button: take it to the window")
-		: (GameMode->CameByDoor()
-			? TEXT("A / D or D-pad: choose          Left mouse, Enter or A button: take it          W or D-pad up: change the opponent's          S or D-pad down: back out to the street")
-			: TEXT("A / D or D-pad: choose          Left mouse, Enter or A button: take it          W or D-pad up: change the opponent's")),
-		CenterX, KeysY, 17, GutHUDColors::Text, true);
+		? TEXT("A / D or D-pad – Choose weapon      Left mouse, Enter or A button – Take it to the window")
+		: TEXT("A / D or D-pad – Choose weapon      Left mouse, Enter or A button – Take weapon"),
+		CenterX, KeysY, 18, GutHUDColors::Text, true);
+	if (!GameMode->IsOnLadder())
+	{
+		DrawLabel(GameMode->CameByDoor()
+			? TEXT("W or D-pad up – Change opponent’s weapon      S or D-pad down – Return to the street")
+			: TEXT("W or D-pad up – Change opponent’s weapon"), CenterX, KeysY + 30.0f, 17, GutHUDColors::Text, true);
+	}
 }
 
 void AGutHUD::DrawWeaponCard(const AGutGameMode* GameMode, const UGutWeaponData* Weapon, float X, float Y, float Width, float Height, bool bPlayers, bool bEnemys)
@@ -2248,19 +2332,17 @@ void AGutHUD::DrawWeaponCard(const AGutGameMode* GameMode, const UGutWeaponData*
 
 	DrawLabel(Weapon->DisplayName.ToString().ToUpper(), X + 16.0f, Y + 16.0f, 18, !bCanHold ? GutHUDColors::DimText : (bPlayers ? GutHUDColors::Warning : GutHUDColors::Text));
 
-	// who has drawn it, along the bottom of the card
-	if (!bCanHold)
+	// Give both draws their own column, including when an injury rules the weapon out.
+	const float Half = Width * 0.5f;
+	if (!bCanHold || bPlayers)
 	{
-		DrawLabel(TEXT("NO ARM TO HOLD IT"), X + 16.0f, Y + Height - 32.0f, 13, GutHUDColors::Health);
+		DrawLabel(bCanHold ? TEXT("YOURS") : TEXT("UNUSABLE"), X + 16.0f, Y + Height - 34.0f, 15,
+			bCanHold ? GutHUDColors::Warning : GutHUDColors::DangerText, false, Half - 24.0f);
 	}
-	else if (bPlayers)
-	{
-		DrawLabel(TEXT("YOURS"), X + 16.0f, Y + Height - 32.0f, 13, GutHUDColors::Warning);
-	}
-
 	if (bEnemys)
 	{
-		DrawLabel(TEXT("THE OPPONENT'S"), X + Width - 156.0f, Y + Height - 32.0f, 13, GutHUDColors::Health);
+		const FString Other = TEXT("OPPONENT’S");
+		DrawLabel(Other, X + Width - 16.0f - MeasureLabel(Other, 15), Y + Height - 34.0f, 15, GutHUDColors::Text);
 	}
 
 	// each number as a bar against the best on the rack, with the number itself beside it
@@ -2270,12 +2352,12 @@ void AGutHUD::DrawWeaponCard(const AGutGameMode* GameMode, const UGutWeaponData*
 
 	auto DrawRow = [&](const TCHAR* Name, float Fraction, const FString& Value)
 	{
-		DrawLabel(Name, X + 16.0f, RowY, 13, GutHUDColors::DimText);
+		DrawLabel(Name, X + 16.0f, RowY, 15, GutHUDColors::Text);
 
 		DrawRect(GutHUDColors::CardBarBacking, BarX * UIScale, (RowY + 4.0f) * UIScale, BarWidth * UIScale, 10.0f * UIScale);
 		DrawRect(GutHUDColors::CardBar, BarX * UIScale, (RowY + 4.0f) * UIScale, BarWidth * FMath::Clamp(Fraction, 0.0f, 1.0f) * UIScale, 10.0f * UIScale);
 
-		DrawLabel(Value, BarX + BarWidth + 10.0f, RowY, 13, GutHUDColors::DimText);
+		DrawLabel(Value, BarX + BarWidth + 10.0f, RowY, 15, GutHUDColors::Text);
 
 		RowY += 24.0f;
 	};
@@ -2304,7 +2386,8 @@ void AGutHUD::DrawFighterPanel(const AGutFighter* Fighter, float X, float Y, flo
 		Title += TEXT("  \u00B7  ") + Armament->DisplayName.ToString().ToUpper();
 	}
 
-	DrawLabel(Title, bCentered ? X : Left, Y, 18, GutHUDColors::Text, bCentered);
+	DrawRect(GutHUDColors::Card, Left * UIScale, (Y - 3.0f) * UIScale, Width * UIScale, 31.0f * UIScale);
+	DrawLabel(Title, bCentered ? X : Left + 8.0f, Y, 18, GutHUDColors::Text, bCentered, Width - 16.0f);
 
 	// an animal has no limbs the rules know of
 	if (!Fighter->IsBeast())
@@ -2383,6 +2466,26 @@ void AGutHUD::DrawLimbFigure(const AGutFighter* Fighter, float X, float Y)
 	DrawPart(GetLimbColor(EGutLimb::RightLeg), X + 23.0f, Y + 42.0f, 8.0f, 28.0f);
 }
 
+float AGutHUD::DrawCaption(const FString& Text, float CenterX, float Y, int32 Size, const FLinearColor& Color)
+{
+	const float Room = FMath::Min(1120.0f, Canvas->SizeX / UIScale - 870.0f);
+	const TArray<FString> Rows = WrapLabel(Text, Size, Room);
+	float Width = 0.0f;
+	for (const FString& Row : Rows)
+	{
+		Width = FMath::Max(Width, MeasureLabel(Row, Size));
+	}
+	const float Pitch = Size * 1.5f;
+	DrawRect(GutHUDColors::Card, (CenterX - Width * 0.5f - 12.0f) * UIScale, (Y - 2.0f) * UIScale,
+		(Width + 24.0f) * UIScale, (Rows.Num() * Pitch + 3.0f) * UIScale);
+	for (const FString& Row : Rows)
+	{
+		DrawLabel(Row, CenterX, Y, Size, Color, true);
+		Y += Pitch;
+	}
+	return Y;
+}
+
 void AGutHUD::DrawStaggerPrompt(const AGutFighter* Player, const AGutFighter* Enemy, float CenterX, bool bWatching)
 {
 	if (!Player || !Enemy)
@@ -2397,11 +2500,11 @@ void AGutHUD::DrawStaggerPrompt(const AGutFighter* Player, const AGutFighter* En
 
 		if (Down)
 		{
-			DrawLabel(FString::Printf(TEXT("%s IS STAGGERED"), *Down->GetDisplayName().ToString().ToUpper()), CenterX, 190.0f, 40, GutHUDColors::Warning, true);
+			const float NextY = DrawCaption(FString::Printf(TEXT("%s IS STAGGERED"), *Down->GetDisplayName().ToString().ToUpper()), CenterX, 190.0f, 40, GutHUDColors::Warning);
 
 			if (!Down->IsBeingFinished())
 			{
-				DrawLabel(FString::Printf(TEXT("Second wind in %.1f"), Down->GetStaggerTimeRemaining()), CenterX, 264.0f, 22, GutHUDColors::Text, true);
+				DrawCaption(FString::Printf(TEXT("Second wind in %.1f"), Down->GetStaggerTimeRemaining()), CenterX, NextY + 8.0f, 22, GutHUDColors::Text);
 			}
 		}
 
@@ -2410,7 +2513,7 @@ void AGutHUD::DrawStaggerPrompt(const AGutFighter* Player, const AGutFighter* En
 
 	if (Enemy->IsStaggered())
 	{
-		DrawLabel(TEXT("STAGGERED"), CenterX, 190.0f, 40, GutHUDColors::Warning, true);
+		float NextY = DrawCaption(TEXT("STAGGERED"), CenterX, 190.0f, 40, GutHUDColors::Warning);
 
 		if (Enemy->IsBeingFinished())
 		{
@@ -2418,7 +2521,7 @@ void AGutHUD::DrawStaggerPrompt(const AGutFighter* Player, const AGutFighter* En
 		}
 
 		// how long is left to do it
-		DrawLabel(FString::Printf(TEXT("%.1f"), Enemy->GetStaggerTimeRemaining()), CenterX, 250.0f, 22, GutHUDColors::Text, true);
+		NextY = DrawCaption(FString::Printf(TEXT("%.1f"), Enemy->GetStaggerTimeRemaining()), CenterX, NextY + 4.0f, 22, GutHUDColors::Text);
 
 		// in reach is enough to show the inputs: a press made while the player is still busy is buffered
 		// with the spikes or the cable behind it, the heavy blow sends it onto them
@@ -2430,22 +2533,23 @@ void AGutHUD::DrawStaggerPrompt(const AGutFighter* Player, const AGutFighter* En
 				? FString(TEXT("Light attack: clean kill     Heavy attack: slow kill"))
 				: FString(TEXT("Get close to finish it")));
 
-		DrawLabel(Prompt, CenterX, 290.0f, 20, GutHUDColors::Text, true);
+		DrawCaption(Prompt, CenterX, NextY + 6.0f, 20, GutHUDColors::Text);
 	}
 	else if (Player->IsStaggered())
 	{
-		DrawLabel(TEXT("YOU ARE STAGGERED"), CenterX, 190.0f, 40, GutHUDColors::Health, true);
+		const float NextY = DrawCaption(TEXT("YOU ARE STAGGERED"), CenterX, 190.0f, 40, GutHUDColors::DangerText);
 
 		if (!Player->IsBeingFinished())
 		{
-			DrawLabel(FString::Printf(TEXT("Second wind in %.1f"), Player->GetStaggerTimeRemaining()), CenterX, 250.0f, 22, GutHUDColors::Text, true);
+			DrawCaption(FString::Printf(TEXT("Second wind in %.1f"), Player->GetStaggerTimeRemaining()), CenterX, NextY + 4.0f, 22, GutHUDColors::Text);
 		}
 	}
 }
 
 void AGutHUD::DrawHazardNews(const AGutGameMode* GameMode, float CenterX)
 {
-	// one line under the clock: a countdown to the next hazard, or the news that one has just gone live
+	const float Width = 390.0f;
+	const float Left = CenterX * 2.0f - Width - 36.0f;
 	float LineY = 162.0f;
 
 	for (const AGutHazard* Hazard : GameMode->GetHazards())
@@ -2455,19 +2559,24 @@ void AGutHUD::DrawHazardNews(const AGutGameMode* GameMode, float CenterX)
 			continue;
 		}
 
+		FString News;
+		bool bWarning = false;
 		if (Hazard->GetHazardState() == EGutHazardState::Warning)
 		{
 			const float TimeLeft = GameMode->GetRoundStartTime(Hazard->GetActivationRound()) - GameMode->GetFightTime();
 
-			DrawLabel(FString::Printf(TEXT("%s IN %d"), *Hazard->GetDisplayName().ToString(), FMath::Max(1, FMath::CeilToInt32(TimeLeft))), CenterX, LineY, 26, GutHUDColors::Warning, true);
-
-			LineY += 34.0f;
+			bWarning = true;
+			News = FString::Printf(TEXT("%s IN %d"), *Hazard->GetDisplayName().ToString(), FMath::Max(1, FMath::CeilToInt32(TimeLeft)));
 		}
 		else if (Hazard->IsLive() && Hazard->GetStateTime() < HazardNewsDuration)
 		{
-			DrawLabel(Hazard->GetLiveText().ToString(), CenterX, LineY, 26, GutHUDColors::Health, true);
-
-			LineY += 34.0f;
+			News = Hazard->GetLiveText().ToString();
+		}
+		for (const FString& Row : WrapLabel(News, 20, Width - 28.0f))
+		{
+			DrawRect(GutHUDColors::Card, Left * UIScale, LineY * UIScale, Width * UIScale, 32.0f * UIScale);
+			DrawLabel(Row, Left + 14.0f, LineY + 1.0f, 20, bWarning ? GutHUDColors::Warning : GutHUDColors::DangerText);
+			LineY += 32.0f;
 		}
 	}
 }
@@ -2572,7 +2681,7 @@ void AGutHUD::DrawOverheadText(const AGutFighter* Fighter)
 		{
 		case EGutFighterState::Windup:
 			Label = Fighter->GetCurrentAttack().Label.ToString().ToUpper();
-			LabelColor = Fighter->GetCurrentAttackType() == EGutAttackType::Heavy ? GutHUDColors::Health : GutHUDColors::Warning;
+			LabelColor = Fighter->GetCurrentAttackType() == EGutAttackType::Heavy ? GutHUDColors::DangerText : GutHUDColors::Warning;
 			break;
 
 		case EGutFighterState::Blocking:
@@ -2595,7 +2704,7 @@ void AGutHUD::DrawOverheadText(const AGutFighter* Fighter)
 
 		case EGutFighterState::Finishing:
 			Label = Fighter->GetCurrentFinisher().Label.ToString().ToUpper();
-			LabelColor = GutHUDColors::Health;
+			LabelColor = GutHUDColors::DangerText;
 			break;
 
 		default:
@@ -2651,9 +2760,7 @@ void AGutHUD::DrawLabel(const FString& Text, float X, float Y, int32 Size, const
 		Room = FMath::Min(Room, MaxWidth);
 	}
 
-	// a little more than it measures: big type comes out a few parts in a hundred wider than the measure says, which
-	// was enough to put the ends of a long headline off the screen
-	const float Width = MeasureLabel(Text, Size) * 1.06f;
+	const float Width = MeasureLabel(Text, Size) * (Size >= 28 ? 1.06f : 1.0f);
 
 	float Shrink = 1.0f;
 
@@ -2680,10 +2787,7 @@ FSlateFontInfo AGutHUD::LabelFont(int32 Size, float Shrink)
 
 	const int32 FontSize = FMath::Max(6, FMath::FloorToInt32(FMath::RoundToInt32(Size * UIScale) * Shrink));
 
-	// big words in the stencil, everything else in the typewriter's face
-	const TSharedPtr<const FCompositeFont>& Face = (Size >= 28 && HeadFont.IsValid()) ? HeadFont : BodyFont;
-
-	return Face.IsValid() ? FSlateFontInfo(Face, FontSize) : FCoreStyle::GetDefaultFontStyle("Bold", FontSize);
+	return Size >= 28 && HeadFont.IsValid() ? FSlateFontInfo(HeadFont, FontSize) : FCoreStyle::GetDefaultFontStyle("Regular", FontSize);
 }
 
 void AGutHUD::DrawHand(const FString& Text, float X, float Y, float Size, const FLinearColor& Color, bool bRight, float MaxWidth)
@@ -2750,6 +2854,27 @@ float AGutHUD::MeasureLabel(const FString& Text, int32 Size)
 
 TArray<FString> AGutHUD::WrapLabel(const FString& Text, int32 Size, float MaxWidth)
 {
+	if (Text.IsEmpty())
+	{
+		return {};
+	}
+	if (Text.Contains(TEXT("\n")))
+	{
+		TArray<FString> Paragraphs, Lines;
+		Text.ParseIntoArrayLines(Paragraphs, false);
+		for (const FString& Paragraph : Paragraphs)
+		{
+			if (Paragraph.IsEmpty())
+			{
+				Lines.Add(FString());
+			}
+			else
+			{
+				Lines.Append(WrapLabel(Paragraph, Size, MaxWidth));
+			}
+		}
+		return Lines;
+	}
 	TArray<FString> Words;
 
 	Text.ParseIntoArray(Words, TEXT(" "), true);
@@ -2792,7 +2917,7 @@ TArray<FString> AGutHUD::WrapLabel(const FString& Text, int32 Size, float MaxWid
 		return Lines;
 	};
 
-	// Set evenly, as ATownHUD::Wrap is: the narrowest measure that takes no more lines than the full one does, so that no
+	// Set evenly using the narrowest measure that takes no more lines than the full one does, so that no
 	// line is left with a word or two alone on it. A long piece is not drawn in by more than a quarter.
 	const int32 Count = Broken(MaxWidth).Num();
 

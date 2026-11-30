@@ -24,19 +24,11 @@ public:
 
 protected:
 
-	/** The most letters a line of talk has before it is carried over to the next */
-	UPROPERTY(EditAnywhere, Category="Town", meta = (ClampMin = 20, ClampMax = 200))
-	int32 TalkLineLength = 68;
-
-	/** Cuts words into lines no longer than a number of letters, at the spaces */
-	static TArray<FString> Wrap(const FString& Words, int32 Length);
-
 	void DrawTalk(const ATownGameMode* Town, float CenterX);
 	void DrawShop(const ATownGameMode* Town, float CenterX);
 
 	/** The Block's book: the list of who is for sale, with whoever the choice is on pictured on the card and told about beside it */
 	void DrawBook(const ATownGameMode* Town, float CenterX);
-	void DrawTownStopped(const ATownGameMode* Town, float CenterX);
 
 	/** The town's own map, with the player marked on it */
 	void DrawMap(const ATownGameMode* Town, float CenterX);

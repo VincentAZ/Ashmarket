@@ -4,6 +4,7 @@
 #include "GutFighter.h"
 #include "GutCrowd.h"
 #include "Components/SkeletalMeshComponent.h"
+#include "Animation/AnimInstanceProxy.h"
 
 #include UE_INLINE_GENERATED_CPP_BY_NAME(GutClearOp)
 
@@ -190,13 +191,75 @@ bool FGutClearOp::Initialize(const FIKRetargetProcessor& InProcessor, const FRet
 
 	BoneNames = InTargetSkeleton.BoneNames;
 
-	Shape = FGutClearShape();
+	// The shape is kept. A copy of this step newly made from the asset has none, and takes the body's back in
+	// AnimGraphEvaluateAnyThread. But this is also called on a copy that HAS its shape, in the middle of posing the body:
+	// whenever the body is told a way to hold its hands that its retargeting has not yet loaded (fists, hands tied), the
+	// engine makes every step ready again (FIKRetargetProcessor::UpdateRetargetPoseAtRuntime). Thrown away here, the shape
+	// was gone for that frame and both hands of somebody tied were 22 cm inside their own back for it.
+	static const bool bThrowAway = FParse::Param(FCommandLine::Get(), TEXT("GutClearResets"));
+
+	if (bThrowAway)
+	{
+		Shape = FGutClearShape();
+	}
+
+	// which bones the trunk's slices are, in the skeleton as it is now
 	SectionBones.Reset();
+
+	if (Shape.bOn)
+	{
+		for (const FGutClearShape::FSection& Section : Shape.Trunk)
+		{
+			SectionBones.Add(BoneNames.IndexOfByKey(Section.Bone));
+		}
+	}
+
+	static const bool bJitterLog = FParse::Param(FCommandLine::Get(), TEXT("GutJitterLog"));
+
+	if (bJitterLog)
+	{
+		UE_LOG(LogGut, Log, TEXT("[jitter] the step that keeps arms out of a body is made again from the asset (frame %llu)"), GFrameCounter);
+	}
 
 	// a body without these arms is left as it comes: the op still counts as ready
 	bIsInitialized = true;
 
 	return true;
+}
+
+/** The shape of each body that has one, by the body: what a copy of the step made in the middle of a frame is given back */
+namespace GutClearShapes
+{
+	static FCriticalSection Lock;
+	static TMap<FObjectKey, FGutClearShape> ByBody;
+	static int32 Handed = 0;
+}
+
+void FGutClearOp::AnimGraphEvaluateAnyThread(FPoseContext& Output)
+{
+	static const bool bWithout = FParse::Param(FCommandLine::Get(), TEXT("GutClearResets"));
+
+	// (-GutClearResets is how it was: a new copy does nothing until the next frame)
+	if (Shape.bOn || bWithout || !Output.AnimInstanceProxy)
+	{
+		return;
+	}
+
+	const FObjectKey Body(Output.AnimInstanceProxy->GetSkelMeshComponent());
+
+	FScopeLock Held(&GutClearShapes::Lock);
+
+	if (const FGutClearShape* Kept = GutClearShapes::ByBody.Find(Body))
+	{
+		Shape = *Kept;
+
+		SectionBones.Reset();
+
+		for (const FGutClearShape::FSection& Section : Shape.Trunk)
+		{
+			SectionBones.Add(BoneNames.IndexOfByKey(Section.Bone));
+		}
+	}
 }
 
 void FGutClearOp::AnimGraphPreUpdateMainThread(USkeletalMeshComponent& SourceMeshComponent, USkeletalMeshComponent& TargetMeshComponent)
@@ -222,6 +285,34 @@ void FGutClearOp::AnimGraphPreUpdateMainThread(USkeletalMeshComponent& SourceMes
 		for (const FGutClearShape::FSection& Section : Shape.Trunk)
 		{
 			SectionBones.Add(BoneNames.IndexOfByKey(Section.Bone));
+		}
+	}
+
+	// and kept by the body, for a copy of this step that is made before the body is posed: see AnimGraphEvaluateAnyThread
+	{
+		FScopeLock Held(&GutClearShapes::Lock);
+
+		if (Shape.bOn)
+		{
+			GutClearShapes::ByBody.Add(FObjectKey(&TargetMeshComponent), Shape);
+		}
+		else
+		{
+			GutClearShapes::ByBody.Remove(FObjectKey(&TargetMeshComponent));
+		}
+
+		// bodies that are gone are forgotten, now and then
+		if (++GutClearShapes::Handed > 4000)
+		{
+			GutClearShapes::Handed = 0;
+
+			for (auto It = GutClearShapes::ByBody.CreateIterator(); It; ++It)
+			{
+				if (!It.Key().ResolveObjectPtr())
+				{
+					It.RemoveCurrent();
+				}
+			}
 		}
 	}
 }
@@ -417,6 +508,13 @@ void FGutClearOp::Run(FIKRetargetProcessor& InProcessor, const double InDeltaTim
 {
 	if (!Shape.bOn || Shape.Trunk.IsEmpty() || SectionBones.Num() != Shape.Trunk.Num())
 	{
+		static const bool bJitterLog = FParse::Param(FCommandLine::Get(), TEXT("GutJitterLog"));
+
+		if (bJitterLog)
+		{
+			UE_LOG(LogGut, Log, TEXT("[skipped] frame %llu: the step is not done (%s, %d slices, %d bones of them)"), GFrameCounter, Shape.bOn ? TEXT("on") : TEXT("off"), Shape.Trunk.Num(), SectionBones.Num());
+		}
+
 		return;
 	}
 
@@ -656,7 +754,12 @@ void FGutClearOp::Run(FIKRetargetProcessor& InProcessor, const double InDeltaTim
 
 		double Turned = 0.0;
 
-		for (int32 Pass = 0; Pass < 9; ++Pass)
+		// Not for hands that are wholly together (tied): the pair is moved as one thing further down, from where the wrist
+		// is now, and whatever was done to one of them alone is undone there. All that was kept of it was where it left the
+		// elbow, and for wrists the clip has a hand's length inside this body's back that was anywhere: each alone was taken
+		// the whole of the furthest it may go, out by the hip one frame and down past the seat the next, and the elbow went
+		// with it, 8 to 30 cm out for a frame ("the slave's arms jitter in an unnatural way", 30 November).
+		for (int32 Pass = 0; Pass < 9 && Together < 1.0; ++Pass)
 		{
 			const FQuat HandTurned = (One.HandTurn * One.Hand.GetRotation()).GetNormalized();
 
@@ -770,6 +873,22 @@ void FGutClearOp::Run(FIKRetargetProcessor& InProcessor, const double InDeltaTim
 			}
 
 			Both = Both.GetClampedToMaxSize(Settings.MostMoved);
+
+			// -GutJitterLog: what was done with tied hands, every frame, in the hips' own frame
+			static const bool bJitterLog = FParse::Param(FCommandLine::Get(), TEXT("GutJitterLog"));
+
+			if (bJitterLog && Shape.bBound && !Body.Spine.IsEmpty())
+			{
+				const FTransform& Hips = Body.Spine[0];
+				const FVector In = Hips.InverseTransformPosition(Between);
+				const FVector Out = Hips.InverseTransformVectorNoScale(Both);
+				const FVector Moved[2] = { Hips.InverseTransformVectorNoScale(Arms[0].Moved), Hips.InverseTransformVectorNoScale(Arms[1].Moved) };
+				const FVector Elbow[2] = { Hips.InverseTransformVectorNoScale(Arms[0].ElbowNow - Arms[0].Elbow), Hips.InverseTransformVectorNoScale(Arms[1].ElbowNow - Arms[1].Elbow) };
+
+				UE_LOG(LogGut, Log, TEXT("[tied] frame %llu: between the wrists %.1f %.1f %.1f, %.1f apart; the pair is moved %.1f %.1f %.1f; each alone %.1f %.1f %.1f and %.1f %.1f %.1f; elbows so far %.1f %.1f %.1f and %.1f %.1f %.1f"),
+					GFrameCounter, In.X, In.Y, In.Z, Apart, Out.X, Out.Y, Out.Z, Moved[0].X, Moved[0].Y, Moved[0].Z, Moved[1].X, Moved[1].Y, Moved[1].Z,
+					Elbow[0].X, Elbow[0].Y, Elbow[0].Z, Elbow[1].X, Elbow[1].Y, Elbow[1].Z);
+			}
 
 			for (FSolved& One : Arms)
 			{

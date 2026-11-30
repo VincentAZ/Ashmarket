@@ -10,6 +10,7 @@
 # Set GUT_CVARS to set renderer variables for a rendered run, for example GUT_CVARS=r.Lumen.DiffuseIndirect.Allow=0.
 # Set GUT_SOUND=1 to have sound in a rendered run (worked out with the game, not played aloud).
 # Set GUT_RESX and GUT_RESY for a picture of another shape, for example 2560 and 720 for a 32:9 screen.
+# Set GUT_REALTIME=1 for a rendered run at the pace it is drawn at, not a fixed sixtieth of a second a frame.
 # Set GUT_TESTS to run only some of them, for example GUT_TESTS=Ashmarket.Gut.Hazard for the three hazard tests.
 set -uo pipefail
 
@@ -23,7 +24,13 @@ if [[ "${1:-}" == "--render" ]]; then
 	# slows the run down without changing what happens in it
 	# strand hair stalls the off-screen renderer in this engine build and simulated hair flies apart in it,
 	# so hair is drawn here as cards that do not move
-	RENDER_ARGS="-RenderOffscreen -windowed -ResX=${GUT_RESX:-1600} -ResY=${GUT_RESY:-900} -DPCVars=r.HairStrands.Strands=0,r.HairStrands.Simulation=0${GUT_CVARS:+,$GUT_CVARS} -UseFixedTimeStep -FPS=60"
+	RENDER_ARGS="-RenderOffscreen -windowed -ResX=${GUT_RESX:-1600} -ResY=${GUT_RESY:-900} -DPCVars=r.HairStrands.Strands=0,r.HairStrands.Simulation=0${GUT_CVARS:+,$GUT_CVARS}"
+
+	# GUT_REALTIME=1: frames last as long as they took to draw, as they do when the game is played. Whatever comes of
+	# uneven frames (a body out of place for one of them) is not seen with every frame a sixtieth of a second.
+	if [[ -z "${GUT_REALTIME:-}" ]]; then
+		RENDER_ARGS="$RENDER_ARGS -UseFixedTimeStep -FPS=60"
+	fi
 fi
 
 # no sound, unless GUT_SOUND=1: then the sound is worked out frame by frame with the game, not played, so that a run

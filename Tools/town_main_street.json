@@ -55,6 +55,9 @@
 
  "walls_about": "The dam is three slabs with the gate tunnel's mouth left between them, and a slab at the tunnel's far end. It is 24 m high from the foot of the street's own ground, which is why its 'raise' is less than nought.",
  "walls": [
+  {"label": "SquareGateWest", "x": [-8.0, -3.1], "y": [126.8, 127.6], "height": 3.5, "surface": "Sheet", "slope": true},
+  {"label": "SquareGateEast", "x": [3.1, 8.0], "y": [126.8, 127.6], "height": 3.5, "surface": "Sheet", "slope": true},
+  {"label": "SquareGateLintel", "x": [-3.1, 3.1], "y": [126.8, 127.6], "raise": 3.0, "height": 0.5, "surface": "Plate", "slope": true},
   {"label": "Dam_west", "x": [-90.0, -2.5], "y": [-19.5, 0.0], "height": 25.2, "raise": -1.2, "surface": "Dam", "stained": ["north"]},
   {"label": "Dam_east", "x": [2.5, 120.0], "y": [-19.5, 0.0], "height": 25.2, "raise": -1.2, "surface": "Dam", "stained": ["north"]},
   {"label": "Dam_over_the_gate", "x": [-2.5, 2.5], "y": [-19.5, 0.0], "height": 19.7, "raise": 4.3, "surface": "Dam"},
@@ -221,6 +224,7 @@
 
  "bulbs_about": "Candelas. The camera is set for the floodlit cage (see NightExposure in Tools/build_gut_content.py), so a bulb that is to light a wall three metres off wants some thousands, and the lamps that wash the dam, forty metres off, tens of thousands.",
  "bulbs": [
+  {"x": 2.85, "y": 126.7, "up": 2.9, "candela": 1500, "reach": 9, "hung": true},
   {"x": -9.1, "y": 96.16, "up": 2.3, "candela": 2000, "reach": 9, "hung": true, "note": "Hide & Plate, over the counter"},
   {"x": -9.0, "y": 92.6, "up": 2.3, "candela": 1500, "reach": 8, "hung": true, "note": "Hide & Plate, the armor rack"},
   {"x": -7.45, "y": 99.5, "up": 2.0, "candela": 1600, "reach": 8, "hung": true, "shadows": true, "note": "Hide & Plate, over Thread's machine"},
@@ -405,7 +409,7 @@
 
  "doors": [
   {"prompt": "Up to Block Square", "x": 0.0, "y": 127.2, "deed": "go", "to": "/Game/Town/Lvl_BlockSquare", "arrive": "from_main_street", "walk_through": true,
-   "mouth": {"x": [-7.7, 7.7], "y": [126.8, 127.6]}},
+   "mouth": {"x": [-3.1, 3.1], "y": [126.8, 127.6]}},
   {"prompt": "Try the gate into Pen Lane", "x": 7.3, "y": 117.1, "shut": "Barred from the other side. The Chainmen's carts come through here, not people."},
   {"prompt": "Look down the alley", "x": -7.1, "y": 59.75, "shut": "Chain-link, wired shut. The Stacks go on behind it, dark."},
   {"prompt": "Try the outer gate", "x": -0.4, "y": -18.3, "shut": "The outer gate: plate and rebar, down for the night. The wicket in it is the Wardens': people come in by it until the bell, and nobody goes out."},

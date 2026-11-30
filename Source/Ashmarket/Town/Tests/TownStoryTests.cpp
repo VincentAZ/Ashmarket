@@ -111,6 +111,243 @@ namespace StoryTests
 	};
 }
 
+/**
+ *  Ashmarket.Town.TinVisit   the Velvet Tin as a house: in from the court by the front door, six on the floor and the
+ *                            barkeep, somebody paid first and followed through the curtain to the room, a night there
+ *                            (the screen dark, the player's own words on it), hurts eased and the player steadied, and
+ *                            out to the court again. ("What the fuck is this?????? Certainly not a brothel!!",
+ *                            30 November, of a tin box with a stool in it.)
+ */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownTinVisitTest, "Ashmarket.Town.TinVisit", GutTests::Flags)
+
+bool FTownTinVisitTest::RunTest(const FString& Parameters)
+{
+	using namespace TownTests;
+	using namespace StoryTests;
+
+	if (!AutomationOpenMap(TEXT("/Game/Town/Lvl_VelvetTin"), true))
+	{
+		AddError(TEXT("Could not open the Velvet Tin's court"));
+		return false;
+	}
+
+	struct FBefore
+	{
+		FGutNeeds Needs;
+		FGutLadderState Ladder;
+		FTownStoryState Story;
+		bool bStarted = false;
+		bool bFailed = false;
+	};
+
+	TSharedRef<FBefore> Before = MakeShared<FBefore>();
+
+	TArray<FScript::FStep> Steps;
+
+	Steps.Add({ 0.3f, [Before]()
+	{
+		UGutGameInstance* Run = GetRun();
+
+		Before->Needs = Run->Needs;
+		Before->Ladder = Run->Ladder;
+		Before->Story = Run->Story;
+		Before->bStarted = Run->bLadderStarted;
+
+		Run->bLadderStarted = true;
+		Run->Ladder.Water = 5.0f;
+		Run->Needs = FGutNeeds();
+		Run->Needs.Hurt = 30.0f;
+
+		StandOn(OnMap(-85.6f, 206.7f), 0.0f);
+	}, [] { return IsStreetReady(); } });
+
+	Steps.Add({ 0.3f, [this]()
+	{
+		TestTrue(TEXT("The front trailer's door is the way into the house"), GetTown()->GetPrompt().Contains(TEXT("house")));
+
+		GetTown()->Interact();
+	} });
+
+	Steps.Add({ 3.6f, [this, Before]()
+	{
+		ATownGameMode* Town = GetTown();
+
+		for (const TCHAR* Name : { TEXT("Dram"), TEXT("Marigold"), TEXT("Aster"), TEXT("Clover"), TEXT("Fennel"), TEXT("Rue"), TEXT("Yarrow") })
+		{
+			if (!TestTrue(*FString::Printf(TEXT("%s is in the house"), Name), Find(Name) != INDEX_NONE && Town->GetPeople()[Find(Name)] != nullptr))
+			{
+				Before->bFailed = true;
+			}
+		}
+
+		TestTrue(TEXT("Nobody led is stood in the house"), Town->GetTowBody(0) == nullptr);
+
+		GutTests::Screenshot(TEXT("tin_house_as_played_arriving"));
+
+		const FTownPerson& Fennel = Town->GetPlace()->People[Find(TEXT("Fennel"))];
+
+		StandOn(FVector2D(Fennel.Place.X - 60.0f, Fennel.Place.Y - 75.0f), 40.0f);
+	}, [] { return IsStreetReady() && GetTown()->GetPlace()->GetFName() == FName("DA_Town_TinHouse"); } });
+
+	Steps.Add({ 0.5f, [this, Before]()
+	{
+		if (Before->bFailed)
+		{
+			return;
+		}
+
+		ATownGameMode* Town = GetTown();
+
+		Town->Interact();
+
+		TestTrue(TEXT("It is Fennel who is spoken to"), Town->IsTalking() && Town->GetSpeaker().Equals(TEXT("Fennel"), ESearchCase::IgnoreCase));
+
+		GutTests::Screenshot(TEXT("tin_house_as_played_fennel"));
+
+		TestTrue(TEXT("Fennel can be asked for"), Say(TEXT("6 L")));
+		TestTrue(TEXT("Five litres is not six: nothing is paid and nobody goes anywhere"), Town->GetMark(FName("water")) == 5 && Town->GetMark(FName("tin.with")) == 0 && !Town->IsPersonLed(Find(TEXT("Fennel"))));
+
+		Town->Apply(TEXT("water+10"));
+
+		TestTrue(TEXT("With the water, Fennel is paid first"), Say(TEXT("6 L")) && Town->GetMark(FName("water")) == 9 && Town->GetMark(FName("tin.with")) == 4);
+		TestTrue(TEXT("and walks off to the room"), Town->IsPersonLed(Find(TEXT("Fennel"))));
+	} });
+
+	// (nobody else is gone with while one of them has been paid)
+	Steps.Add({ 0.3f, [this, Before]()
+	{
+		if (Before->bFailed)
+		{
+			return;
+		}
+
+		ATownGameMode* Town = GetTown();
+
+		if (Town->IsTalking())
+		{
+			Town->HandleBack();
+		}
+
+		const FTownPerson& Rue = Town->GetPlace()->People[Find(TEXT("Rue"))];
+
+		StandOn(FVector2D(Rue.Place.X + 80.0f, Rue.Place.Y - 60.0f), -40.0f);
+	} });
+
+	Steps.Add({ 0.4f, [this, Before]()
+	{
+		if (Before->bFailed)
+		{
+			return;
+		}
+
+		ATownGameMode* Town = GetTown();
+
+		Town->Interact();
+
+		TestTrue(TEXT("Rue is not to be gone with while Fennel is paid for"), Town->IsTalking() && !Say(TEXT("12 L")) && Town->GetMark(FName("water")) == 9);
+
+		if (Town->IsTalking())
+		{
+			Town->HandleBack();
+		}
+	} });
+
+	// through the curtain after her, once she is there
+	Steps.Add({ 0.4f, [this, Before]()
+	{
+		if (Before->bFailed)
+		{
+			return;
+		}
+
+		ATownGameMode* Town = GetTown();
+		const AGutFighter* Fennel = Town->GetPeople()[Find(TEXT("Fennel"))];
+
+		TestTrue(TEXT("Fennel stands in the room, past the curtain"), Fennel && Fennel->GetActorLocation().Y > OnMap(3.7f, 0.0f).Y);
+
+		if (Fennel)
+		{
+			StandOn(FVector2D(Fennel->GetActorLocation().X - 75.0f, Fennel->GetActorLocation().Y - 55.0f), 50.0f);
+		}
+	}, [Before]() { return Before->bFailed || !GetTown()->IsPersonLed(Find(TEXT("Fennel"))); } });
+
+	Steps.Add({ 0.6f, [this, Before]()
+	{
+		if (Before->bFailed)
+		{
+			return;
+		}
+
+		ATownGameMode* Town = GetTown();
+
+		Town->Interact();
+
+		GutTests::Screenshot(TEXT("tin_house_as_played_the_room"));
+
+		TestTrue(TEXT("In the room Fennel says what she says there"), Town->IsTalking() && Town->GetSpeaker().Equals(TEXT("Fennel"), ESearchCase::IgnoreCase) && Town->GetWords().Contains(TEXT("Face down")));
+		TestTrue(TEXT("The night can be stayed"), Say(TEXT("Stay")));
+
+		const FGutNeeds& Needs = GetRun()->Needs;
+
+		TestTrue(TEXT("A night eases what hurt and steadies the player"), Needs.Hurt == 0.0f && Needs.bComposed && FMath::IsNearlyEqual(Needs.GetWind(), 1.10f));
+		TestTrue(TEXT("It is marked: nobody is waited for, and Fennel is known a little better"), Town->GetMark(FName("tin.with")) == 0 && Town->GetMark(FName("tin.fennel")) == 8 && Town->GetMark(FName("tin.nights")) == 1);
+		TestTrue(TEXT("The screen goes dark on it, with the player's own words"), Town->GetDarkWords().Contains(TEXT("Fennel")));
+	} });
+
+	Steps.Add({ 1.5f, [this, Before]()
+	{
+		if (!Before->bFailed)
+		{
+			TestTrue(TEXT("It is dark"), GetTown()->GetDark() > 0.95f);
+
+			GutTests::Screenshot(TEXT("tin_house_as_played_the_night"));
+		}
+	} });
+
+	Steps.Add({ 0.5f, [this, Before]()
+	{
+		if (Before->bFailed)
+		{
+			return;
+		}
+
+		TestTrue(TEXT("Fennel has gone back to the floor, or is on her way"), GetTown()->IsPersonLed(Find(TEXT("Fennel"))) || GetTown()->GetPeople()[Find(TEXT("Fennel"))]->GetActorLocation().Y < OnMap(3.7f, 0.0f).Y);
+
+		StandOn(OnMap(-5.6f, -2.1f), 180.0f);
+	}, [Before]() { return Before->bFailed || GetTown()->GetDark() <= 0.0f; } });
+
+	Steps.Add({ 0.4f, [this, Before]()
+	{
+		if (!Before->bFailed)
+		{
+			TestTrue(*FString::Printf(TEXT("The door behind is the court (\"%s\")"), *GetTown()->GetPrompt()), GetTown()->GetPrompt().Contains(TEXT("court")));
+
+			GetTown()->Interact();
+		}
+	} });
+
+	Steps.Add({ 0.4f, [this, Before]()
+	{
+		if (!Before->bFailed)
+		{
+			TestTrue(TEXT("Steadied follows the player out"), GetRun()->Needs.bComposed && GetTown()->GetNeeds().Last().Words == TEXT("composed"));
+
+			GetRun()->Needs.AfterFight(0.0f);
+
+			TestFalse(TEXT("A fight of the player's own spends it"), GetRun()->Needs.bComposed);
+		}
+
+		GetRun()->Needs = Before->Needs;
+		GetRun()->Ladder = Before->Ladder;
+		GetRun()->Story = Before->Story;
+		GetRun()->bLadderStarted = Before->bStarted;
+	}, [Before]() { return Before->bFailed || (IsStreetReady() && GetTown()->GetPlace()->GetFName() == FName("DA_Town_VelvetTin")); } });
+
+	ADD_LATENT_AUTOMATION_COMMAND(FScript(this, MoveTemp(Steps)));
+
+	return true;
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownMarksTest, "Ashmarket.Town.Marks", GutTests::Flags)
 
 bool FTownMarksTest::RunTest(const FString& Parameters)
@@ -2211,6 +2448,200 @@ namespace StoryTests
 
 
 /**
+ *  Ashmarket.Town.TowThrough   two people led behind the player, one of them tied, are walked through Block Square on a
+ *                              sale night: past the clerk's table, along the rope where the crowd stands thickest, to
+ *                              the lender, and out to the mouth of Tin Lane. Neither is left behind, and neither stands
+ *                              walking at somebody's back. ("My followers get stuck walking into people or walls a
+ *                              lot", 30 November.)
+ */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownTowThroughTest, "Ashmarket.Town.TowThrough", GutTests::Flags)
+
+bool FTownTowThroughTest::RunTest(const FString& Parameters)
+{
+	using namespace TownTests;
+	using namespace StoryTests;
+
+	// (the people of a crowd are only stood where something is drawn, and it is them this is walked through)
+	if (!FApp::CanEverRender())
+	{
+		AddInfo(TEXT("Nobody of the crowd is stood in this run: run with --render"));
+		return true;
+	}
+
+	struct FNotes
+	{
+		FGutStableState StableWas;
+		bool bLadderWas = false;
+		TOptional<bool> bForcedWas;
+
+		TArray<FVector2D> Way;
+		int32 Next = 0;
+		float Walked = 0.0f;
+		float Stood = 0.0f;
+
+		/** For each of the two: the furthest they were from the player, and the longest they stood still while well behind */
+		float Furthest[2] = { 0.0f, 0.0f };
+		float Stuck[2] = { 0.0f, 0.0f };
+		float LongestStuck[2] = { 0.0f, 0.0f };
+		FVector Last[2] = { FVector::ZeroVector, FVector::ZeroVector };
+	};
+
+	TSharedRef<FNotes> Notes = MakeShared<FNotes>();
+
+	// the owner and whoever is in tow are made before the place is: it stands them as it opens
+	{
+		UGutGameInstance* Run = nullptr;
+
+		for (const FWorldContext& Context : GEngine->GetWorldContexts())
+		{
+			if (UGutGameInstance* One = Cast<UGutGameInstance>(Context.OwningGameInstance))
+			{
+				Run = One;
+			}
+		}
+
+		if (!Run)
+		{
+			AddError(TEXT("There is no run to put an owner in"));
+			return false;
+		}
+
+		Notes->StableWas = Run->Stable;
+		Notes->bLadderWas = Run->bLadderStarted;
+		Notes->bForcedWas = Run->bStreetForced;
+
+		Run->bLadderStarted = false;
+		Run->bStreetForced = true;
+		Run->Stable = FGutStableState();
+		Run->Stable.bStarted = true;
+		Run->Stable.Water = 30.0f;
+
+		for (int32 i = 0; i < 2; ++i)
+		{
+			const TCHAR* Body = i == 0 ? TEXT("Isaiah") : TEXT("Sunita");
+
+			FGutStableFighter Mine;
+
+			Mine.FighterName = FText::FromString(i == 0 ? TEXT("Crow") : TEXT("Wren"));
+			Mine.Body = TSoftClassPtr<AActor>(FSoftObjectPath(FString::Printf(TEXT("/Game/Gut/Art/MetaHumans/%s/BP_%s.BP_%s_C"), Body, Body, Body)));
+			Mine.bOwned = i == 1;
+			Mine.bInTow = true;
+
+			Run->Stable.Fighters.Add(Mine);
+		}
+	}
+
+	if (!AutomationOpenMap(TEXT("/Game/Town/Lvl_BlockSquare"), true))
+	{
+		AddError(TEXT("Could not open Block Square's level"));
+		return false;
+	}
+
+	TArray<FScript::FStep> Steps;
+
+	Steps.Add({ 3.6f, [this, Notes]()
+	{
+		ATownGameMode* Town = GetTown();
+		const UTownPlaceData* Place = Town->GetPlace();
+
+		TestTrue(TEXT("Two are led behind the player, the second of them tied"), Town->GetTowBody(0) && Town->GetTowBody(1) && !Town->GetTowBody(0)->IsBound() && Town->GetTowBody(1)->IsBound());
+
+		// In at the lane, through the bidders to the clerk's table, up the rope to the lender, back down through the thick
+		// of them, and to the lane again: the square's fifty-six stand between x 8 and 26, y 135 and 164
+		// (the rope before the Block runs north and south at x 19, with its gap at y 149.4 to 151.9)
+		Notes->Way = { OnMap(17.5f, 150.6f), OnMap(20.5f, 150.6f), OnMap(25.4f, 143.6f), OnMap(20.5f, 150.6f), OnMap(17.5f, 150.6f),
+			OnMap(9.5f, 140.0f), OnMap(12.0f, 158.0f), OnMap(5.2f, 164.0f) };
+	}, []() { return IsStreetReady(); } });
+
+	// walked, the way a player walks it: toward each place in turn, pushing through whoever is there. A step of the
+	// script to each place: a step may not take more than a minute of the clock on the wall.
+	for (int32 Leg = 0; Leg < 10; ++Leg)
+	{
+		Steps.Add({ 0.0f, [Notes]() { Notes->Walked = 0.0f; }, [Notes, Leg]()
+		{
+			ATownGameMode* Town = GetTown();
+			AGutFighter* Walker = Town->GetWalker();
+			const float Delta = Town->GetWorld()->GetDeltaSeconds();
+
+			if (!Walker || !Notes->Way.IsValidIndex(Leg) || Notes->Next != Leg)
+			{
+				return true;
+			}
+
+			const FVector2D Here(Walker->GetActorLocation());
+			const FVector2D To = Notes->Way[Leg];
+
+			if (FVector2D::Distance(Here, To) < 70.0f)
+			{
+				++Notes->Next;
+				return true;
+			}
+
+			Walker->AddMovementInput(FVector(To - Here, 0.0f).GetSafeNormal(), 1.0f);
+
+			for (int32 i = 0; i < 2; ++i)
+			{
+				if (const AGutFighter* Led = Town->GetTowBody(i))
+				{
+					const float Apart = FVector::Dist2D(Led->GetActorLocation(), Walker->GetActorLocation());
+					const bool bStill = FVector::Dist2D(Led->GetActorLocation(), Notes->Last[i]) < 40.0f * Delta;
+
+					Notes->Furthest[i] = FMath::Max(Notes->Furthest[i], Apart);
+					Notes->Stuck[i] = (bStill && Apart > 380.0f) ? Notes->Stuck[i] + Delta : 0.0f;
+					Notes->LongestStuck[i] = FMath::Max(Notes->LongestStuck[i], Notes->Stuck[i]);
+					Notes->Last[i] = Led->GetActorLocation();
+				}
+			}
+
+			// (forty seconds of the game's time is more than any one stretch of it takes)
+			return (Notes->Walked += Delta) > 40.0f;
+		} });
+	}
+
+	Steps.Add({ 0.0f, [this, Notes]()
+	{
+		for (int32 i = 0; i < 2; ++i)
+		{
+			TestTrue(*FString::Printf(TEXT("%s was never left far behind (%.0f cm at the most)"), i == 0 ? TEXT("The one who walks free") : TEXT("The one who is tied"), Notes->Furthest[i]), Notes->Furthest[i] < 900.0f);
+			TestTrue(*FString::Printf(TEXT("%s never stood held up for long while well behind (%.1f s at the most)"), i == 0 ? TEXT("The one who walks free") : TEXT("The one who is tied"), Notes->LongestStuck[i]), Notes->LongestStuck[i] < 3.2f);
+		}
+	} });
+
+	// and when the player stands, they come up to their places behind
+	Steps.Add({ 4.0f, [this, Notes]()
+	{
+		ATownGameMode* Town = GetTown();
+
+		TestEqual(*FString::Printf(TEXT("The whole way was walked (the player is at %.0f %.0f)"), Town->GetWalker()->GetActorLocation().X, Town->GetWalker()->GetActorLocation().Y), Notes->Next, Notes->Way.Num());
+
+		for (int32 i = 0; i < 2; ++i)
+		{
+			const AGutFighter* Led = Town->GetTowBody(i);
+			const float Apart = Led ? FVector::Dist2D(Led->GetActorLocation(), Town->GetWalker()->GetActorLocation()) : -1.0f;
+
+			TestTrue(*FString::Printf(TEXT("%s is behind the player when the player has stood a moment (%.0f cm)"), i == 0 ? TEXT("The one who walks free") : TEXT("The one who is tied"), Apart), Apart > 40.0f && Apart < 460.0f);
+
+			// nobody of the place's people is stood in
+			for (const AGutFighter* Other : Town->GetPeople())
+			{
+				if (Other && Led)
+				{
+					TestTrue(TEXT("and stands in nobody"), FVector::Dist2D(Other->GetActorLocation(), Led->GetActorLocation()) > 45.0f);
+				}
+			}
+		}
+
+		GetRun()->Stable = Notes->StableWas;
+		GetRun()->bLadderStarted = Notes->bLadderWas;
+		GetRun()->bStreetForced = Notes->bForcedWas;
+	} });
+
+	ADD_LATENT_AUTOMATION_COMMAND(FScript(this, MoveTemp(Steps)));
+
+	return true;
+}
+
+/**
  *  Ashmarket.Probe.Tow   Not a test: a look. Somebody the player owns walks behind them into a place, and is photographed
  *                        from in front, from close and from further off, over the first seconds: to catch what a
  *                        follower's body does that a fighter's in the cage does not (25 November: bright green forearms
@@ -2413,6 +2844,28 @@ bool FTownLookVelvetTinTest::RunTest(const FString& Parameters)
 	return StoryTests::Look(this, TEXT("/Game/Town/Lvl_VelvetTin"), Views);
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownLookTinHouseTest, "Ashmarket.Look.TinHouse", GutTests::Flags)
+
+bool FTownLookTinHouseTest::RunTest(const FString& Parameters)
+{
+	using StoryTests::FView;
+
+	static const FView Views[] =
+	{
+		{ TEXT("tin_house_01_in_at_the_door"), FVector(-5.6f, -2.0f, 1.65f), FVector(0.0f, 0.4f, 1.2f), 78.0f },
+		{ TEXT("tin_house_02_the_bar"), FVector(-3.6f, -1.6f, 1.6f), FVector(-5.2f, 1.6f, 1.2f), 70.0f },
+		{ TEXT("tin_house_03_the_floor"), FVector(-6.4f, 0.2f, 1.7f), FVector(2.0f, -0.6f, 1.1f), 74.0f },
+		{ TEXT("tin_house_04_the_desk"), FVector(-0.4f, -1.6f, 1.6f), FVector(-0.4f, 2.0f, 1.1f), 68.0f },
+		{ TEXT("tin_house_05_the_seats"), FVector(-0.8f, 1.2f, 1.6f), FVector(-0.8f, -2.2f, 0.9f), 76.0f },
+		{ TEXT("tin_house_06_to_the_curtain"), FVector(-0.5f, 0.0f, 1.6f), FVector(3.5f, 0.0f, 1.2f), 62.0f },
+		{ TEXT("tin_house_07_the_room"), FVector(3.9f, -1.9f, 1.65f), FVector(6.0f, 1.2f, 0.8f), 80.0f },
+		{ TEXT("tin_house_08_the_room_from_the_bed"), FVector(6.7f, 0.2f, 1.6f), FVector(4.2f, -1.6f, 0.9f), 80.0f },
+		{ TEXT("tin_house_09_back_down_the_house"), FVector(3.1f, 0.3f, 1.65f), FVector(-5.0f, 0.2f, 1.1f), 74.0f },
+	};
+
+	return StoryTests::Look(this, TEXT("/Game/Town/Lvl_TinHouse"), Views);
+}
+
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownLookLastCallTest, "Ashmarket.Look.LastCall", GutTests::Flags)
 
 bool FTownLookLastCallTest::RunTest(const FString& Parameters)
@@ -2569,7 +3022,7 @@ bool FTownBumpCrowdTest::RunTest(const FString& Parameters)
 		}
 
 		TestTrue(*FString::Printf(TEXT("And they are stepping aside (after %.2f s of walking at them)"), Notes->Walked), Notes->Crowd->IsShoved(Notes->Who) && Town->GetShovedCount() == 1);
-		TestTrue(TEXT("The ground they stood on can now be stood on"), Town->IsOpenGround(FVector2D(Notes->Home.X, Notes->Home.Y)));
+		TestFalse(TEXT("Their short step still covers part of their original footprint"), Town->IsOpenGround(FVector2D(Notes->Home.X, Notes->Home.Y)));
 
 		GutTests::Screenshot(TEXT("75_crowd_walked_into"));
 	}, [Notes]()
@@ -2601,7 +3054,7 @@ bool FTownBumpCrowdTest::RunTest(const FString& Parameters)
 		const FVector Now = Notes->Crowd->GetStood(Notes->Who);
 		const float Off = FVector::Dist2D(Now, Notes->Home);
 
-		TestTrue(*FString::Printf(TEXT("They have stepped aside from where they stood (%.0f cm)"), Off), Off > 55.0f && Off < 110.0f);
+		TestTrue(*FString::Printf(TEXT("They have stepped aside from where they stood (%.0f cm)"), Off), Off > 12.0f && Off <= 26.0f);
 
 		const FVector2D Here(Town->GetWalker()->GetActorLocation());
 		const float Past = FVector2D::DotProduct(Here - FVector2D(Notes->Home.X, Notes->Home.Y), Notes->Toward);
@@ -3132,15 +3585,15 @@ bool FTownNeedsTest::RunTest(const FString& Parameters)
 
 		TestTrue(TEXT("Somebody who wants for nothing is watered, fed and sound"), Told.Num() == 3 && Told[0].Words == TEXT("watered") && Told[1].Words == TEXT("fed") && Told[2].Words == TEXT("sound") && Told[0].Level == 0);
 
-		// six minutes of the town
-		Town->UpdateNeeds(360.0f);
+		// Twelve minutes of walking.
+		Town->UpdateNeeds(720.0f);
 
-		TestTrue(*FString::Printf(TEXT("Six minutes of walking the town and they are dry (%.0f), and not yet hungry (%.0f)"), Run->Needs.Thirst, Run->Needs.Hunger),
+		TestTrue(*FString::Printf(TEXT("Twelve minutes of walking the town and they are dry (%.0f), and not yet hungry (%.0f)"), Run->Needs.Thirst, Run->Needs.Hunger),
 			FMath::IsNearlyEqual(Run->Needs.Thirst, 50.0f, 0.5f) && Run->Needs.Hunger < 35.0f && Town->GetNeeds()[0].Words == TEXT("dry"));
 
-		Town->UpdateNeeds(180.0f);
+		Town->UpdateNeeds(360.0f);
 
-		TestTrue(*FString::Printf(TEXT("Nine, and they are thirsty, and told so with what to do about it (%s)"), *Town->GetNotice()),
+		TestTrue(*FString::Printf(TEXT("Eighteen minutes, and they are thirsty, and told so with what to do about it (%s)"), *Town->GetNotice()),
 			Town->GetNeeds()[0].Words == TEXT("thirsty") && Town->GetNeeds()[0].Level == 2 && Town->GetNotice().Contains(TEXT("You are thirsty")) && Town->GetNotice().Contains(TEXT("bag")));
 
 		// and nobody thirsty runs
@@ -3295,6 +3748,10 @@ bool FTownLookTiedTest::RunTest(const FString& Parameters)
 		float Walked = 0.0f;
 		bool bFailed = false;
 
+		int32 ArmFrames = 0;
+		FVector LastArm[4] = {};
+		double LargestArmStep = 0.0;
+
 		/** Where the camera is, round the captive from their own back: a quarter turn is their side */
 		float Round = 80.0f;
 	};
@@ -3416,6 +3873,34 @@ bool FTownLookTiedTest::RunTest(const FString& Parameters)
 			}
 		} });
 	}
+
+	// Track both elbows and wrists relative to the chest through an idle breathing cycle.
+	Steps.Add({ 0.0f, [this, Notes]()
+	{
+		if (!Notes->bFailed)
+		{
+			TestTrue(*FString::Printf(TEXT("Resting arms stay steady over 60 frames (largest step %.2f cm)"), Notes->LargestArmStep), Notes->LargestArmStep < 1.0);
+		}
+	}, [Notes]()
+	{
+		if (Notes->bFailed)
+		{
+			return true;
+		}
+		const USkeletalMeshComponent* Mesh = GetTown()->GetTowBody(0)->GetShownMesh();
+		const FTransform Chest = Mesh->GetSocketTransform(TEXT("spine_03"), RTS_Component);
+		const FName Bones[] = { TEXT("hand_l"), TEXT("hand_r"), TEXT("lowerarm_l"), TEXT("lowerarm_r") };
+		for (int32 i = 0; i < UE_ARRAY_COUNT(Bones); ++i)
+		{
+			const FVector At = Chest.InverseTransformPosition(Mesh->GetSocketTransform(Bones[i], RTS_Component).GetLocation());
+			if (Notes->ArmFrames)
+			{
+				Notes->LargestArmStep = FMath::Max(Notes->LargestArmStep, FVector::Distance(At, Notes->LastArm[i]));
+			}
+			Notes->LastArm[i] = At;
+		}
+		return ++Notes->ArmFrames >= 60;
+	} });
 
 	// and standing, from behind and from the other side
 	const TPair<const TCHAR*, float> Sides[] = { { TEXT("tied_09_from_behind"), 0.0f }, { TEXT("tied_10_from_behind_left"), -35.0f }, { TEXT("tied_11_from_the_other_side"), -90.0f } };
@@ -3586,7 +4071,7 @@ bool FTownBumpTest::RunTest(const FString& Parameters)
 		const FTownPerson& Person = Town->GetPlace()->People[Notes->Who];
 		const float Off = FVector::Dist2D(Town->GetPeople()[Notes->Who]->GetActorLocation(), Person.Place);
 
-		TestTrue(*FString::Printf(TEXT("He has stepped aside from where he stood (%.0f cm)"), Off), Off > 50.0f && Off < 110.0f);
+		TestTrue(*FString::Printf(TEXT("He has stepped aside from where he stood (%.0f cm)"), Off), Off > 16.0f && Off <= 26.0f);
 		TestTrue(*FString::Printf(TEXT("Onto open ground")), Town->IsOpenGround(FVector2D(Town->GetPeople()[Notes->Who]->GetActorLocation())));
 		TestTrue(TEXT("And where he is to be spoken to is where he now stands"), FVector::Dist2D(Town->GetPersonStood(Notes->Who), Town->GetPeople()[Notes->Who]->GetActorLocation()) < 1.0f);
 
@@ -3794,6 +4279,11 @@ bool FTownTakingTest::RunTest(const FString& Parameters)
 		FTownStoryState Story;
 		FGutStableState Stable;
 		FGutTaking Asked;
+		TWeakObjectPtr<AGutFighter> Blocker;
+		FVector Start = FVector::ZeroVector;
+		double MinimumGap = TNumericLimits<double>::Max();
+		float Followed = 0.0f;
+		bool bWarned = false;
 		int32 Who = INDEX_NONE;
 	};
 
@@ -3879,13 +4369,46 @@ bool FTownTakingTest::RunTest(const FString& Parameters)
 
 		GutTests::Screenshot(TEXT("82_taken_and_in_tow"));
 
+		// Put a stationary person directly on the captive's route, with the player already beyond them.
+		const int32 Warden = Find(TEXT("Gate Warden"));
+		if (Town->GetTowBody(0) && Town->GetPeople().IsValidIndex(Warden) && Town->GetPeople()[Warden])
+		{
+			Notes->Start = Town->GetTowBody(0)->GetActorLocation();
+			Notes->Blocker = Town->GetPeople()[Warden];
+			Notes->Blocker->SetActorLocation(Notes->Start - FVector(170.0, 0.0, 0.0), false, nullptr, ETeleportType::TeleportPhysics);
+			StandOn(FVector2D(Notes->Start) - FVector2D(610.0, 45.0), 180.0f);
+		}
+	}, []() { return IsStreetReady(); } });
+
+	Steps.Add({ 0.0f, [this, Notes]()
+	{
+		UGutGameInstance* Run = GetRun();
+		TestTrue(TEXT("The follower got around the warden"), Notes->Blocker.IsValid() && GetTown()->GetTowBody(0) &&
+			GetTown()->GetTowBody(0)->GetActorLocation().X < Notes->Start.X - 240.0);
+		TestTrue(TEXT("The warden addresses the captive who bumped them"), Notes->bWarned);
+		TestTrue(*FString::Printf(TEXT("The captive skirts the warden (closest %.1f cm)"), Notes->MinimumGap), Notes->MinimumGap >= 58.0);
+
 		// and the other two ways: dead, and got away
 		Run->Stable = FGutStableState();
 		Run->Story = Notes->Story;
 
 		Run->Taking = Notes->Asked;
 		Run->Taking.Outcome = 2;
-	}, []() { return IsStreetReady(); } });
+	}, [Notes]()
+	{
+		const ATownGameMode* Town = GetTown();
+		const AGutFighter* Follower = Town->GetTowBody(0);
+		if (!Follower || !Notes->Blocker.IsValid())
+		{
+			return true;
+		}
+		const FVector At = Follower->GetActorLocation();
+		Notes->MinimumGap = FMath::Min(Notes->MinimumGap, FVector::Dist2D(At, Notes->Blocker->GetActorLocation()));
+		const FTownCall* Bark = Town->GetBark();
+		Notes->bWarned |= Bark && Bark->Speaker == TEXT("Gate Warden") && Bark->Words.Contains(TEXT("slave"));
+		Notes->Followed += Town->GetWorld()->GetDeltaSeconds();
+		return At.X < Notes->Start.X - 250.0 || Notes->Followed > 6.0f;
+	} });
 
 	Steps.Add({ 0.2f, [this]() { AutomationOpenMap(TEXT("/Game/Town/Lvl_MainStreet"), true); } });
 

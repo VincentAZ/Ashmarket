@@ -11,11 +11,12 @@
 namespace GutHUDColors
 {
 	inline const FLinearColor Backing(0.0f, 0.0f, 0.0f, 0.6f);
+	inline const FLinearColor DangerText(1.0f, 0.32f, 0.24f);
 	inline const FLinearColor Health(0.75f, 0.08f, 0.06f);
 	inline const FLinearColor Stamina(0.25f, 0.7f, 0.2f);
 	inline const FLinearColor StaminaRefused(1.0f, 0.85f, 0.1f);
 	inline const FLinearColor Text(0.92f, 0.9f, 0.85f);
-	inline const FLinearColor DimText(0.92f, 0.9f, 0.85f, 0.7f);
+	inline const FLinearColor DimText(0.92f, 0.9f, 0.85f, 0.87f);
 	inline const FLinearColor Warning(1.0f, 0.55f, 0.1f);
 
 	inline const FLinearColor Body(0.55f, 0.55f, 0.52f);
@@ -87,6 +88,8 @@ protected:
 	/** Scale from the 1080p layout to the current viewport */
 	float UIScale = 1.0f;
 
+	void SetViewportScale();
+
 	/** The last panel drawn, in screen pixels. What is written on a panel is kept inside it. */
 	FBox2D LastPanel = FBox2D(ForceInit);
 
@@ -115,8 +118,8 @@ protected:
 	/** Draws the betting window: what the book thinks, what each side pays, and the bet the player is about to place */
 	void DrawBettingWindow(const AGutGameMode* GameMode, float CenterX);
 
-	/** Draws what a ladder fight came to in water, under the verdict, a line for each thing that changed hands. Returns where the lines ended. */
-	float DrawSettlement(const AGutGameMode* GameMode, float CenterX, float Y);
+	/** What a ladder fight paid, one entry for each sum that changed hands. */
+	static TArray<FString> GetSettlementLines(const AGutGameMode* GameMode);
 
 	/** Draws the gate at the end of a ladder: how it ended, and the bill */
 	void DrawGate(const AGutGameMode* GameMode, float CenterX);
@@ -126,19 +129,19 @@ protected:
 
 	/** Outside the Gut: the ways in */
 	void DrawDoor(const AGutGameMode* GameMode, float CenterX);
-	float DrawStableResult(const AGutGameMode* GameMode, float CenterX);
+	static TArray<FString> GetStableResult(const AGutGameMode* GameMode);
 
 	/** For somebody who came to bet: the card for the next fight on the bill, the betting, what a fight came to, and the night's reckoning */
 	void DrawWindowCard(const AGutGameMode* GameMode, float CenterX);
 	void DrawWindowBetting(const AGutGameMode* GameMode, float CenterX);
-	float DrawWindowResult(const AGutGameMode* GameMode, float CenterX);
+	static TArray<FString> GetWindowResult(const AGutGameMode* GameMode);
 	void DrawWindowNight(const AGutGameMode* GameMode, float CenterX);
 
 	/** Draws a dark panel for text to sit on. Position and size are in 1080p layout units. */
 	void DrawPanel(float CenterX, float Y, float Width, float Height, EGutPanel Kind = EGutPanel::Steel);
 
 	/** The menu that stops the game, over whatever else is on the screen */
-	void DrawStopped(const AGutGameMode* GameMode, float CenterX);
+	void DrawPauseMenu(const FString& Title, const TArray<FString>& Choices, int32 Selected, const FString& Hint);
 
 	/** A part of the story told in pictures: the photograph over the whole screen, and its words along the bottom */
 	void DrawStory(const AGutGameMode* GameMode, float LayoutWidth);
@@ -170,8 +173,7 @@ protected:
 	 */
 	void DrawPiece(UTexture2D* Picture, float X, float Y, float Width, float Height, const FVector2D& From, const FVector2D& To, const FLinearColor& Color, bool bCutOut = false);
 
-	/** The typefaces: a typewriter's for everything, a stencil for the big words. Read from Content/Gut/Fonts. Without them the engine's own. */
-	TSharedPtr<const FCompositeFont> BodyFont;
+	/** Stencil headlines and the handwritten ledger use the faces in Content/Gut/Fonts. */
 	TSharedPtr<const FCompositeFont> HeadFont;
 
 	/** A hand, for what somebody in the town has written on paper: Mother Ledger's entries on her note */
@@ -187,6 +189,9 @@ protected:
 
 	/** Draws a small figure whose arms and legs are colored by how much damage each can still take. Position is in 1080p layout units. */
 	void DrawLimbFigure(const AGutFighter* Fighter, float X, float Y);
+
+	/** Centered combat text with a backing against the changing arena lighting. */
+	float DrawCaption(const FString& Text, float CenterX, float Y, int32 Size, const FLinearColor& Color);
 
 	/** Draws the prompt to finish a staggered enemy, or the countdown to the player's own second wind. Somebody watching is only told who is down. */
 	void DrawStaggerPrompt(const AGutFighter* Player, const AGutFighter* Enemy, float CenterX, bool bWatching);

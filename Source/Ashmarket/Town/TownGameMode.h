@@ -125,6 +125,12 @@ struct FTownTow
 	/** How long they have been getting nowhere, and whether they have been put on the player's own way for it */
 	float Held = 0.0f;
 	bool bOnOwnWay = false;
+
+	/** Seconds left of going straight through whoever stands in the way, after being held up by them: see UpdateTow */
+	float Through = 0.0f;
+
+	/** How long they have stood: they turn to whoever owns them only when it has been a moment */
+	float Stood = 0.0f;
 };
 
 /** A light in the place that is a fire: how bright the list made it, about which it wavers */
@@ -432,6 +438,15 @@ protected:
 	FString Notice;
 	float NoticeUntil = 0.0f;
 
+	/** A dark asked for by what was just done (seconds), until it is begun; and the dark that is on: when it began, how long it is, what it says */
+	float DarkAsked = 0.0f;
+	float DarkBegan = -1000.0f;
+	float DarkLasts = 0.0f;
+	bool bDarkHolds = false;
+	FString DarkWords;
+
+	void UpdateDark();
+
 	/**
 	 *  Where the player stood when something read at a door was put up, and how far from there takes it down again. What
 	 *  is written on a board is read at the board: it stayed up its full ten seconds across the screen after the player
@@ -718,7 +733,13 @@ protected:
 	TArray<TObjectPtr<USoundBase>> CrowdBarksOfWomen;
 
 	/** Walks into somebody of a crowd: they say something and step aside, and their block goes with them. See UpdateBumps. */
-	void BumpBystander(class AGutCrowd* Crowd, int32 Who, const FVector& Home);
+	void BumpBystander(class AGutCrowd* Crowd, int32 Who, const FVector& Home, const AGutFighter* Follower = nullptr);
+	void WarnFollower(const FString& Speaker, bool bBound, bool bWoman);
+	/**
+	 *  Turns a step of somebody led aside from whoever of the place's people stands in it: To is moved out to the edge of
+	 *  their room. Side says which way round to go when it is all one (which of those led they are). True if it was turned.
+	 */
+	bool SteerPastPeople(const AGutFighter* Body, const FVector2D& From, FVector2D& To, int32 Side);
 
 	/** What was last said by somebody walked into, shown as a call is until BarkUntil */
 	FTownCall BarkCall;
@@ -799,7 +820,7 @@ public:
 	void SettleTaking();
 
 	/** The player walks into this person, now: see UpdateBumps. False if they are not somebody who can be. */
-	bool Bump(int32 Person);
+	bool Bump(int32 Person, const AGutFighter* Follower = nullptr);
 
 	/** True if the place's ground is open there for somebody to stand: on it, and that far clear of whatever blocks */
 	bool IsOpenGround(const FVector2D& At, float Clear = 34.0f) const;
@@ -891,7 +912,9 @@ protected:
 	int32 LedgerSaid = 0;
 
 	/** How long before the next lot is put up, and whether there are none left today */
-	float SaleNextIn = 15.0f;
+	float SaleNextIn = 60.0f;
+	bool bOpeningSale = true;
+	bool bOpeningLooked = false;
 	bool bSaleOver = false;
 
 	/** How long the caller's last call of a lot stays up after the lot is knocked down, and whether one of his between-lots calls is up */
@@ -1415,6 +1438,16 @@ public:
 
 	/** Puts a line up on the street for a few seconds */
 	void ShowNotice(const FString& Words);
+
+	/**
+	 *  The screen goes dark and comes back: Seconds from the first of the going to the last of the coming back, with Words
+	 *  set on the dark. The player stands where they are for as long. ("dark:6" in what an answer does.)
+	 */
+	void BeginDark(const FString& Words, float Seconds);
+
+	/** How dark the screen is now, from nothing to all of it, and what is written on it */
+	float GetDark() const;
+	const FString& GetDarkWords() const { return DarkWords; }
 
 	/** How long ago the counter last refused something, in seconds: a long time if it never has */
 	float GetShopRefusedAgo() const { return ShopRefusedAt > 0.0f ? GetWorld()->GetTimeSeconds() - ShopRefusedAt : 1000.0f; }

@@ -3,6 +3,7 @@
 #include "GutCrowd.h"
 #include "Components/AudioComponent.h"
 #include "GutSound.h"
+#include "TownGameMode.h"
 #include "Kismet/GameplayStatics.h"
 #include "Animation/AnimInstance.h"
 #include "GutAnimInstance.h"
@@ -234,10 +235,15 @@ void AGutCrowd::Tick(float DeltaTime)
 
 		const int32 Close = Listener ? CountNear(Listener->GetActorLocation(), 650.0f, &Nearest) : 0;
 
-		// from a fifth of it far off to all of it at three metres, and more than all of it with several of them close round
-		const float Wanted = FMath::GetMappedRangeValueClamped(FVector2f(300.0f, 2400.0f), FVector2f(1.0f, 0.2f), Nearest) * (1.0f + (0.25f * FMath::Min(Close, 6)));
+		// Soften the voices with distance, with a small rise when several people stand nearby.
+		float Wanted = FMath::GetMappedRangeValueClamped(FVector2f(300.0f, 2400.0f), FVector2f(1.0f, 0.2f), Nearest) * (0.65f + (0.035f * FMath::Min(Close, 6)));
 
-		MurmurShare = FMath::FInterpTo(MurmurShare, Wanted, DeltaTime, 1.5f);
+		const ATownGameMode* Town = GetWorld()->GetAuthGameMode<ATownGameMode>();
+		if (Town && (Town->IsTalking() || Town->GetCall()))
+		{
+			Wanted *= 0.4f;
+		}
+		MurmurShare = FMath::FInterpTo(MurmurShare, Wanted, DeltaTime, 2.5f);
 
 		if (UGutSoundSubsystem* Sounds = UGutSoundSubsystem::Get(this))
 		{
@@ -255,15 +261,11 @@ void AGutCrowd::Tick(float DeltaTime)
 		{
 			Sounds->StopBed(Murmur, 1.0f);
 
-			// a few people standing about a street are heard as a few people, when they are near: not as the least of a deck
-			// A handful of people sound like a handful: their own bed, of a few voices, and no louder than they are. A crowd's
-			// murmur was laid under every group however small, at not less than half of full: three groups of four made a
-			// yard of ten people sound like thirty ("the bg chatter matches the number of people in the scene and where",
-			// 26 November).
-			const bool bFew = bMurmurByNearness && HeardSpectators <= FewSpectators && Sounds->Has(FName("crowd_few"));
+			// In town only nearby conversations carry, even at a full auction.
+			const bool bFew = bMurmurByNearness && Sounds->Has(FName("crowd_few"));
 
 			Murmur = HeardSpectators <= 0 ? INDEX_NONE
-				: (bFew ? Sounds->StartBed(FName("crowd_few"), FMath::Clamp(HeardSpectators / 8.0f, 0.3f, 1.0f), 1.5f)
+				: (bFew ? Sounds->StartBed(FName("crowd_few"), FMath::Clamp(HeardSpectators / 32.0f, 0.14f, 0.48f), 1.5f)
 					: Sounds->StartBed(FName("crowd_bed"), FMath::Clamp(HeardSpectators / 40.0f, 0.3f, 1.2f), 1.5f));
 
 			UE_LOG(LogTemp, Log, TEXT("[gut] %s: %d standing, heard as %s"), *GetActorNameOrLabel(), HeardSpectators, HeardSpectators <= 0 ? TEXT("nothing") : (bFew ? TEXT("a few people talking") : TEXT("a crowd")));

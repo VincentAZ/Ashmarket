@@ -2045,6 +2045,7 @@ void AGutGameMode::BeginTaking()
 	EnemyFighter->EquipWeapon(nullptr);
 	EnemyFighter->SetCollared(false);
 	EnemyFighter->SetMaxHealth(EnemyFighter->GetMaxHealth() * TakenHealthShare);
+	EnemyFighter->SetDamageScale(EnemyFighter->GetDamageScale() * 0.70f);
 
 	// nobody carries a weapon in the street, and this began in the street: where the player wears no collar either
 	PlayerFighter->EquipWeapon(nullptr);

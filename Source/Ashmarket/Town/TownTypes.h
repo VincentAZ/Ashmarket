@@ -69,6 +69,9 @@ enum class ETownDeed : uint8
 
 	/** Stands and fights whoever has come for the player's water */
 	Stand,
+
+	/** A paid visit with Fennel in the back trailer */
+	Visit,
 };
 
 /** One thing the player can say back */
@@ -467,6 +470,10 @@ struct FTownCall
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Call")
 	bool bLive = false;
+
+	/** Seconds before the first lot to call this invitation. Zero for regular calls. */
+	UPROPERTY(EditAnywhere)
+	float BeforeSale = 0.0f;
 };
 
 /** Something that stands on the ground of a place and has to be walked round: where it stands, seen from above */
@@ -573,6 +580,20 @@ public:
 	/** What lies about the place to be found and picked up */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Place")
 	TArray<FTownFind> Finds;
+
+	/**
+	 *  What coming into the place changes, as an answer's Does is written ("tin.with=0"): whatever was left half done here
+	 *  by somebody who walked out in the middle of it is put back.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Place")
+	FString ArriveDoes;
+
+	/**
+	 *  A house, where whoever is led behind the player is left at the door: they are not stood in it, and are behind the
+	 *  player again in the place it is left for.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Place")
+	bool bLedWaitOutside = false;
 
 	/** The ways in from other places. Somebody who comes by none of them is stood where the level starts its player. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Place")

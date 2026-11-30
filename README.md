@@ -101,10 +101,16 @@ These notes are for reading along. Without the content folder the project compil
 
 ## Made with
 
-Unreal Engine 5.9 and MetaHuman for the fighters. Scene models were made in Mixar and motion was generated with Kimodo. Every sound is a CC0 recording from freesound.org. Most of the code was written with [Claude Code](https://claude.com/claude-code).
+Unreal Engine 5.9, and MetaHuman for the people. Most of the code was written with [Claude Code](https://claude.com/claude-code).
+
+- **Models:** scene models and furniture were made in Mixar. Props and surfaces are from Poly Haven and stains from ambientCG, both CC0.
+- **Movement:** motion capture packs bought on Fab: MC Idles and MC Core Motion (MoCap Central), Fighting Animset Pro and Sword Animset Pro (Kubold), Punch Pro (MoCap Online), Brutal Finishers (RamsterZ). One walk is from the 100STYLE dataset (Ian Mason, Sebastian Starke, Taku Komura, "Real-Time Style Modelling of Human Locomotion via Feature-Wise Transformations and Local Motion Phases", 2022, CC BY 4.0). A few early clips were generated with Kimodo.
+- **Clothes:** MetaHuman outfits bought on Fab.
+- **Voices:** the town's people speak with voices made in ElevenLabs.
+- **Sound:** every other sound is a CC0 recording from freesound.org.
 
 ## License
 
 The original game code is free and open source under the [MIT License](LICENSE), copyright © 2026 Vincent Serpico. Use it, modify it, redistribute it, or build on it; keep the copyright and permission notice with copies or substantial portions of the code.
 
-The art and content folder is not included in this repository. Unreal Engine, MetaHuman, and the freesound.org recordings keep their own terms; this MIT grant does not relicense them.
+The art and content folder is not included in this repository. Unreal Engine, MetaHuman, the Fab packs, the ElevenLabs voices, the 100STYLE dataset and the freesound.org recordings keep their own terms; this MIT grant does not relicense them.

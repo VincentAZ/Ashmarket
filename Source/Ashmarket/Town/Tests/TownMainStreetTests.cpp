@@ -413,10 +413,21 @@ bool FTownMainStreetTest::RunTest(const FString& Parameters)
 		TestFalse(TEXT("The last line leaves the counter"), Town->IsShopping());
 
 		// up to the head of the street, short of its mouth
-		StandAt(OnMap(0.4f, 124.5f), 0.0f);
+		const FVector2D Gate = OnMap(0.4f, 124.5f);
+		const float Ground = Town->GetPlace()->GetGroundZ(Gate.X);
+		AGutFighter* Walker = Town->GetWalker();
+		Walker->SetActorLocationAndRotation(FVector(Gate, Ground + Walker->GetCapsuleComponent()->GetScaledCapsuleHalfHeight() + 2.0f),
+			FRotator::ZeroRotator, false, nullptr, ETeleportType::TeleportPhysics);
+		TestFalse(TEXT("The west wing of the gate blocks the street"), Town->IsOpenGround(OnMap(-4.0, 127.1)));
+		TestTrue(TEXT("There is room to walk under the lintel"), Town->IsOpenGround(OnMap(0.4, 127.1)));
+		if (APlayerController* Eyes = Town->GetWorld()->GetFirstPlayerController())
+		{
+			Eyes->SetControlRotation(FRotator(-4.0f, 0.0f, 0.0f));
+		}
 	} });
+	Steps.Add({ 0.8f, []() { GutTests::Screenshot(TEXT("81_main_street_gate")); } });
 
-	// the head of the street is as wide as the street, and walking into it anywhere is going up to the square
+	// walk between the gate wings and under the lintel into Block Square
 	Steps.Add({ 0.8f, [this]()
 	{
 		const ATownGameMode* Town = GetTown();

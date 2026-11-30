@@ -369,7 +369,7 @@ bool FTownLiveSaleTest::RunTest(const FString& Parameters)
 
 		TestTrue(TEXT("The Block's sale goes on by itself"), Town->IsSaleLive() && !Town->IsSaleOver());
 		TestFalse(TEXT("Nobody is up when the player has only just come into the square"), Town->GetAuction().bOn);
-		TestTrue(*FString::Printf(TEXT("The first lot goes up a quarter of a minute after (%.1f s to go)"), Town->GetSaleNextIn()), Town->GetSaleNextIn() > 5.0f && Town->GetSaleNextIn() <= 15.0f);
+		TestTrue(*FString::Printf(TEXT("The first lot goes up one minute after (%.1f s to go)"), Town->GetSaleNextIn()), Town->GetSaleNextIn() > 55.0f && Town->GetSaleNextIn() <= 60.0f);
 
 		Notes->Clerk = Place->People.IndexOfByPredicate([](const FTownPerson& Person) { return Person.Name == TEXT("Margin"); });
 		Notes->First = Town->FindNextLot();
@@ -401,8 +401,15 @@ bool FTownLiveSaleTest::RunTest(const FString& Parameters)
 
 		TestFalse(TEXT("The table is left"), Town->IsAtBook());
 
-		// (the quarter of a minute is not waited out)
-		Town->SetSaleNextIn(0.2f);
+		for (float Before : { 55.0f, 30.0f, 8.0f })
+		{
+			Town->UpdateSale(Town->GetSaleNextIn() - Before + 0.1f);
+			const FTownCall* Invitation = Town->GetCall();
+			TestTrue(*FString::Printf(TEXT("A voiced invitation at %.0f seconds before the sale"), Before),
+				Invitation && Invitation->BeforeSale == Before && Invitation->Voice && !Invitation->Words.IsEmpty());
+			TestFalse(TEXT("Nobody is up during the invitation"), Town->GetAuction().bOn);
+		}
+		Town->UpdateSale(Town->GetSaleNextIn() - 0.2f);
 	}, []() { return IsStreetReady(); } });
 
 	// the first lot goes up with nobody at the table, and is sold to whoever wants it
@@ -594,6 +601,123 @@ bool FTownLiveSaleTest::RunTest(const FString& Parameters)
 		}
 
 		return (Notes->Waited += Town->GetWorld()->GetDeltaSeconds()) > 90.0f;
+	} });
+
+	ADD_LATENT_AUTOMATION_COMMAND(FScript(this, MoveTemp(Steps)));
+
+	return true;
+}
+
+/**
+ *  Ashmarket.Town.SaleSwept  a square come into when every lot of the day has been knocked down already: the caller
+ *                            calls nobody to the rope, and does not say the sale is over to somebody who was not there
+ *                            for it. ("The block says the auction is starting, then says the auctions ended",
+ *                            30 November.)
+ */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownSaleSweptTest, "Ashmarket.Town.SaleSwept", GutTests::Flags)
+
+bool FTownSaleSweptTest::RunTest(const FString& Parameters)
+{
+	using namespace TownTests;
+
+	if (!AutomationOpenMap(TEXT("/Game/Town/Lvl_BlockSquare"), true))
+	{
+		AddError(TEXT("Could not open Block Square's level"));
+		return false;
+	}
+
+	struct FNotes
+	{
+		FGutStableState StableWas;
+		TArray<int32> SoldWas;
+		TArray<FString> SoldToWas;
+		int32 SoldDayWas = -1;
+		int32 SoldSeedWas = 0;
+		TOptional<bool> bForcedWas;
+		float Waited = 0.0f;
+		int32 Calls = 0;
+	};
+
+	TSharedRef<FNotes> Notes = MakeShared<FNotes>();
+
+	TArray<FScript::FStep> Steps;
+
+	// every line of the day's book is sold to somebody else, and the square is come into afresh
+	Steps.Add({ 0.5f, [Notes]()
+	{
+		UGutGameInstance* Run = GetRun();
+
+		Notes->StableWas = Run->Stable;
+		Notes->SoldWas = Run->BlockSold;
+		Notes->SoldToWas = Run->BlockSoldTo;
+		Notes->SoldDayWas = Run->BlockSoldDay;
+		Notes->SoldSeedWas = Run->BlockSoldSeed;
+		Notes->bForcedWas = Run->bStreetForced;
+
+		// (an owner: somebody who is not one yet has no day's book of their own until they open it)
+		Run->bStreetForced = true;
+		Run->Stable = FGutStableState();
+		Run->Stable.bStarted = true;
+		Run->Stable.Water = 40.0f;
+
+		Run->BlockSold.Reset();
+		Run->BlockSoldTo.Reset();
+
+		for (int32 Line = 0; Line < 24; ++Line)
+		{
+			Run->BlockSold.Add(Line);
+			Run->BlockSoldTo.Add(TEXT("The Pump office"));
+		}
+
+		Run->BlockSoldDay = Run->Stable.Day;
+		Run->BlockSoldSeed = Run->Stable.Seed;
+	}, []() { return IsStreetReady(); } });
+
+	Steps.Add({ 0.2f, [this]() { AutomationOpenMap(TEXT("/Game/Town/Lvl_BlockSquare"), true); } });
+
+	Steps.Add({ 3.6f, [this]()
+	{
+		ATownGameMode* Town = GetTown();
+
+		Town->bBids = true;
+		Town->bLiveSale = true;
+
+		TestTrue(TEXT("The sale would go on by itself here"), Town->IsSaleLive());
+		TestEqual(TEXT("Nobody is left to put up"), Town->FindNextLot(), static_cast<int32>(INDEX_NONE));
+	}, []() { return IsStreetReady(); } });
+
+	// a minute and more of standing in the square, hurried through
+	Steps.Add({ 0.0f, [this, Notes]()
+	{
+		const ATownGameMode* Town = GetTown();
+
+		TestTrue(TEXT("The day's sale is over, and was before the player came"), Town->IsSaleOver());
+		TestEqual(TEXT("In that time the caller has called nobody to a sale, and has not said that it is over"), Notes->Calls, 0);
+		TestFalse(TEXT("Nobody is up"), Town->GetAuction().bOn);
+	}, [Notes]()
+	{
+		ATownGameMode* Town = GetTown();
+
+		Town->SetSaleNextIn(FMath::Max(Town->GetSaleNextIn() - 1.0f, 0.0f));
+
+		if (Town->GetCall() != nullptr)
+		{
+			++Notes->Calls;
+		}
+
+		return (Notes->Waited += Town->GetWorld()->GetDeltaSeconds()) > 2.5f;
+	} });
+
+	Steps.Add({ 0.1f, [Notes]()
+	{
+		UGutGameInstance* Run = GetRun();
+
+		Run->Stable = Notes->StableWas;
+		Run->BlockSold = Notes->SoldWas;
+		Run->BlockSoldTo = Notes->SoldToWas;
+		Run->BlockSoldDay = Notes->SoldDayWas;
+		Run->BlockSoldSeed = Notes->SoldSeedWas;
+		Run->bStreetForced = Notes->bForcedWas;
 	} });
 
 	ADD_LATENT_AUTOMATION_COMMAND(FScript(this, MoveTemp(Steps)));

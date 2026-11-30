@@ -1,5 +1,5 @@
 {
- "about": "The Velvet Tin's court (for-review/design/map-of-ashmarket.md, place 9): three trailers along the north side of a walled court, come into by the gate in its south wall from Tin Lane. Read by Tools/build_town_level.py (GUT_TOWN_LIST=$PWD/Tools/town_velvet_tin.json Tools/build_town_level.sh). Places are in the map's own metres (x east, y north). BUILT AS FAR AS THE COURT: nobody goes into the trailers, and what the house sells is not shown or written. The trailer, the wall of car doors and the curtained gate were made in Mixar for this place (ArtSource/mixar/tin_*). Nothing lights it that is not seen to burn.",
+ "about": "The Velvet Tin's court (for-review/design/map-of-ashmarket.md, place 9): three trailers along the north side of a walled court, come into by the gate in its south wall from Tin Lane. Read by Tools/build_town_level.py (GUT_TOWN_LIST=$PWD/Tools/town_velvet_tin.json Tools/build_town_level.sh). Places are in the map's own metres (x east, y north). The front trailer's door is the way into the house (Tools/town_tin_house.json). The trailer, the wall of car doors and the curtained gate were made in Mixar for this place (ArtSource/mixar/tin_*). Nothing lights it that is not seen to burn.",
 
  "name": "The Velvet Tin",
  "level": "/Game/Town/Lvl_VelvetTin",
@@ -12,7 +12,8 @@
 
  "start": {"x": -86.0, "y": 190.4, "facing": 0},
  "arrivals": [
-  {"name": "from_block_square", "x": -86.0, "y": 190.4, "facing": 0}
+  {"name": "from_block_square", "x": -86.0, "y": 190.4, "facing": 0},
+  {"name": "from_house", "x": -85.6, "y": 205.9, "facing": 180}
  ],
 
  "beds": [],
@@ -20,7 +21,7 @@
  "errand": [
   "THE VELVET TIN",
   "Madam Corazon's house: three trailers and a court.",
-  "Madam Corazon, at the middle trailer's door.",
+  "Madam Corazon at the middle door. The house is the front trailer's door: 6 L to 15 L, paid inside.",
   "Captain Voss of the Wardens, at the back table in the corner, when there is work.",
   "The curtain in the south wall: Tin Lane, and back to Block Square."
  ],
@@ -40,7 +41,7 @@
   {"x": [-115.6, -80.4], "y": [188.4, 207.9]}
  ],
 
- "walls": [],
+ "walls": [{"label": "StoreEnd", "x": [-81.6, -80.2], "y": [207.95, 208.15], "height": 1.5, "surface": "Sheet"}],
  "rows": [
   {"label": "StaffStore", "model": ["town_container_red"], "yaw": 90, "high": 1, "along": "x", "from": -116.4, "to": -110.3, "face": 208.15, "side": "north", "note": "a container at the west end of the trailers: what the house keeps locked"}
  ],
@@ -70,6 +71,7 @@
   {"model": "wooden_crate_02", "x": -114.6, "y": 190.2, "yaw": 20},
   {"model": "plastic_crate_02", "x": -82.2, "y": 199.5, "yaw": 70},
   {"model": "plastic_bottle_gallon", "x": -92.4, "y": 195.5, "yaw": 0},
+  {"model": "tin_bath", "x": -110.2, "y": 191.4, "yaw": 200, "note": "the bath: a stock tank, in the corner the wall hides"},
 
   {"model": "main_fire_drum", "x": -100.6, "y": 197.6, "yaw": 30, "light": {"candela": 2400, "reach": 10, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "shadows": true, "note": "the fire in the middle of the court"}},
   {"model": "main_lantern", "x": -112.5, "y": 204.7, "z": 6.78, "yaw": 40, "light": {"candela": 900, "reach": 6, "colour": "lantern", "flicker": true, "off": 0.0, "note": "the lantern on the Captain's table"}},
@@ -97,10 +99,12 @@
    "name": "Madam Corazon", "prompt": "Talk to Madam Corazon", "body": "Corazon", "cloth": [0.16, 0.025, 0.035],
    "x": -95.2, "y": 206.5, "facing": 180, "stand": "stand_f",
    "lines": [
-    {"id": "house", "words": "Corazon. Everybody is corazon here, so you may as well start. The house is full tonight. Come back another night.",
+    {"id": "open", "words": "Corazon. Everybody is corazon here, so you may as well start. The house is open. Front door, under the lamp. You pay whoever you go with, first, and whoever you lead waits out here in my court.",
      "answers": [
+      {"words": "What are the rules?", "next": "rules"},
       {"words": "Who is at the back table?", "next": "voss"},
       {"words": "Another night."}]},
+    {"id": "rules", "words": "Three. Water first. No is no, from anybody, about anything. And raise a hand to one of mine, and every door in this house shuts on you for good. Nobody is owned under my roof. Remember that when you are back at the Block."},
     {"id": "voss", "words": "The Captain. Twenty litres a week of mine goes across that table, and I smile when it goes. If the Captain has work for you, take it at the table and do it somewhere else."}
    ]
   },
@@ -116,7 +120,7 @@
  "doors": [
   {"prompt": "Out through the curtain, to Block Square", "x": -86.0, "y": 188.2, "deed": "go", "to": "/Game/Town/Lvl_BlockSquare", "arrive": "from_tin", "walk_through": true,
    "mouth": {"x": [-87.6, -84.4], "y": [187.5, 188.75]}},
-  {"prompt": "Try the waiting room", "x": -85.6, "y": 207.5, "shut": "Car seats along one wall, and a curtain. \"Full tonight,\" somebody says from behind it."},
+  {"prompt": "Go in to the house", "x": -85.6, "y": 207.5, "deed": "go", "to": "/Game/Town/Lvl_TinHouse", "arrive": "from_court"},
   {"prompt": "Try the back trailer", "x": -104.8, "y": 207.5, "shut": "Bolted from inside. There is music behind it, played low on something with one string missing."}
  ],
 

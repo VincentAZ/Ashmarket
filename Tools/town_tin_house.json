@@ -1,0 +1,235 @@
+{
+ "about": "Inside the Velvet Tin (for-review/design/map-of-ashmarket.md, place 9; characters-and-vendor-quests.md, part A3): the parlour, with the bar and Madam Corazon's desk, and one of the rooms behind a curtain at its east end. Come into from the court (Tools/town_velvet_tin.json) by the front trailer's door. Read by Tools/build_town_level.py (GUT_TOWN_LIST=$PWD/Tools/town_tin_house.json Tools/build_town_level.sh). Metres, x east, y north, from the middle of the parlour's floor. Built 30 November after 'what the fuck is this?????? Certainly not a brothel!!': the furniture was made in Mixar for this place (ArtSource/mixar/tin_*), the velvet and the boards are Poly Haven's, and the people are their own (Tools/build_gut_metahuman.py, TIN_HOUSE). Six of the twelve who work here are on the floor; whoever the player pays walks them to the room ('walk:room'), and a night there is what nobody is shown ('dark:'). 'tin.with' is who has been paid and not yet stayed with: 1 Marigold, 2 Aster, 3 Clover, 4 Fennel, 5 Rue, 6 Yarrow. Nothing lights it that is not seen to burn.",
+
+ "name": "Inside the Velvet Tin",
+ "level": "/Game/Town/Lvl_TinHouse",
+ "data": "/Game/Town/DA_Town_TinHouse",
+ "origin_about": "The same as every other place's, so that the tests' map metres mean here what they mean everywhere: the house is its own level, and where on the map it is said to be does not matter.",
+ "origin": {"x": 95.0, "y": 208.0, "z": 3.0},
+ "street_height": 0,
+ "alley": {"from_y": 1000, "rise_per_metre": 0},
+ "sky": {"x": 0.0, "y": 0.0, "z": -3.0, "size": 300},
+
+ "start": {"x": -5.6, "y": -1.5, "facing": 0},
+ "arrivals": [{"name": "from_court", "x": -5.6, "y": -1.5, "facing": 0}],
+
+ "arrive_does": "tin.with=0",
+ "led_wait_outside": true,
+
+ "beds": [],
+
+ "errand": [
+  "INSIDE THE VELVET TIN",
+  "Six are on the floor tonight, 6 L to 15 L. You pay whoever you go with, first.",
+  "They take you through the curtain at the far end. A night eases your hurts and steadies you.",
+  "Dram pours at the bar. The door behind you is the court."
+ ],
+
+ "surfaces": {
+  "Velvet": {"from": "velour_velvet", "size": 150},
+  "Panel": {"from": "old_planks_02", "size": 260},
+  "Boards": {"from": "worn_planks", "size": 240},
+  "Tin": {"from": "rusty_corrugated_iron", "size": 185}
+ },
+
+ "walk": [{"x": [-6.8, 6.8], "y": [-2.4, 2.4]}],
+
+ "ground": [
+  {"label": "Floor", "x": [-7.1, 7.1], "y": [-2.7, 2.7], "z": 0, "surface": "Boards"},
+  {"label": "Roof", "x": [-7.1, 7.1], "y": [-2.7, 2.7], "z": 2.95, "surface": "Tin"}
+ ],
+
+ "walls": [
+  {"label": "North", "x": [-7.1, 7.1], "y": [2.6, 2.8], "height": 2.95, "surface": "Panel"},
+  {"label": "SouthWest", "x": [-7.1, -6.15], "y": [-2.8, -2.6], "height": 2.95, "surface": "Panel"},
+  {"label": "SouthEast", "x": [-5.05, 7.1], "y": [-2.8, -2.6], "height": 2.95, "surface": "Panel"},
+  {"label": "SouthDoorHead", "x": [-6.15, -5.05], "y": [-2.8, -2.6], "raise": 2.15, "height": 0.8, "surface": "Panel"},
+  {"label": "SouthDoor", "x": [-6.15, -5.05], "y": [-2.8, -2.72], "height": 2.15, "surface": "Tin"},
+  {"label": "West", "x": [-7.2, -7.0], "y": [-2.8, 2.8], "height": 2.95, "surface": "Panel"},
+  {"label": "East", "x": [7.0, 7.2], "y": [-2.8, 2.8], "height": 2.95, "surface": "Panel"},
+  {"label": "PartitionSouth", "x": [3.42, 3.58], "y": [-2.6, -0.56], "height": 2.95, "surface": "Panel"},
+  {"label": "PartitionNorth", "x": [3.42, 3.58], "y": [0.56, 2.6], "height": 2.95, "surface": "Panel"},
+  {"label": "PartitionHead", "x": [3.42, 3.58], "y": [-0.56, 0.56], "raise": 2.15, "height": 0.8, "surface": "Panel"}
+ ],
+ "rows": [],
+ "runs": [],
+
+ "things_about": "A model's front (its drawers, its seat, the side of a curtain that is looked at) faces east at yaw 0, south at 90, west at 180 and north at 270.",
+ "things": [
+  {"model": "tin_back_bar", "x": -5.0, "y": 2.38, "yaw": 90, "note": "behind the bar, against the north wall"},
+  {"model": "tin_bar", "x": -5.0, "y": 1.1, "yaw": 90, "note": "the bar: Dram stands between it and the shelves"},
+  {"model": "metal_stool_02", "x": -5.7, "y": 0.35, "yaw": 20, "loose": false},
+  {"model": "metal_stool_02", "x": -4.4, "y": 0.3, "yaw": 70, "loose": false},
+
+  {"model": "tin_desk", "x": -0.7, "y": 1.35, "yaw": 270, "note": "Madam Corazon's desk: her side is to the wall"},
+  {"model": "tin_chair", "x": -0.7, "y": 2.15, "yaw": 90, "note": "her chair, behind it"},
+  {"model": "tin_card_cabinet", "x": 0.85, "y": 2.26, "yaw": 90, "note": "a card for every regular, filed by what they are afraid of"},
+
+  {"model": "tin_sofa", "x": -2.7, "y": -2.12, "yaw": 270, "note": "a car's back seat, against the south wall"},
+  {"model": "tin_sofa", "x": 0.6, "y": -2.12, "yaw": 270},
+  {"model": "wooden_crate_02", "x": -1.05, "y": -2.15, "yaw": 8, "loose": false},
+  {"model": "tin_lamp", "x": -1.05, "y": -2.15, "z": 0.62, "yaw": 0, "light": {"colour": "shade", "candela": 680, "reach": 6, "off": 0.0, "size": 0.08, "note": "the lamp between the seats"}},
+  {"model": "tin_lamp", "x": -6.25, "y": 1.1, "z": 1.08, "yaw": 0, "light": {"colour": "shade", "candela": 700, "reach": 6, "off": 0.0, "size": 0.08, "note": "the lamp on the end of the bar"}},
+  {"model": "wooden_crate_02", "x": 2.85, "y": 2.2, "yaw": 80, "loose": false},
+  {"model": "tin_lamp", "x": 2.85, "y": 2.2, "z": 0.62, "yaw": 0, "light": {"colour": "shade", "candela": 640, "reach": 6, "off": 0.0, "size": 0.08, "note": "the lamp by the curtain"}},
+  {"model": "main_lantern", "x": -0.1, "y": 1.35, "z": 0.8, "yaw": 40, "light": {"colour": "lantern", "candela": 420, "reach": 5, "flicker": true, "off": 0.0, "note": "the lantern on the desk"}},
+
+  {"model": "tin_rug", "x": -1.0, "y": -0.35, "yaw": 90, "hollow": true, "blocking": false},
+
+  {"model": "tin_velvet_wall", "x": -2.0, "y": 2.52, "yaw": 90, "hollow": true, "blocking": false, "note": "the cinema's curtain, hung along the north wall"},
+  {"model": "tin_velvet_wall", "x": 1.0, "y": 2.52, "yaw": 90, "hollow": true, "blocking": false},
+  {"model": "tin_velvet_wall", "x": -3.55, "y": -2.52, "yaw": 270, "hollow": true, "blocking": false, "note": "and along the south"},
+  {"model": "tin_velvet_wall", "x": -0.55, "y": -2.52, "yaw": 270, "hollow": true, "blocking": false},
+  {"model": "tin_velvet_wall", "x": 2.45, "y": -2.52, "yaw": 270, "hollow": true, "blocking": false},
+  {"model": "tin_velvet_wall", "x": -6.92, "y": 0.0, "yaw": 0, "hollow": true, "blocking": false, "note": "the curtain over the passage to the back rooms"},
+
+  {"model": "tin_door_curtain", "x": 3.5, "y": 0.0, "yaw": 180, "hollow": true, "blocking": false, "note": "the way through to the room"},
+
+  {"model": "tin_bed", "x": 5.95, "y": 1.5, "yaw": 90, "note": "the room: its head to the north wall"},
+  {"model": "tin_washstand", "x": 6.62, "y": -2.28, "yaw": 270},
+  {"model": "tin_vanity", "x": 4.75, "y": -2.3, "yaw": 270},
+  {"model": "tin_screen", "x": 6.5, "y": -0.9, "yaw": 200},
+  {"model": "tin_rug", "x": 4.9, "y": -0.5, "yaw": 0, "scale": 0.8, "hollow": true, "blocking": false},
+  {"model": "wooden_crate_02", "x": 4.45, "y": 2.2, "yaw": 30, "loose": false},
+  {"model": "tin_lamp", "x": 4.45, "y": 2.2, "z": 0.62, "yaw": 0, "light": {"colour": "shade", "candela": 900, "reach": 6, "off": 0.0, "size": 0.08, "shadows": true, "note": "the lamp by the bed"}},
+  {"model": "tin_velvet_wall", "x": 5.4, "y": 2.52, "yaw": 90, "hollow": true, "blocking": false},
+  {"model": "tin_velvet_wall", "x": 6.92, "y": -0.6, "yaw": 180, "hollow": true, "blocking": false}
+ ],
+
+ "pictures": [],
+ "pasted": [],
+
+ "bulbs": [
+  {"x": -3.2, "y": -0.2, "up": 2.6, "candela": 420, "reach": 6, "hung": true, "note": "a bulb over the middle of the room"},
+  {"x": 1.4, "y": -0.2, "up": 2.6, "candela": 380, "reach": 6, "hung": true},
+  {"x": -5.0, "y": 0.55, "up": 2.6, "candela": 380, "reach": 5, "hung": true, "note": "over the bar"},
+  {"x": 5.2, "y": -0.9, "up": 2.6, "candela": 300, "reach": 5, "hung": true, "note": "in the room"}
+ ],
+
+ "bystanders": [],
+
+ "people": [
+  {
+   "name": "Dram", "prompt": "Talk to Dram, at the bar", "body": "Dram", "cloth": [0.05, 0.045, 0.04],
+   "x": -5.0, "y": 1.85, "facing": 180, "stand": "stand_f",
+   "sells": ["beer"],
+   "lines": [
+    {"id": "bar", "words": "Dram. I pour. I don't go through the curtain, so don't ask. A cup's a cup. The top shelf is for the Captain and it's the same stuff.",
+     "answers": [
+      {"words": "A cup, then.", "deed": "trade"},
+      {"words": "Who's working tonight?", "next": "who"},
+      {"words": "Nothing."}]},
+    {"id": "who", "words": "Six on the floor. Marigold, Aster, Clover, Fennel, Rue, and Yarrow there, losing at nothing. The other six have company. You pay whoever you go with, first, and I never saw it."}
+   ]
+  },
+  {
+   "name": "Marigold", "prompt": "Talk to Marigold", "body": "Marigold", "cloth": [0.11, 0.008, 0.016],
+   "x": 1.3, "y": -1.25, "facing": 310, "stand": "stand_f",
+   "ways": {"room": {"points": [[2.9, 0.0], [4.1, 0.0], [4.55, 0.6]], "facing": 235}, "back": {"points": [[4.1, 0.0], [2.9, 0.0], [1.3, -1.25]], "facing": 310}},
+   "lines": [
+    {"id": "hello", "words": "Marigold. I read. Novels, letters, whatever you've carried in and can't make out. Fifteen litres, and you'll sleep after. Most do. The old woman who owns half this town pays the same as you.",
+     "answers": [
+      {"words": "Go with Marigold. (15 L)", "when": "!tin.with", "needs": "water>=15", "does": "water-15 tin.with=1 walk:room"},
+      {"words": "What do you hear, Marigold?", "next": "hears"},
+      {"words": "Not tonight."}]},
+    {"id": "hears", "words": "I hear what's read to me, and I don't repeat it for nothing. Come back a few times. Then ask me which debts the Chainmen call at the next restock."},
+    {"id": "room", "opens": true, "when": "tin.with=1", "words": "Shut the curtain. Boots off, on the rug, not the bed. Lie down. I'll start where the last one stopped me.",
+     "answers": [
+      {"words": "Stay the night.", "does": "tin.with=0 tin.marigold+8 tin.nights+1 mend:30 compose dark:8 walk:back", "log": "A night at the Velvet Tin with Marigold. She read to me from a book with no cover until the lamp burned down, and I slept like the dead."},
+      {"words": "Leave. (The water stays paid.)", "does": "tin.with=0 walk:back"}]}
+   ]
+  },
+  {
+   "name": "Aster", "prompt": "Talk to Aster", "body": "Aster", "cloth": [0.20, 0.012, 0.02],
+   "x": -1.9, "y": -1.2, "facing": 20, "stand": "shift_l",
+   "ways": {"room": {"points": [[0.0, 0.0], [2.9, 0.0], [4.1, 0.0], [4.55, 0.6]], "facing": 235}, "back": {"points": [[4.1, 0.0], [2.9, 0.0], [0.0, 0.0], [-1.9, -1.2]], "facing": 20}},
+   "lines": [
+    {"id": "hello", "words": "Aster. Sit, don't sit, I can't keep still either. Fourteen litres and I'll do you the Pump Boss asking for his own ration. I do everybody. You'll hear who.",
+     "answers": [
+      {"words": "Go with Aster. (14 L)", "when": "!tin.with", "needs": "water>=14", "does": "water-14 tin.with=2 walk:room"},
+      {"words": "What do you hear, Aster?", "next": "hears"},
+      {"words": "Not tonight."}]},
+    {"id": "hears", "words": "I ran chits for the Pump office till they caught me doing the clerks in the queue. I still know the knock that means the price moves tomorrow. Get to know me and I'll tell you which way."},
+    {"id": "room", "opens": true, "when": "tin.with=2", "words": "Curtain. There. Now, who do you want? I do the Captain, I do the Caller, I do your own mother if you give me three words of hers. Or just me. Just me is quieter.",
+     "answers": [
+      {"words": "Stay the night.", "does": "tin.with=0 tin.aster+8 tin.nights+1 mend:30 compose dark:8 walk:back", "log": "A night at the Velvet Tin with Aster, who did the whole town's voices in the dark, the Caller selling me by the pound, until my ribs hurt more from laughing than from the cage."},
+      {"words": "Leave. (The water stays paid.)", "does": "tin.with=0 walk:back"}]}
+   ]
+  },
+  {
+   "name": "Clover", "prompt": "Talk to Clover", "body": "Clover", "cloth": [0.16, 0.10, 0.02],
+   "x": -3.2, "y": -0.9, "facing": 250, "stand": "stand_f",
+   "ways": {"room": {"points": [[-2.6, 0.2], [0.0, 0.0], [2.9, 0.0], [4.1, 0.0], [4.55, 0.6]], "facing": 235}, "back": {"points": [[4.1, 0.0], [2.9, 0.0], [0.0, 0.0], [-2.6, 0.2], [-3.2, -0.9]], "facing": 250}},
+   "lines": [
+    {"id": "hello", "words": "Clover! Seven litres, cheapest smile in the house and the best one. I'll tell you now, I used to go through your pockets when you were drunk. I've stopped. Mostly. Come on.",
+     "answers": [
+      {"words": "Go with Clover. (7 L)", "when": "!tin.with", "needs": "water>=7", "does": "water-7 tin.with=3 walk:room"},
+      {"words": "What do you hear, Clover?", "next": "hears"},
+      {"words": "Not tonight."}]},
+    {"id": "hears", "words": "I cooked on the grill carts till I found out what the meat was. Don't eat at a cart that won't name it. That one's free. Ration days, and when the tag desk has no line, that's for friends."},
+    {"id": "room", "opens": true, "when": "tin.with=3", "words": "Mind the washstand, it bites. Sit. Give me those hands. Look at the state of them. You fight with these? Tch. Lie back.",
+     "answers": [
+      {"words": "Stay the night.", "does": "tin.with=0 tin.clover+8 tin.nights+1 mend:30 compose dark:8 walk:back", "log": "A night at the Velvet Tin with Clover. She talked the whole time, about a cart of her own and meat with a name, and counted my water out loud before she gave it back."},
+      {"words": "Leave. (The water stays paid.)", "does": "tin.with=0 walk:back"}]}
+   ]
+  },
+  {
+   "name": "Fennel", "prompt": "Talk to Fennel", "body": "Fennel", "cloth": [0.14, 0.01, 0.03],
+   "x": 2.3, "y": 1.2, "facing": 235, "stand": "shift_l",
+   "ways": {"room": {"points": [[2.9, 0.0], [4.1, 0.0], [4.55, 0.6]], "facing": 235}, "back": {"points": [[4.1, 0.0], [2.9, 0.0], [2.3, 1.2]], "facing": 235}},
+   "lines": [
+    {"id": "hello", "words": "Fennel, six litres, and I know you! I carried buckets at the Gut. I've mopped up after you. You've held that left shoulder high since the last one. I can get that out. Come through.",
+     "answers": [
+      {"words": "Go with Fennel. (6 L)", "when": "!tin.with", "needs": "water>=6", "does": "water-6 tin.with=4 walk:room"},
+      {"words": "What do you hear, Fennel?", "next": "hears"},
+      {"words": "Not tonight."}]},
+    {"id": "hears", "words": "Fighters talk when they're face down. Who's hurt, who's doped, who's scared of who before a bill. Coldwater says I shouldn't sell it. Coldwater isn't here. Come and see me a few times first."},
+    {"id": "room", "opens": true, "when": "tin.with=4", "words": "Face down, arms loose. This is going to hurt and then it isn't. I did this for the ones who came out of the pool walking. Breathe out. There it goes.",
+     "answers": [
+      {"words": "Stay the night.", "does": "tin.with=0 tin.fennel+8 tin.nights+1 mend:30 compose dark:8 walk:back", "log": "A night at the Velvet Tin with Fennel, who worked the knot out of my shoulder with her elbow and did not stop talking once. I woke with both arms my own."},
+      {"words": "Leave. (The water stays paid.)", "does": "tin.with=0 walk:back"}]}
+   ]
+  },
+  {
+   "name": "Rue", "prompt": "Talk to Rue", "body": "Rue", "cloth": [0.01, 0.01, 0.012],
+   "x": 2.85, "y": -1.9, "facing": 290, "stand": "stand_f",
+   "ways": {"room": {"points": [[2.9, 0.0], [4.1, 0.0], [4.55, 0.6]], "facing": 235}, "back": {"points": [[4.1, 0.0], [2.9, 0.0], [2.85, -1.9]], "facing": 290}},
+   "lines": [
+    {"id": "hello", "words": "Rue. Twelve. Stand where I can see your hands while you think about it. I was quartermaster to a raider camp before they sold me off it. Nothing you want is going to surprise me.",
+     "answers": [
+      {"words": "Go with Rue. (12 L)", "when": "!tin.with", "needs": "water>=12", "does": "water-12 tin.with=5 walk:room"},
+      {"words": "What do you hear, Rue?", "next": "hears"},
+      {"words": "Not tonight."}]},
+    {"id": "hears", "words": "I hear who's been paid to hurt who. If there's ever a price on you, I'll know the fee before you know the name. That's worth more than twelve litres, and you haven't earned it yet."},
+    {"id": "room", "opens": true, "when": "tin.with=5", "words": "I take the side by the door. You take the wall. Nobody comes through that curtain tonight who doesn't come through me. So for once you can put your back down. Go on.",
+     "answers": [
+      {"words": "Stay the night.", "does": "tin.with=0 tin.rue+8 tin.nights+1 mend:30 compose dark:8 walk:back", "log": "A night at the Velvet Tin with Rue. She kept the side of the bed nearest the door and one eye on the curtain, and it was the first night since the Block that I slept without listening."},
+      {"words": "Leave. (The water stays paid.)", "does": "tin.with=0 walk:back"}]}
+   ]
+  },
+  {
+   "name": "Yarrow", "prompt": "Talk to Yarrow", "body": "Yarrow", "cloth": [0.075, 0.012, 0.05],
+   "x": -3.3, "y": 0.5, "facing": 150, "stand": "shift_l",
+   "ways": {"room": {"points": [[0.0, 0.0], [2.9, 0.0], [4.1, 0.0], [4.55, 0.6]], "facing": 235}, "back": {"points": [[4.1, 0.0], [2.9, 0.0], [0.0, 0.0], [-3.3, 0.5]], "facing": 150}},
+   "lines": [
+    {"id": "hello", "words": "Yarrow. Eight litres, and I'm lucky tonight, I can feel it. No? Then sit a minute anyway. I'm good company, and I lost my tag at the same window you bet at.",
+     "answers": [
+      {"words": "Go with Yarrow. (8 L)", "when": "!tin.with", "needs": "water>=8", "does": "water-8 tin.with=6 walk:room"},
+      {"words": "What do you hear, Yarrow?", "next": "hears"},
+      {"words": "Not tonight."}]},
+    {"id": "hears", "words": "I watch the window. I know where the water's going before Chalk rubs the slate. Know me a while and I'll say which name it's on. And don't lend me any, whatever I tell you."},
+    {"id": "room", "opens": true, "when": "tin.with=6", "words": "Here. The good pillow's yours. I'll tell you how I lost everything in one night. It takes about an hour, and it's a better story than it should be. After that nobody talks.",
+     "answers": [
+      {"words": "Stay the night.", "does": "tin.with=0 tin.yarrow+8 tin.nights+1 mend:30 compose dark:8 walk:back", "log": "A night at the Velvet Tin with Yarrow, who told me how he lost it all at the window and made it sound like winning. He asked me for nothing, and I had the feeling that cost him."},
+      {"words": "Leave. (The water stays paid.)", "does": "tin.with=0 walk:back"}]}
+   ]
+  }
+ ],
+
+ "doors": [
+  {"prompt": "Out to the court", "x": -5.6, "y": -2.3, "deed": "go", "to": "/Game/Town/Lvl_VelvetTin", "arrive": "from_house"},
+  {"prompt": "Try the passage to the back rooms", "x": -6.7, "y": 0.0, "shut": "A second curtain, and boots under it that are not yours. Somebody laughs, low. Not this one."}
+ ],
+
+ "finds": []
+}

@@ -1,103 +1,99 @@
 {
- "about": "Who speaks with which voice. Read by Tools/make_town_voices.py, which has ElevenLabs say every line the three places' lists give their people, and the calls from the Block. A speaker is 'Place/Name'; where a place has two people of one name the second is 'Place/Name#2', in the order the place's list has them. Vincent, 2026-11-19, after hearing seven ways of making them: the designed voice. So each speaker has 'design', a description of who is talking, from which ElevenLabs makes a voice for them alone; the voice it made is remembered in Tools/town_voices_designed.json. 'design_text' is what the voice is first heard saying, where the speaker's own lines come to under a hundred characters. Change a description here and run the tool again: that speaker gets a new voice and all their lines are made again. A speaker with 'voice' instead speaks with one of the account's own voices, by its name as far as the first ' - '.",
- "model_about": "Vincent, 2026-11-19, of the same saved voice through two speech models: this one, which keeps the pauses the voice had when it was first heard. The other (eleven_v3) is nearer it in tone and talks straight through.",
+ "about": "Who speaks with which voice. Read by Tools/make_town_voices.py, which has ElevenLabs say every line the places' lists give their people, and the calls from the Block. A speaker is 'Place/Name'; where a place has two people of one name the second is 'Place/Name#2', in the order the place's list has them. Vincent, 2026-11-19, after hearing seven ways of making them: the designed voice. So each speaker has 'design', a description of who is talking, from which ElevenLabs makes a voice for them alone; the voice chosen is remembered in Tools/town_voices_designed.json. 'design_text' is what a new voice is first heard saying, where the speaker's own lines come to under a hundred characters. Change a description here and run the tool again: that speaker's voice is chosen again and all their lines are made again. A speaker with 'voice' instead speaks with one of the account's own voices, by its name as far as the first ' - ' (the women of the house: voices Vincent put in his library for them); 'direct' is a direction in square brackets put before each of their lines, which the speech model acts on and does not say; 'settings' are that speaker's own. 'same_as' is somebody who is the same person met in another place.",
+ "model_about": "eleven_v4 at stability 0.6. Measured on 2026-11-30 after Vincent said the voices sounded robotic (Tools/check_town_voices.py, 28 lines by seven voices each way): eleven_v4 at 0.2, 0.4 and 0.65 scored NISQA 4.00, 4.16 and 4.31, with the pitch moving as much at each (4.2, 4.1, 3.9 semitones) and Whisper reading back 99.7%; eleven_v3 scored 4.43 but misread three short lines in 28 (92%), and takes neither a speed nor the words before and after; eleven_multilingual_v2 scored 4.46 and was the flattest (2.9 semitones). With the voices chosen that day the model made no difference at all (UTMOS 4.30, 4.32, 4.29 at 0.45, 0.6, 0.75; eleven_v3 4.16): it was the voices that were robotic, not the model. Vincent chose this model over eleven_v3 by ear on 2026-11-19 for keeping the pauses.",
  "model": "eleven_v4",
  "design_model": "eleven_ttv_v3",
  "format": "pcm_44100",
  "settings": {
-  "stability": 0.4,
+  "stability": 0.6,
   "similarity_boost": 0.75
  },
- "keep": [
-  "Block Square/Caller Strand",
-  "Block Square/Margin",
-  "Pool Street/Chalk"
- ],
- "keep_about": "Where the account can let a voice go, a voice is saved, speaks its lines and is let go for the next, and these three are made last and so are the ones left saved: the people likeliest to be given more to say. Since 2026-11-19 the account holds ten voices and its key cannot let any go, so ten speakers are saved and stay saved (name them one at a time with --only): Hasp, the yard hand, Mother Ledger, Caller Strand, Margin, Chalk, the stallholder, the scrap seller, the tea seller and Brass. Since 2026-11-20 the key may let a voice go, so all nineteen have been made: a voice is saved, speaks, and gives up its place to the next.",
  "speakers": {
   "Pool Street/Chalk": {
-   "design": "A woman in her forties who keeps the betting slate at a pit-fighting cage in a desert shanty town. Quick, dry, flat, a little hoarse, has heard every excuse and is bored of all of them. Plain working American speech, clipped, said through a window to a queue. Not an announcer and not a narrator: offhand, imperfect, real."
+   "design": "American English, plain working speech. A woman in her forties who keeps the betting slate at a fighting pit. Quick, dry and flat, a little husky, bored: she has heard every excuse there is. Clipped and offhand, talking to one person at her window. A natural, unpolished speaking voice."
   },
   "Pool Street/Hasp": {
-   "design": "A man in his fifties who hands out weapons at a pit-fighting cage in a desert shanty town. Gravelly, worn, a smoker's rasp, low and unhurried, bored, with dry humour underneath. Plain working American speech with no polish. He talks close and quiet, like somebody who has said this a thousand times. Not an announcer and not a narrator: a little mumbled, imperfect, real."
+   "design": "American English, plain working speech. A man in his fifties, an armourer who hands out weapons to fighters. A low, worn, slightly raspy smoker's voice, unhurried and bored, with dry humour underneath. He talks close and quiet, like somebody who has said this a thousand times. Relaxed and offhand. A natural, unpolished speaking voice."
   },
   "Pool Street/Yard hand": {
-   "design": "A man in his thirties who works the yard gate behind a pit-fighting cage in a desert shanty town. A light Mexican Spanish accent, easy and low, a little tired, friendly enough but watching you. Short sentences, no hurry, talks out of the side of his mouth. Not an announcer and not a narrator: offhand, a little mumbled, real.",
+   "design": "American English with a light Mexican Spanish accent. A man in his thirties who works a yard gate. Easy and low, a little tired, friendly enough but watching you. Short sentences, no hurry, relaxed and offhand. A natural, unpolished speaking voice.",
    "design_text": "Alley's shut past the fence. Owners go round to the yard gate, and I walk them. You an owner? Then you wait here like everybody else."
   },
   "Pool Street/Warden": {
-   "design": "An ordinary American man in his forties, a night watchman on a street corner. A natural, relaxed, medium-low speaking voice, a little hoarse and tired. He talks quietly and plainly, the way a bored man repeats something he has said many times tonight, without acting it or performing it. Conversational, unhurried, understated, slightly mumbled. Perfect audio quality, recorded close on a studio microphone in a quiet room, dry, no effects."
+   "design": "American English. An ordinary man in his forties, a night watchman. A relaxed, medium-low speaking voice, a little husky and tired. He talks quietly and plainly, the way a bored man repeats something he has said many times tonight. Conversational, unhurried, understated. A natural, unpolished speaking voice."
   },
   "Block Square/Margin": {
-   "design": "A woman in her fifties, the clerk who keeps the book at an open-air auction in a desert shanty town. She is talking quietly to one person who is standing at her table: low, dry, flat, quick and a little tired, with no warmth and no malice, only business. Plain American speech. A close, natural, conversational voice, as if recorded a hand's width from her mouth in a quiet room. She is not announcing, not reading aloud to a room, not presenting, and not heard through a loudspeaker, a megaphone or a radio: no echo, no projection."
+   "design": "American English. A woman in her fifties, an auction clerk who keeps the ledger. Low, dry, flat, quick and a little tired, with no warmth and no malice, only business. She is talking quietly to one person standing right in front of her. Matter-of-fact and offhand. A natural, unpolished speaking voice."
   },
   "Block Square/Mother Ledger": {
-   "design": "A very old woman, late seventies, small and frail, a moneylender who has never needed to raise her voice. A high, thin, reedy voice with an old woman's quaver in it, light as paper, very calm and slow, faintly amused, patient in a way that frightens people. She speaks softly and close, as if across a small table at night. Not a narrator and not an actress: plain, exact, old.",
+   "design": "American English. A very old woman in her late seventies, small and frail, a moneylender who has never needed to raise her voice. A high, light, reedy voice with an old woman's quaver in it, very calm and slow, faintly amused, patient in a way that frightens people. She speaks softly to one person across a small table. Plain and exact. A natural, unpolished speaking voice.",
    "design_text": "People who signed. I have never collared anybody. People sign, and then they owe, and then they come back to this table. That is all a ledger is, dear: a list of people who came back."
   },
   "Block Square/Warden": {
-   "design": "An ordinary American man in his thirties working security at a crowded outdoor night market. A natural mid-pitched speaking voice with a slight Southwestern drawl, short of patience. He speaks casually and quickly while his attention is on the crowd, without acting it or performing it. Conversational, plain, understated. Perfect audio quality, recorded close on a studio microphone in a quiet room, dry, no effects."
+   "design": "American English with a slight Southwestern drawl. An ordinary man in his thirties working security at a busy market. A mid-pitched speaking voice, short of patience. He speaks casually and quickly while his attention is somewhere else. Conversational, plain, understated. A natural, unpolished speaking voice."
   },
   "Block Square/Caller Strand": {
-   "design": "An auctioneer calling bids from the back of a trailer at an open-air night market. An androgynous voice in its thirties, hoarse from shouting every night, nasal and hard, fast and rhythmic like a livestock auctioneer's chant, thrown over the heads of a crowd, tired underneath. Rough and loud, not smooth, not a radio voice.",
+   "design": "American English. An auctioneer in their thirties with an androgynous voice, calling bids fast and rhythmically like a livestock auctioneer's chant. Loud, hard and a little nasal, a little husky from calling every night, tired underneath. Energetic and rough-edged, a real working voice.",
    "thin_is_right": true
   },
   "Block Square/Margin, at the table": {
    "same_as": "Block Square/Margin"
   },
   "Main Street/Needle": {
-   "design": "A woman in her late thirties who fits armor at a workshop counter in a desert shanty town. Low for a woman, level and sharp, sizing you up while she talks, and she says a thing once. Dry, a little smoky, practical, faintly scornful of anybody who has not been hit yet. Plain working American speech. Not a narrator: close, matter-of-fact, real."
+   "design": "American English, plain working speech. A woman in her late thirties who fits armor at a workshop counter. Low for a woman, level and sharp; she sizes you up while she talks and says a thing once. Dry, a little smoky, practical, faintly scornful. Matter-of-fact, talking to one person across a counter. A natural, unpolished speaking voice."
   },
   "Main Street/Thread": {
-   "design": "A woman in her late thirties who sews at a machine in the back of an armor workshop. Softer and warmer than her twin sister at the counter: low, slow, a little amused, a little inviting, talking without looking up from her work. A slight rasp. Plain American speech. Not a narrator and not an actress: quiet, close, real."
+   "design": "American English. A woman in her late thirties who sews at a machine in a workshop. Softer and warmer than her twin sister: low, slow, a little amused, a little inviting, talking without looking up from her work. A slight huskiness. Quiet and easy. A natural, unpolished speaking voice."
   },
   "Main Street/Brass": {
-   "design": "A big older woman in her sixties with an unusually deep contralto voice, deeper than most men's: husky, rumbling, slow and heavy, rough from forty years of cigarettes. A gunsmith who trades from the back of a truck in a desert shanty town. Very few words and none wasted. Plain working American speech. Not an announcer and not a narrator: curt, close, real."
+   "design": "American English, plain working speech. A big woman in her sixties, a gunsmith, with an unusually deep contralto voice, deeper than most men's: husky, rumbling, slow and heavy, roughened by forty years of cigarettes. Very few words and none wasted. Curt, talking to one person. A natural, unpolished speaking voice.",
+   "no_remix": true,
+   "no_remix_about": "2026-11-30: her old voice remixed twice passed when first heard and then measured thin over all her lines (body 13%, where 15% is asked). So a new voice from the description, and no remix."
   },
   "Main Street/Gate Warden": {
-   "design": "An ordinary American man in his fifties who minds a gate at night. A natural low speaking voice, gravelly and tired, slow and final but quiet, a man who has said no all his life and no longer argues about it. Conversational, plain, understated, without acting it. Perfect audio quality, recorded close on a studio microphone in a quiet room: clean, full and dry, with no radio, telephone or loudspeaker sound, no echo and no distortion."
+   "design": "American English. An ordinary man in his fifties who minds a gate. A low speaking voice, a little gravelly and tired, slow and final but quiet: a man who has said no all his life and no longer argues about it. Conversational, plain, understated. A natural, unpolished speaking voice."
   },
   "Main Street/Stallholder": {
-   "design": "A woman in her sixties who sells bread from a market stall at night in a desert shanty town. Warm but loud, a market voice cracked from calling over a crowd, brisk and motherly and not to be argued with. Plain working American speech. Not an announcer and not a narrator: busy, rough, real. A LOW, full, chesty voice with weight in it and a rich low end, as if recorded a hand's width from the mouth in a quiet room with a large-diaphragm microphone. Not thin, not bright, not nasal, and not heard through a loudspeaker, a telephone or a radio.",
+   "design": "American English, plain working speech. A woman in her sixties who sells bread from a market stall. Warm, brisk and motherly, and not to be argued with: a full, chesty market voice, a little worn from years of calling out. Busy and direct. A natural, unpolished speaking voice.",
    "design_text": "Bread's hot. Water first, then bread. That is the order everything goes in here. Next. You, are you buying or are you looking?"
   },
   "Main Street/Scrap seller": {
-   "design": "A woman in her fifties who sells scrap from a table at a night market in a desert shanty town. A faint Korean accent. Sly, dry, quick, quietly amused at her own jokes and never smiling when she says them. A thin, slightly hoarse voice. Not a narrator and not an actress: offhand, close, real."
+   "design": "English with a faint Korean accent. A woman in her fifties who sells scrap from a market table. Sly, dry and quick, quietly amused at her own jokes and never smiling when she says them. A light, slightly husky voice. Offhand, talking to one person. A natural, unpolished speaking voice."
   },
   "Main Street/Tea seller": {
-   "design": "A woman in her sixties who sells tea from a kiosk at a night market in a desert shanty town. A faint Eastern European accent. Deadpan and weary, low and a little cracked: she has told the same joke for twenty years and stopped finding it funny after the first. Slow. Not a narrator and not an actress: flat, close, real."
+   "design": "English with a faint Eastern European accent. A woman in her sixties who sells tea from a kiosk. Deadpan and weary, low and a little worn: she has told the same joke for twenty years and stopped finding it funny after the first. Slow and flat. A natural, unpolished speaking voice."
   },
   "Main Street/Dealer": {
-   "design": "A man in his forties who runs a dice game on a crate at a night market in a desert shanty town. Lazy, smooth, low, smiling as he talks: a gambler's easy drawl with smoke in it, friendly in a way you should not trust. Unhurried. Plain American speech with a little Southern in it. Not an announcer and not a narrator: close, offhand, real."
+   "design": "American English with a little Southern in it. A man in his forties who runs a dice game. Lazy, smooth and low, smiling as he talks: a gambler's easy drawl with a little smoke in it, friendly in a way you should not trust. Unhurried and offhand. A natural, unpolished speaking voice."
   },
   "Main Street/Carrier": {
-   "design": "A young woman of about twenty-five who hauls a water cart through a night market in a desert shanty town. A clear, bright, strong young voice, higher than the older women around her and with no rasp in it at all, a little out of breath from the work, blunt and wary. She says each thing like a rule she is tired of repeating. Plain working American speech. Not a narrator: short, guarded, real."
+   "design": "American English, plain working speech. A young woman of about twenty-five who hauls a water cart. A clear, bright, strong young voice with no rasp in it at all, a little out of breath from the work, blunt and wary. She says each thing like a rule she is tired of repeating. Short and guarded. A natural, unpolished speaking voice."
   },
   "Main Street/Warden": {
-   "design": "A militia guard in his twenties walking a patrol through a night market in a desert shanty town. A young man's voice trying to sound harder than he is: flat, clipped, a little nasal, bored. He talks while he walks. Plain working American speech. Not an announcer: curt, close, real.",
+   "design": "American English, plain working speech. A militia guard in his twenties on patrol. A young man's voice trying to sound harder than he is: flat, clipped, a little nasal, bored. He talks while he walks. Curt. A natural, unpolished speaking voice.",
    "design_text": "Market Loop. Thirteen minutes if nobody makes it longer. Do not make it longer. Keep walking. Stalls are that way. Keep your hands where I can see them."
   },
   "Main Street/Warden#2": {
-   "design": "A militia guard in his forties walking a patrol through a night market in a desert shanty town. A very deep, slow, gravelly man's voice: a man of few words who resents every one of them. He mutters and barely opens his mouth. Plain working American speech. Not an announcer: low, close, real.",
+   "design": "American English, plain working speech. A militia guard in his forties on patrol. A very deep, slow, slightly gravelly man's voice: a man of few words who resents every one of them. He speaks low and barely opens his mouth. A natural, unpolished speaking voice.",
    "design_text": "Talk to the other one. I am counting. Forty-one. Forty-two. Forty-three. I said talk to the other one. Forty-four."
   },
   "Main Street/Sergeant Rook": {
-   "design": "A militia sergeant in his late forties who runs the gate of a desert shanty town at night. A level, dry, unhurried baritone with a little gravel in it. Exact with words and sparing with them; he never raises his voice and never needs to. A man who has counted heads for twenty years, has never taken a bribe, and is tired of being the only one. Plain working American speech with a trace of the rural Southwest. Not an announcer and not a narrator: close, quiet, matter-of-fact, real."
+   "design": "American English with a trace of the rural Southwest. A militia sergeant in his late forties who runs a town gate. A level, dry, unhurried baritone with a little gravel in it. Exact with words and sparing with them; he never raises his voice and never needs to. A man who has counted heads for twenty years, has never taken a bribe, and is tired of being the only one. Quiet and matter-of-fact. A natural, unpolished speaking voice."
   },
   "Main Street/Lane Warden": {
-   "design": "A heavy militia guard in his thirties, bored on a night post in a desert shanty town. A thick, slow, nasal voice, sardonic, a little out of breath, amused at his own bad luck. Plain working American speech. Not an announcer: close, offhand, mumbled, real."
+   "design": "American English, plain working speech. A heavy militia guard in his thirties, bored on a night post. A thick, slow, slightly nasal voice, sardonic, a little out of breath, amused at his own bad luck. Offhand and relaxed. A natural, unpolished speaking voice."
   },
   "Main Street/A hauler": {
-   "design": "A big haulage man in his fifties who has carried loads across a desert all his life. A deep, rough, good-humoured voice, short of breath from the walk, unhurried, with dust in it. Plain working American speech. Not a narrator: close, easy, real."
+   "design": "American English, plain working speech. A big haulage man in his fifties who has carried loads all his life. A deep, rough-edged, good-humoured voice, a little short of breath, unhurried. Easy and friendly. A natural, unpolished speaking voice."
   },
   "Main Street/A woman with no litre": {
-   "design": "A woman in her late twenties at a checkpoint at night with no money for the toll. Quick, anxious, a little high, trying to sound reasonable and not quite managing it, talking too fast. Plain American speech. Not an actress: close, breathy, frightened underneath, real."
+   "design": "American English. A woman in her late twenties who has no money for a toll. Quick, anxious, a little high, trying to sound reasonable and not quite managing it, talking too fast. A little breathy, frightened underneath. A natural, unpolished speaking voice."
   },
   "Main Street/A collector": {
-   "design": "A slave-taker in his forties, back from a night's work in the desert. Soft-spoken, smooth, contemptuous, smiling as he talks, in no hurry at all: the voice of a man nobody has said no to in years. Low and a little oily, with a faint Mexican Spanish accent. Not a villain in a film: quiet, close, real."
+   "design": "English with a faint Mexican Spanish accent. A slave-taker in his forties. Soft-spoken, smooth, contemptuous, smiling as he talks, in no hurry at all: the voice of a man nobody has said no to in years. Low and a little oily. Quiet, never theatrical. A natural, unpolished speaking voice."
   },
   "Main Street/Calla Wynn": {
-   "design": "A woman in her mid thirties, a field medic who has walked four days across a salt desert with almost no water. A low, steady, educated voice gone hoarse and dry with thirst, holding fear down by an effort, careful with every word. Warm underneath. Plain American speech. Not an actress and not a narrator: close, tired, real."
+   "design": "American English. A woman in her mid thirties, a field medic who has walked four days with almost no water. A low, steady, educated voice gone a little hoarse and dry with thirst, holding fear down by an effort, careful with every word. Warm underneath. Tired. A natural, unpolished speaking voice."
   },
   "Main Street/Calla Wynn#2": {
    "same_as": "Main Street/Calla Wynn"
@@ -109,92 +105,140 @@
    "same_as": "Main Street/Calla Wynn"
   },
   "Rotgut Row/Big Lottie": {
-   "design": "A big woman of fifty who keeps a drum-top bar and a chalk fighting ring in a desert shanty town. A deep, warm, loud voice gone rough from years of shouting over drinkers: slow, amused, entirely sure of herself, with a West African lilt under plain English. She is the biggest person in any room and has never had to prove it. Not an announcer and not a narrator: close, easy, real."
+   "design": "English with a West African lilt. A big woman of fifty who keeps a bar and a fighting ring. A deep, warm, strong voice, a little roughened by years of calling over drinkers: slow, amused, entirely sure of herself. She is the biggest person in any room and has never had to prove it. Easy. A natural, unpolished speaking voice."
   },
   "Rotgut Row/Fen": {
-   "design": "A man in his early thirties who buys stolen things at a tarp stall at night in a desert shanty town. Quiet, quick and dry; he talks low and fast, out of the side of his mouth, and never says more than the trade needs. A light, slightly nasal voice, tired and wary. Plain American speech. Not a narrator: close, guarded, real."
+   "design": "American English. A man in his early thirties who buys stolen things at a market stall. Quiet, quick and dry; he talks low and fast, out of the side of his mouth, and never says more than the trade needs. A light, slightly nasal voice, tired and wary. Guarded. A natural, unpolished speaking voice."
   },
   "Rotgut Row/Mash": {
-   "design": "A woman of thirty-eight who distils rough liquor and runs a bar out of an old school bus in a desert shanty town. Hoarse, flat and practical, with a smoker's roughness; she has not slept properly in years and misses nothing. Dry humour, no warmth wasted. Plain working American speech with a trace of Mexican Spanish. Not a narrator: close, tired, real."
+   "design": "American English with a trace of Mexican Spanish, plain working speech. A woman of thirty-eight who distils liquor and runs a bar. Husky, flat and practical, with a smoker's roughness; she has not slept properly in years and misses nothing. Dry humour, no warmth wasted. Tired. A natural, unpolished speaking voice."
   },
   "Rotgut Row/A new keeper": {
-   "design": "A hard woman in her forties who has just taken over a market stall she did not build, in a desert shanty town. Clipped, smug, a little bored; a thin sharp voice with nothing friendly in it. Plain American speech. Not a narrator: close, curt, real.",
+   "design": "American English. A hard woman in her forties who has just taken over a market stall. Clipped, smug, a little bored: a light, sharp voice with nothing friendly in it. Curt. A natural, unpolished speaking voice.",
    "design_text": "Fen? Fen lost the pitch. The post said short, and the Row heard it. I pay three tenths, not four, and the cup is what it costs now. Buying or looking?"
   },
   "Block Square/A Warden, sentenced": {
    "same_as": "Main Street/Lane Warden"
   },
   "The Last Call/Captain Dolores": {
-   "design": "A wiry woman of sixty-four who keeps a bar in a wrecked airliner in a desert shanty town, and was cabin crew on it long ago. A LOW, full, chesty woman's voice, a deep alto with weight and warmth in it, a little husky from smoke, friendly on top and hard underneath. She is talking quietly and unhurriedly to one person across a small table at night. American. She calls everybody sweetheart. A natural, conversational voice with a rich low end, as if recorded a hand's width from her mouth in a quiet room with a large-diaphragm microphone. Not thin, not bright, not nasal; not announcing; not heard through a loudspeaker, a telephone, a cabin address system or a radio: no echo."
+   "design": "American English. A wiry woman of sixty-four who keeps a bar and was airline cabin crew long ago. A low alto with weight and warmth in it, a little husky from years of smoking, friendly on top and hard underneath. She talks quietly and unhurriedly to one person across a small table, and calls everybody sweetheart. Easy. A natural, unpolished speaking voice."
   },
   "The Last Call/A Warden corporal": {
-   "design": "A gate guard in his thirties, off shift and half drunk at a bar table at night. A thick, slow, surly voice, a little slurred, used to being let off. Plain working American speech. Not an actor and not a narrator: close, loose, sour, real."
+   "design": "American English, plain working speech. A gate guard in his thirties, off shift and half drunk at a bar table. A thick, slow, surly voice, a little slurred, used to being let off. Loose and sour. A natural, unpolished speaking voice."
   },
   "The Last Call/A winch hand": {
-   "design": "A working woman in her forties who runs a cable winch in a salvage yard, drinking alone because there has been no work for four days. A low, flat, worn voice, ashamed and stubborn at once, with nothing left to perform. Plain working American speech. Not an actress and not a narrator: close, quiet, tired, real.",
+   "design": "American English, plain working speech. A working woman in her forties who runs a cable winch in a salvage yard, drinking alone because there has been no work for four days. A low, flat, worn voice, ashamed and stubborn at once, with nothing left to perform. Quiet and tired. A natural, unpolished speaking voice.",
    "design_text": "Nine. I know it is nine. The Skip has been down four days, and nine is what I have in the world. Take it. That was the week's bread. Paid. The cable moves tomorrow, they say."
   },
   "The Last Call/A Chainmen collector": {
    "same_as": "Main Street/A collector"
   },
   "The Velvet Tin/Captain Voss": {
-   "design": "A woman of forty-seven who commands the gate guards of a desert shanty town and has a price for every part of the job. A flat, tired, low voice, dry as paper, with a rasp from old smoke; she says every price out loud and never raises it. A former raider: no warmth, no anger, only arithmetic. Plain American speech. Not a villain in a film and not a narrator: close, quiet, transactional, real."
+   "design": "American English. A woman of forty-seven who commands a town's gate guards and has a price for every part of the job. A flat, tired, low voice, dry, with a slight rasp from old smoke; she says every price out loud and never raises her voice. No warmth, no anger, only arithmetic. Quiet and transactional. A natural, unpolished speaking voice."
   },
   "The Velvet Tin/Madam Corazon": {
-   "design": "A woman of forty-nine who owns the one house in a desert shanty town where nobody is owned. Solid, unhurried, warm on the surface and iron under it; a rich low voice with a Mexican Spanish accent, amused, missing nothing. She calls everybody corazon. Not an actress and not a narrator: close, easy, real."
+   "design": "English with a Mexican Spanish accent. A woman of forty-nine who runs her own house and answers to nobody. Solid, unhurried, warm on the surface and iron under it: a rich low voice, amused, missing nothing. She calls everybody corazon. Easy. A natural, unpolished speaking voice."
   },
   "The Scrappers' Yard/Guildmaster Okafor-Reyes": {
-   "design": "A thick-set man of fifty-eight, the elected head of a salvage guild in a desert shanty town, once a merchant who went broke. A deep, slow, careful voice, a little hoarse; fair-minded and tired of having to be; a trace of Nigerian English in plain speech. He weighs every word as he weighs scrap. Not an announcer and not a narrator: close, grave, real."
+   "design": "English with a trace of a Nigerian accent. A thick-set man of fifty-eight, the elected head of a salvage guild, once a merchant who went broke. A deep, slow, careful voice, a little husky; fair-minded and tired of having to be. He weighs every word. Grave. A natural, unpolished speaking voice."
   },
   "The Scrappers' Yard/Pike": {
-   "design": "A salvage crew boss in his thirties, short of sleep and short of patience, standing guard over his sleeping crew at night. A hard, flat, clipped voice, low so as not to wake anybody, with a threat left unsaid in it. Plain working American speech. Not a narrator: close, curt, real."
+   "design": "American English, plain working speech. A salvage crew boss in his thirties, short of sleep and short of patience. A hard, flat, clipped voice, kept low so as not to wake anybody, with a threat left unsaid in it. Curt. A natural, unpolished speaking voice."
   },
   "The Scrappers' Yard/Ilya Brandt": {
-   "design": "A pipe fitter of about thirty who has been hiding for three days from a hanging. A quiet, worn-out, steady voice: he has thought it through and is past pleading, and says what he did plainly. A faint Eastern European accent. Decent, frightened, very tired. Not an actor and not a narrator: close, low, real."
+   "design": "English with a faint Eastern European accent. A pipe fitter of about thirty who has been in hiding for three days. A quiet, worn-out, steady voice: he has thought it through and is past pleading, and says what he did plainly. Decent, frightened, very tired. Low. A natural, unpolished speaking voice."
   },
   "Block Square/Ilya Brandt": {
    "same_as": "The Scrappers' Yard/Ilya Brandt"
   },
   "Main Street/Maren Brandt": {
-   "design": "A woman of about thirty, just over a fever, standing under a gallows at night where her husband hangs. Hollow, level, emptied out: she is not crying and not shouting, and that is worse. A thin, hoarse voice. Plain American speech. Not an actress and not a narrator: close, flat, real.",
+   "design": "American English. A woman of about thirty, just over a fever and newly widowed. Hollow, level, emptied out: she is not crying and not raising her voice. A light, slightly hoarse voice, quiet and flat, worn out. Plain. A natural, unpolished speaking voice.",
    "design_text": "That is Ilya. Three days, they leave him up. I had the fever, and he had the wrench. I have twenty litres in the world, and all of it is on the board at the Last Call, against your name."
   },
   "Main Street/A cart hand": {
-   "design": "A water-cart hand in his late fifties, at the end of a long day. Dry, low, quick, conspiratorial: he talks out of the side of his mouth as if somebody might be listening, and enjoys knowing something you do not. A worn, slightly cracked voice. Plain working American speech. Not a narrator: close, sly, real."
+   "design": "American English, plain working speech. A water-cart hand in his late fifties, at the end of a long day. Dry, low, quick, conspiratorial: he talks out of the side of his mouth as if somebody might be listening, and enjoys knowing something you do not. A worn voice. Sly. A natural, unpolished speaking voice."
   },
   "Block Square/Harrow": {
-   "design": "A debt collector in his fifties who has never needed to shout, chief collector for a slave house in a desert shanty town. A low, dry, level, unhurried man's voice, exact about figures, faintly bored, with a threat he does not bother to raise. Plain American speech. A close, natural, conversational voice, as if recorded a hand's width from the mouth in a quiet room: not announcing, not a narrator, no echo."
+   "design": "American English. A debt collector in his fifties who has never needed to raise his voice. A low, dry, level, unhurried man's voice, exact about figures, faintly bored, with a threat he does not bother to state. Quiet, talking to one person. A natural, unpolished speaking voice."
   },
   "Main Street/Odalys Finch": {
-   "design": "A street cook in her forties who works a grill cart in a desert shanty town, tired, sharp-tongued and frightened under it, with a smoker's rasp. She talks fast and low, as somebody does who is being asked for money she has not got. American. A close, natural, conversational voice, as if recorded a hand's width from the mouth in a quiet room: not announcing, not a narrator, no echo."
+   "design": "American English. A street cook in her forties who works a grill cart: tired, sharp-tongued and frightened under it, with a smoker's slight rasp. She talks fast and low, as somebody does who is being asked for money she has not got. A natural, unpolished speaking voice."
   },
   "The Last Call/Benno Krait": {
-   "design": "A man of about fifty who was a militia sergeant and is now a card player in debt: a hoarse, sour, proud voice, a little drunk, quick to take offence, talking out of the side of his mouth without looking up from his cards. American. A close, natural, conversational voice, as if recorded a hand's width from the mouth in a quiet room: not announcing, not a narrator, no echo."
+   "design": "American English. A man of about fifty who was a militia sergeant and is now a card player in debt: a husky, sour, proud voice, a little drunk, quick to take offence, talking out of the side of his mouth without looking up from his cards. A natural, unpolished speaking voice."
   },
   "The Scrappers' Yard/Lamp Ansah": {
-   "design": "A woman in her thirties who makes lamps out of tin and glass in a salvage yard: a light, dry, quick voice, practical and a little amused, busy with her hands while she talks, stubborn about small sums. West African English, faint. A close, natural, conversational voice, as if recorded a hand's width from the mouth in a quiet room: not announcing, not a narrator, no echo."
+   "design": "English with a faint West African accent. A woman in her thirties who makes lamps out of tin and glass: a light, dry, quick voice, practical and a little amused, busy with her hands while she talks, stubborn about small sums. A natural, unpolished speaking voice."
   },
   "Crowd/A man": {
-   "design": "A man of about forty standing in a crowd at a night market in a desert shanty town, who has just been walked into: gruff, low, short-tempered, a working man's American voice, snapping a few words over his shoulder. Full, natural and close, with a proper low end, as if recorded a hand's width from the mouth in a quiet room: not thin, not announcing, not through a loudspeaker or a radio, no echo.",
+   "design": "American English, plain working speech. A man of about forty who has just been walked into: gruff, low and short-tempered, snapping a few words over his shoulder. A full, natural speaking voice.",
    "design_text": "Hey! Watch it. Easy. Easy. Mind yourself. Do that again. Go on. Christ. Watch where you walk. I am standing here, in case you had not noticed."
   },
   "Crowd/Another man": {
-   "design": "A man in his late twenties in a crowd at a night market, lean and quick to anger, who has just been shoved: a hard, flat, young American voice, medium-low, sneering, said through his teeth. Full, natural and close, with a proper low end, as if recorded a hand's width from the mouth in a quiet room: not thin, not announcing, not through a loudspeaker or a radio, no echo.",
+   "design": "American English. A man in his late twenties, lean and quick to anger, who has just been shoved: a hard, flat, young voice, medium-low, sneering. A full, natural speaking voice.",
    "design_text": "Hey! Watch it. Easy. Easy. Mind yourself. Do that again. Go on. Christ. Watch where you walk. I am standing here, in case you had not noticed."
   },
   "Crowd/A woman": {
-   "design": "A woman of about forty-five in a crowd at a night market in a desert shanty town, who has just been walked into: a low, rough, tired American voice with weight in it, sharp and unimpressed. Full, natural and close, with a proper low end, as if recorded a hand's width from the mouth in a quiet room: not thin, not announcing, not through a loudspeaker or a radio, no echo.",
+   "design": "American English. A woman of about forty-five who has just been walked into: a low, tired voice with weight in it, sharp and unimpressed. A full, natural speaking voice.",
    "design_text": "Hey! Watch it. Easy. Easy. Mind yourself. Do that again. Go on. Christ. Watch where you walk. I am standing here, in case you had not noticed."
   },
   "Crowd/Another woman": {
-   "design": "A woman in her twenties in a crowd at a night market, who has just been shoved: a quick, hard, clear American voice, medium pitch with body in it, angry and not afraid. Full, natural and close, with a proper low end, as if recorded a hand's width from the mouth in a quiet room: not thin, not announcing, not through a loudspeaker or a radio, no echo.",
+   "design": "American English. A woman in her twenties who has just been shoved: a quick, hard, clear voice, medium pitch with body in it, angry and not afraid. A full, natural speaking voice.",
    "design_text": "Hey! Watch it. Easy. Easy. Mind yourself. Do that again. Go on. Christ. Watch where you walk. I am standing here, in case you had not noticed."
   },
   "Rotgut Row/Weir": {
-   "design": "A woman in her late forties who gets people out of a desert shanty town in secret: low, level, unhurried, a tired American voice that has given the same instructions many times and wastes no words. Dry, watchful, warm only underneath. She speaks quietly, as somebody does who is used to not being overheard. Full, natural and close, with a proper low end, as if recorded a hand's width from the mouth in a quiet room: not thin, not announcing, not through a loudspeaker or a radio, no echo.",
+   "design": "American English. A woman in her late forties who gets people out of town in secret: low, level, unhurried, a tired voice that has given the same instructions many times and wastes no words. Dry, watchful, warm only underneath. She speaks quietly, as somebody does who is used to not being overheard. A natural, unpolished speaking voice.",
    "design_text": "People leave this town by the back of this bus, and nobody ever left it by the front gate. Buy Pell. Walk Pell here on the rope, so nobody looks twice. I will have a tag cut by the time you are back."
+  },
+  "Main Street/Somebody": {
+   "design": "American English, plain working speech. A woman in her thirties with nowhere to be, wary and worn down, keeping to herself. A low, flat, guarded voice with an edge in it when she is pushed. Few words. A natural, unpolished speaking voice.",
+   "design_text": "What are you looking at? I have nothing you want. Keep walking. Give me what you carry and nobody bleeds. Hey. Mind yourself. Steady."
+  },
+  "Main Street/Somebody#2": {
+   "design": "American English. A young woman of about twenty, on her own and trying not to be noticed. A light, quick, nervous voice that turns hard when she is cornered. Few words. A natural, unpolished speaking voice.",
+   "design_text": "I am waiting for somebody. Not tonight. Please. That water. Put it down and walk. I will not ask again. Hey. Mind yourself. Steady."
+  },
+  "Rotgut Row/A drifter": {
+   "design": "American English, plain working speech. A lean man in his late twenties who drifts from town to town. A dry, quiet, medium-pitched voice, tired and watchful, with nothing friendly in it. Few words. A natural, unpolished speaking voice.",
+   "design_text": "Keep walking. I have nothing you want. Give me what you carry and nobody bleeds. Steady. Watch where you're going. There's room to go round."
+  },
+  "The Last Call/A drifter": {
+   "design": "American English, plain working speech. A man in his forties who has been on the road a long time. A low, slow, worn voice, flat and patient, with a threat that he does not bother to dress up. Few words. A natural, unpolished speaking voice.",
+   "design_text": "What are you looking at? Water. All of it. I will not ask again. Steady. Watch where you're going. There's room to go round."
+  },
+  "Inside the Velvet Tin/Dram": {
+   "design": "American English, plain working speech. A barkeep of forty-four. Dry, tired and unbothered: a low, level, unhurried man's voice that has heard everything said across a bar and is impressed by none of it. Few words, offhand, talking to one person. A natural, unpolished speaking voice."
+  },
+  "Inside the Velvet Tin/Yarrow": {
+   "design": "American English. A man of thirty-one, a charming, hopeful gambler with an easy smile in his voice. Warm, light and quick, a pleasant tenor, friendly and a little too sure his luck is about to turn. Easy and talkative, talking to one person. A natural, unpolished speaking voice."
+  },
+  "Inside the Velvet Tin/Marigold": {
+   "voice": "Sloane",
+   "voice_about": "Vincent's library voice. The lowest of the five (220 Hz) and the slowest said plainly (18 letters a second): low and unhurried. No direction: one made her quicker and nothing else."
+  },
+  "Inside the Velvet Tin/Aster": {
+   "voice": "Gracie Valley",
+   "voice_about": "Vincent's library voice. The quickest said plainly (21 letters a second). No direction: with one the listeners marked her lower."
+  },
+  "Inside the Velvet Tin/Clover": {
+   "voice": "Tiara",
+   "voice_about": "Vincent's library voice. The brightest of them said plainly (266 Hz) and not breathy (air -20 dB). No direction: '[cheerful, brisk, plain-spoken]' made her a tenth quicker and the listeners marked her lower (UTMOS 3.60 to 3.33)."
+  },
+  "Inside the Velvet Tin/Fennel": {
+   "voice": "Crystal",
+   "direct": "[sunny, chatty, talking fast]",
+   "voice_about": "Vincent's library voice. The highest, so the youngest (249 Hz, 275 with the direction). The direction is what takes the breath off every word (air -9.5 to -13.9 dB) and the gaps out (pauses 24% to 13%)."
+  },
+  "Inside the Velvet Tin/Rue": {
+   "voice": "Lily",
+   "direct": "[flat, low, guarded]",
+   "voice_about": "Vincent's library voice. With the direction she speaks lower (203 to 165 Hz) and flatter (pitch moving 5.4 to 3.6 semitones). Scarlet, first thought of for her, is not used at all: every model's listeners marked that voice a poor recording (NISQA 2.5 to 3.2)."
   }
  },
- "format_about": "Uncompressed, 44.1 kHz, since the account went to Pro on 2026-11-25 (\"money is not a barrier - we want a AAA game\"): every line was made again in it. 'mp3_44100_128' is what any plan allows.",
- "thin_about": "A voice with no low end sounds like a loudspeaker or an old radio. Tools/make_town_voices.sh --thin measures every speaker (the share of the sound below 300 Hz) and names the thin ones; --thin --redesign gives each of those a new voice, measured before it is kept, and says their lines again. 'thin_is_right' on a speaker is somebody who is meant to sound so: the caller, who shouts over a crowd."
+ "format_about": "Uncompressed, 44.1 kHz: each line is a WAV. 'mp3_44100_128' is what any plan allows, and makes MP3s.",
+ "design_about": "Since 2026-11-30 a description says WHO is speaking and nothing about where they are or how they are recorded: 'at a night market', 'over a crowd', 'through a window', 'gravel', and even 'not through a loudspeaker or a radio' each brought that sound into the voice (twelve voices came cut off between 2 and 5 kHz, others thin, noisy or machine-like: Tools/check_voice_band.py, Tools/check_town_voices.py). Language and accent first, then sex, age and trade, then the voice and the manner. 'recording' is added to every description when a voice is designed; 'remix' is what is asked when the voice somebody has is kept and only its recording changed.",
+ "recording": "Perfect audio quality. A studio-quality recording made close on a modern microphone: clean, crisp and full-range, clear and present, with natural breath and detail and a full, warm low end.",
+ "remix": "Keep the same person: the same age, accent, pitch and manner of speaking. Change only the recording. Perfect audio quality: a clean, crisp, full-range studio recording made close on a modern microphone, bright, clear and present, with natural breath and detail and a full, warm low end.",
+ "thin_about": "'thin_is_right' on a speaker is somebody who is not failed for having no body to the voice: the caller, who shouts high over a crowd. Tools/make_town_voices.sh --thin measures every speaker's recordings.",
+ "bid_about": "The caller's bidding (bid_*) is said a part at a time with the same settings as everything else, and Tools/import_town_voices.sh trims each part and plays it a seventh quicker (atempo=1.14). Tried on 2026-11-30 with seven whole calls joined from parts: the service's own speed does nothing in eleven_v4 or eleven_v3, and in eleven_multilingual_v2, where it works, the calls scored worse (UTMOS 2.68 against 3.64); saying each part with the words before and after it given made the parts more even in pitch (1.9 against 2.6 semitones apart) and scored worse (3.26); and the quickening costs nothing that can be measured up to 1.14 (3.70 at none, 3.64 at 1.14, 3.55 at 1.2). A 'bid' entry here ({'model', 'settings', 'previous_text', 'next_text'}) is still read by the tool if one is ever wanted."
 }

@@ -666,6 +666,10 @@ protected:
 
 	bool bFingersShutForIt = false;
 
+	/** The way of holding the hands the body that is seen was last told of, and whether it has been told of any: see UpdateWeaponMesh */
+	FName GripPoseTold = NAME_None;
+	bool bGripPoseTold = false;
+
 	/** The line the face is saying, and when by the world's clock it began */
 	UPROPERTY(Transient)
 	TObjectPtr<UAnimSequenceBase> SpeechFace;
@@ -1289,15 +1293,18 @@ public:
 	 */
 	void WearBag(UStaticMesh* Bag, UStaticMesh* Strap = nullptr);
 
-	/**
-	 *  The bag's strap: a loop that goes over the right shoulder and round the body to the bag ("give the bag a strap",
-	 *  25 November). The model is one flat oval loop, a metre long and 45 cm across in its own plane; it is stood from
-	 *  the shoulder to the bag and made as long as that is and as deep as the trunk is where it goes round it, measured as
-	 *  the arms' clearing measures it. It rides on the chest. -GutStrapDeep=, -GutStrapLong= (cm more), -GutStrapUp= (cm
-	 *  above the shoulder) try other fits without a build.
-	 */
+	/** Each stitch borrows the bone weights of the skin or clothing it rests on. */
+	struct FStrapWeight
+	{
+		FName Bone;
+		FVector Offset;
+		double Share;
+	};
+	TArray<TArray<FStrapWeight>> StrapVertices;
+	void PoseBagStrap();
+
 	UPROPERTY()
-	TObjectPtr<UStaticMeshComponent> BagStrap;
+	TObjectPtr<class UProceduralMeshComponent> BagStrap;
 
 	/** The bag at the hip, if one is worn */
 	UPROPERTY()

@@ -65,7 +65,9 @@ BULB_COLOUR = unreal.Color(r=255, g=184, b=107, a=255)    # by name: the colour 
 
 # what a light is the colour of, by what burns in it: a work lamp's glass, a bulb, embers in a drum, a lantern's wick
 LIGHT_COLOURS = {"lamp": unreal.Color(r=255, g=226, b=190, a=255), "bulb": BULB_COLOUR,
-                 "fire": unreal.Color(r=255, g=128, b=48, a=255), "lantern": unreal.Color(r=255, g=166, b=84, a=255)}
+                 "fire": unreal.Color(r=255, g=128, b=48, a=255), "lantern": unreal.Color(r=255, g=166, b=84, a=255),
+                 # a bulb behind a red cloth shade
+                 "shade": unreal.Color(r=255, g=128, b=78, a=255)}
 
 # the glass of a lamp that burns: the cage's own lamp glass
 LAMP_GLASS = "/Game/Gut/Materials/MI_Gut_Lamp"
@@ -94,7 +96,7 @@ DEEDS = {"": unreal.TownDeed.NONE, "fight": unreal.TownDeed.FIGHT, "fight_afresh
          "buy": unreal.TownDeed.BUY, "borrow": unreal.TownDeed.BORROW, "repay": unreal.TownDeed.REPAY,
          "armor": unreal.TownDeed.ARMOR, "trade": unreal.TownDeed.TRADE, "pit": unreal.TownDeed.PIT, "rest": unreal.TownDeed.REST,
          "rack": unreal.TownDeed.RACK, "take": unreal.TownDeed.TAKE, "sell": unreal.TownDeed.SELL,
-         "rob": unreal.TownDeed.ROB, "stand": unreal.TownDeed.STAND}
+         "rob": unreal.TownDeed.ROB, "stand": unreal.TownDeed.STAND, "visit": unreal.TownDeed.VISIT}
 
 # the clip somebody with their wrists tied has their arms taken from (AGutFighter::BoundArms), which nobody else in a town stands in
 BOUND_STANCE = "crowd_watch_hands_behind"
@@ -1428,6 +1430,7 @@ def main():
         call.set_editor_property("about", int(entry.get("lot", 0)))
         call.set_editor_property("brings_up", bool(entry.get("brings_up")))
         call.set_editor_property("live", bool(entry.get("live")))
+        call.set_editor_property("before_sale", float(entry.get("before_sale", 0)))
         calls.append(call)
 
     # people standing about: so many of them in a stretch of ground, no two nearer than a walker needs to get between them,
@@ -1502,6 +1505,9 @@ def main():
 
     data.set_editor_property("name", listed["name"])
     data.set_editor_property("errand", listed.get("errand", []))
+    # what coming into the place changes, and whether whoever is led is left at its door
+    data.set_editor_property("arrive_does", listed.get("arrive_does", ""))
+    data.set_editor_property("led_wait_outside", bool(listed.get("led_wait_outside")))
     data.set_editor_property("beds", [unreal.Name(bed) for bed in listed.get("beds", [])])
 
     if spoken[0]:

@@ -1,6 +1,8 @@
 // Ashmarket prototype: the Gut.
 
 #include "GutFighter.h"
+#include "ProceduralMeshComponent.h"
+#include "Math/ConvexHull2d.h"
 #include "Components/LODSyncComponent.h"
 #include "GutBeast.h"
 #include "EngineUtils.h"
@@ -227,6 +229,9 @@ AGutFighter::AGutFighter()
 	BodyRetarget = CreateDefaultSubobject<URetargetComponent>(TEXT("BodyRetarget"));
 	BodyRetarget->bForceOtherMeshesToFollowControlledMesh = false;
 
+	// it is set going by SetBody and by nothing else: see there for what it does when left to take its own turns
+	BodyRetarget->PrimaryComponentTick.bStartWithTickEnabled = false;
+
 	// Note: attacks and finishers are not set here. They live on weapon assets, bare hands included.
 }
 
@@ -362,6 +367,7 @@ void AGutFighter::Tick(float DeltaTime)
 	// with a body of its own the chain is moved when that body has been posed, which is later in the frame than this
 	if (!HasBody())
 	{
+		PoseBagStrap();
 		UpdateChain();
 		UpdateTie();
 		ListenToFeet();
@@ -396,7 +402,11 @@ void AGutFighter::Tick(float DeltaTime)
 			const FVector Across = (Seen->GetBoneLocation(RightShoulder) - Seen->GetBoneLocation(LeftShoulder)).GetSafeNormal2D();
 			const float Apart = FVector::DotProduct(Seen->GetBoneLocation(RightHand) - Seen->GetBoneLocation(LeftHand), Across);
 
-			BoundPast = FMath::Clamp(BoundPast + ((Apart + BoundCross) * 0.5f * FMath::Min(DeltaTime * 8.0f, 1.0f)), -10.0f, 20.0f);
+			const float Error = Apart + BoundCross;
+			if (FMath::Abs(Error) > 0.6f)
+			{
+				BoundPast = FMath::Clamp(BoundPast + FMath::Clamp(Error, -6.0f, 6.0f) * FMath::Min(DeltaTime, 0.1f), -10.0f, 20.0f);
+			}
 
 			// -GutBoundLog on the command line writes down, four times a second, where the tied wrists are and what is being done about it
 			static const bool bBoundLog = FParse::Param(FCommandLine::Get(), TEXT("GutBoundLog"));
@@ -2003,6 +2013,22 @@ void AGutFighter::SetBody(TSoftClassPtr<AActor> NewBodyClass, UIKRetargeter* New
 		BodyRetarget->SetSourcePerformerMesh(GetMesh());
 		BodyRetarget->SetRetargetAsset(BodyRetargeter);
 
+		// The body is set going here and now, and the component is not left to do it at its own next turn. Left to
+		// itself it does it again every time it is told anything at all, a new way to hold the hands included: it starts
+		// the body's animation afresh and puts up the version number of the retargeter, which everybody shares, and
+		// every body in the place then makes its retargeting again in the same frame. A fist made, or hands tied, or
+		// somebody come to stand at ease, and everybody's arms were out of place for a frame ("I see jitters
+		// everywhere", 30 November: -GutJitterLog counted 300 to 400 such jumps in ten seconds on Main Street).
+		BodyRetarget->InitiateAnimation();
+		BodyRetarget->SetComponentTickEnabled(false);
+
+		if (FParse::Param(FCommandLine::Get(), TEXT("GutJitterLog")))
+		{
+			UE_LOG(LogGut, Log, TEXT("[told] frame %llu: %s is given a body"), GFrameCounter, *GetName());
+		}
+
+		bGripPoseTold = false;
+
 		// the face takes its expression from the body, so that is where the performance is fed in. The body takes the hook with it when it goes.
 		Body->RegisterOnBoneTransformsFinalizedDelegate(FOnBoneTransformsFinalizedMultiCast::FDelegate::CreateUObject(this, &AGutFighter::OnBodyPosed));
 
@@ -2634,83 +2660,202 @@ void AGutFighter::WearBag(UStaticMesh* Bag, UStaticMesh* Strap)
 
 	if (!BagStrap)
 	{
-		BagStrap = NewObject<UStaticMeshComponent>(this, TEXT("BagStrap"));
+		BagStrap = NewObject<UProceduralMeshComponent>(this, TEXT("BagStrap"));
 		BagStrap->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		BagStrap->SetReceivesDecals(false);
-		BagStrap->SetupAttachment(Shown, Chest);
 		BagStrap->RegisterComponent();
 	}
+	BagStrap->AttachToComponent(Shown, FAttachmentTransformRules::SnapToTargetIncludingScale);
+	BagStrap->ClearAllMeshSections();
+	BagStrap->SetMaterial(0, Strap->GetMaterial(0));
+	BagStrap->SetVisibility(true);
+	StrapVertices.Reset();
 
-	static float StrapDeep = 2.5f;
-	static float StrapLong = 4.0f;
-	static float StrapUp = 3.0f;
-	static bool bStrapRead = false;
-
-	if (!bStrapRead)
+	const auto Rest = [&Skeleton](FName Bone)
 	{
-		bStrapRead = true;
+		return FAnimationRuntime::GetComponentSpaceTransformRefPose(Skeleton, Skeleton.FindBoneIndex(Bone));
+	};
+	const FVector Shoulder = FMath::Lerp(Rest(Neck).GetLocation(), Rest(RightArm).GetLocation(), 0.66);
+	const FBox Box = Bag->GetBoundingBox();
+	const FTransform BagAt(Turn, At, FVector(1.0, Thin, 1.0));
+	const FVector EndA = BagAt.TransformPosition(FVector(Box.Min.X + 2, 0, Box.Max.Z - 3));
+	const FVector EndB = BagAt.TransformPosition(FVector(Box.Max.X - 2, 0, Box.Max.Z - 3));
+	const FVector FrontTab = EndA.Y > EndB.Y ? EndA : EndB;
+	const FVector BackTab = EndA.Y > EndB.Y ? EndB : EndA;
 
-		FParse::Value(FCommandLine::Get(), TEXT("GutStrapDeep="), StrapDeep);
-		FParse::Value(FCommandLine::Get(), TEXT("GutStrapLong="), StrapLong);
-		FParse::Value(FCommandLine::Get(), TEXT("GutStrapUp="), StrapUp);
-	}
-
-	const FTransform Ribs = FAnimationRuntime::GetComponentSpaceTransformRefPose(Skeleton, Skeleton.FindBoneIndex(Chest));
-	const FVector NeckAt = FAnimationRuntime::GetComponentSpaceTransformRefPose(Skeleton, Skeleton.FindBoneIndex(Neck)).GetLocation();
-	const FVector ArmAt = FAnimationRuntime::GetComponentSpaceTransformRefPose(Skeleton, Skeleton.FindBoneIndex(RightArm)).GetLocation();
-
-	// from the top of the right shoulder, nearer the neck than the arm, to the top of the bag where its strap ends stand up
-	const FVector Top = FMath::Lerp(NeckAt, ArmAt, 0.5f) + FVector(0.0f, 0.0f, StrapUp);
-	const FVector Foot = At + FVector(0.0f, 0.0f, Bag->GetBoundingBox().GetSize().Z * 0.88f) - (Outward * Deep);
-
-	// How deep the chest is, front to back, with what is worn on it, and how far in front of the spine its middle is:
-	// the deepest of its slices from the waist to the shoulders. (Not the hips': measured with those, the loop stood a
-	// hand's width off the chest and off the back, "strap needs adjustment", 26 November.)
-	float HalfDeep = 11.5f;
-	float Forward = 3.0f;
-
-	if (FGutClearShape Shape; MeasureShapeOf(BodyActor ? BodyActor.Get() : this, Shown, Shape))
+	// A strap under tension follows the outside of a torso cut diagonally from bag to shoulder.
+	const FVector Tabs = (FrontTab + BackTab) * 0.5;
+	const double Slope = (Shoulder.X - Tabs.X) / (Shoulder.Z - Tabs.Z);
+	const FVector Across = FVector(1.0, 0.0, -Slope).GetSafeNormal() * Side.X;
+	struct FContact
 	{
-		float Deepest = 0.0f;
-
-		for (const FGutClearShape::FSection& Slice : Shape.Trunk)
+		FVector Position;
+		FVector Normal;
+		const USkeletalMeshComponent* Part = nullptr;
+		const FSkeletalMeshLODRenderData* LOD = nullptr;
+		uint32 Index = 0;
+	};
+	TArray<FContact> Surface = { { FrontTab, Ahead }, { BackTab, -Ahead } };
+	TArray<FVector2D> Outline = { { FrontTab.Y, 0 }, { BackTab.Y, 0 } };
+	for (const UActorComponent* Component : (BodyActor ? BodyActor.Get() : this)->GetComponents())
+	{
+		const auto* Part = Cast<USkeletalMeshComponent>(Component);
+		if (!Part || !Part->IsVisible() || Part->GetFName() == FaceComponentName || !Part->GetSkeletalMeshAsset())
 		{
-			if ((Slice.Bone == FName("spine_02") || Slice.Bone == FName("spine_03") || Slice.Bone == FName("spine_04")) && Slice.Half.Y > Deepest)
+			continue;
+		}
+		const auto* Data = Part->GetSkeletalMeshAsset()->GetResourceForRendering();
+		if (!Data)
+		{
+			continue;
+		}
+		for (const auto& LOD : Data->LODRenderData)
+		{
+			const auto& Points = LOD.StaticVertexBuffers.PositionVertexBuffer;
+			if (!Points.GetNumVertices() || !Points.GetVertexData() || !LOD.StaticVertexBuffers.StaticMeshVertexBuffer.GetTangentData())
 			{
-				Deepest = Slice.Half.Y;
-				Forward = Slice.Middle.Y;
+				continue;
+			}
+			for (uint32 i = 0; i < Points.GetNumVertices(); ++i)
+			{
+				const FVector Point(Points.VertexPosition(i));
+				const double Height = Point.Z - Tabs.Z;
+				const double X = Tabs.X + Height * Slope;
+				if (Height > 5.0 && Point.Z < Shoulder.Z + 13.0 && FMath::Abs(Point.X - X) < 0.85)
+				{
+					const FVector Normal(LOD.StaticVertexBuffers.StaticMeshVertexBuffer.VertexTangentZ(i));
+					const FVector OnPlane(X, Point.Y, Point.Z);
+					Surface.Add({ OnPlane + Normal * 0.45, Normal, Part, &LOD, i });
+					Outline.Add(FVector2D(Point.Y, Height));
+				}
+			}
+			break;
+		}
+	}
+	// The named shoulder and rib bones also provide a contour on meshes with no readable geometry.
+	if (Surface.Num() == 2)
+	{
+		for (double Share : { 0.45, 0.8, 1.0 })
+		{
+			for (double Face : { -1.0, 1.0 })
+			{
+				const FVector Normal = (Ahead * Face * (1.0 - Share) + FVector::UpVector * Share).GetSafeNormal();
+				const FVector AtRib = FMath::Lerp(Tabs, Shoulder, Share) + Ahead * Face * (Share == 1.0 ? 3.0 : 13.0);
+				Surface.Add({ AtRib, Normal });
+				Outline.Add(FVector2D(AtRib.Y, AtRib.Z - Tabs.Z));
 			}
 		}
-
-		if (Deepest > 0.0f)
+	}
+	TArray<int32> Hull;
+	ConvexHull2D::ComputeConvexHull(Outline, Hull);
+	const int32 Start = Hull.Find(0);
+	if (Start == INDEX_NONE || !Hull.Contains(1) || Hull.Num() < 3)
+	{
+		return;
+	}
+	const auto Bind = [&](const FContact& Contact, FVector Point, FName Fallback)
+	{
+		TArray<FStrapWeight>& Stitch = StrapVertices.AddDefaulted_GetRef();
+		if (Contact.LOD)
 		{
-			HalfDeep = FMath::Clamp(Deepest, 9.0f, 17.0f);
+			const auto* Weights = Contact.LOD->GetSkinWeightVertexBuffer();
+			if (Weights && Weights->GetDataVertexBuffer()->GetWeightData())
+			{
+				int32 Section, Local;
+				Contact.LOD->GetSectionFromVertexIndex(Contact.Index, Section, Local);
+				const auto& Bones = Contact.LOD->RenderSections[Section].BoneMap;
+				const FSkinWeightInfo Influences = Weights->GetVertexSkinWeights(Contact.Index);
+				for (int32 i = 0; i < UE_ARRAY_COUNT(Influences.InfluenceWeights); ++i)
+				{
+					const int32 Weight = Influences.InfluenceWeights[i];
+					if (Weight && Bones.IsValidIndex(Influences.InfluenceBones[i]))
+					{
+						const FName Bone = Contact.Part->GetBoneName(Bones[Influences.InfluenceBones[i]]);
+						if (Skeleton.FindBoneIndex(Bone) != INDEX_NONE)
+						{
+							Stitch.Add({ Bone, Rest(Bone).InverseTransformPosition(Point), double(Weight) });
+						}
+					}
+				}
+			}
+		}
+		if (Stitch.IsEmpty())
+		{
+			Stitch.Add({ Fallback, Rest(Fallback).InverseTransformPosition(Point), 1.0 });
+		}
+		double Total = 0.0;
+		for (const FStrapWeight& Weight : Stitch)
+		{
+			Total += Weight.Share;
+		}
+		for (FStrapWeight& Weight : Stitch)
+		{
+			Weight.Share /= Total;
+		}
+	};
+
+	// Walk the long side of the hull between the tabs. Straight runs bridge the waist naturally.
+	const int32 Direction = Hull[(Start + 1) % Hull.Num()] == 1 ? -1 : 1;
+	for (int32 i = 0; i < Hull.Num(); ++i)
+	{
+		const int32 Which = Hull[(Start + Hull.Num() + Direction * i) % Hull.Num()];
+		const FContact& Contact = Surface[Which];
+		const FVector Width = FVector::VectorPlaneProject(Across, Contact.Normal).GetSafeNormal() * 1.55;
+		const FName Bone = Which < 2 ? Pelvis : (Contact.Position.Z > Shoulder.Z - 8.0 ? FName("clavicle_r") : Chest);
+		Bind(Contact, Contact.Position - Width, Bone);
+		Bind(Contact, Contact.Position + Width, Bone);
+		if (Which == 1)
+		{
+			break;
 		}
 	}
+	PoseBagStrap();
+}
 
-	// The loop's top is the shoulder. Its foot is the bag's top, but as far forward of the bag's middle as puts the
-	// middle of the loop on the middle of the chest: the bag hangs behind the hip, and a loop from the shoulder to the
-	// bag's own middle lay on the back and went through the chest. (A strap is sewn to a bag's two top corners, and it is
-	// the front one that the strap across the chest comes down to.)
-	const FVector ChestAt = Ribs.GetLocation() + (Ahead * FMath::Clamp(Forward, -4.0f, 8.0f));
-	const float Behind = FVector::DotProduct(ChestAt - ((Top + Foot) * 0.5f), Ahead);
-	const FVector Low = Foot + (Ahead * FMath::Clamp(Behind * 2.0f, -6.0f, 22.0f));
-
-	// Its plane holds the line from shoulder to that foot and the way the body faces; its long way lies along the line
-	// and its short way goes through the body front to back, as deep as the chest and no deeper.
-	const FVector Along = (Top - Low).GetSafeNormal();
-	const FVector Flat = FVector::CrossProduct(Along, Ahead).GetSafeNormal();
-	const FVector Through = FVector::CrossProduct(Flat, Along).GetSafeNormal();
-
-	const FVector Middle = (Top + Low) * 0.5f;
-
-	const FVector Model = Strap->GetBoundingBox().GetSize();
-	const FVector Stretch(((Top - Low).Size() + StrapLong) / FMath::Max(Model.X, 1.0f), ((HalfDeep * 2.0f) + StrapDeep) / FMath::Max(Model.Y, 1.0f), 1.0f);
-
-	BagStrap->SetStaticMesh(Strap);
-	BagStrap->AttachToComponent(Shown, FAttachmentTransformRules::SnapToTargetNotIncludingScale, Chest);
-	BagStrap->SetRelativeTransform(FTransform(FRotationMatrix::MakeFromXY(Along, Through).ToQuat(), Middle, Stretch) * Ribs.Inverse());
-	BagStrap->SetVisibility(true);
+void AGutFighter::PoseBagStrap()
+{
+	if (!BagStrap || !BagStrap->IsVisible() || StrapVertices.IsEmpty())
+	{
+		return;
+	}
+	const USkeletalMeshComponent* Shown = GetShownMesh();
+	TArray<FVector> Vertices;
+	Vertices.Reserve(StrapVertices.Num());
+	for (const TArray<FStrapWeight>& Stitch : StrapVertices)
+	{
+		FVector At = FVector::ZeroVector;
+		for (const FStrapWeight& Weight : Stitch)
+		{
+			At += Shown->GetSocketTransform(Weight.Bone, RTS_Component).TransformPosition(Weight.Offset) * Weight.Share;
+		}
+		Vertices.Add(At);
+	}
+	TArray<FVector> Normals;
+	for (int32 i = 0; i < Vertices.Num(); i += 2)
+	{
+		const FVector Tangent = Vertices[FMath::Min(i + 2, Vertices.Num() - 2)] - Vertices[FMath::Max(i - 2, 0)];
+		const FVector Normal = FVector::CrossProduct(Vertices[i + 1] - Vertices[i], Tangent).GetSafeNormal();
+		Normals.Add(Normal);
+		Normals.Add(Normal);
+	}
+	if (BagStrap->GetNumSections() > 0)
+	{
+		BagStrap->UpdateMeshSection(0, Vertices, Normals, {}, {}, {});
+		return;
+	}
+	TArray<int32> Indices;
+	TArray<FVector2D> UV;
+	for (int32 i = 0; i < Vertices.Num(); i += 2)
+	{
+		UV.Add(FVector2D(0.0, i * 0.2));
+		UV.Add(FVector2D(1.0, i * 0.2));
+		if (i + 3 < Vertices.Num())
+		{
+			// The narrow strip is visible from either side as it curves over the shoulder.
+			Indices.Append({ i, i + 1, i + 2, i + 2, i + 1, i + 3, i + 2, i + 1, i, i + 3, i + 1, i + 2 });
+		}
+	}
+	BagStrap->CreateMeshSection(0, Vertices, Indices, Normals, UV, {}, {}, false);
 }
 
 USkeletalMeshComponent* AGutFighter::GetShownMesh() const
@@ -4695,8 +4840,126 @@ void AGutFighter::UpdateTie()
 	Tie->SetWorldScale3D(FVector(Size));
 }
 
+/**
+ *  -GutJitterLog on the command line: every frame, where the hands, forearms, head, feet and hips of the body that is
+ *  SEEN are, counted from its own middle, and beside them the same bones of the skeleton that drives it. A bone that is
+ *  somewhere else for one frame and back the next ("the slave's arms jitter in an unnatural way... I see jitters
+ *  everywhere", 30 November) is written down with what was going on, and every ten seconds how many there were.
+ *  It measures; it changes nothing.
+ */
+static void ProbeJitter(const AGutFighter& Who, const USkeletalMeshComponent* Seen, const USkeletalMeshComponent* Own)
+{
+	static const bool bOn = FParse::Param(FCommandLine::Get(), TEXT("GutJitterLog"));
+
+	if (!bOn || !Seen || !Own)
+	{
+		return;
+	}
+
+	static const FName Bones[] = { FName("hand_l"), FName("hand_r"), FName("lowerarm_l"), FName("lowerarm_r"), FName("head"), FName("foot_l"), FName("foot_r"), FName("pelvis"), FName("spine_04") };
+
+	struct FProbe
+	{
+		FVector Seen[UE_ARRAY_COUNT(Bones)][3];
+		FVector Own[UE_ARRAY_COUNT(Bones)][3];
+		FVector At[3];
+		float Yaw[3] = {};
+		int32 Frames = 0;
+		int32 Pops = 0;
+		int32 OwnPops = 0;
+		int32 BodyPops = 0;
+		double Worst = 0.0;
+		uint64 LastFrame = 0;
+	};
+
+	static TMap<FObjectKey, FProbe> Probes;
+
+	FProbe& Probe = Probes.FindOrAdd(FObjectKey(&Who));
+
+	// (a frame missed is a gap: begin again. And nothing is counted in the first second of a body's life, which is spent
+	// behind the black screen a place opens with: it is stood, dressed and set going there, a limb at a time.)
+	if (Probe.LastFrame + 1 != GFrameCounter || Who.GetGameTimeSinceCreation() < 1.0f)
+	{
+		Probe.Frames = 0;
+	}
+
+	Probe.LastFrame = GFrameCounter;
+
+	const FTransform Middle = Who.GetActorTransform();
+
+	// out and back: how far the middle one of three frames is from half way between its neighbours, against how far
+	// the neighbours are from each other. Something that is moving passes the half-way point; something that jumps does not.
+	const auto Jumped = [](const FVector Three[3], double& OutBy)
+	{
+		OutBy = FVector::Dist(Three[1], (Three[0] + Three[2]) * 0.5);
+
+		return OutBy > 1.5 && OutBy > FVector::Dist(Three[0], Three[2]) * 1.5;
+	};
+
+	for (int32 i = 0; i < UE_ARRAY_COUNT(Bones); ++i)
+	{
+		Probe.Seen[i][0] = Probe.Seen[i][1];
+		Probe.Seen[i][1] = Probe.Seen[i][2];
+		Probe.Seen[i][2] = Middle.InverseTransformPosition(Seen->GetBoneLocation(Bones[i]));
+
+		Probe.Own[i][0] = Probe.Own[i][1];
+		Probe.Own[i][1] = Probe.Own[i][2];
+		Probe.Own[i][2] = Middle.InverseTransformPosition(Own->GetBoneLocation(Bones[i]));
+	}
+
+	Probe.At[0] = Probe.At[1];
+	Probe.At[1] = Probe.At[2];
+	Probe.At[2] = Middle.GetLocation();
+
+	Probe.Yaw[0] = Probe.Yaw[1];
+	Probe.Yaw[1] = Probe.Yaw[2];
+	Probe.Yaw[2] = Middle.Rotator().Yaw;
+
+	if (++Probe.Frames >= 3)
+	{
+		for (int32 i = 0; i < UE_ARRAY_COUNT(Bones); ++i)
+		{
+			double By = 0.0;
+			double OwnBy = 0.0;
+
+			const bool bSeen = Jumped(Probe.Seen[i], By);
+			const bool bOwn = Jumped(Probe.Own[i], OwnBy);
+
+			if (bSeen || bOwn)
+			{
+				Probe.Pops += bSeen ? 1 : 0;
+				Probe.OwnPops += bOwn ? 1 : 0;
+				Probe.Worst = FMath::Max(Probe.Worst, By);
+
+				UE_LOG(LogGut, Log, TEXT("[jitter] %s (%s): %s was %.1f cm out for one frame as seen, %.1f on the skeleton that drives it; frame %llu, %.1f ms; level of detail %d; %s; going %.0f cm/s"),
+					*Who.GetName(), *Who.GetDisplayName().ToString(), *Bones[i].ToString(), By, OwnBy, GFrameCounter - 1, Who.GetWorld()->GetDeltaSeconds() * 1000.0f,
+					Seen->GetPredictedLODLevel(), Who.IsBound() ? TEXT("tied") : TEXT("free"), Who.GetVelocity().Size2D());
+			}
+		}
+
+		// and the whole body: put somewhere else for a frame, or turned and turned back
+		double By = 0.0;
+		const float Turn = FMath::Abs(FMath::FindDeltaAngleDegrees(Probe.Yaw[0], Probe.Yaw[1]) - FMath::FindDeltaAngleDegrees(Probe.Yaw[1], Probe.Yaw[2])) * 0.5f;
+
+		if (Jumped(Probe.At, By) || (Turn > 2.0f && FMath::Abs(FMath::FindDeltaAngleDegrees(Probe.Yaw[0], Probe.Yaw[2])) < Turn))
+		{
+			++Probe.BodyPops;
+
+			UE_LOG(LogGut, Log, TEXT("[jitter] %s (%s): the whole body was %.1f cm out, or turned %.1f degrees and back, for one frame; frame %llu, %.1f ms"),
+				*Who.GetName(), *Who.GetDisplayName().ToString(), By, Turn, GFrameCounter - 1, Who.GetWorld()->GetDeltaSeconds() * 1000.0f);
+		}
+	}
+
+	if (Probe.Frames > 0 && Probe.Frames % 600 == 0)
+	{
+		UE_LOG(LogGut, Log, TEXT("[jitter] %s (%s): %d frames, %d jumps as seen (the worst %.1f cm), %d on the skeleton that drives it, %d of the whole body"),
+			*Who.GetName(), *Who.GetDisplayName().ToString(), Probe.Frames, Probe.Pops, Probe.Worst, Probe.OwnPops, Probe.BodyPops);
+	}
+}
+
 void AGutFighter::OnBodyPosed()
 {
+	PoseBagStrap();
 	FeedFace();
 	UpdateChain();
 	UpdateTie();
@@ -4706,6 +4969,39 @@ void AGutFighter::OnBodyPosed()
 	HangArms();
 	LogOwnCuts();
 	GroundBody();
+
+	ProbeJitter(*this, GetShownMesh(), GetMesh());
+
+	// -GutJitterLog: when the retargeter everybody shares has its version put up, which components there are that could have done it
+	if (static const bool bJitterLog = FParse::Param(FCommandLine::Get(), TEXT("GutJitterLog")); bJitterLog && BodyRetargeter)
+	{
+		static int32 Seen = INDEX_NONE;
+		static uint64 SeenAt = 0;
+
+		if (const int32 Version = BodyRetargeter->GetVersion(); Version != Seen && SeenAt != GFrameCounter)
+		{
+			FString Ticking;
+			int32 All = 0;
+
+			for (TObjectIterator<URetargetComponent> It; It; ++It)
+			{
+				if (It->GetWorld() == GetWorld() && It->IsRegistered())
+				{
+					++All;
+
+					if (It->IsComponentTickEnabled())
+					{
+						Ticking += FString::Printf(TEXT(" %s.%s"), *GetNameSafe(It->GetOwner()), *It->GetName());
+					}
+				}
+			}
+
+			UE_LOG(LogGut, Log, TEXT("[told] frame %llu: the retargeter's version went from %d to %d; %d retarget components, ticking:%s"), GFrameCounter, Seen, Version, All, Ticking.IsEmpty() ? TEXT(" none") : *Ticking.Left(600));
+
+			Seen = Version;
+			SeenAt = GFrameCounter;
+		}
+	}
 }
 
 bool AGutFighter::MeasureShapeOf(const AActor* Dressed, const USkeletalMeshComponent* DressedBody, FGutClearShape& OutShape)
@@ -4899,14 +5195,26 @@ bool AGutFighter::GetClearShape(FGutClearShape& OutShape)
 	OutShape.Held[1].Reset();
 
 	// somebody alive with a body of their own, which is posed from the fighting skeleton. A body that has gone limp is its own business.
+	static const bool bJitterLog = FParse::Param(FCommandLine::Get(), TEXT("GutJitterLog"));
+
 	if (!bArmsClear || !HasBody() || !IsAlive() || Beast)
 	{
+		if (bJitterLog && BoundClip)
+		{
+			UE_LOG(LogGut, Log, TEXT("[skipped] frame %llu: %s gives no shape (arms clear %d, body %d, alive %d)"), GFrameCounter, *GetName(), bArmsClear ? 1 : 0, HasBody() ? 1 : 0, IsAlive() ? 1 : 0);
+		}
+
 		return false;
 	}
 
 	if (!bTrunkMeasured)
 	{
 		MeasureTrunk();
+
+		if (bJitterLog)
+		{
+			UE_LOG(LogGut, Log, TEXT("[skipped] frame %llu: %s measures its trunk again, %d slices"), GFrameCounter, *GetName(), Trunk.Num());
+		}
 	}
 
 	for (const FTrunkSection& Section : Trunk)
@@ -7246,7 +7554,21 @@ void AGutFighter::UpdateWeaponMesh()
 			Profile.TargetRetargetPoseName = GripPoseBound;
 		}
 
-		BodyRetarget->SetCustomRetargetProfile(Profile);
+		// told only when it is another way of holding them than the last
+		if (!bGripPoseTold || GripPoseTold != Profile.TargetRetargetPoseName)
+		{
+			bGripPoseTold = true;
+			GripPoseTold = Profile.TargetRetargetPoseName;
+
+			BodyRetarget->SetCustomRetargetProfile(Profile);
+
+			static const bool bJitterLog = FParse::Param(FCommandLine::Get(), TEXT("GutJitterLog"));
+
+			if (bJitterLog)
+			{
+				UE_LOG(LogGut, Log, TEXT("[told] frame %llu: %s holds its hands as %s; its retarget component %s"), GFrameCounter, *GetName(), *GripPoseTold.ToString(), BodyRetarget->IsComponentTickEnabled() ? TEXT("TICKS") : TEXT("does not tick"));
+			}
+		}
 
 		MeasureHeld();
 

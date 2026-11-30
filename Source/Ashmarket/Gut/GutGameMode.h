@@ -1074,7 +1074,7 @@ public:
 
 	/** Whoever is being taken gives up at this share of the health they came with */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Gut|Taking", meta = (ClampMin = 0.05, ClampMax = 0.9))
-	float TakenAtHealth = 0.3f;
+	float TakenAtHealth = 0.4f;
 
 	/** Somebody with no tag has less in them than a fighter: this share of what their strength would give one */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Gut|Taking", meta = (ClampMin = 0.2, ClampMax = 1))

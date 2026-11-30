@@ -115,8 +115,15 @@ TOWN = {"Rook": ("Walter", "Isaiah"), "Wynn": ("Celeste", "Etta"), "Mash": ("Tuy
         # the Chainmen's first piece of work: their chief collector, and the three whose slips are overdue
         "Harrow": ("Dominic", "Walter"), "Finch": ("Tuya", "Aera"), "Krait": ("Kelvin", "Trey"), "Ansah": ("Sook-ja", "Celeste"),
         # the Free Tags' first piece of work: Weir, who runs the bus on Rotgut Row that people leave the town by
-        "Weir": ("Ada", "Jelena")}
+        "Weir": ("Ada", "Jelena"),
+        # the Velvet Tin (30 November: "what the fuck is this? Certainly not a brothel!!"): six of the twelve who work
+        # there, the barkeep, and the one on the door. Added last, so that nobody drawn before them is changed.
+        "Marigold": ("Vivian", "Lani"), "Aster": ("Aera", "Sook-ja"), "Clover": ("Zuri", "Celeste"), "Fennel": ("Asha", "Tuya"),
+        "Rue": ("Etta", "Jelena"), "Yarrow": ("Mikel", "Lorenzo"), "Dram": ("Walter", "Cameron"), "Haw": ("Dominic", "Victor")}
 MIXES.update(TOWN)
+
+# who works at the Velvet Tin: what they have on is dyed the house's colours and not the town's drab
+TIN_HOUSE = ["Marigold", "Aster", "Clover", "Fennel", "Rue", "Yarrow"]
 
 # a medic four days off the salt does not have Celeste's dyed bob: her hair is tied back
 GROOMING["Wynn"] = {"Hair": GROOMS + "Hair/WI_Hair_S_LowPonytail"}
@@ -124,6 +131,14 @@ GROOMING["Voss"] = {"Hair": GROOMS + "Hair/WI_Hair_S_PulledBack"}
 GROOMING["Corazon"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Updo"}
 GROOMING["Dolores"] = {"Hair": GROOMS + "Hair/WI_Hair_S_PulledBack"}
 GROOMING["Finch"] = {"Hair": GROOMS + "Hair/WI_Hair_S_LowPonytail"}
+GROOMING["Marigold"] = {"Hair": GROOMS + "Hair/WI_Hair_S_UpdoBraids"}
+GROOMING["Aster"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Pixie"}
+GROOMING["Clover"] = {"Hair": GROOMS + "Hair/WI_Hair_M_BobMessy"}
+GROOMING["Fennel"] = {"Hair": GROOMS + "Hair/WI_Hair_S_UpdoBuns"}
+GROOMING["Rue"] = {"Hair": GROOMS + "Hair/WI_Hair_S_PulledBack"}
+GROOMING["Yarrow"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Messy"}
+GROOMING["Dram"] = {"Hair": GROOMS + "Hair/WI_Hair_S_RecedeMessy", "Beard": GROOMS + "Beards/WI_Beard_S_Full"}
+GROOMING["Haw"] = {"Hair": GROOMS + "Hair/WI_Hair_S_BrushCut"}
 
 # People dressed out of what Vincent has from Fab (2026-11-19; unpacked into Content/Outfits by Tools/unpack_fab_outfits.py,
 # and never in the repository). Each is (the preset it is, the wardrobe items it wears): one whole outfit, or pieces worn
@@ -208,6 +223,17 @@ DRESSED = {
     "Finch": (None, [TEE_PUSH, JEANS_CUFFED, FLATS]),          # Odalys Finch, who cooks at a grill cart
     "Krait": (None, [SOLDIER]),                                # Benno Krait, a Warden once, who gambles
     "Ansah": (None, [HOODIE, JEANS, HIGHTOPS]),                # "Lamp" Ansah, a Scrapper who makes lamps
+
+    # the Velvet Tin. Epic's wardrobe has nothing made for a house like this one: the workers wear the least of what
+    # there is (a cropped top, shorts or tights, bare feet or flats), dyed the house's wine, crimson and black.
+    "Marigold": (None, [CROP_LONG, LEGGINGS_SHORT, FLATS]),    # who reads aloud
+    "Aster": (None, [CROP_PUSH, SHORTS]),                      # who can do anybody's voice
+    "Clover": (None, [CROP_3Q, SHORTS]),                       # cheerful, shameless
+    "Fennel": (None, [CROP_CUFF, SHORTS]),                     # the fighters' favourite
+    "Rue": (None, [CROP_PUSH, LEGGINGS, BOOTS]),               # who sits facing the door
+    "Yarrow": (None, [TEE_PUSH, JEANS_SLIM]),                  # an easy smile
+    "Dram": (None, [SWEATER, JEANS, BOOTS]),                   # the barkeep
+    "Haw": (None, [HOODIE, CARGO, BOOTS]),                     # on the door
 
     # the first people the wardrobe was tried on, kept for the pictures of them
     "Try01": ("Vivian", [SCAVENGER]),
@@ -432,6 +458,8 @@ PLAIN = ("Hoodie", "Sweater", "Crewneckt", "Tshirt", "TCrop", "Cargopants", "Jea
 DRAB = [(0.09, 0.075, 0.055), (0.05, 0.045, 0.04), (0.07, 0.022, 0.018), (0.03, 0.04, 0.03), (0.02, 0.028, 0.045), (0.11, 0.10, 0.085),
         (0.06, 0.05, 0.03), (0.035, 0.035, 0.04), (0.075, 0.06, 0.05), (0.045, 0.03, 0.02)]
 LEATHER = [(0.02, 0.015, 0.012), (0.035, 0.025, 0.018), (0.012, 0.012, 0.013), (0.05, 0.035, 0.022)]
+# the Velvet Tin's own: wine, crimson, black, plum, and the old gold of a curtain's fringe
+HOUSE = [(0.11, 0.008, 0.016), (0.20, 0.012, 0.02), (0.01, 0.01, 0.012), (0.075, 0.012, 0.05), (0.16, 0.10, 0.02), (0.14, 0.01, 0.03)]
 # left as Epic set them: turned right up, the wear goes white and bleaches trousers to rags of no colour (tried 2026-11-19)
 WORN = {}
 
@@ -450,7 +478,7 @@ def weather(preset):
         if not piece.startswith(tuple("MI_WI_OA_" + plain for plain in PLAIN)):
             continue
         shoes = "_shs_" in piece or piece.endswith("_Shoes")
-        colours = LEATHER if shoes else (DENIM if "Jeans" in piece else DRAB)
+        colours = LEATHER if shoes else (HOUSE if name in TIN_HOUSE else (DENIM if "Jeans" in piece else DRAB))
         colour = colours[int(lot(preset, piece) * len(colours)) % len(colours)]
         second = colours[int(lot(preset, piece + " trim") * len(colours)) % len(colours)]
         vectors = {str(parameter) for parameter in library.get_vector_parameter_names(instance)}

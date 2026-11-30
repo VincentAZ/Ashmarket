@@ -40,7 +40,6 @@ namespace TownAuctionRules
 	const float OpenWait = 2.8f;
 
 	/** In a sale that goes on by itself: how long after the player comes into the square the first lot is put up, and how long after a hammer the next */
-	const float FirstLotAfter = 15.0f;
 	const float NextLotAfter = 12.0f;
 
 	/** How often the caller comes down from where he opened before he gives a lot up, and to what share of it each time */
@@ -213,7 +212,41 @@ void ATownGameMode::UpdateSale(float DeltaTime)
 		return;
 	}
 
+	// A day's lots that are all gone already: he calls nobody to a sale there is not going to be, and does not tell a
+	// square he has just come into that the sale is over. ("The Block says the auction is starting, then says the
+	// auctions ended", 30 November: every lot had been knocked down earlier in the day, and coming back he was called to
+	// the rope three times over a minute and then told to come back tomorrow.) The Block stands swept, and the book
+	// says so to whoever asks at it.
+	if (bOpeningSale && !bOpeningLooked && FindNextLot() == INDEX_NONE)
+	{
+		bOpeningSale = false;
+		bSaleOver = true;
+
+		UE_LOG(LogTownAuction, Log, TEXT("Sale: the day's lots were all gone before the player came: nothing is called"));
+
+		return;
+	}
+
+	// (looked at once, as the square is come into: the book is not drawn up again every frame of the minute)
+	bOpeningLooked = true;
+
+	const float Previous = SaleNextIn;
 	SaleNextIn -= DeltaTime;
+	if (bOpeningSale && SaleNextIn > 0.0f)
+	{
+		for (const FTownCall& Invite : PlaceData->Calls)
+		{
+			if (Invite.BeforeSale > 0.0f && Previous >= Invite.BeforeSale && SaleNextIn < Invite.BeforeSale)
+			{
+				AuctionCall = Invite;
+				AuctionCallLeft = Invite.Seconds;
+				BeginCall(Invite);
+				break;
+			}
+		}
+		return;
+	}
+	bOpeningSale = false;
 
 	// (he finishes what he is saying first: the last lot's hammer, or something said between lots)
 	if (SaleNextIn > 0.0f || IsAuctionSpeaking() || bLiveCallOn)
@@ -437,6 +470,12 @@ void ATownGameMode::FetchAuctionSounds()
 
 void ATownGameMode::SayAuction(const TArray<FString>& Parts)
 {
+	// The new bid or hammer takes the floor from bystanders.
+	BarkUntil = 0.0f;
+	if (BarkVoice)
+	{
+		BarkVoice->FadeOut(0.08f, 0.0f);
+	}
 	// whatever he was saying, he stops
 	if (CallVoice)
 	{

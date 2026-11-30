@@ -127,6 +127,18 @@ struct FGutClearOp : public FIKRetargetOpBase
 
 	virtual void AnimGraphPreUpdateMainThread(USkeletalMeshComponent& SourceMeshComponent, USkeletalMeshComponent& TargetMeshComponent) override;
 
+	/**
+	 *  Takes the body's shape back if this is a copy of the step that was made a moment ago and was never given one.
+	 *  The engine throws every step away and makes it again from the asset whenever the asset's version number goes up,
+	 *  and it goes up, for everybody who shares the asset, each time anybody at all is given a body (URetargetComponent::
+	 *  InitiateAnimation). That happens on the thread that poses the body, after the frame's shape was handed to the
+	 *  copy that is now gone: the new one ran with no shape, which is to do nothing, and for that one frame the arms
+	 *  were where the clip has them. Everybody in a street at once, hands and forearms 2 to 33 cm out for a frame
+	 *  ("the slave's arms jitter in an unnatural way... I see jitters everywhere", 30 November; measured with
+	 *  -GutJitterLog). The shape is kept by the body it is of, where a new copy can find it.
+	 */
+	virtual void AnimGraphEvaluateAnyThread(FPoseContext& Output) override;
+
 	virtual FIKRetargetOpSettingsBase* GetSettings() override { return &Settings; }
 
 	virtual const UScriptStruct* GetSettingsType() const override { return FGutClearOpSettings::StaticStruct(); }

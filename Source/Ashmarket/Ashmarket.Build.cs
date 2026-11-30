@@ -12,6 +12,7 @@ public class Ashmarket : ModuleRules
 			"Core",
 			"CoreUObject",
 			"Engine",
+			"ProceduralMeshComponent",
 			"InputCore",
 			"EnhancedInput",
 			"AIModule",

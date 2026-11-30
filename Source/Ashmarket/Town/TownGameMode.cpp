@@ -337,7 +337,7 @@ void ATownGameMode::InitGame(const FString& MapName, const FString& Options, FSt
 		// a day gone by is a day's thirst and a day's hunger, and a day's mending
 		if (bDayNew && bNeedsClock)
 		{
-			GameInstance->Needs.Add(25.0f, 35.0f, -25.0f);
+			GameInstance->Needs.Add(12.5f, 17.5f, -25.0f);
 		}
 
 		GameInstance->DaySeen = GameInstance->Stable.Day;
@@ -429,6 +429,7 @@ void ATownGameMode::Tick(float DeltaTime)
 	UpdateSoundsDue();
 	UpdateLed(DeltaTime);
 	UpdateBumps(DeltaTime);
+	UpdateDark();
 
 	// For seeing the game as it is played, from a start as it is started, with nobody at the keys: -GutFace=Yard_hand
 	// stands the player -GutFaceFrom=500 cm in front of that person, looking at them, once the place is shown;
@@ -976,6 +977,12 @@ void ATownGameMode::Settle()
 	bSettled = true;
 	SettledAt = GetWorld()->GetTimeSeconds();
 
+	// what coming into this place puts back as it was
+	if (PlaceData && !PlaceData->ArriveDoes.IsEmpty())
+	{
+		Apply(PlaceData->ArriveDoes);
+	}
+
 	UE_LOG(LogTown, Log, TEXT("Street: %s, %d people, %d doors, %d fires"), PlaceData ? *PlaceData->Name : TEXT("nowhere"), People.Num(), PlaceData ? PlaceData->Doors.Num() : 0, Fires.Num());
 }
 
@@ -1235,6 +1242,12 @@ void ATownGameMode::SettleOwned()
 		}
 	}
 
+	// A house where whoever is led is left at the door: they are behind the player again in the place it is left for
+	if (PlaceData->bLedWaitOutside)
+	{
+		return;
+	}
+
 	// and whoever is in tow comes into the place behind the player
 	const float HalfHeight = Walker->GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 	const FVector Back = -Walker->GetActorForwardVector();
@@ -1257,6 +1270,82 @@ void ATownGameMode::SettleOwned()
 			TakeInTow(Body, i, INDEX_NONE);
 		}
 	}
+}
+
+// Somebody led goes round whoever stands in their way, as anybody does who is walked through a street, and is never
+// stopped by them. (What stood here before stopped them dead at anybody their next step touched and turned them a
+// quarter round, into the wall as often as not; and when they had stood two seconds, the putting of them back on the
+// player's own way was refused as well, because somebody stood in it. "My followers get stuck walking into people or
+// walls a lot", 30 November.) The step is taken out to the edge of the other's room by the nearest way; walking
+// straight at them, round them by one side. Whoever it is is asked to make room, as the player's own shoulder asks.
+// The people of a crowd are things that stand in the place (LiveBlocks) and are gone round with the rest of it.
+bool ATownGameMode::SteerPastPeople(const AGutFighter* Body, const FVector2D& From, FVector2D& To, int32 Side)
+{
+	const FVector2D Delta = To - From;
+
+	if (!Body || !PlaceData || Delta.IsNearlyZero())
+	{
+		return false;
+	}
+
+	const float Now = GetWorld()->GetTimeSeconds();
+	const float Own = Body->GetCapsuleComponent()->GetScaledCapsuleRadius();
+	const FVector2D Along = Delta.GetSafeNormal();
+
+	bool bTurned = false;
+
+	for (int32 i = 0; i < People.Num() && i < PlaceData->People.Num(); ++i)
+	{
+		const AGutFighter* Other = People[i];
+
+		if (!Other || Other == Body || FMath::Abs(Other->GetActorLocation().Z - Body->GetActorLocation().Z) > 120.0f)
+		{
+			continue;
+		}
+
+		const FVector2D At(Other->GetActorLocation());
+		const float Room = Own + Other->GetCapsuleComponent()->GetScaledCapsuleRadius() + 4.0f;
+
+		const FVector2D Off = To - At;
+		const float Out = Off.Size();
+
+		// (only somebody the step is going toward, or is already inside of)
+		if (Out >= Room || (FVector2D::DotProduct(Along, At - From) < 0.0f && FVector2D::Distance(From, At) >= Room))
+		{
+			continue;
+		}
+
+		if (!BumpedAt.Contains(i) || Now - BumpedAt.FindRef(i) > 1.5f)
+		{
+			if (!Bump(i, Body))
+			{
+				BumpedAt.Add(i, Now);
+				WarnFollower(PlaceData->People[i].Name, Body->IsBound(), UGutSoundSubsystem::WhoIs(this, PlaceData->People[i].Body).bWoman);
+			}
+		}
+
+		FVector2D Way = Out > 1.0f ? Off / Out : FVector2D(-Along.Y, Along.X) * ((Side % 2) == 0 ? -1.0f : 1.0f);
+
+		// straight at them the nearest way out is straight back, which is to stand where they are: round them instead
+		if (FVector2D::DotProduct(Way, Along) < -0.6f)
+		{
+			const FVector2D Across(-Along.Y, Along.X);
+			const float Lean = FVector2D::DotProduct(Across, Way);
+
+			Way = (Way + (Across * ((FMath::Abs(Lean) > 0.05f ? FMath::Sign(Lean) : ((Side % 2) == 0 ? -1.0f : 1.0f)) * 1.1f))).GetSafeNormal();
+		}
+
+		To = At + (Way * Room);
+		bTurned = true;
+	}
+
+	// no further in a frame than a frame's walking, however far out of somebody's room that leaves them: they are eased out of it
+	if (bTurned)
+	{
+		To = From + (To - From).GetClampedToMaxSize(FMath::Max(Delta.Size() * 1.5f, 2.0f));
+	}
+
+	return bTurned;
 }
 
 void ATownGameMode::UpdateTow(float DeltaTime)
@@ -1389,7 +1478,13 @@ void ATownGameMode::UpdateTow(float DeltaTime)
 				Going = (To - Flat) / Distance;
 			}
 
-			const float Step = FMath::Min(Distance, Left);
+			// (a hand's width at a time, so that nobody's room is stepped clean over)
+			const float Step = FMath::Min3(Distance, Left, 18.0f);
+
+			FVector2D Next = Flat + (Going * Step);
+
+			// round whoever stands in the way, unless they have been held up long enough to go through them
+			const bool bRound = !bComingDown && One.Through <= 0.0f && SteerPastPeople(Body, Flat, Next, i);
 
 			// the ground under the player's feet there is the ground under theirs
 			if (!bComingDown && Distance > UE_KINDA_SMALL_NUMBER)
@@ -1397,11 +1492,18 @@ void ATownGameMode::UpdateTow(float DeltaTime)
 				Feet.Z += (Path[0].Z - Feet.Z) * (Step / Distance);
 			}
 
-			Flat += Going * Step;
+			if (bRound && !(Next - Flat).IsNearlyZero())
+			{
+				Going = (Next - Flat).GetSafeNormal();
+			}
+
+			Flat = Next;
 			Left -= Step;
 			bMoved = bMoved || Step > UE_KINDA_SMALL_NUMBER;
 
-			if (Distance <= Step + UE_KINDA_SMALL_NUMBER)
+			// the mark is come to: or, going round somebody who stands on it or beside it, come as near as there is to come, or passed
+			if (Distance <= Step + UE_KINDA_SMALL_NUMBER
+				|| (bRound && (FVector2D::Distance(Flat, To) < 45.0f || (Path.Num() > 1 && FVector2D::Distance(Flat, FVector2D(Path[1].X, Path[1].Y)) < FVector2D::Distance(To, FVector2D(Path[1].X, Path[1].Y))))))
 			{
 				Path.RemoveAt(0);
 			}
@@ -1455,7 +1557,14 @@ void ATownGameMode::UpdateTow(float DeltaTime)
 				const float Step = FMath::Min(Wanted, FMath::Max(Pace, 170.0f) * 1.5f * DeltaTime);
 
 				// only onto ground that can be stood on: against a wall they stay where they are, and the player goes round
-				const FVector2D Stepped = GetKeptClear(Flat + (Way * Step));
+				FVector2D Stepped = Flat + (Way * FMath::Min(Step, 18.0f));
+
+				if (One.Through <= 0.0f)
+				{
+					SteerPastPeople(Body, Flat, Stepped, i);
+				}
+
+				Stepped = GetKeptClear(Stepped);
 
 				if (FVector2D::Distance(Stepped, Flat) > Step * 0.3f)
 				{
@@ -1495,11 +1604,19 @@ void ATownGameMode::UpdateTow(float DeltaTime)
 		// elbow coming out sideways from somebody who had been walking straight: "serious issues with rendering her arms
 		// - maybe her hands tied behind her back", his video of 26 November. Filmed from her own back, her arms are as
 		// they should be the whole time: Ashmarket.Look.Tied.)
-		FVector2D Toward = Going;
+		// (Going is going: more than a fifth of a frame's walking. Kept just at their place behind a player who is barely
+		// moving, they were let a hair's breadth one frame and nothing the next, and so turned to where they were going
+		// and back to whoever owns them, frame about: ten degrees and back, counted by -GutJitterLog, 30 November. They
+		// turn to the player only when they have stood for a third of a second.)
+		const bool bGoing = bMoved && FVector2D::Distance(Flat, Before) > Pace * DeltaTime * 0.2f;
 
-		if (!bMoved)
+		One.Stood = bGoing ? 0.0f : One.Stood + DeltaTime;
+
+		FVector2D Toward = bGoing ? Going : FVector2D::ZeroVector;
+
+		if (!bGoing && One.Stood > 0.35f && !Body->IsBound())
 		{
-			Toward = Body->IsBound() ? FVector2D::ZeroVector : FVector2D(WalkerFeet.X, WalkerFeet.Y) - Flat;
+			Toward = FVector2D(WalkerFeet.X, WalkerFeet.Y) - Flat;
 		}
 
 		FRotator Turned = Facing;
@@ -1515,6 +1632,30 @@ void ATownGameMode::UpdateTow(float DeltaTime)
 		if (!bComingDown)
 		{
 			KeepOnGround(Body);
+
+			// Kept off the spot somebody of a crowd stands on: that one is asked to make room, as the player's shoulder asks
+			if (FVector2D::Distance(FVector2D(Body->GetActorLocation()), Flat) > 2.0f && bMoved)
+			{
+				const float Now = GetWorld()->GetTimeSeconds();
+
+				for (TActorIterator<AGutCrowd> It(GetWorld()); It; ++It)
+				{
+					FVector Home;
+
+					if (const int32 Who = It->FindNearest(Body->GetActorLocation(), 80.0f, &Home); Who != INDEX_NONE)
+					{
+						const AGutCrowd* Crowd = *It;
+						const FTownShoved* Known = Shoved.FindByPredicate([Crowd, Who](const FTownShoved& Was) { return Was.Crowd == Crowd && Was.Who == Who; });
+
+						if (!Known || Now - Known->At > 1.5f)
+						{
+							BumpBystander(*It, Who, Home, Body);
+						}
+
+						break;
+					}
+				}
+			}
 
 			// the marks that are behind them now are the player's own as well
 			while (One.Own.Num() > One.Trail.Num())
@@ -1535,6 +1676,7 @@ void ATownGameMode::UpdateTow(float DeltaTime)
 		const bool bHeld = !bComingDown && Meant > UE_KINDA_SMALL_NUMBER && Got < Meant * 0.33f;
 
 		One.Held = bHeld ? One.Held + DeltaTime : 0.0f;
+		One.Through = FMath::Max(One.Through - DeltaTime, 0.0f);
 
 		if (One.Held > 0.5f && One.Own.Num() == One.Trail.Num() && !One.bOnOwnWay)
 		{
@@ -1543,7 +1685,16 @@ void ATownGameMode::UpdateTow(float DeltaTime)
 
 			UE_LOG(LogTown, Log, TEXT("Street: %s is held up, and takes the player's own way"), *Body->GetDisplayName().ToString());
 		}
-		else if (One.Held > 2.0f && !One.Trail.IsEmpty())
+		else if (One.Held > 1.1f && One.Through <= 0.0f)
+		{
+			// Held up even so, between somebody and a wall: they shoulder through whoever it is, for as long as it takes
+			// to be past them. A shoulder through somebody for a moment is seen in any crowd; somebody led who stands
+			// walking at a back for good is not.
+			One.Through = 2.5f;
+
+			UE_LOG(LogTown, Log, TEXT("Street: %s is still held up, and shoulders through whoever is in the way"), *Body->GetDisplayName().ToString());
+		}
+		else if (One.Held > 3.0f && !One.Trail.IsEmpty())
 		{
 			const FVector Next = One.Trail[0];
 
@@ -1795,7 +1946,8 @@ void ATownGameMode::FindReach(const AGutFighter* Walker)
 
 void ATownGameMode::Interact()
 {
-	if (!bSettled || bStoppedMenu || !PlaceData)
+	// (nothing is done in the dark: nothing that could be done is shown)
+	if (!bSettled || bStoppedMenu || !PlaceData || GetDark() > 0.0f)
 	{
 		return;
 	}
@@ -2076,6 +2228,12 @@ void ATownGameMode::EndTalk()
 	if (APlayerController* Hands = UGameplayStatics::GetPlayerController(this, 0))
 	{
 		Hands->ResetIgnoreMoveInput();
+
+		// (not while the screen is dark: that holds the player where they are until it lifts)
+		if (bDarkHolds)
+		{
+			Hands->SetIgnoreMoveInput(true);
+		}
 	}
 }
 
@@ -2156,6 +2314,13 @@ void ATownGameMode::AdvanceTalk()
 		TalkToldLine = INDEX_NONE;
 
 		WriteLog(Answer.Log);
+
+		// what it does may be something nobody is shown: the screen goes dark on it, with the player's own account of it
+		if (DarkAsked > 0.0f)
+		{
+			BeginDark(Answer.Log, DarkAsked);
+			DarkAsked = 0.0f;
+		}
 
 		if (!Answer.Does.IsEmpty() || !Answer.Log.IsEmpty())
 		{
@@ -2339,6 +2504,12 @@ void ATownGameMode::ToggleMap()
 		else
 		{
 			Hands->ResetIgnoreMoveInput();
+
+			// (not while the screen is dark: that holds the player where they are until it lifts)
+			if (bDarkHolds)
+			{
+				Hands->SetIgnoreMoveInput(true);
+			}
 		}
 	}
 }
@@ -2837,6 +3008,10 @@ void ATownGameMode::UpdateCalls(float DeltaTime)
 	// for it before the next is put up. The rest of his calls are a sale written out beforehand.
 	if (IsSaleLive())
 	{
+		if (bOpeningSale)
+		{
+			return;
+		}
 		CallTime += DeltaTime;
 
 		if (bLiveCallOn)
@@ -2853,6 +3028,13 @@ void ATownGameMode::UpdateCalls(float DeltaTime)
 		LiveCallRest -= DeltaTime;
 
 		if (bSaleOver || LiveCallRest > 0.0f || AuctionCallLeft > 0.0f)
+		{
+			return;
+		}
+
+		// Nothing is said about the next lot when there is not going to be one: after the day's last hammer he called
+		// "Next lot. Up on your number", and six seconds later that the Block was swept.
+		if (FindNextLot() == INDEX_NONE)
 		{
 			return;
 		}
@@ -2893,7 +3075,7 @@ void ATownGameMode::UpdateCalls(float DeltaTime)
 		{
 			CallIndex = (CallIndex + 1) % PlaceData->Calls.Num();
 
-			if (!IsLotGone(PlaceData->Calls[CallIndex].About))
+			if (PlaceData->Calls[CallIndex].BeforeSale <= 0.0f && !IsLotGone(PlaceData->Calls[CallIndex].About))
 			{
 				break;
 			}
@@ -3023,6 +3205,14 @@ UAnimSequenceBase* ATownGameMode::GetFaceFor(const USoundBase* Recording) const
 
 void ATownGameMode::BeginCall(const FTownCall& Call)
 {
+	if (Call.BeforeSale > 0.0f)
+	{
+		BarkUntil = 0.0f;
+		if (BarkVoice)
+		{
+			BarkVoice->FadeOut(0.08f, 0.0f);
+		}
+	}
 	// said out over the place, if it has been recorded and the player has not chosen to read only
 	CallSpoken = 0.0f;
 
@@ -3630,6 +3820,10 @@ TArray<ATownGameMode::FTownNeed> ATownGameMode::GetNeeds() const
 		Told.Add({ FGutNeeds::ThirstWord(Needs.Thirst), FGutNeeds::GetLevel(Needs.Thirst) });
 		Told.Add({ FGutNeeds::HungerWord(Needs.Hunger), FGutNeeds::GetLevel(Needs.Hunger) });
 		Told.Add({ FGutNeeds::HurtWord(Needs.Hurt), Needs.Hurt < 10.0f ? 0 : (Needs.Hurt < 40.0f ? 1 : (Needs.Hurt < 70.0f ? 2 : 3)) });
+		if (Needs.bComposed)
+		{
+			Told.Add({ TEXT("composed"), 0 });
+		}
 	}
 
 	return Told;
@@ -3684,8 +3878,8 @@ void ATownGameMode::UpdateNeeds(float DeltaTime)
 
 	FGutNeeds& Needs = GameInstance->Needs;
 
-	// Dry in twelve minutes of walking the town and empty in twenty-five, from nothing; a hurt is gone in forty.
-	Needs.Add(DeltaTime * (100.0f / 720.0f), DeltaTime * (100.0f / 1500.0f), -DeltaTime * (100.0f / 2400.0f));
+	// From full to empty in 24 minutes for water and 50 for food.
+	Needs.Add(DeltaTime * (100.0f / 1440.0f), DeltaTime * (100.0f / 3000.0f), -DeltaTime * (100.0f / 2400.0f));
 
 	// said once as each turns for the worse, with what there is to do about it
 	if (const int32 Level = FGutNeeds::GetLevel(Needs.Thirst); Level != ThirstTold)
@@ -4149,9 +4343,39 @@ const FTownCall* ATownGameMode::GetBark() const
 	return (GetWorld() && GetWorld()->GetTimeSeconds() < BarkUntil) ? &BarkCall : nullptr;
 }
 
-bool ATownGameMode::Bump(int32 Index)
+void ATownGameMode::WarnFollower(const FString& Speaker, bool bBound, bool bWoman)
 {
-	const AGutFighter* Walker = GetWalker();
+	const float Now = GetWorld()->GetTimeSeconds();
+	if (Now < BarkUntil || IsTalking() || IsShopping() || IsAuctionSpeaking() || AuctionCallLeft > 0.0f)
+	{
+		return;
+	}
+	static const TCHAR* Lines[] = { TEXT("Mind yourself, %s."), TEXT("Easy there, %s."), TEXT("Go round, %s. There's room."), TEXT("Watch my toes, %s.") };
+	BarkCall = FTownCall();
+	BarkCall.Speaker = Speaker;
+	const int32 Which = Barks++ % UE_ARRAY_COUNT(Lines);
+	const TCHAR* Role = bBound ? TEXT("slave") : TEXT("fighter");
+	BarkCall.Words = FString(Lines[Which]).Replace(TEXT("%s"), Role);
+	BarkCall.Seconds = 2.4f;
+	if (const UGutGameInstance* Run = GetGutGameInstance(); Run && Run->HearsSpeech())
+	{
+		const FString Clip = FString::Printf(TEXT("a_%s_%s%d"), bWoman ? TEXT("woman") : TEXT("man"), Role, Which + 1);
+		if (USoundBase* Voice = LoadObject<USoundBase>(nullptr, *FString::Printf(TEXT("/Game/Town/Voices/crowd/%s.%s"), *Clip, *Clip), nullptr, LOAD_NoWarn | LOAD_Quiet))
+		{
+			if (BarkVoice)
+			{
+				BarkVoice->Stop();
+			}
+			BarkVoice = UGameplayStatics::SpawnSound2D(this, Voice, TownConstants::CallVoiceVolume);
+			BarkCall.Seconds = FMath::Max(BarkCall.Seconds, Voice->GetDuration() + 0.3f);
+		}
+	}
+	BarkUntil = Now + BarkCall.Seconds;
+}
+
+bool ATownGameMode::Bump(int32 Index, const AGutFighter* Follower)
+{
+	const AGutFighter* Walker = Follower ? Follower : GetWalker();
 
 	if (!PlaceData || !Walker || !PlaceData->People.IsValidIndex(Index) || !People.IsValidIndex(Index) || !People[Index])
 	{
@@ -4169,7 +4393,11 @@ bool ATownGameMode::Bump(int32 Index)
 	const float Now = GetWorld()->GetTimeSeconds();
 
 	// what they have to say about it: the next of theirs, and not on top of the last
-	if (!Person.Bumped.IsEmpty() && Now >= BarkUntil)
+	if (Follower)
+	{
+		WarnFollower(Person.Name, Follower->IsBound(), UGutSoundSubsystem::WhoIs(this, Person.Body).bWoman);
+	}
+	else if (!Person.Bumped.IsEmpty() && Now >= BarkUntil)
 	{
 		const FTownBark& Bark = Person.Bumped[Barks++ % Person.Bumped.Num()];
 
@@ -4202,7 +4430,7 @@ bool ATownGameMode::Bump(int32 Index)
 	// whose they are hears of it: once for each of them on a visit, so it cannot be ground at
 	FString Cost;
 
-	if (!Person.Of.IsNone() && !BumpCosted.Contains(Index))
+	if (!Follower && !Person.Of.IsNone() && !BumpCosted.Contains(Index))
 	{
 		BumpCosted.Add(Index);
 
@@ -4238,7 +4466,7 @@ bool ATownGameMode::Bump(int32 Index)
 
 	for (const FVector2D& Way : { Side * Sign, ((Side * Sign) + Away).GetSafeNormal(), Side * -Sign, Away })
 	{
-		const FVector2D To = Flat + (Way * 80.0f);
+		const FVector2D To = Flat + (Way * 25.0f);
 
 		// (clear of whatever blocks, and not onto somebody else's feet)
 		bool bFree = IsOpenGround(To);
@@ -4258,7 +4486,7 @@ bool ATownGameMode::Bump(int32 Index)
 		Step.Way.Add(FVector(To.X, To.Y, Here.Z));
 		// and they end looking at whoever did it
 		Step.Facing = FVector(From.X - To.X, From.Y - To.Y, 0.0f).Rotation().Yaw;
-		Step.Haste = 1.7f;
+		Step.Haste = 0.70f;
 
 		Led.Add(MoveTemp(Step));
 		SteppedAside.Add(Index);
@@ -4273,9 +4501,9 @@ bool ATownGameMode::Bump(int32 Index)
 	return true;
 }
 
-void ATownGameMode::BumpBystander(AGutCrowd* Crowd, int32 Who, const FVector& Home)
+void ATownGameMode::BumpBystander(AGutCrowd* Crowd, int32 Who, const FVector& Home, const AGutFighter* Follower)
 {
-	const AGutFighter* Walker = GetWalker();
+	const AGutFighter* Walker = Follower ? Follower : GetWalker();
 
 	if (!Crowd || !Walker || !PlaceData)
 	{
@@ -4316,7 +4544,7 @@ void ATownGameMode::BumpBystander(AGutCrowd* Crowd, int32 Who, const FVector& Ho
 
 	for (const FVector2D& Way : { ((Side * Sign) + (Away * 0.5f)).GetSafeNormal(), Side * Sign, Away, Side * -Sign })
 	{
-		const FVector2D To = Stands + (Way * 85.0f);
+		const FVector2D To = Stands + (Way * 25.0f);
 
 		// open ground, with their own block out of the reckoning: it goes with them
 		bool bFree = true;
@@ -4368,7 +4596,11 @@ void ATownGameMode::BumpBystander(AGutCrowd* Crowd, int32 Who, const FVector& Ho
 	}
 
 	// and they say so
-	if (Now >= BarkUntil)
+	if (Follower)
+	{
+		WarnFollower(Crowd->IsWoman(Who) ? TEXT("A woman in the crowd") : TEXT("A man in the crowd"), Follower->IsBound(), Crowd->IsWoman(Who));
+	}
+	else if (Now >= BarkUntil)
 	{
 		const int32 Woman = Crowd->IsWoman(Who) ? 1 : 0;
 		const int32 Which = Barks++ % TownConstants::CrowdBarkCount;
@@ -4464,7 +4696,15 @@ void ATownGameMode::UpdateBumps(float DeltaTime)
 		{
 			const FTownShoved& One = Shoved[i];
 
-			if (!One.Crowd.IsValid() || (Now - One.At > 3.0f && FVector2D::Distance(FVector2D(Here.X, Here.Y), One.Home) > 280.0f))
+			// (and whoever is led behind the player: somebody who went back the moment the player was past stood in their way)
+			bool bPast = FVector2D::Distance(FVector2D(Here.X, Here.Y), One.Home) > 280.0f;
+
+			for (const AGutFighter* Body : TowBodies)
+			{
+				bPast = bPast && (!Body || FVector2D::Distance(FVector2D(Body->GetActorLocation()), One.Home) > 200.0f);
+			}
+
+			if (!One.Crowd.IsValid() || (Now - One.At > 3.0f && bPast))
 			{
 				if (One.Crowd.IsValid())
 				{
@@ -4524,8 +4764,14 @@ void ATownGameMode::UpdateBumps(float DeltaTime)
 		}
 
 		// and back to where they stood, when whoever shoved them is well gone
-		if (SteppedAside.Contains(i) && !IsLed(i) && i != TalkingTo && Now - BumpedAt.FindRef(i) > 3.0f
-			&& FVector2D::Distance(From, FVector2D(PlaceData->People[i].Place.X, PlaceData->People[i].Place.Y)) > 260.0f)
+		bool bPast = FVector2D::Distance(From, FVector2D(PlaceData->People[i].Place.X, PlaceData->People[i].Place.Y)) > 260.0f;
+
+		for (const AGutFighter* Towed : TowBodies)
+		{
+			bPast = bPast && (!Towed || FVector2D::Distance(FVector2D(Towed->GetActorLocation()), FVector2D(PlaceData->People[i].Place.X, PlaceData->People[i].Place.Y)) > 190.0f);
+		}
+
+		if (SteppedAside.Contains(i) && !IsLed(i) && i != TalkingTo && Now - BumpedAt.FindRef(i) > 3.0f && bPast)
 		{
 			FTownLed Back;
 			Back.Person = i;
@@ -5059,6 +5305,12 @@ void ATownGameMode::CloseShop()
 	if (APlayerController* Hands = UGameplayStatics::GetPlayerController(this, 0))
 	{
 		Hands->ResetIgnoreMoveInput();
+
+		// (not while the screen is dark: that holds the player where they are until it lifts)
+		if (bDarkHolds)
+		{
+			Hands->SetIgnoreMoveInput(true);
+		}
 	}
 }
 
@@ -8744,6 +8996,48 @@ TArray<bool> ATownGameMode::GetAnswersAsked() const
 	}
 
 	return Result;
+}
+
+void ATownGameMode::BeginDark(const FString& Words, float Seconds)
+{
+	DarkWords = Words;
+	DarkBegan = GetWorld()->GetTimeSeconds();
+	DarkLasts = FMath::Max(Seconds, 2.4f);
+
+	// nobody walks about in the dark
+	if (APlayerController* Eyes = GetWorld()->GetFirstPlayerController(); Eyes && !bDarkHolds)
+	{
+		Eyes->SetIgnoreMoveInput(true);
+		bDarkHolds = true;
+	}
+
+	UE_LOG(LogTown, Log, TEXT("Street: dark for %.1f s: %s"), DarkLasts, *Words);
+}
+
+float ATownGameMode::GetDark() const
+{
+	const float Into = GetWorld() ? GetWorld()->GetTimeSeconds() - DarkBegan : -1.0f;
+
+	if (Into < 0.0f || Into >= DarkLasts)
+	{
+		return 0.0f;
+	}
+
+	// seven tenths of a second going, a second and a tenth coming back
+	return FMath::Min(FMath::Clamp(Into / 0.7f, 0.0f, 1.0f), FMath::Clamp((DarkLasts - Into) / 1.1f, 0.0f, 1.0f));
+}
+
+void ATownGameMode::UpdateDark()
+{
+	if (bDarkHolds && GetWorld()->GetTimeSeconds() - DarkBegan >= DarkLasts - 0.6f)
+	{
+		bDarkHolds = false;
+
+		if (APlayerController* Eyes = GetWorld()->GetFirstPlayerController())
+		{
+			Eyes->SetIgnoreMoveInput(false);
+		}
+	}
 }
 
 void ATownGameMode::ShowNotice(const FString& Words)

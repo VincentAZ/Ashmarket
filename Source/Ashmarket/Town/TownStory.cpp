@@ -25,6 +25,18 @@ namespace TownStoryWords
 	/** In what is done: makes a sound of a kind, so many times ("sound:gate_bell*3"), this long apart */
 	const TCHAR* const Sound = TEXT("sound:");
 
+	/**
+	 *  In what is done: the screen goes dark for so many seconds ("dark:6"), with what the answer has written in the
+	 *  player's own account of it (its Log) set on the dark. What nobody is shown: a night in a room at the Velvet Tin.
+	 */
+	const TCHAR* const Dark = TEXT("dark:");
+
+	/** In what is done: so much of the player's own hurt is mended ("mend:30") */
+	const TCHAR* const Mend = TEXT("mend:");
+
+	/** In what is done: the player is steadied, which is worth a tenth more wind in the next fight of their own */
+	const TCHAR* const Compose = TEXT("compose");
+
 	/** "hand:took.finch": whoever was taken under that mark is taken off the player's hands */
 	const TCHAR* const Hand = TEXT("hand:");
 
@@ -91,11 +103,6 @@ int32 ATownGameMode::GetMark(const FName& Key) const
 	if (Named == TEXT("owns"))
 	{
 		return GameInstance->Stable.Fighters.Num();
-	}
-
-	if (Named == TEXT("tow"))
-	{
-		return Tow.Num();
 	}
 
 	if (Named == TEXT("name"))
@@ -220,6 +227,9 @@ FString ATownGameMode::Apply(const FString& Does)
 		return FString();
 	}
 
+	// (a dark asked for by something done before this, and never begun by whoever did it, is not left to fall on this)
+	DarkAsked = 0.0f;
+
 	TArray<FString> Terms;
 	Does.ParseIntoArrayWS(Terms);
 
@@ -258,6 +268,38 @@ FString ATownGameMode::Apply(const FString& Does)
 				UE_LOG(LogTownStory, Log, TEXT("Story: \"%s\": the player holds nobody taken under that mark"), *Term);
 			}
 
+			continue;
+		}
+
+		if (Term.StartsWith(TownStoryWords::Dark))
+		{
+			// asked for here, and begun by whoever applied this once they know what is to be written on it
+			DarkAsked = FMath::Clamp(FCString::Atof(*Term.Mid(FCString::Strlen(TownStoryWords::Dark))), 1.0f, 20.0f);
+			continue;
+		}
+
+		if (Term.StartsWith(TownStoryWords::Mend))
+		{
+			const float Had = GameInstance->Needs.Hurt;
+
+			GameInstance->Needs.Add(0.0f, 0.0f, -FMath::Abs(FCString::Atof(*Term.Mid(FCString::Strlen(TownStoryWords::Mend)))));
+
+			if (Had - GameInstance->Needs.Hurt >= 1.0f)
+			{
+				Told.Add(TEXT("your hurts are eased"));
+			}
+
+			continue;
+		}
+
+		if (Term == TownStoryWords::Compose)
+		{
+			if (!GameInstance->Needs.bComposed)
+			{
+				Told.Add(TEXT("steadied: a tenth more wind in your next fight"));
+			}
+
+			GameInstance->Needs.bComposed = true;
 			continue;
 		}
 

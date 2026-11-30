@@ -1281,7 +1281,7 @@ void FGutAnimInstanceProxy::BindArms(FPoseContext& Output)
 	FPoseContext Held(Output);
 	FPoseContext Mixed(Output);
 
-	Sample(Held, Inputs.Bound, FMath::Fmod(IdleTime, FMath::Max(Inputs.Bound->GetPlayLength(), 0.01f)));
+	Sample(Held, Inputs.Bound, Inputs.Bound->GetPlayLength() * 0.5f);
 
 	MixByBone(Output, Held, Arms, Mixed);
 
