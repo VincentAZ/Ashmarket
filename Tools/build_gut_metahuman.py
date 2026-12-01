@@ -160,6 +160,14 @@ TECHWEAR = _wi("techwearOutfit")
 WRAPPED = "/Game/outfit_40/WI_OA_outfit_40"
 VEST = _wi("HS_Tactical_Vest_42", "WI_HS_Tactical_Vest_42")
 
+# what Vincent bought for the Velvet Tin (30 November): they come clean and new, and are aged by Tools/age_tin_outfits.sh
+PLUNGE_DRESS = _wi("LeatherPlungeMiniDress", "WI_LeatherPlungeMiniDress")
+CORSET = _wi("Leather_Corset_Bodysuit", "WI_Leather_Corset_Bodysuit")
+LEATHER_SKIRT = "/Game/Outfit/Leather_Skirt_01/WI_OA_Leather_Skirt_01"
+TUBE_SKIRT = _wi("pp_streetwear01_skirt", "WI_pp_streetwear01_skirt")
+FISHNET_TIGHTS, FISHNET_LEGGINGS = _wi("PP_Goth01_Tights1", "WI_PP_Goth01_Tights1"), _wi("PP_Goth01_Leggings1", "WI_PP_Goth01_Leggings1")
+THIGH_BOOTS = _wi("KneeThighHighBoots826", "WI_KneeThighHighBoots826")
+
 # Epic's own plain pieces, worn together: a top, something on the legs, something on the feet
 HOODIE, SWEATER = _wi("Hoodie"), _wi("Sweater")
 TEE, TEE_3Q, TEE_LONG, TEE_CUFF, TEE_PUSH = (_wi("OA_" + name, "WI_OA_" + name) for name in ("Crewneckt", "Tshirt3QSlv", "TshirtLngSlv", "TshirtLngCufSlv", "TshirtPushCufSlv"))
@@ -224,13 +232,14 @@ DRESSED = {
     "Krait": (None, [SOLDIER]),                                # Benno Krait, a Warden once, who gambles
     "Ansah": (None, [HOODIE, JEANS, HIGHTOPS]),                # "Lamp" Ansah, a Scrapper who makes lamps
 
-    # the Velvet Tin. Epic's wardrobe has nothing made for a house like this one: the workers wear the least of what
-    # there is (a cropped top, shorts or tights, bare feet or flats), dyed the house's wine, crimson and black.
-    "Marigold": (None, [CROP_LONG, LEGGINGS_SHORT, FLATS]),    # who reads aloud
-    "Aster": (None, [CROP_PUSH, SHORTS]),                      # who can do anybody's voice
-    "Clover": (None, [CROP_3Q, SHORTS]),                       # cheerful, shameless
-    "Fennel": (None, [CROP_CUFF, SHORTS]),                     # the fighters' favourite
-    "Rue": (None, [CROP_PUSH, LEGGINGS, BOOTS]),               # who sits facing the door
+    # the Velvet Tin. Epic's wardrobe has nothing made for a house like this one, so Vincent bought six things on Fab
+    # (a leather dress, a corset, two skirts, fishnets, thigh boots); what is Epic's among what they wear is dyed the
+    # house's wine, crimson and black.
+    "Marigold": (None, [PLUNGE_DRESS, FISHNET_TIGHTS, FLATS]), # who reads aloud
+    "Aster": (None, [CORSET, FISHNET_LEGGINGS]),               # who can do anybody's voice
+    "Clover": (None, [CROP_3Q, TUBE_SKIRT]),                   # cheerful, shameless
+    "Fennel": (None, [CROP_CUFF, LEATHER_SKIRT]),              # the fighters' favourite
+    "Rue": (None, [CORSET, FISHNET_TIGHTS, THIGH_BOOTS]),      # who sits facing the door
     "Yarrow": (None, [TEE_PUSH, JEANS_SLIM]),                  # an easy smile
     "Dram": (None, [SWEATER, JEANS, BOOTS]),                   # the barkeep
     "Haw": (None, [HOODIE, CARGO, BOOTS]),                     # on the door
@@ -458,6 +467,16 @@ PLAIN = ("Hoodie", "Sweater", "Crewneckt", "Tshirt", "TCrop", "Cargopants", "Jea
 DRAB = [(0.09, 0.075, 0.055), (0.05, 0.045, 0.04), (0.07, 0.022, 0.018), (0.03, 0.04, 0.03), (0.02, 0.028, 0.045), (0.11, 0.10, 0.085),
         (0.06, 0.05, 0.03), (0.035, 0.035, 0.04), (0.075, 0.06, 0.05), (0.045, 0.03, 0.02)]
 LEATHER = [(0.02, 0.015, 0.012), (0.035, 0.025, 0.018), (0.012, 0.012, 0.013), (0.05, 0.035, 0.022)]
+# what was bought new for the Velvet Tin, and what it is made to look like: by a part of the material's name
+AGED = {
+    "LeatherPlungeMiniDress": {"colours": {"DressColor": (0.016, 0.011, 0.009)}},
+    "Leather_Skirt_01": {"colours": {"Skirt": (0.045, 0.011, 0.009)}, "settings": {"Roughness": 0.66, "Metalic": 0.0}},
+    "KneeThighHighBoots826": {"colours": {"diffuse_color_2": (0.02, 0.013, 0.01), "diffuse_color_1": (0.028, 0.02, 0.016), "B_diffuse_color_1": (0.014, 0.01, 0.008),
+                                          "C_color": (0.02, 0.014, 0.011)},
+                              "settings": {"RoughnessMap_MultValue": 2.1, "B_RoughnessMap_MultValue": 2.1, "specHigh": 0.24, "B_specHigh": 0.24, "C_specular value": 0.2,
+                                           "C_roughness value": 0.8, "c_metalness value": 0.0}},
+    "pp_streetwear01_skirt": {"colours": {"Color1": (0.075, 0.022, 0.014), "Color2": (0.04, 0.02, 0.016), "Color3": (0.04, 0.022, 0.018)}},
+}
 # the Velvet Tin's own: wine, crimson, black, plum, and the old gold of a curtain's fringe
 HOUSE = [(0.11, 0.008, 0.016), (0.20, 0.012, 0.02), (0.01, 0.01, 0.012), (0.075, 0.012, 0.05), (0.16, 0.10, 0.02), (0.14, 0.01, 0.03)]
 # left as Epic set them: turned right up, the wear goes white and bleaches trousers to rags of no colour (tried 2026-11-19)
@@ -474,6 +493,23 @@ def weather(preset):
         if not isinstance(instance, unreal.MaterialInstanceConstant):
             continue
         piece = instance.get_name()
+        # What was bought new for the Velvet Tin is made old (Vincent, 30 November: "they are all perfect and clean, clearly
+        # not representative of post collapse"): the white patent skirt and the red vinyl boots as dull dark leather,
+        # the black dress off black. Only what each maker lets be set: colour, and shine where there is a setting for it.
+        aged = next((made for part, made in AGED.items() if part in piece), None)
+        if aged:
+            vectors = {str(parameter) for parameter in library.get_vector_parameter_names(instance)}
+            scalars = {str(parameter) for parameter in library.get_scalar_parameter_names(instance)}
+            for parameter, value in aged.get("colours", {}).items():
+                if parameter in vectors:
+                    library.set_material_instance_vector_parameter_value(instance, parameter, unreal.LinearColor(*value, 1.0))
+            for parameter, value in aged.get("settings", {}).items():
+                if parameter in scalars:
+                    library.set_material_instance_scalar_parameter_value(instance, parameter, value)
+            library.update_material_instance(instance)
+            eal.save_loaded_asset(instance, only_if_is_dirty=False)
+            log(preset, piece, "aged")
+            continue
         # only Epic's own: what was bought as a whole outfit keeps its maker's colours
         if not piece.startswith(tuple("MI_WI_OA_" + plain for plain in PLAIN)):
             continue

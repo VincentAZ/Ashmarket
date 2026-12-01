@@ -1842,6 +1842,18 @@ void AGutGameMode::AdvanceFightTime(float Seconds)
 
 void AGutGameMode::RequestRestart()
 {
+	// Once to a frame. Enter is both "again" and the key that confirms, and asked for both: the first took an owner who
+	// had watched a yard fight out to the street, and the second, in the same frame, found the cage a fighter's and
+	// opened it again on a card nobody had asked for.
+	static uint64 AskedAt = 0;
+
+	if (AskedAt == GFrameCounter)
+	{
+		return;
+	}
+
+	AskedAt = GFrameCounter;
+
 	if (!CanRestart())
 	{
 		return;

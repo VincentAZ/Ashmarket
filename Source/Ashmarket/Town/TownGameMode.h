@@ -1195,6 +1195,9 @@ public:
 	int32 HungerTold = 0;
 	bool IsSaleOver() const { return bSaleOver; }
 
+	/** What the Block takes the player to hold: an owner's water, or for somebody who is nobody's owner yet, what they hold */
+	float GetOwnerWater() const { return GetOwnerState().Water; }
+
 	float GetSaleNextIn() const { return SaleNextIn; }
 	void SetSaleNextIn(float Seconds) { SaleNextIn = Seconds; }
 

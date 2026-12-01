@@ -974,6 +974,14 @@ void ATownGameMode::Settle()
 	// its pictures too, at the size they will be seen at from where the player stands: fetched now, not as they are looked at
 	IStreamingManager::Get().StreamAllResources(4.0f);
 
+	// Whoever has no stable yet has the same people on the day's book however it is asked for: the caller's lot and the
+	// page's are the same person. (Drawn only when the book was first opened, the caller put up one and the page showed
+	// another, and a bid made on the one's price bought the other.)
+	if (BookSeed == 0)
+	{
+		BookSeed = FMath::RandRange(1, 1000000);
+	}
+
 	bSettled = true;
 	SettledAt = GetWorld()->GetTimeSeconds();
 
@@ -1946,8 +1954,9 @@ void ATownGameMode::FindReach(const AGutFighter* Walker)
 
 void ATownGameMode::Interact()
 {
-	// (nothing is done in the dark: nothing that could be done is shown)
-	if (!bSettled || bStoppedMenu || !PlaceData || GetDark() > 0.0f)
+	// (nothing is done in the dark: nothing that could be done is shown. Nor under the map: a talk begun there was never
+	// seen, and the map could not then be put away.)
+	if (!bSettled || bStoppedMenu || !PlaceData || GetDark() > 0.0f || bMapUp)
 	{
 		return;
 	}
@@ -2485,7 +2494,8 @@ void ATownGameMode::HandleBack()
 
 void ATownGameMode::ToggleMap()
 {
-	if (!bSettled || bStoppedMenu || IsTalking() || bShopping)
+	// (it is not taken out in the middle of something else, and it is always put away)
+	if (!bSettled || bStoppedMenu || (!bMapUp && (IsTalking() || bShopping)))
 	{
 		return;
 	}
@@ -4062,7 +4072,7 @@ void ATownGameMode::UpdateMugging(float DeltaTime)
 
 			UE_LOG(LogTown, Verbose, TEXT("Street: whoever came for the water has stopped %.0f cm off, %.1f s in (talking %d, shopping %d)"), Apart, MugTime, IsTalking() ? 1 : 0, bShopping ? 1 : 0);
 
-			if (Apart < 300.0f && !IsTalking() && !bShopping && !bStoppedMenu)
+			if (Apart < 300.0f && !IsTalking() && !bShopping && !bStoppedMenu && !bMapUp)
 			{
 				MugStage = 2;
 				MugTime = 0.0f;
@@ -4159,7 +4169,7 @@ void ATownGameMode::UpdateMugging(float DeltaTime)
 
 	MugLook -= DeltaTime;
 
-	if (!bMugComing || MugStage != 0 || MugLook > 0.0f || IsTalking() || bShopping || bStoppedMenu || !Tow.IsEmpty() || GetMark(FName("water")) < 12)
+	if (!bMugComing || MugStage != 0 || MugLook > 0.0f || IsTalking() || bShopping || bStoppedMenu || bMapUp || !Tow.IsEmpty() || GetMark(FName("water")) < 12)
 	{
 		return;
 	}
@@ -5479,6 +5489,15 @@ FGutStableState ATownGameMode::GetOwnerState() const
 	if (const AGutGameMode* Rules = GetCageRules())
 	{
 		Rules->BeginStableState(State, BookSeed);
+	}
+
+	// What they hold is what they hold. The rules are asked on an object that is in no game (GetCageRules), so they know of
+	// no run, and gave the yard's own stake: somebody with 300 L was read at the Block as holding 70, a first lot bought
+	// at 60 left them 10, and somebody with 5 L could buy it (the audit of 30 November, twice over). The tests never saw
+	// it: they ran with three purses.
+	if (GameInstance)
+	{
+		State.Water = FMath::Max(GameInstance->GetStartingWater(State.Water), 0.0f);
 	}
 
 	return State;
@@ -8347,8 +8366,11 @@ bool ATownGameMode::DoYardLine(int32 Line)
 	return true;
 }
 
-void ATownGameMode::ShowGiven(int32 Fighter, const FName& Good, const FString& Said)
+void ATownGameMode::ShowGiven(int32 Fighter, const FName& Good, const FString& SaidOfIt)
 {
+	// (kept: what is said is as often as not the shop's own line, which putting the bag away wipes. It was never shown.)
+	const FString Said = SaidOfIt;
+
 	const int32 Which = Tow.IndexOfByPredicate([Fighter](const FTownTow& One) { return One.Fighter == Fighter; });
 
 	AGutFighter* Body = TowBodies.IsValidIndex(Which) ? TowBodies[Which].Get() : nullptr;

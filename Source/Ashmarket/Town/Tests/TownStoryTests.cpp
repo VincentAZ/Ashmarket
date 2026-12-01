@@ -2861,6 +2861,13 @@ bool FTownLookTinHouseTest::RunTest(const FString& Parameters)
 		{ TEXT("tin_house_07_the_room"), FVector(3.9f, -1.9f, 1.65f), FVector(6.0f, 1.2f, 0.8f), 80.0f },
 		{ TEXT("tin_house_08_the_room_from_the_bed"), FVector(6.7f, 0.2f, 1.6f), FVector(4.2f, -1.6f, 0.9f), 80.0f },
 		{ TEXT("tin_house_09_back_down_the_house"), FVector(3.1f, 0.3f, 1.65f), FVector(-5.0f, 0.2f, 1.1f), 74.0f },
+		// each of the six, from where somebody speaking to them stands
+		{ TEXT("tin_house_10_marigold"), FVector(-0.46f, 0.23f, 1.2f), FVector(1.3f, -1.25f, 0.95f), 70.0f },
+		{ TEXT("tin_house_11_aster"), FVector(-1.11f, 0.96f, 1.2f), FVector(-1.9f, -1.2f, 0.95f), 70.0f },
+		{ TEXT("tin_house_12_clover"), FVector(-5.36f, -1.69f, 1.2f), FVector(-3.2f, -0.9f, 0.95f), 70.0f },
+		{ TEXT("tin_house_13_fennel"), FVector(0.42f, -0.12f, 1.2f), FVector(2.3f, 1.2f, 0.95f), 70.0f },
+		{ TEXT("tin_house_14_rue"), FVector(2.1f, 0.25f, 1.2f), FVector(2.85f, -1.9f, 0.95f), 70.0f },
+		{ TEXT("tin_house_15_yarrow"), FVector(-2.15f, -1.49f, 1.2f), FVector(-3.3f, 0.5f, 0.95f), 70.0f },
 	};
 
 	return StoryTests::Look(this, TEXT("/Game/Town/Lvl_TinHouse"), Views);

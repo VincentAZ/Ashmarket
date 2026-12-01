@@ -1228,6 +1228,7 @@ bool FTownPurseTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("And what is won pays the slate first"), FMath::IsNearlyEqual(Run->GetPurse(), 18.0f) && FMath::IsNearlyEqual(Run->Ladder.Water, 18.0f) && FMath::IsNearlyEqual(Run->Window.Water, 18.0f));
 
 		TestTrue(TEXT("Somebody who starts a yard starts it with what they hold"), FMath::IsNearlyEqual(Run->GetStartingWater(70.0f), 18.0f));
+		TestTrue(*FString::Printf(TEXT("And at the Block somebody who is nobody's owner yet holds what they hold, not a yard's stake (%.0f L)"), Town->GetOwnerWater()), FMath::IsNearlyEqual(Town->GetOwnerWater(), 18.0f));
 		TestTrue(TEXT("The bag has one water in it"), Town->GetBagLines().FilterByPredicate([](const FTownBagLine& Line) { return Line.Kind == ETownBagKind::Water; }).Num() == 1);
 
 		// and as it was
