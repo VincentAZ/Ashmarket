@@ -1,0 +1,114 @@
+{
+ "about": "Side job J5, Stop signs (repeatable). Ten road signs from where the road goes into the Narrows, outside the wall, for Needle at Hide & Plate, who beats them into plate: 2 L a sign. A raider sits on the road and wants 5 L for the looking, or is fought (deed 'beat'). Marks: j5 (2 pulled, 3 the signs are in hand, 100 paid), j5.clear, j5.back, took.saltraider.out.",
+ "key": "j5",
+ "name": "Stop signs",
+ "faction": "",
+ "giver": "The job board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Stop signs: ten road signs from where the road goes into the Narrows, outside the wall, for Needle at Hide & Plate on Main Street."
+  ],
+  [
+   3,
+   "You have ten road signs. Needle, at Hide & Plate on Main Street, pays 2 L a sign."
+  ],
+  [
+   100,
+   "Stop signs: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Flats": {
+   "people": [
+    {
+     "name": "A raider by the road signs",
+     "prompt": "Talk to the raider sitting on the signs",
+     "body": "Job02",
+     "cloth": [
+      0.09,
+      0.04,
+      0.03
+     ],
+     "x": 8.8,
+     "y": -93.2,
+     "facing": 300,
+     "stand": "crossed",
+     "taken": "took.saltraider",
+     "fights": [
+      2,
+      3,
+      2,
+      2
+     ],
+     "no_tag": true,
+     "when": "j5=2 !j5.clear",
+     "lines": [
+      {
+       "id": "j5_toll",
+       "opens": true,
+       "words": "Signs? They're ours. Everything that says where to go is ours, out here. Five litres and you can have all the ones that say STOP. Nobody does.",
+       "answers": [
+        {
+         "words": "Five litres.",
+         "needs": "water>=5",
+         "next": "j5_paid",
+         "does": "water-5 j5.clear=1"
+        },
+        {
+         "words": "Get off them. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Another day."
+        }
+       ]
+      },
+      {
+       "id": "j5_paid",
+       "words": "Five. Take the posts as well, if you want. We burn those."
+      }
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Pull ten road signs out of the salt",
+     "x": 10.2,
+     "y": -95.2,
+     "when": "j5=2 j5.clear",
+     "does": "j5=3 dark:5",
+     "said": "They come out of the crust with their posts. STOP. STOP. YIELD. NO SERVICES 210 MILES. Ten of them, face to face, on your back like a deck of cards.",
+     "log": "Pulled ten road signs out of the salt."
+    }
+   ]
+  },
+  "Main Street": {
+   "lines": {
+    "Needle": [
+     {
+      "id": "j5_signs",
+      "opens": true,
+      "when": "j5=3",
+      "words": "Ten. And flat, mostly. A stop sign is the best plate there is: it was made to be hit by trucks. Twenty litres. If one of them turns a blade for you some night, you'll know which word it was.",
+      "does": "water+20 j5=100 j5.back=@day+3",
+      "log": "Sold Needle ten road signs: 20 L."
+     }
+    ]
+   }
+  }
+ },
+ "always": [
+  {
+   "when": "j5=2 !j5.clear took.saltraider.out=1|took.saltraider.out=2",
+   "does": "j5.clear=1",
+   "said": "The raider is off the signs."
+  },
+  {
+   "when": "j5=2 took.saltraider.out=3",
+   "does": "took.saltraider.out=0 took.saltraider=0",
+   "said": "You come round in the salt with the signs still stacked beside you, and the raider sitting on them."
+  }
+ ]
+}

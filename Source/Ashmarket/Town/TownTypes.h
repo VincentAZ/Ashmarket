@@ -280,6 +280,13 @@ struct FTownPerson
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Person")
 	bool bStandsOnWhatIsThere = false;
 
+	/**
+	 *  If true nobody is seen here and nothing is walked into: what is talked to is a thing that is read, the Last Call's
+	 *  job board say, with what can be done at it as its answers. It is not spoken either, unless it is given a voice.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Person")
+	bool bUnseen = false;
+
 	/** If more than nought they are a lot in the place's sale, and this is their number: they walk off when it is knocked down */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Person", meta = (ClampMin = 0))
 	int32 Lot = 0;

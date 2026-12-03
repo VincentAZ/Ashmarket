@@ -1,0 +1,84 @@
+{
+ "about": "Side job J10, Skipped (repeatable). A tagged debtor has gone up into the Bones owing the book. Harrow pays 15 L for them alive, at the Block; the debtor offers about 6 L to be missed. Marks: j10 (2 pulled, 100 done), j10.who (the debtor is on the rope, or gone), j10.back.",
+ "key": "j10",
+ "name": "Skipped",
+ "faction": "",
+ "giver": "The job board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Skipped: a debtor is hiding in the open lot at the far end of Lakeshore Drive, in the Bones. Harrow, at the Block, pays 15 L for them alive."
+  ],
+  [
+   100,
+   "Skipped: done."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Bones": {
+   "people": [
+    {
+     "name": "A debtor in the open lot",
+     "prompt": "Talk to the woman in the open lot",
+     "body": "Job04",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": 381.0,
+     "y": 256.4,
+     "facing": 330,
+     "stand": "stand_f",
+     "taken": "j10.who",
+     "when": "j10=2",
+     "lines": [
+      {
+       "id": "j10_found",
+       "opens": true,
+       "words": "Don't. I know what you are, you've the card in your pocket. Nineteen litres, I owe. I've six on me. It's all there is. Take it and say the lot was empty. He'll post another card, and I'll be further off by then.",
+       "answers": [
+        {
+         "words": "Six litres. The lot was empty.",
+         "does": "water+6 st.freetags+2 j10=100 j10.back=@day+3 j10.who=1",
+         "log": "Took six litres from a debtor in the Bones to say the lot was empty."
+        },
+        {
+         "words": "Harrow wants you alive. Walk in front of me.",
+         "does": "lead:j10.who",
+         "log": "Took a skipped debtor out of the Bones, for Harrow."
+        },
+        {
+         "words": "I was never here."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "Block Square": {
+   "lines": {
+    "Harrow": [
+     {
+      "id": "j10_harrow",
+      "opens": true,
+      "when": "j10=2 held.j10.who",
+      "words": "That's her. Nineteen litres, and she walked as far as the Bones on it. Fifteen for the walk back. I never lost one that was written down.",
+      "answers": [
+       {
+        "words": "Fifteen.",
+        "does": "hand:j10.who water+15 st.chainmen+3 j10=100 j10.back=@day+3",
+        "log": "Brought Harrow a skipped debtor out of the Bones: 15 L."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

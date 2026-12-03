@@ -1,0 +1,41 @@
+{
+ "about": "Ansel Red: put down at his fire, which the test does by word of the outcome, and paid for by the Pump.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The bounty cards",
+    "ANSEL RED"
+   ]
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "Ansel Red",
+   "hears": "The Pump's sixty"
+  },
+  {
+   "set": "took.red.out=1"
+  },
+  {
+   "expect": "j13=3"
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "I have the card's twin"
+  },
+  {
+   "expect": "j13=100 water=79 st.pump=5"
+  }
+ ],
+ "marks": "d1=100"
+}

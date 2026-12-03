@@ -1,0 +1,103 @@
+{
+ "about": "Side job J13, Ansel Red (once). The Pump wants the raider who taxes the Flats road; he keeps a fire in front of the works depot in the Bones. He is fought (deed 'beat'), or he pays 25 L not to have been found. Meter Tolliver, at the Pump, pays 60 L. If Red was paid for the motor in S4 he knows the player's face, and says so. Marks: j13 (2 pulled, 3 he is down, 100 done), j13.sold, took.red.out.",
+ "key": "j13",
+ "name": "Ansel Red",
+ "faction": "",
+ "giver": "The job board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Ansel Red: he keeps a fire in front of the works depot, on Lakeshore Drive in the Bones. Meter Tolliver, at the Pump, pays 60 L."
+  ],
+  [
+   3,
+   "Ansel Red is down. Meter Tolliver, at the Pump, pays 60 L."
+  ],
+  [
+   100,
+   "Ansel Red: done."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Bones": {
+   "lines": {
+    "Ansel Red": [
+     {
+      "id": "j13_red",
+      "opens": true,
+      "when": "j13=2 red!=2",
+      "words": "You've come up the Zigzag with a card in your pocket. I can always tell: you all walk like you've been paid already. Sixty, is it? The Pump's sixty. I tax one road. They tax a town.",
+      "answers": [
+       {
+        "words": "It will be a fight.",
+        "deed": "beat"
+       },
+       {
+        "words": "Sixty from them. What from you, to say the depot was empty?",
+        "next": "j13_bought",
+        "does": "water+25 st.pump-5 j13=100 j13.sold=1",
+        "log": "Took 25 L from Ansel Red to tell the Pump he was not found."
+       },
+       {
+        "words": "Another day."
+       }
+      ]
+     },
+     {
+      "id": "j13_red_knows",
+      "opens": true,
+      "when": "j13=2 red=2",
+      "words": "You. I took your water for a pump motor, and I thought, that one pays. Now the Pump's put sixty on me and you've pulled the card. Sit down a minute. We've done business.",
+      "answers": [
+       {
+        "words": "We have. It will still be a fight.",
+        "deed": "beat"
+       },
+       {
+        "words": "Twenty-five, and the depot was empty.",
+        "next": "j13_bought",
+        "does": "water+25 st.pump-5 j13=100 j13.sold=1",
+        "log": "Took 25 L from Ansel Red to tell the Pump he was not found."
+       },
+       {
+        "words": "Another day."
+       }
+      ]
+     },
+     {
+      "id": "j13_bought",
+      "words": "Twenty-five. Cheaper than a funeral, dearer than a toll. Tell the clerk I've gone east. I might."
+     }
+    ]
+   }
+  },
+  "The Pump": {
+   "lines": {
+    "Meter Tolliver": [
+     {
+      "id": "j13_paid",
+      "opens": true,
+      "when": "j13=3",
+      "words": "Red. Yes. I have the card's twin here. Sixty litres, and I am to say the Boss is obliged, which the Boss has never once been. The tankers will come in a day sooner now. Somebody else will be on that road by the end of the month. There always is.",
+      "does": "water+60 st.pump+5 j13=100",
+      "log": "Paid for Ansel Red by the Pump: 60 L."
+     }
+    ]
+   }
+  }
+ },
+ "always": [
+  {
+   "when": "j13=2 took.red.out=1|took.red.out=2",
+   "does": "j13=3",
+   "said": "Ansel Red is down beside his own fire. His people have found somewhere else to look.",
+   "log": "Put down Ansel Red, who taxed the Flats road."
+  },
+  {
+   "when": "j13=2 took.red.out=3",
+   "does": "took.red.out=0",
+   "said": "You come round on Lakeshore Drive with your purse lighter. Red is back at his fire."
+  }
+ ]
+}

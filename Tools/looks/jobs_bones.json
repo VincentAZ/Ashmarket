@@ -1,0 +1,48 @@
+{
+ "place": "The Bones",
+ "marks": "skip=1 j10=2 j17=2 j19=2",
+ "views": [
+  {
+   "name": "jobs_bones_1_the_debtor",
+   "from": [
+    378.4,
+    260.4,
+    7.6
+   ],
+   "at": [
+    381.0,
+    256.4,
+    7.4
+   ],
+   "fov": 55
+  },
+  {
+   "name": "jobs_bones_2_the_fighter",
+   "from": [
+    384.6,
+    266.0,
+    7.6
+   ],
+   "at": [
+    388.4,
+    268.6,
+    7.4
+   ],
+   "fov": 55
+  },
+  {
+   "name": "jobs_bones_3_one_of_the_crew",
+   "from": [
+    316.6,
+    266.2,
+    7.6
+   ],
+   "at": [
+    313.4,
+    269.6,
+    7.4
+   ],
+   "fov": 55
+  }
+ ]
+}

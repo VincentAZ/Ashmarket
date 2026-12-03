@@ -1,0 +1,110 @@
+{
+ "about": "Side job J2, The jingle (once). The horn on Doc Stitch's truck is dying. A working speaker horn is on a pole at the Drive-In, outside the wall, where a raider lookout sits: it is bought of him (6 L) or he is fought (deed 'beat'). Doc Stitch, at the Pump, pays 15 L and a splint. Marks: j2 (2 pulled, 3 the horn is in hand, 100 paid), took.lookout.out.",
+ "key": "j2",
+ "name": "The jingle",
+ "faction": "",
+ "giver": "The job board at the Last Call",
+ "steps": [
+  [
+   2,
+   "The jingle: a speaker horn off a pole at the Drive-In, outside the wall, for Doc Stitch at the Pump."
+  ],
+  [
+   3,
+   "You have a speaker horn. Doc Stitch, at the Pump, pays for it."
+  ],
+  [
+   100,
+   "The jingle: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Flats": {
+   "people": [
+    {
+     "name": "A lookout at the Drive-In",
+     "prompt": "Talk to the lookout under the speaker pole",
+     "body": "Job01",
+     "cloth": [
+      0.09,
+      0.05,
+      0.03
+     ],
+     "x": 23.6,
+     "y": -89.6,
+     "facing": 300,
+     "stand": "hips",
+     "taken": "took.lookout",
+     "fights": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "no_tag": true,
+     "when": "j2=2",
+     "bumped": [
+      "Watch it.",
+      "Mind the pole.",
+      "Easy."
+     ],
+     "lines": [
+      {
+       "id": "j2_horn",
+       "opens": true,
+       "words": "That one? It still works. Crane had the last picture's sound out of it one night, for a laugh. Scared a herd of people off the road. What's it to you?",
+       "answers": [
+        {
+         "words": "Six litres, and I cut it down myself.",
+         "needs": "water>=6",
+         "next": "j2_sold",
+         "does": "water-6 j2=3",
+         "log": "Bought the speaker horn off the Drive-In's pole for six litres."
+        },
+        {
+         "words": "It is coming down. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Nothing."
+        }
+       ]
+      },
+      {
+       "id": "j2_sold",
+       "words": "Six. Mind the wire, it's live when the generator's on. If anybody asks, it fell."
+      }
+     ]
+    }
+   ]
+  },
+  "The Pump": {
+   "lines": {
+    "Doc Stitch": [
+     {
+      "id": "j2_paid",
+      "opens": true,
+      "when": "j2=3",
+      "words": "That's a horn. That's a good horn. You know why the truck plays that tune? So they can hear me coming and decide to live till I get there. It's been croaking for a month. Fifteen, and take a splint: you look like somebody who'll want one.",
+      "does": "water+15 bag.splint+1 j2=100",
+      "log": "Brought Doc Stitch a speaker horn for the truck: 15 L and a splint."
+     }
+    ]
+   }
+  }
+ },
+ "always": [
+  {
+   "when": "j2=2 took.lookout.out=1|took.lookout.out=2",
+   "does": "j2=3",
+   "said": "The lookout is down under the pole. The horn comes off its bracket with one cut.",
+   "log": "Took the speaker horn off the Drive-In's pole."
+  },
+  {
+   "when": "j2=2 took.lookout.out=3",
+   "does": "took.lookout.out=0 took.lookout=0",
+   "said": "You come round in the salt. The lookout is back under his pole, and the horn is still on it."
+  }
+ ]
+}

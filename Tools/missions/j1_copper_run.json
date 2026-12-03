@@ -1,0 +1,37 @@
+{
+ "about": "Side job J1, Copper run (repeatable). Strip the wiring out of the Guild-marked house in the Bones; paid 12 L at the board. With the Guild's day permit (2 L more when the card is pulled) nobody minds; without it the Scrappers think the worse of it. Marks: j1 (2 pulled, 3 stripped, 100 paid), j1.permit, j1.back.",
+ "key": "j1",
+ "name": "Copper run",
+ "faction": "",
+ "giver": "The job board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Copper run: strip the wiring out of the marked house on Lakeshore Drive, in the Bones. Paid at the Last Call's board."
+  ],
+  [
+   3,
+   "The copper is stripped. Paid at the Last Call's board."
+  ],
+  [
+   100,
+   "Copper run: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Bones": {
+   "doors": [
+    {
+     "prompt": "Strip the wiring out of the marked house",
+     "x": 327.4,
+     "y": 270.8,
+     "when": "j1=2",
+     "does": "j1=3 (!j1.permit)st.scrappers-5 dark:5",
+     "said": "Two hours with a bar and a pair of cutters, pulling wire out of plaster like roots. It comes away in the walls' own shapes. A cart's worth, coiled.",
+     "log": "Stripped the wiring out of the marked house in the Bones."
+    }
+   ]
+  }
+ }
+}

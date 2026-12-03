@@ -1,0 +1,52 @@
+{
+ "about": "The jobs board: a card pulled with the Guild's permit, the house stripped, paid at the board; and the card is back three days on.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The scavenging cards",
+    "COPPER RUN. Strip"
+   ]
+  },
+  {
+   "expect": "j1=2 j1.permit=1 water=17"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "door": "Strip the wiring out of the marked house"
+  },
+  {
+   "wait": 6.5
+  },
+  {
+   "expect": "j1=3 st.scrappers=0"
+  },
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "I have work to hand in",
+    "Copper run"
+   ]
+  },
+  {
+   "expect": "j1=100 water=29"
+  },
+  {
+   "set": "j1.back=0"
+  },
+  {
+   "expect": "j1=0"
+  }
+ ]
+}

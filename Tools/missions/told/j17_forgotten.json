@@ -1,0 +1,34 @@
+{
+ "about": "The one who left: found by the fire station, and forgotten for ten litres.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The bounty cards",
+    "THE ONE WHO LEFT"
+   ]
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "A fighter with a cut collar",
+   "hears": "Eleven fights",
+   "say": [
+    "Ten litres"
+   ]
+  },
+  {
+   "expect": "j17=100 j17.favour=1 water=29"
+  },
+  {
+   "gone": "A fighter with a cut collar"
+  }
+ ],
+ "marks": "d1=100"
+}

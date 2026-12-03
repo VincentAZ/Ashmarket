@@ -1,0 +1,86 @@
+{
+ "about": "Side job J17, The one who left (once). A collared fighter walked out of the Gut's cells in the night, and is by the fire station at the far end of the Bones. Ham Rask pays 25 L for the return, through Chalk at the Gut's window. The fighter offers 10 L and a favour to be forgotten. Marks: j17 (2 pulled, 100 done), j17.who (he is on the rope, or gone), j17.favour. CALLS THAT ARE MINE: the favour, a paid fighter for the player's yard later, is said and not built.",
+ "key": "j17",
+ "name": "The one who left",
+ "faction": "",
+ "giver": "The job board at the Last Call",
+ "steps": [
+  [
+   2,
+   "The one who left: a fighter out of the Gut's cells is by the fire station, at the far end of Lakeshore Drive in the Bones. Chalk, at the Gut's window on Pool Street, pays 25 L for him back."
+  ],
+  [
+   100,
+   "The one who left: done."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Bones": {
+   "people": [
+    {
+     "name": "A fighter with a cut collar",
+     "prompt": "Talk to the man by the fire station",
+     "body": "Job07",
+     "cloth": [
+      0.05,
+      0.04,
+      0.04
+     ],
+     "x": 388.4,
+     "y": 268.6,
+     "facing": 250,
+     "stand": "crossed",
+     "taken": "j17.who",
+     "when": "j17=2",
+     "lines": [
+      {
+       "id": "j17_found",
+       "opens": true,
+       "words": "I know the walk. You've fought in there. So you know. Eleven fights, and he'd written me nine more. I took the pin out of the hinge with a nail I'd kept for a year. I've ten litres and two good hands. Take the ten. One day you'll want somebody in your corner who owes you.",
+       "answers": [
+        {
+         "words": "Ten litres. I never came up here.",
+         "does": "water+10 j17=100 j17.favour=1 j17.who=1",
+         "log": "Took ten litres from a fighter who walked out of the Gut, and forgot him."
+        },
+        {
+         "words": "Ham Rask wrote you nine more. Walk.",
+         "does": "lead:j17.who",
+         "log": "Took a fighter who walked out of the Gut back down out of the Bones."
+        },
+        {
+         "words": "I never came up here. Keep your ten.",
+         "does": "j17=100 j17.favour=1 j17.who=1 trust+1",
+         "log": "Found a fighter who walked out of the Gut, and left him where he was."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "Pool Street": {
+   "lines": {
+    "Chalk": [
+     {
+      "id": "j17_chalk",
+      "opens": true,
+      "when": "j17=2 held.j17.who",
+      "words": "That's him. Ham had him down for nine more and a rematch with the dogs. Twenty-five. He'll get a new collar, and it'll be welded this time. You could've been him, you know. You nearly were.",
+      "answers": [
+       {
+        "words": "Twenty-five.",
+        "does": "hand:j17.who water+25 trust-1 j17=100",
+        "log": "Brought Ham Rask back a fighter who had walked out of his cells: 25 L."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

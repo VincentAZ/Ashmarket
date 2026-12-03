@@ -1,0 +1,49 @@
+{
+ "about": "Stop signs: the raider paid for the looking, ten signs pulled, sold to Needle.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The scavenging cards",
+    "STOP SIGNS"
+   ]
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "talk": "A raider by the road signs",
+   "hears": "Everything that says where to go",
+   "say": [
+    "Five litres"
+   ]
+  },
+  {
+   "expect": "j5.clear=1 water=14"
+  },
+  {
+   "gone": "A raider by the road signs"
+  },
+  {
+   "door": "Pull ten road signs out of the salt"
+  },
+  {
+   "wait": 6.5
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Needle",
+   "hears": "A stop sign is the best plate there is"
+  },
+  {
+   "expect": "j5=100 water=34"
+  }
+ ]
+}

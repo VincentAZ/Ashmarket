@@ -1,0 +1,119 @@
+{
+ "about": "Side job J14, Bad stims (once). Somebody on Rotgut Row is selling stims that stop hearts. Doc Stitch wants it stopped: 20 L. The seller is fought (deed 'beat'), or offers the player a share of the round: 4 L a day, and the town thinks the worse of whoever takes it. Marks: j14 (2 pulled, 3 stopped, 100 paid, 101 the player has a share), j14.paid (the last day the share was paid), took.stims.out.",
+ "key": "j14",
+ "name": "Bad stims",
+ "faction": "",
+ "giver": "The job board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Bad stims: somebody is selling them from a tray on Rotgut Row. Doc Stitch, at the Pump, pays 20 L to have it stopped."
+  ],
+  [
+   3,
+   "The stim seller is stopped. Doc Stitch, at the Pump, pays 20 L."
+  ],
+  [
+   100,
+   "Bad stims: done, and paid."
+  ],
+  [
+   101,
+   "You have a share in the stim round on Rotgut Row: 4 L a day."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "Rotgut Row": {
+   "people": [
+    {
+     "name": "A stim seller",
+     "prompt": "Talk to the woman with the tray of stims",
+     "body": "Job06",
+     "cloth": [
+      0.05,
+      0.05,
+      0.06
+     ],
+     "x": -46.4,
+     "y": 313.4,
+     "facing": 110,
+     "stand": "hip_r",
+     "taken": "took.stims",
+     "fights": [
+      2,
+      3,
+      2,
+      3
+     ],
+     "when": "j14=2|j14=101",
+     "lines": [
+      {
+       "id": "j14_tray",
+       "opens": true,
+       "when": "j14=2",
+       "words": "Stitch sent you. She sends somebody every month. They're cut with what I can get: I don't put the bad in on purpose. Four in a hundred go wrong. Hers go wrong too, she just writes it down. There's eight litres a day in this tray. Four of it could be yours.",
+       "answers": [
+        {
+         "words": "It stops today. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Four litres a day.",
+         "next": "j14_in",
+         "does": "j14=101 j14.paid=@day trust-3",
+         "log": "Took a share in the bad stims on Rotgut Row: 4 L a day."
+        },
+        {
+         "words": "I am thinking."
+        }
+       ]
+      },
+      {
+       "id": "j14_in",
+       "words": "Then you're a partner. Come by when you like. I don't keep books, I keep faces."
+      },
+      {
+       "id": "j14_partner",
+       "opens": true,
+       "when": "j14=101",
+       "words": "Partner. It's been a quiet day. Nobody's dropped."
+      }
+     ]
+    }
+   ]
+  },
+  "The Pump": {
+   "lines": {
+    "Doc Stitch": [
+     {
+      "id": "j14_paid",
+      "opens": true,
+      "when": "j14=3",
+      "words": "Stopped. Good. I had a boy on the table last week with one of those in him, nineteen, heart like a wet rag. I sell stims. Mine have the dose written on them. Twenty litres. If she sets up again, I'll pin another card.",
+      "does": "water+20 j14=100",
+      "log": "Stopped the bad stims on Rotgut Row for Doc Stitch: 20 L."
+     }
+    ]
+   }
+  }
+ },
+ "always": [
+  {
+   "when": "j14=2 took.stims.out=1|took.stims.out=2",
+   "does": "j14=3",
+   "said": "The tray is in the gutter and its seller is beside it. Somebody on the Row is already picking the stims up.",
+   "log": "Stopped the stim seller on Rotgut Row."
+  },
+  {
+   "when": "j14=2 took.stims.out=3",
+   "does": "took.stims.out=0 took.stims=0",
+   "said": "You come round against a barrel on the Row. She is still at her tray."
+  },
+  {
+   "when": "j14=101 day>@j14.paid",
+   "does": "water+4 j14.paid=@day",
+   "said": "Four litres from the stim round on Rotgut Row, left where you would find it."
+  }
+ ]
+}

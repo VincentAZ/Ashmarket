@@ -1,0 +1,34 @@
+{
+ "place": "The Last Call",
+ "marks": "",
+ "views": [
+  {
+   "name": "jobs_call_1_the_board",
+   "from": [
+    -34.6,
+    263.6,
+    11.9
+   ],
+   "at": [
+    -39.2,
+    261.4,
+    11.6
+   ],
+   "fov": 55
+  },
+  {
+   "name": "jobs_call_2_at_the_board",
+   "from": [
+    -35.4,
+    261.4,
+    11.9
+   ],
+   "at": [
+    -39.2,
+    261.4,
+    11.6
+   ],
+   "fov": 60
+  }
+ ]
+}

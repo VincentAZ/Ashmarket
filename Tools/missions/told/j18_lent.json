@@ -1,0 +1,30 @@
+{
+ "about": "Eight short: the eight litres lent.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The clipped corners",
+    "EIGHT SHORT"
+   ]
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "A kiosk hand",
+   "hears": "Twenty-two litres",
+   "say": [
+    "Here is eight"
+   ]
+  },
+  {
+   "expect": "j18=100 j18.lent=1 water=11 trust=42"
+  }
+ ]
+}

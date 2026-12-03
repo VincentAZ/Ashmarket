@@ -1,0 +1,44 @@
+{
+ "about": "Bolt of cloth: the thief brought to Needle with the bolt, and let walk at her door.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The bounty cards",
+    "BOLT OF CLOTH"
+   ]
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "A man with a bolt of cloth",
+   "hears": "Coat cloth",
+   "say": [
+    "The cloth, and you"
+   ]
+  },
+  {
+   "expect": "j12=3 held.j12.thief"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Needle",
+   "hears": "The bolt, and him",
+   "say": [
+    "Only the cloth"
+   ]
+  },
+  {
+   "expect": "j12=100 water=31 tow=0"
+  }
+ ],
+ "marks": "d1=100"
+}

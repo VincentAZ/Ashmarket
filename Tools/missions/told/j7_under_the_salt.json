@@ -1,0 +1,53 @@
+{
+ "about": "Collar steel: the carter paid to tip the load, the blanks buried, and thirty litres from under the board.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The clipped corners",
+    "COLLAR STEEL"
+   ]
+  },
+  {
+   "expect": "j7=2 gate.out=1"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "talk": "A carter with collar blanks",
+   "hears": "Two hundred blanks",
+   "say": [
+    "Ten litres"
+   ]
+  },
+  {
+   "door": "Bury the collar blanks in the salt"
+  },
+  {
+   "wait": 6.5
+  },
+  {
+   "expect": "j7=3"
+  },
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "I have work to hand in",
+    "Collar steel"
+   ]
+  },
+  {
+   "expect": "j7=100 water=39 st.freetags=5 st.chainmen=-10"
+  }
+ ]
+}

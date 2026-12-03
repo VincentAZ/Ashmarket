@@ -434,6 +434,26 @@ void ATownGameMode::Tick(float DeltaTime)
 	UpdateBumps(DeltaTime);
 	UpdateDark();
 
+	// whoever is a thing that is read stays unseen, body and clothes, as those arrive
+	for (int32 i = 0; PlaceData && i < People.Num() && i < PlaceData->People.Num(); ++i)
+	{
+		AGutFighter* Thing = PlaceData->People[i].bUnseen ? People[i].Get() : nullptr;
+
+		if (AActor* Seen = Thing ? Thing->GetBodyActor() : nullptr; Seen && !Seen->IsHidden())
+		{
+			TArray<AActor*> Worn;
+			Seen->GetAttachedActors(Worn, false, true);
+
+			Seen->SetActorHiddenInGame(true);
+			Seen->SetActorEnableCollision(false);
+
+			for (AActor* One : Worn)
+			{
+				One->SetActorHiddenInGame(true);
+			}
+		}
+	}
+
 	// an ending that was asked for begins once whatever was being said has been put away and the dark has lifted
 	if (!EndingAsked.IsNone() && !IsEnding() && !IsTalking() && !bShopping && GetDark() <= 0.0f)
 	{
@@ -1082,6 +1102,15 @@ AGutFighter* ATownGameMode::StandPerson(int32 Index, const FVector* At)
 	// fighter about, which would walk them off the end of it
 	if (Person.bStandsOnWhatIsThere)
 	{
+		Body->GetCharacterMovement()->DisableMovement();
+	}
+
+	// a thing that is read, and not somebody: nobody is seen, and nothing is in the way. (The body that is seen is an
+	// actor of its own and comes a little later: it is put out of sight as it comes, in Tick.)
+	if (Person.bUnseen)
+	{
+		Body->SetActorHiddenInGame(true);
+		Body->SetActorEnableCollision(false);
 		Body->GetCharacterMovement()->DisableMovement();
 	}
 

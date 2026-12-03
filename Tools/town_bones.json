@@ -75,6 +75,8 @@
  "runs": [],
 
  "things": [
+  {"model": "main_lantern", "x": 379.9, "y": 257.7, "yaw": 40, "light": {"candela": 900, "reach": 6, "colour": "lantern", "off": 0.2, "size": 0.1, "shadows": true, "note": "a lantern turned low in the open lot: somebody sleeps here"}},
+  {"model": "main_lantern", "x": 387.1, "y": 267.3, "yaw": 250, "light": {"candela": 1200, "reach": 7, "colour": "lantern", "off": 0.2, "size": 0.1, "shadows": true, "note": "a lantern by the fire station's door"}},
   {"model": "bones_winch", "x": 312.6, "y": 282.6, "yaw": 0, "note": "Ridgeline's winch"},
   {"model": "bones_cart", "x": 306.4, "y": 278.6, "yaw": 20, "note": "a loaded cart, waiting for the Skip"},
   {"model": "bones_cart", "x": 318.6, "y": 276.0, "yaw": 100},

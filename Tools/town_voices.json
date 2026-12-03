@@ -460,6 +460,33 @@
   },
   "The Flats/A raider on the road": {
    "same_as": "The Flats/A raider#2"
+  },
+  "The Flats/A lookout at the Drive-In": {
+   "design": "American English, plain working speech. A road robber of about thirty on watch duty, bored and friendly. A lazy, slightly nasal tenor, amused, in no hurry. A natural, unpolished speaking voice."
+  },
+  "The Flats/A raider by the road signs": {
+   "design": "American English, plain working speech. A woman of about twenty-five who robs travellers and enjoys talking to them first. A bright, dry, teasing voice with a rasp in it. A natural, unpolished speaking voice."
+  },
+  "The Flats/A carter with collar blanks": {
+   "design": "American English, plain working speech. A haulier of about fifty who has pulled a cart for eleven days. A worn, hoarse, flat baritone, tired past caring, with a dry sense of humour. A natural, unpolished speaking voice."
+  },
+  "The Bones/A debtor in the open lot": {
+   "design": "American English. A frightened woman of about forty who has run from a debt and been found. A low, quick, unsteady voice, pleading but keeping her dignity. Quiet. A natural, unpolished speaking voice."
+  },
+  "Rotgut Row/A man with a bolt of cloth": {
+   "design": "American English, plain working speech. A man of about thirty-five trying to sell stolen goods and failing to sound easy about it. A light, hurried, wheedling voice that turns honest and scared. A natural, unpolished speaking voice."
+  },
+  "Rotgut Row/A stim seller": {
+   "design": "American English, plain working speech. A street drug seller, a woman of about thirty. A cool, level, smoky alto, matter-of-fact, unashamed, a little tired. A natural, unpolished speaking voice."
+  },
+  "The Bones/A fighter with a cut collar": {
+   "design": "American English, plain working speech. A pit fighter of about thirty who has escaped and expects to be dragged back. A deep, quiet, cracked voice, steady, with no begging in it. A natural, unpolished speaking voice."
+  },
+  "Main Street/A kiosk hand": {
+   "design": "American English. A young woman of about twenty-two who works a market kiosk and has not slept. A soft, clear, tight voice, holding back tears and too proud to let them go. A natural, unpolished speaking voice."
+  },
+  "The Bones/One of Thole's crew": {
+   "design": "American English, plain working speech. A labourer of about forty who has worked in a collar for years. A low, guarded, exhausted voice, speaking without moving his lips much, with a flicker of hope. A natural, unpolished speaking voice."
   }
  },
  "format_about": "Uncompressed, 44.1 kHz: each line is a WAV. 'mp3_44100_128' is what any plan allows, and makes MP3s.",

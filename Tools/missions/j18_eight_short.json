@@ -1,0 +1,94 @@
+{
+ "about": "Side job J18, Eight short (once). A kiosk hand on Main Street has saved 22 L of the 30 for a tag for her brother, a cook, who is on tomorrow's lot list. Lend the 8 L; or tell Harrow somebody wants that lot (5 L). Marks: j18 (2 pulled, 100 done), j18.lent, j18.told. CALLS THAT ARE MINE: outbidding for the cook at the Block is not built; nothing comes of the loan.",
+ "key": "j18",
+ "name": "Eight short",
+ "faction": "",
+ "giver": "The job board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Eight short: a kiosk hand on Main Street, by the scrap stall, is 8 L short of a tag for her brother. He is on tomorrow's lot list."
+  ],
+  [
+   100,
+   "Eight short: done."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "Main Street": {
+   "people": [
+    {
+     "name": "A kiosk hand",
+     "prompt": "Talk to the kiosk hand",
+     "body": "Job08",
+     "cloth": [
+      0.06,
+      0.055,
+      0.05
+     ],
+     "x": 5.3,
+     "y": 91.2,
+     "facing": 270,
+     "stand": "clasp",
+     "when": "j18=2",
+     "lines": [
+      {
+       "id": "j18_short",
+       "opens": true,
+       "words": "You pulled it. I didn't think anybody would. Twenty-two litres. I've counted it so many times the caps are warm. A tag's thirty. He's a cook: he's never hit anybody, he's never owed anybody but the once. He goes up tomorrow at the second bell. I don't know what I'm asking you for. I just wrote the card.",
+       "answers": [
+        {
+         "words": "Here is eight.",
+         "needs": "water>=8",
+         "next": "j18_lent",
+         "does": "water-8 trust+2 j18=100 j18.lent=1",
+         "log": "Lent a kiosk hand the eight litres she was short of a tag for her brother."
+        },
+        {
+         "words": "I will see what can be done.",
+         "next": "j18_see"
+        }
+       ]
+      },
+      {
+       "id": "j18_lent",
+       "words": "Eight. That's thirty. That's a tag. I'll pay you a litre a week. I will. Don't say it doesn't matter, it has to matter, or I'm just somebody who was given something."
+      },
+      {
+       "id": "j18_see",
+       "words": "That's what people say. Thank you for saying it to my face."
+      }
+     ]
+    }
+   ]
+  },
+  "Block Square": {
+   "lines": {
+    "Harrow": [
+     {
+      "id": "j18_harrow",
+      "opens": true,
+      "when": "j18=2",
+      "words": "You've a card in your pocket that isn't one of mine. Go on.",
+      "answers": [
+       {
+        "words": "Somebody wants tomorrow's cook badly. They have twenty-two litres.",
+        "next": "j18_told",
+        "does": "water+5 trust-2 j18=100 j18.told=1",
+        "log": "Told Harrow that somebody wanted the cook on tomorrow's lot list, and what she had: 5 L."
+       },
+       {
+        "words": "Nothing."
+       }
+      ]
+     },
+     {
+      "id": "j18_told",
+      "words": "Twenty-two. Then the cook opens at twenty-three. Five litres for the telling. That's how a price is made: somebody tells me what somebody else has."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,5 +1,5 @@
 {
- "about": "The Last Call's first piece of work, 'Tabs close at dawn' (for-review/design/characters-and-vendor-quests.md, Part C, 1, Part 1). Three regulars have let one night's tab run a week, and Captain Dolores will not write it down. Marks: d1 (2 taken, 100 done), tab.w, tab.g, tab.c (the Warden corporal's twelve, the winch hand's nine, the collector's thirteen: 1 got out of them, 2 sold to the book), d1.how (1 collected, 3 paid out of the player's own water), d1.sold (the three names sold to Mother Ledger), dolores (what she thinks: -1 an enemy). CALLS THAT ARE MINE: 'win it at her tables' is not here, since neither of her games is built; the winch hand can be met half way.",
+ "about": "The Last Call's first piece of work, 'Tabs close at dawn' (for-review/design/characters-and-vendor-quests.md, Part C, 1, Part 1). Three regulars have let one night's tab run a week, and Captain Dolores will not write it down. Marks: d1 (2 taken, 100 done), tab.w, tab.g, tab.c (the Warden corporal's twelve, the winch hand's nine, the collector's thirteen: 1 got out of them, 2 sold to the book), d1.how (1 collected, 3 paid out of the player's own water), d1.sold (the three names sold to Mother Ledger), dolores (what she thinks: -1 an enemy). CALLS THAT ARE MINE: 'win it at her tables' is not here, since neither of her games is built; the winch hand can be met half way. The jobs board is read as a thing of its own since 3 December (Tools/missions/jobs_board.json): its bounty cards are 'the good cards', kept for whoever has done this.",
  "key": "d1",
  "name": "Tabs close at dawn",
  "faction": "",
@@ -237,30 +237,7 @@
       "words": "She bought my tab. Mother Ledger bought a collector's bar tab. I write pages. I do not have one. Somebody is laughing, and it is not me."
      }
     ]
-   },
-   "doors": [
-    {
-     "prompt": "Read the jobs board",
-     "x": -38.5,
-     "y": 261.4,
-     "when": "bounty",
-     "said": "A new card, in a careful hand: TWENTY LITRES for the reader who brought ILYA BRANDT to the gate. M. Brandt. Somebody has torn the corner off it already."
-    },
-    {
-     "prompt": "Read the jobs board",
-     "x": -38.5,
-     "y": 261.4,
-     "when": "!bounty d1>=100 dolores>=0",
-     "said": "The good cards are out. A hauler wants a second pair of eyes on the salt road. Hide & Plate wants road signs, any. Brass wants somebody who does not ask what is in the crate. None of them can be taken up yet."
-    },
-    {
-     "prompt": "Read the jobs board",
-     "x": -38.5,
-     "y": 261.4,
-     "when": "!bounty d1<100|dolores<0",
-     "said": "Cards, tucked in rows. Somebody has lost a dog and will pay for the collar back. Somebody wants a wall watched. The Captain keeps the good cards for people she can count on."
-    }
-   ]
+   }
   },
   "Block Square": {
    "lines": {

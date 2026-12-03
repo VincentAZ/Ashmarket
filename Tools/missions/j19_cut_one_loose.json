@@ -1,0 +1,71 @@
+{
+ "about": "Side job J19, Cut one loose (repeatable; a clipped corner). One of Garrick Thole's scrap crew, in the Bones, is to be got out of the collar and down the Zigzag to the Tailwater, where the wall drain comes out. No water in it; the Free Tags think the better of it. Marks: j19 (2 pulled, 100 done), j19.who (on the rope, or gone), j19.back. CALLS THAT ARE MINE: nobody sees it, so the Chainmen think no worse; the collar is cut under the dam and not on the Drive.",
+ "key": "j19",
+ "name": "Cut one loose",
+ "faction": "",
+ "giver": "The job board at the Last Call, on a card with a clipped corner",
+ "steps": [
+  [
+   2,
+   "Cut one loose: one of Thole's scrap crew is working alone on Lakeshore Drive, by Ridgeline's mouth, in the Bones. Down the Zigzag with them, and in at the wall drain at the foot of the dam."
+  ],
+  [
+   100,
+   "Cut one loose: done."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Bones": {
+   "people": [
+    {
+     "name": "One of Thole's crew",
+     "prompt": "Talk to the man in the collar",
+     "body": "Job09",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": 313.4,
+     "y": 269.6,
+     "facing": 160,
+     "stand": "stand",
+     "collared": true,
+     "taken": "j19.who",
+     "when": "j19=2",
+     "lines": [
+      {
+       "id": "j19_crew",
+       "opens": true,
+       "words": "He counts how long we stop. If you're talking to me you're costing me. ... A clipped corner. Show me. Christ. I thought that was a story people told in the pens. Is it far?",
+       "answers": [
+        {
+         "words": "Down the Zigzag, and in under the dam. Walk behind me like you are mine.",
+         "does": "lead:j19.who",
+         "log": "Took one of Thole's scrap crew off Lakeshore Drive, for the Free Tags."
+        },
+        {
+         "words": "Not today. Keep working."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "The Flats": {
+   "doors": [
+    {
+     "prompt": "Send them in by the wall drain",
+     "x": 31.4,
+     "y": -24.0,
+     "when": "j19=2 held.j19.who",
+     "does": "hand:j19.who st.freetags+3 j19=100 j19.back=@day+3",
+     "said": "Somebody is waiting inside the grate with a lamp turned low and a pair of cutters. They do not look at you. The collar is off before the grate is shut.",
+     "log": "Sent one of Thole's scrap crew in by the wall drain, to the Free Tags."
+    }
+   ]
+  }
+ }
+}

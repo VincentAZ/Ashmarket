@@ -1,0 +1,20 @@
+{
+ "place": "Main Street",
+ "marks": "j18=2",
+ "views": [
+  {
+   "name": "jobs_main_1_the_kiosk_hand",
+   "from": [
+    1.6,
+    89.6,
+    4.4
+   ],
+   "at": [
+    5.3,
+    91.2,
+    4.2
+   ],
+   "fov": 55
+  }
+ ]
+}

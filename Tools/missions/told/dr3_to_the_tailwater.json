@@ -7,7 +7,11 @@
    "place": "The Last Call"
   },
   {
-   "door": "Read the five cards"
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The five cards"
+   ]
   },
   {
    "expect": "dr3=2 gate.out=1"

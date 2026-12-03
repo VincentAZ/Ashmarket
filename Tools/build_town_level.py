@@ -1348,6 +1348,7 @@ def main():
         person.set_editor_property("stand", unreal.Name(entry.get("stand", "")))
         person.set_editor_property("idle", unreal.load_asset("{}/{}".format(MOTION, entry["idle"])) if entry.get("idle") else None)
         person.set_editor_property("stands_on_what_is_there", bool(entry.get("on")))
+        person.set_editor_property("unseen", bool(entry.get("unseen")))
         person.set_editor_property("collared", bool(entry.get("collared")))
         person.set_editor_property("lot", int(entry.get("lot", 0)))
         # somebody who is only there while the town's marks say so, and the ways they are walked along by name

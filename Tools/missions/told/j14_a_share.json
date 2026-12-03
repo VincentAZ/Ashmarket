@@ -1,0 +1,40 @@
+{
+ "about": "Bad stims: a share of the round taken, and paid the next day.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The bounty cards",
+    "BAD STIMS"
+   ]
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "A stim seller",
+   "hears": "Stitch sent you",
+   "say": [
+    "Four litres a day"
+   ]
+  },
+  {
+   "expect": "j14=101 trust=37 water=19"
+  },
+  {
+   "set": "j14.paid=0"
+  },
+  {
+   "expect": "water=23"
+  },
+  {
+   "here": "A stim seller"
+  }
+ ],
+ "marks": "d1=100"
+}

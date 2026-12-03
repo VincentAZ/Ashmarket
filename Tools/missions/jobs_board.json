@@ -1,0 +1,243 @@
+{
+ "about": "The Last Call's job board (for-review/design/faction-quests.md, 6: side jobs). Dolores pins the cards and takes a litre for each one pulled. The board is talked to as a thing that is read (a person who is 'unseen'): its answers are the cards. A card pulled sets that job's mark to 2; what each job is, is in its own list (j1_copper_run.json and the rest). Jobs that pay at the board are handed in here. Marks: each job's own. The bounty cards are 'the better tier' that Dolores gives for her tabs (d1): until that is done, their clips are empty. A bounty posted against the player (the mark 'bounty') is a card on it. CALLS THAT ARE MINE: eleven of the design's twenty cards are built, the ones that can be done in the places there are: the Kiln's four (filter sand, raider water, tin roof, three days' rope) wait for the Kiln, and empties, somebody else's tanker, new meat and skilled hands are not built. A repeatable card comes back three days after it is paid.",
+ "key": "jobs",
+ "name": "The jobs board",
+ "faction": "",
+ "giver": "The jobs board, by the east door of the Last Call",
+ "steps": [],
+ "tally": [],
+ "places": {
+  "The Last Call": {
+   "people": [
+    {
+     "name": "The jobs board",
+     "prompt": "Read the jobs board",
+     "body": "Mix09",
+     "cloth": [
+      0.05,
+      0.05,
+      0.05
+     ],
+     "x": -38.5,
+     "y": 261.4,
+     "facing": 90,
+     "stand": "stand",
+     "unseen": true,
+     "lines": [
+      {
+       "id": "board",
+       "opens": true,
+       "words": "JOBS. Pinned by Dolores. One litre to the bar for every card pulled. Paid on the work, not on the asking. A clipped corner is nobody's business.",
+       "answers": [
+        {
+         "words": "The five cards pinned one over another, about a tanker.",
+         "when": "drought dr1>=100 !dr3",
+         "next": "board_meridian",
+         "does": "dr3=2 gate.out=1",
+         "log": "Five cards on the Last Call's board: a tanker from Meridian is stopped outside the wall, and everybody wants it."
+        },
+        {
+         "words": "The scavenging cards.",
+         "next": "board_scav"
+        },
+        {
+         "words": "A new card, in a careful hand.",
+         "when": "bounty",
+         "next": "board_brandt"
+        },
+        {
+         "words": "The bounty cards.",
+         "next": "board_bounty",
+         "when": "d1>=100 dolores>=0"
+        },
+        {
+         "words": "The bounty cards.",
+         "when": "d1<100|dolores<0",
+         "next": "board_kept"
+        },
+        {
+         "words": "The clipped corners, and the odd ones.",
+         "next": "board_other"
+        },
+        {
+         "words": "I have work to hand in.",
+         "when": "j1=3|j7=3",
+         "next": "board_done"
+        },
+        {
+         "words": "Leave it."
+        }
+       ]
+      },
+      {
+       "id": "board_scav",
+       "words": "SCAVENGE.",
+       "answers": [
+        {
+         "words": "COPPER RUN. Strip the wiring out of one Guild-marked house in the Bones. 12 L. (Pull it with the Guild's day permit: 3 L.)",
+         "when": "!j1",
+         "needs": "water>=3",
+         "does": "water-3 j1=2 j1.permit=1",
+         "log": "Pulled a card at the Last Call: Copper run, with the Guild's day permit."
+        },
+        {
+         "words": "COPPER RUN, and no permit. (1 L. The Guild will mind.)",
+         "when": "!j1",
+         "needs": "water>=1",
+         "does": "water-1 j1=2",
+         "log": "Pulled a card at the Last Call: Copper run, with no permit."
+        },
+        {
+         "words": "THE JINGLE. The horn on Doc Stitch's truck is dying. There is a speaker horn on a pole at the Drive-In. 15 L and a splint. (1 L)",
+         "when": "!j2",
+         "needs": "water>=1",
+         "does": "water-1 j2=2",
+         "log": "Pulled a card at the Last Call: The jingle."
+        },
+        {
+         "words": "STOP SIGNS. Ten road signs off the Salt Road, for Needle at Hide & Plate. 2 L a sign. (1 L)",
+         "when": "!j5",
+         "needs": "water>=1",
+         "does": "water-1 j5=2 gate.out=1",
+         "log": "Pulled a card at the Last Call: Stop signs."
+        },
+        {
+         "words": "Back.",
+         "next": "board"
+        }
+       ]
+      },
+      {
+       "id": "board_bounty",
+       "words": "BOUNTY.",
+       "answers": [
+        {
+         "words": "SKIPPED. A tagged debtor has gone up into the Bones owing the book. Harrow pays 15 L, alive. Nothing dead. (1 L)",
+         "when": "!j10",
+         "needs": "water>=1",
+         "does": "water-1 j10=2",
+         "log": "Pulled a card at the Last Call: Skipped."
+        },
+        {
+         "words": "BOLT OF CLOTH. Hide & Plate was robbed of a bolt of coat cloth. 12 L for the cloth. 8 L more for the thief. (1 L)",
+         "when": "!j12",
+         "needs": "water>=1",
+         "does": "water-1 j12=2",
+         "log": "Pulled a card at the Last Call: Bolt of cloth."
+        },
+        {
+         "words": "ANSEL RED. The Pump wants the man who taxes the Flats road. 60 L. See the head clerk. (1 L)",
+         "when": "!j13 !took.red",
+         "needs": "water>=1",
+         "does": "water-1 j13=2",
+         "log": "Pulled a card at the Last Call: Ansel Red."
+        },
+        {
+         "words": "BAD STIMS. Somebody on Rotgut Row is selling stims that stop hearts. Doc Stitch wants it stopped. 20 L. (1 L)",
+         "when": "!j14",
+         "needs": "water>=1",
+         "does": "water-1 j14=2",
+         "log": "Pulled a card at the Last Call: Bad stims."
+        },
+        {
+         "words": "THE ONE WHO LEFT. A collared fighter walked out of the Gut's cells in the night. Ham Rask pays 25 L for the return. See Chalk. (1 L)",
+         "when": "!j17",
+         "needs": "water>=1",
+         "does": "water-1 j17=2",
+         "log": "Pulled a card at the Last Call: The one who left."
+        },
+        {
+         "words": "Back.",
+         "next": "board"
+        }
+       ]
+      },
+      {
+       "id": "board_other",
+       "words": "The rest.",
+       "answers": [
+        {
+         "words": "(A clipped corner.) COLLAR STEEL. The Chainmen's cart of collar blanks comes in along the Flats road. Stop it. Bury the load. 30 L, left under this board. (1 L)",
+         "when": "!j7",
+         "needs": "water>=1",
+         "does": "water-1 j7=2 gate.out=1",
+         "log": "Pulled a clipped card at the Last Call: Collar steel."
+        },
+        {
+         "words": "(A clipped corner.) CUT ONE LOOSE. One of Thole's scrap crew, in the Bones. Down the Zigzag to the Tailwater. No water in it. (1 L)",
+         "when": "!j19",
+         "needs": "water>=1",
+         "does": "water-1 j19=2 gate.out=1",
+         "log": "Pulled a clipped card at the Last Call: Cut one loose."
+        },
+        {
+         "words": "EIGHT SHORT. In pencil, a child's hand or a tired one: a kiosk hand on Main Street has 22 L of the 30 for a tag. Her brother is on tomorrow's lot list. (1 L)",
+         "when": "!j18",
+         "needs": "water>=1",
+         "does": "water-1 j18=2",
+         "log": "Pulled a card at the Last Call: Eight short."
+        },
+        {
+         "words": "Back.",
+         "next": "board"
+        }
+       ]
+      },
+      {
+       "id": "board_done",
+       "words": "PAID ON THE WORK. Dolores counts it out from behind the bar without getting up.",
+       "answers": [
+        {
+         "words": "Copper run: the wire is at the Guild's scale. (12 L)",
+         "when": "j1=3",
+         "does": "water+12 j1=100 j1.back=@day+3 j1.permit=0",
+         "log": "Paid for the copper run: 12 L."
+        },
+        {
+         "words": "Collar steel: the load is under the salt. (30 L)",
+         "when": "j7=3",
+         "does": "water+30 st.freetags+5 st.chainmen-10 j7=100",
+         "log": "Paid for the collar steel: 30 L, from under the board."
+        },
+        {
+         "words": "Back.",
+         "next": "board"
+        }
+       ]
+      },
+      {
+       "id": "board_meridian",
+       "words": "Five cards, pinned one over another, in five hands. A square hand, on Guild weigh-tickets: BRING IT TO THE SCALE. A clerk's copperplate: IT GOES HOME. THE BOSS WILL BE OBLIGED. Bookkeeper's ink, no capitals: buy it on the road. A Warden's block letters: IN BY THE GATE. ONE QUARTER. And a card with a clipped corner, in pencil: the Tailwater. They are all about the same four thousand litres."
+      },
+      {
+       "id": "board_brandt",
+       "words": "A new card, in a careful hand: TWENTY LITRES for the reader who brought ILYA BRANDT to the gate. M. Brandt. Somebody has torn the corner off it already."
+      },
+      {
+       "id": "board_kept",
+       "words": "A row of empty clips. The Captain keeps the bounty cards behind the bar, for people she can count on. She has work of her own that wants doing first."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "always": [
+  {
+   "when": "j1=100 day>=@j1.back",
+   "does": "j1=0"
+  },
+  {
+   "when": "j5=100 day>=@j5.back",
+   "does": "j5=0 j5.clear=0 took.saltraider=0 took.saltraider.out=0"
+  },
+  {
+   "when": "j10=100 day>=@j10.back",
+   "does": "j10=0 j10.who=0"
+  },
+  {
+   "when": "j19=100 day>=@j19.back",
+   "does": "j19=0 j19.who=0"
+  }
+ ]
+}

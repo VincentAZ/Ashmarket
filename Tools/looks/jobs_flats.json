@@ -1,0 +1,48 @@
+{
+ "place": "The Flats",
+ "marks": "gate.out=1 j2=2 j5=2 j7=2",
+ "views": [
+  {
+   "name": "jobs_flats_1_the_lookout",
+   "from": [
+    20.6,
+    -86.0,
+    2.9
+   ],
+   "at": [
+    23.6,
+    -89.6,
+    2.7
+   ],
+   "fov": 55
+  },
+  {
+   "name": "jobs_flats_2_the_raider_on_the_signs",
+   "from": [
+    5.6,
+    -88.6,
+    2.9
+   ],
+   "at": [
+    8.8,
+    -93.2,
+    2.6
+   ],
+   "fov": 55
+  },
+  {
+   "name": "jobs_flats_3_the_carter",
+   "from": [
+    -4.4,
+    -24.6,
+    2.9
+   ],
+   "at": [
+    -8.4,
+    -27.6,
+    2.7
+   ],
+   "fov": 55
+  }
+ ]
+}

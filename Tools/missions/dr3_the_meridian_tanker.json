@@ -1,5 +1,5 @@
 {
- "about": "The drought's third piece of work, The Meridian tanker (for-review/design/faction-quests.md, 3, D3; its mark is 'dr3'). During the drought, five cards go up on the Last Call's board in five hands about one thing: a 4,000 L tanker the Scrappers' Guild has bought from Meridian, 210 miles east, has come in along the Pylon Track and stopped at the Stuck Mile, with raiders on it. Each of the town's powers wants something different done with it. Outside the wall, where the road goes into the Narrows: the raiders' toll is 40 L, or their tallyman is fought (deed 'beat'); then the Meridian driver is told where to take it. To the Guild's scale (the price drops at once, and the Meridian road is open). Home again, on the Pump's water (the drought runs its length, and Meridian sends no more). Sold to the book on the road (two hundred new slips). In by the gate, with a quarter to the Wardens (they are paid for a month by nobody's leave). To the Tailwater, and in by the wall drain, to be given away under the overpass (it takes the drain). Or kept: four thousand litres, and every power in the town against the player. Marks: dr3 (2 in hand, 100 done), gate.out, dr3.clear (the raiders are dealt with), dr3.to (1 the Guild, 2 turned back, 3 the Chainmen, 4 the Wardens, 5 the Free Tags, 6 kept), meridian (1 the road is open: one of the five things 'Burn it' counts), took.tally.out. CALLS THAT ARE MINE: nobody asks in person, the five cards are read at the board; forty litres is paid for the bringing by whoever got it; kept, it is the design's 4,000 L in the player's purse, which is more water than anything else in the game costs: HIS TO RULE ON; what the price does afterwards is not built.",
+ "about": "The drought's third piece of work, The Meridian tanker (for-review/design/faction-quests.md, 3, D3; its mark is 'dr3'). During the drought, five cards go up on the Last Call's board (they are read at the board itself: an answer of its, in jobs_board.json) in five hands about one thing: a 4,000 L tanker the Scrappers' Guild has bought from Meridian, 210 miles east, has come in along the Pylon Track and stopped at the Stuck Mile, with raiders on it. Each of the town's powers wants something different done with it. Outside the wall, where the road goes into the Narrows: the raiders' toll is 40 L, or their tallyman is fought (deed 'beat'); then the Meridian driver is told where to take it. To the Guild's scale (the price drops at once, and the Meridian road is open). Home again, on the Pump's water (the drought runs its length, and Meridian sends no more). Sold to the book on the road (two hundred new slips). In by the gate, with a quarter to the Wardens (they are paid for a month by nobody's leave). To the Tailwater, and in by the wall drain, to be given away under the overpass (it takes the drain). Or kept: four thousand litres, and every power in the town against the player. Marks: dr3 (2 in hand, 100 done), gate.out, dr3.clear (the raiders are dealt with), dr3.to (1 the Guild, 2 turned back, 3 the Chainmen, 4 the Wardens, 5 the Free Tags, 6 kept), meridian (1 the road is open: one of the five things 'Burn it' counts), took.tally.out. CALLS THAT ARE MINE: nobody asks in person, the five cards are read at the board; forty litres is paid for the bringing by whoever got it; kept, it is the design's 4,000 L in the player's purse, which is more water than anything else in the game costs: HIS TO RULE ON; what the price does afterwards is not built.",
  "key": "dr3",
  "name": "The Meridian tanker",
  "faction": "",
@@ -37,19 +37,6 @@
   }
  ],
  "places": {
-  "The Last Call": {
-   "doors": [
-    {
-     "prompt": "Read the five cards about the Meridian tanker",
-     "x": -38.2,
-     "y": 262.6,
-     "when": "drought dr1>=100 !dr3",
-     "does": "dr3=2 gate.out=1",
-     "said": "Five cards, pinned one over another, in five hands. A square hand, on Guild weigh-tickets: BRING IT TO THE SCALE. A clerk's copperplate: IT GOES HOME. THE BOSS WILL BE OBLIGED. Bookkeeper's ink, no capitals: buy it on the road. A Warden's block letters: IN BY THE GATE. ONE QUARTER. And a card with a clipped corner, in pencil: the Tailwater. They are all about the same four thousand litres.",
-     "log": "Five cards on the Last Call's board: a tanker from Meridian is stopped outside the wall, and everybody wants it."
-    }
-   ]
-  },
   "The Flats": {
    "people": [
     {

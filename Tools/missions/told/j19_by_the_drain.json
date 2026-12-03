@@ -1,0 +1,39 @@
+{
+ "about": "Cut one loose: one of Thole's crew walked down the Zigzag and sent in by the wall drain.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The clipped corners",
+    "CUT ONE LOOSE"
+   ]
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "One of Thole's crew",
+   "hears": "He counts how long we stop",
+   "say": [
+    "Down the Zigzag"
+   ]
+  },
+  {
+   "expect": "held.j19.who tow=1"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "door": "Send them in by the wall drain"
+  },
+  {
+   "expect": "j19=100 tow=0 st.freetags=3"
+  }
+ ]
+}

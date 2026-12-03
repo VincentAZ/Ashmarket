@@ -1,0 +1,44 @@
+{
+ "about": "Skipped: the debtor walked down out of the Bones and handed to Harrow.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The bounty cards",
+    "SKIPPED"
+   ]
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "A debtor in the open lot",
+   "hears": "Nineteen litres",
+   "say": [
+    "Harrow wants you alive"
+   ]
+  },
+  {
+   "expect": "held.j10.who tow=1"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Harrow",
+   "hears": "Fifteen for the walk back",
+   "say": [
+    "Fifteen"
+   ]
+  },
+  {
+   "expect": "j10=100 water=34 tow=0 st.chainmen=3"
+  }
+ ],
+ "marks": "d1=100"
+}

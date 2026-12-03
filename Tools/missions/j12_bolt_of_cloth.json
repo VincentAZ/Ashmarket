@@ -1,0 +1,98 @@
+{
+ "about": "Side job J12, Bolt of cloth (once). Hide & Plate was robbed of a bolt of coat cloth. The thief is on Rotgut Row, a tag-holder two days from default. Needle pays 12 L for the cloth and 8 L more for the thief. Marks: j12 (2 pulled, 3 the cloth is in hand, 100 paid), j12.thief (he is on the rope, or gone), j12.let.",
+ "key": "j12",
+ "name": "Bolt of cloth",
+ "faction": "",
+ "giver": "The job board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Bolt of cloth: somebody is trying to sell a bolt of coat cloth on Rotgut Row. Needle, at Hide & Plate on Main Street, wants it back, and him with it."
+  ],
+  [
+   3,
+   "You have the bolt of cloth. Needle, at Hide & Plate on Main Street, pays for it."
+  ],
+  [
+   100,
+   "Bolt of cloth: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "Rotgut Row": {
+   "people": [
+    {
+     "name": "A man with a bolt of cloth",
+     "prompt": "Talk to the man with the bolt of cloth",
+     "body": "Job05",
+     "cloth": [
+      0.06,
+      0.055,
+      0.05
+     ],
+     "x": -43.2,
+     "y": 301.6,
+     "facing": 250,
+     "stand": "shift_l",
+     "taken": "j12.thief",
+     "when": "j12=2",
+     "lines": [
+      {
+       "id": "j12_thief",
+       "opens": true,
+       "words": "Coat cloth. Proper weight, out of the dry store. Eleven litres the bolt and that's giving it away. ... Ah. You're not buying. Listen. I'm two days off the truck bed for eleven litres. That's all this is. It's eleven litres of cloth.",
+       "answers": [
+        {
+         "words": "Give me the cloth. Then go.",
+         "does": "j12=3 j12.let=1 j12.thief=1 trust+1",
+         "log": "Took the bolt of cloth off the man who stole it, and let him go."
+        },
+        {
+         "words": "The cloth, and you. Needle wants both.",
+         "does": "lead:j12.thief j12=3",
+         "log": "Took the bolt of cloth, and the man who stole it."
+        },
+        {
+         "words": "I never saw you."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "Main Street": {
+   "lines": {
+    "Needle": [
+     {
+      "id": "j12_both",
+      "opens": true,
+      "when": "j12=3 held.j12.thief",
+      "words": "The bolt, and him. Twenty. He'll go to the Wardens' desk for it, and the desk will sell him to the Block for the fine. For eleven litres of cloth. I'd have given him the eleven, if he'd asked. Nobody asks.",
+      "answers": [
+       {
+        "words": "Twenty.",
+        "does": "hand:j12.thief water+20 trust-1 j12=100",
+        "log": "Brought Needle her cloth and the man who took it: 20 L."
+       },
+       {
+        "words": "Only the cloth. He walks.",
+        "does": "hand:j12.thief water+12 trust+1 j12=100",
+        "log": "Brought Needle her cloth: 12 L. The man who took it walked."
+       }
+      ]
+     },
+     {
+      "id": "j12_cloth",
+      "opens": true,
+      "when": "j12=3 !held.j12.thief",
+      "words": "That's it. Dry, too. Twelve. And whoever had it is gone, by your face. Good. I can't sew a man into a coat.",
+      "does": "water+12 j12=100",
+      "log": "Brought Needle her cloth: 12 L."
+     }
+    ]
+   }
+  }
+ }
+}

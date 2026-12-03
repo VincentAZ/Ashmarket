@@ -1,0 +1,104 @@
+{
+ "about": "Side job J7, Collar steel (once; a clipped corner: the Free Tags posted it). The Chainmen's cart of collar blanks comes in along the road outside the wall. The carter is paid to tip it (10 L) or is fought (deed 'beat'); then the load is buried in the salt. 30 L, left under the board; the Free Tags think the better of it and the Chainmen the worse. Marks: j7 (2 pulled, 3 buried, 100 paid), j7.stopped, took.carter.out. CALLS THAT ARE MINE: collars costing more for nine days is not built.",
+ "key": "j7",
+ "name": "Collar steel",
+ "faction": "",
+ "giver": "The job board at the Last Call, on a card with a clipped corner",
+ "steps": [
+  [
+   2,
+   "Collar steel: the Chainmen's cart of collar blanks has stopped by the truck under the dam, outside the wall. Stop it going in, and bury the load."
+  ],
+  [
+   3,
+   "The collar blanks are under the salt. Thirty litres are under the Last Call's board."
+  ],
+  [
+   100,
+   "Collar steel: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Flats": {
+   "people": [
+    {
+     "name": "A carter with collar blanks",
+     "prompt": "Talk to the carter",
+     "body": "Job03",
+     "cloth": [
+      0.06,
+      0.05,
+      0.04
+     ],
+     "x": -8.4,
+     "y": -27.6,
+     "facing": 60,
+     "stand": "stand",
+     "taken": "took.carter",
+     "fights": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "when": "j7=2 !j7.stopped",
+     "lines": [
+      {
+       "id": "j7_cart",
+       "opens": true,
+       "words": "Two hundred blanks, out of Meridian, and I've pulled them eleven days. Harrow pays me four litres a day to arrive. He didn't say anything about arriving with them. Who's asking?",
+       "answers": [
+        {
+         "words": "Ten litres. The raiders took the load. You saw nothing.",
+         "needs": "water>=10",
+         "next": "j7_tipped",
+         "does": "water-10 j7.stopped=1"
+        },
+        {
+         "words": "Step away from the cart. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Nobody."
+        }
+       ]
+      },
+      {
+       "id": "j7_tipped",
+       "words": "Ten, and the raiders took it. They took it very politely. I'll be at the Last Call saying so by dark. Bury it deep: that steel shines."
+      }
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Bury the collar blanks in the salt",
+     "x": -11.6,
+     "y": -33.0,
+     "when": "j7=2 j7.stopped",
+     "does": "j7=3 dark:5",
+     "said": "Two hundred rings of raw steel, hinge-holes punched, no locks yet. They go into a trench the length of the cart. By morning the crust has closed over it.",
+     "log": "Buried the Chainmen's collar blanks in the salt."
+    }
+   ]
+  }
+ },
+ "always": [
+  {
+   "when": "j7=2 !j7.stopped took.carter.out=1",
+   "does": "j7.stopped=1",
+   "said": "The carter is down beside his cart. The blanks are yours to bury."
+  },
+  {
+   "when": "j7=2 !j7.stopped took.carter.out=2",
+   "does": "j7.stopped=1 heat+1",
+   "said": "The carter is dead beside his cart. He was paid four litres a day."
+  },
+  {
+   "when": "j7=2 took.carter.out=3",
+   "does": "took.carter.out=0 took.carter=0",
+   "said": "You come round in the salt. The cart is where it was, and the carter is sitting on the shaft looking at you."
+  }
+ ]
+}

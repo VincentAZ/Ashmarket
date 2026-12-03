@@ -2109,23 +2109,30 @@ bool FTownTabsTest::RunTest(const FString& Parameters)
 
 		Town->Tick(0.0f);
 
-		if (Town->GetPersonInReach() == INDEX_NONE)
+		// (the board is read as somebody is talked to, since 3 December: its answers are the cards)
+		if (TestEqual(TEXT("The jobs board is what is in reach"), Town->GetPersonInReach(), Find(TEXT("The jobs board"))))
 		{
 			TestTrue(*FString::Printf(TEXT("The board is offered to be read (%s)"), *Town->GetPrompt()), Town->GetPrompt().Contains(TEXT("jobs board")));
 
 			Town->Interact();
 
-			TestTrue(*FString::Printf(TEXT("With her work done it shows the good cards (%s)"), *Town->GetNotice()), Town->GetNotice().Contains(TEXT("good cards are out")));
+			TestTrue(*FString::Printf(TEXT("It says what it is (%s)"), *Town->GetWords()), Town->GetWords().Contains(TEXT("JOBS")));
+			TestTrue(TEXT("With her work done the good cards can be asked for"), Say(TEXT("The bounty cards")));
+			TestTrue(*FString::Printf(TEXT("And they are out (%s)"), *Town->GetWords()), Town->GetWords().Contains(TEXT("BOUNTY")));
+
+			Town->HandleBack();
 
 			Town->Apply(TEXT("bounty=20"));
 			Town->Tick(0.0f);
 			Town->Interact();
 
-			TestTrue(*FString::Printf(TEXT("And a bounty against the player is on it (%s)"), *Town->GetNotice()), Town->GetNotice().Contains(TEXT("TWENTY LITRES")));
-		}
-		else
-		{
-			AddError(TEXT("Somebody is nearer than the jobs board where the test stands to read it"));
+			TestTrue(TEXT("A bounty against the player is a new card on it"), Say(TEXT("A new card")));
+			TestTrue(*FString::Printf(TEXT("And says what is offered (%s)"), *Town->GetWords()), Town->GetWords().Contains(TEXT("TWENTY LITRES")));
+
+			if (Town->IsTalking())
+			{
+				Town->HandleBack();
+			}
 		}
 
 		GutTests::Screenshot(TEXT("75_the_jobs_board"));
