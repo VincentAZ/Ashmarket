@@ -61,6 +61,10 @@ bool FTownReachTest::RunTest(const FString& Parameters)
 		TEXT("/Game/Town/DA_Town_ScrappersYard"),
 		TEXT("/Game/Town/DA_Town_LastCall"),
 		TEXT("/Game/Town/DA_Town_Yard"),
+		TEXT("/Game/Town/DA_Town_Pump"),
+		TEXT("/Game/Town/DA_Town_UnderDam"),
+		TEXT("/Game/Town/DA_Town_Flats"),
+		TEXT("/Game/Town/DA_Town_Bones"),
 	};
 
 	// the ways anybody would take, in the map's own metres (x east, y north): each a line from one place to the next

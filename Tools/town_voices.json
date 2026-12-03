@@ -233,6 +233,158 @@
    "voice": "Lily",
    "direct": "[flat, low, guarded]",
    "voice_about": "Vincent's library voice. With the direction she speaks lower (203 to 165 Hz) and flatter (pitch moving 5.4 to 3.6 semitones). Scarlet, first thought of for her, is not used at all: every model's listeners marked that voice a poor recording (NISQA 2.5 to 3.2)."
+  },
+  "Block Square/The Block's runner": {
+   "design": "American English. A young man of nineteen who runs messages for a living. A quick, light young tenor, out of breath, cocky on top and nervous underneath. Fast talker. A natural, unpolished speaking voice.",
+   "design_text": "Can't stop. It's the sign painter's copy, and Margin counts how long I take. What? Ten litres? She'd sell me for less than that if I let you. No."
+  },
+  "Inside the Velvet Tin/Sorrel": {
+   "design": "American English. A woman of twenty-nine who was a cloth merchant and keeps exact accounts of everything. A clear, cool, precise alto, quiet and exact, a little proud, dry rather than warm, never hurried. She speaks close and low, to one person. A natural, unpolished speaking voice."
+  },
+  "Rotgut Row/Orrin Vale": {
+   "design": "American English, plain working speech. A man of about forty who buys for a salvage guild and is nervous about the money he carries. A medium, slightly tight, talkative voice, friendly out of nerves, quick to take offence. Quiet, talking to one person. A natural, unpolished speaking voice."
+  },
+  "Rotgut Row/Stoat": {
+   "design": "American English, plain working speech. A thin man of about thirty, a scavenger pleased with himself. A sharp, nasal, sneering tenor that laughs at its own remarks, with a whine in it when he is hurt. A natural, unpolished speaking voice."
+  },
+  "Rotgut Row/Tully": {
+   "design": "American English, plain working speech. A woman of about forty who sells from a tray in the street and wants no trouble. A flat, tired, practical voice, quick and low, giving nothing away. A natural, unpolished speaking voice."
+  },
+  "The Bones/Ansel Red": {
+   "design": "American English, plain working speech. A big man in his forties who leads a camp of raiders. A deep, slow, rough bass, amused and unhurried, a man who has never had to shout to be obeyed. Quiet and close. A natural, unpolished speaking voice.",
+   "design_text": "Red's camp. The shed behind me is mine, and what's in it is mine, and the road's free. Keep to the road. I won't say it twice, and I never have had to."
+  },
+  "The Bones/Brace": {
+   "design": "American English, plain working speech. A heavy man of thirty-five who minds a work crew with a club. A thick, blunt, bored voice, slow and contemptuous, livening only when there is a chance of hitting somebody. A natural, unpolished speaking voice."
+  },
+  "The Bones/Juno Abara": {
+   "design": "American English. A woman of about thirty who has been worked hard and is very tired. A low, level, careful voice, hoarse with dust, holding itself steady; watchful, exact with words, no self-pity in it. Quiet. A natural, unpolished speaking voice."
+  },
+  "The Bones/Marrow": {
+   "design": "American English with a trace of the rural South. A man of about sixty who lives alone and mends nets. A soft, dry, unhurried voice, kind underneath and giving nothing away on top. Quiet, talking to one person. A natural, unpolished speaking voice."
+  },
+  "The Bones/Tinsnip": {
+   "design": "American English, plain working speech. A woman of about forty-five who runs a salvage crew. A hard, hoarse, quick voice, blunt and short of patience, with dry humour in it; she swears easily. Kept low. A natural, unpolished speaking voice."
+  },
+  "The Flats/A Chainmen collector": {
+   "same_as": "Main Street/A collector"
+  },
+  "The Flats/A drifter": {
+   "same_as": "Rotgut Row/A drifter"
+  },
+  "The Flats/A drifter#2": {
+   "same_as": "Main Street/Somebody"
+  },
+  "The Flats/A drifter#3": {
+   "same_as": "The Last Call/A drifter"
+  },
+  "The Flats/A drifter#4": {
+   "same_as": "Main Street/Somebody#2"
+  },
+  "The Flats/A raider": {
+   "design": "American English, plain working speech. A man in his thirties who robs travellers for a living. A low, rough, lazy voice with a grin in it, in no hurry, sure of himself. Few words. A natural, unpolished speaking voice.",
+   "design_text": "That water. Put it down and walk. I have been watching you count it. Hand it over, and nobody bleeds. What are you looking at? Keep walking."
+  },
+  "The Flats/A raider#2": {
+   "design": "American English, plain working speech. A woman in her late twenties who robs travellers for a living. A hard, bright, mocking voice, quick and unafraid, enjoying herself. Few words. A natural, unpolished speaking voice.",
+   "design_text": "You are carrying more than you need. Leave it with me. Water. All of it. I will not ask again. I have nothing you want, so keep walking."
+  },
+  "The Flats/A raider#3": {
+   "same_as": "The Flats/A raider"
+  },
+  "The Flats/A raider#4": {
+   "same_as": "The Last Call/A drifter"
+  },
+  "The Flats/Crane": {
+   "design": "American English, plain working speech. A man of about fifty who sells stolen goods and people. A smooth, easy, salesman's baritone, pleasant and completely cold, never raising his voice. Close and quiet. A natural, unpolished speaking voice."
+  },
+  "The Flats/Joss": {
+   "design": "American English, plain working speech. A woman of about thirty-five who leads a gang of road robbers. A bright, hard, laughing voice with real menace under the charm, quick and sure, enjoying the talk. A natural, unpolished speaking voice."
+  },
+  "The Flats/Keziah": {
+   "design": "American English with a trace of the rural South. A woman of about sixty who speaks for a group of travelling families. A deep, worn, steady voice, dignified and plain, tired to the bone and still polite. Slow. A natural, unpolished speaking voice."
+  },
+  "The Flats/Mace": {
+   "design": "American English, plain working speech. A truck driver of about forty-five who counts captives for a living. A flat, gravelly, bored voice, slow, saying as little as possible. A natural, unpolished speaking voice."
+  },
+  "The Flats/Odile Marsh": {
+   "design": "American English, plain working speech. A woman of about forty who drives a water tanker across bad country. A dry, low, level voice, blunt and competent, short of sleep and sparing with words. A natural, unpolished speaking voice."
+  },
+  "The Flats/Teague": {
+   "design": "American English, plain working speech. A hired guard of about thirty, wound tight. A quiet, clipped, strained tenor, a man keeping very still and counting. Few words. A natural, unpolished speaking voice.",
+   "design_text": "Six in the rocks and one on the road. I've got nine rounds. Odile says no. So I'm standing here with nine rounds, counting to six, over and over."
+  },
+  "The Pump/A Pump clerk": {
+   "design": "American English. A woman clerk of about thirty who has said the same sentences to a queue all day. A flat, fast, bored voice, precise and uninterested, already looking at whoever is next. A natural, unpolished speaking voice.",
+   "design_text": "Tags. Thirty litres, struck while you wait, and your name goes in the register with the number. No tag, no name. No name, and the first collector who looks at your neck owns you. Next."
+  },
+  "The Pump/Doc Stitch": {
+   "design": "American English, plain working speech. A woman surgeon of about fifty who patches up fighters. A dry, brisk, husky voice, unsentimental and darkly funny, tired and entirely unshockable. Quiet. A natural, unpolished speaking voice."
+  },
+  "The Pump/Dov Castellan": {
+   "design": "American English, plain working speech. A labourer of about forty-five with a guilty conscience. A soft, worried, hoarse voice, apologetic and frightened, a decent man explaining himself too fast. Quiet. A natural, unpolished speaking voice."
+  },
+  "The Pump/Meter Tolliver": {
+   "design": "American English. A head clerk, a woman of fifty-seven who has kept accounts all her life. A precise, dry, careful voice, a little thin and tired, exact about figures, formal in her sentences, worried under the correctness. Quiet, talking to one person. A natural, unpolished speaking voice."
+  },
+  "The Pump/The Pipe": {
+   "design": "American English. A woman of fifty-five with a damaged throat who speaks formally on behalf of somebody else. A low, husky, slightly hoarse contralto, very calm, measured and even, courteous and remote, never hurried, each sentence finished before the next begins. A natural, unpolished speaking voice."
+  },
+  "The Scrappers' Yard/Coyle": {
+   "design": "American English, plain working speech. A woman of about fifty who runs a salvage crew. A blunt, loud-grained, rough voice kept low, sour and direct, with a grudge in it. A natural, unpolished speaking voice."
+  },
+  "The Scrappers' Yard/Old Dace": {
+   "design": "American English with a trace of the rural Southwest. A man of nearly seventy who has done hard outdoor work all his life. A slow, cracked, gentle old voice, tired, wry, with pauses in it. Quiet. A natural, unpolished speaking voice."
+  },
+  "The Scrappers' Yard/Wick Dellarosa": {
+   "design": "American English, plain working speech. A man of forty-five running for office among working people. A warm, big, hearty, persuasive baritone, friendly with everybody, a touch too easy, quick to say friend. Talking to one person, close. A natural, unpolished speaking voice."
+  },
+  "The Scrappers' Yard/Wick Dellarosa#2": {
+   "same_as": "The Scrappers' Yard/Wick Dellarosa"
+  },
+  "Under the Dam/Cal Brody": {
+   "design": "American English, plain working speech. A man of about thirty-five who has been in hiding for a week. A low, steady, watchful voice, almost a whisper, practical and calm. Few words. A natural, unpolished speaking voice.",
+   "design_text": "I've been watching that gallery for six days. Twice a clerk's come along it with a lamp, checking the pipe. Never as far as here. If we're going, we go between lamps."
+  },
+  "Under the Dam/Dita Vance": {
+   "design": "American English. A woman of about thirty who has been hiding for a week and is holding four people together. A quick, low, urgent voice, almost whispering, practical, frightened and determined. A natural, unpolished speaking voice."
+  },
+  "Under the Dam/Hollis Quay": {
+   "design": "American English. A craftsman of about seventy, an engraver. A dry, cracked, unhurried old voice, precise, wry and stubborn, a man who has thought about what he says. Quiet, talking to one person. A natural, unpolished speaking voice."
+  },
+  "Under the Dam/Osei Marlowe": {
+   "design": "American English. A man of about forty who was a singer and is ill and shaking. A fine, deep voice gone unsteady, breathy and trembling, talking fast and low to convince himself. A natural, unpolished speaking voice.",
+   "design_text": "I'm fine. I'm fine, I'm fine. I can be quiet. I was a cantor, I know how to hold a breath. It's only when it comes up through my teeth. Don't look at me like that."
+  },
+  "Under the Dam/Ox": {
+   "design": "American English, plain working speech. A very big man of about thirty who guards a door. A deep, slow, flat bass, patient and immovable, with no anger in it at all. Very few words. A natural, unpolished speaking voice.",
+   "design_text": "The old man talks to who he likes. Nobody takes anything off that bench. No. Round. Don't. Still nobody takes anything off that bench."
+  },
+  "Under the Dam/Petra Lund": {
+   "design": "American English. A woman of about forty-five in pain from a broken ankle. A low, tight, level voice, dry and unsentimental, speaking through the pain without complaint. Quiet. A natural, unpolished speaking voice.",
+   "design_text": "It's broken. Don't let Dita tell you it's a sprain, she says that so I won't be the one left. I can do a wall if somebody gives me a shoulder. I can't do a run."
+  },
+  "Block Square/A woman from the cell": {
+   "design": "American English. A woman of about thirty who breaks people out of captivity and is about to do it. A low, quick, level voice, very controlled, urgent without being loud, with no threat in it and no doubt either. A natural, unpolished speaking voice.",
+   "design_text": "You're standing where I need to stand. There are forty people behind that fence, and in a minute the lights are going out. Step away from the trucks. I'm asking. Nobody's told me I have to ask."
+  },
+  "Block Square/A collector at the truck line": {
+   "same_as": "Main Street/A collector"
+  },
+  "The Bones/A man at the edge of the lot": {
+   "design": "American English, plain working speech. A man of about forty sent to deliver a threat he does not much care about. A flat, patient, tired baritone, reasonable and unhurried, a man doing a night's work. A natural, unpolished speaking voice."
+  },
+  "The Bones/A raider on the steps": {
+   "same_as": "The Flats/A raider"
+  },
+  "The Flats/A man in the drain's mouth": {
+   "same_as": "The Last Call/A drifter"
+  },
+  "The Bones/Cal Brody": {
+   "same_as": "Under the Dam/Cal Brody"
+  },
+  "The Bones/Dita Vance": {
+   "same_as": "Under the Dam/Dita Vance"
   }
  },
  "format_about": "Uncompressed, 44.1 kHz: each line is a WAV. 'mp3_44100_128' is what any plan allows, and makes MP3s.",

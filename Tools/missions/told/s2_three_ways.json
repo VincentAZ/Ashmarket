@@ -1,0 +1,77 @@
+{
+ "about": "Fair weight: taken from Tinsnip; Voss paid forty litres; told to Tinsnip. Then, set back, Rook's shift faced down; and, set back, the Guild's way in sold to Voss.",
+ "water": 60,
+ "marks": "s1=100 skip=1 w1=100",
+ "steps": [
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "Tinsnip",
+   "hears": "One in five",
+   "say": [
+    "A month at one in ten"
+   ]
+  },
+  {
+   "expect": "s2=2"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "not looking at my glass",
+   "say": [
+    "Forty litres"
+   ]
+  },
+  {
+   "expect": "s2.how=1 water=20"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "Tinsnip",
+   "hears": "cart loaded",
+   "say": [
+    "It is settled"
+   ]
+  },
+  {
+   "expect": "s2=100 water=65 st.scrappers=10 rig=1"
+  },
+  {
+   "set": "s2=2 s2.how=0 fear=6"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Sergeant Rook",
+   "hears": "by the Captain's order",
+   "say": [
+    "counts to ten"
+   ]
+  },
+  {
+   "expect": "s2.how=3 heat=1"
+  },
+  {
+   "set": "s2=2 s2.how=0"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "say": [
+    "by the wall drain"
+   ]
+  },
+  {
+   "expect": "s2=101 drain.barred=1 water=105 st.scrappers=-10"
+  }
+ ]
+}

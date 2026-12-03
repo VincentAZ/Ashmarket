@@ -659,6 +659,16 @@ protected:
 	/** Where a talk with somebody begins as things stand: the line of theirs it opens at */
 	int32 GetOpeningLine(int32 Person) const;
 
+	/**
+	 *  The line a talk with somebody would begin at, leaving out the lines already begun at and passed in this talk:
+	 *  the last that is about work in hand whose time it is, else the last of the rest whose time it is, else their first
+	 *  line of all if that has not been passed. None if there is nothing else.
+	 */
+	int32 FindOpening(int32 Person, const TArray<int32>& Passed) const;
+
+	/** The lines a talk has begun at and gone on from by "Something else.", or because they had nothing to be answered */
+	TArray<int32> TalkPassed;
+
 	/** Does what the line the talk is at does, once for each time it is come to */
 	void DoTalkLine();
 
@@ -1214,6 +1224,12 @@ public:
 
 	const FTownAuction& GetAuction() const { return Auction; }
 
+	/** Puts up the lot a piece of work has on the Block under this mark, now, whatever the sale's own order. False if it is not on today's book. */
+	bool PutUpMarked(const FName& Mark);
+
+	/** Bids the next bid from wherever the player is, as at the table. False if it is refused. */
+	bool BidNext() { return PlaceBid(0); }
+
 	/** Moves the caller on: he counts once, twice, and knocks the lot down, and whoever else wants it bids */
 	void UpdateAuction(float DeltaTime);
 
@@ -1260,8 +1276,24 @@ public:
 	/** Writes a line in the player's own account of what it has done */
 	void WriteLog(const FString& Words);
 
+	/**
+	 *  Does whatever is so now that was not before (UTownStoryData::Always): asked after everything that is done, and
+	 *  as a place opens.
+	 *  @return what was told of it, for whoever is showing what came of what was done
+	 */
+	FString ApplyAlways();
+
+	/** Somebody of the place comes away behind the player, theirs under a mark until handed over: see "lead:" in TownStory.cpp */
+	bool LeadPerson(int32 Person, const FName& Mark);
+
+	/** The lot a piece of work has on the Block under this mark, or none */
+	const FTownMissionLot* FindMissionLot(const FName& Mark) const;
+
 	/** For the tests: what every throw of a die comes to, where it is not to be left to chance */
 	TOptional<int32> Thrown;
+
+	/** True while what is always so is being done: it does not ask itself again */
+	bool bInAlways = false;
 
 	/** What one of the town's goods is called, or its own short name if it is none of them */
 	static FString GetGoodName(const FName& Good);

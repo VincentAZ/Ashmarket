@@ -1,0 +1,355 @@
+{
+ "about": "C3, Shill (for-review/design/faction-quests.md, 2.1). Mother Ledger, at the Block, speaks to the player for the first time since the sale and opens by reading their line aloud. The Scrappers' Guild has sent a bidder, Orrin Vale, to buy back a mechanic of its own, Calloway, whom the book has at 38 L. She wants the Guild to pay 76 L or more, or to go home without the lot. Calloway is the last lot of the day's sale while this is in hand (a mission lot: FTownMissionLot), and the Guild's bidder goes to 84 L. Ways: bid against him at Margin's table (if he drops out the mechanic is the player's, at the player's last bid); lean on Vale at The Sump beforehand, so that he comes 26 L short and stops at 58 (a fight in the dead end: deed 'beat'); write a skill Calloway does not have on the lot card by the scale, so that two more of the room bid to 72 and 80 and nobody can say who pushed; or tell Vale where to stop, so that the Guild bids only as far as the room does (46 L at most) and the work fails. Marks: c3 (2 in hand, 100 done, 101 the Guild got its mechanic cheap), calloway.sold / .went / .to (the hammer: to 1 is the Guild), held.calloway (the player's), c3.card (the card was written on), c3.short (Vale was leaned on), c3.told (Vale was told where to stop), took.vale.out (1 beaten, 2 dead, 3 the player went down), calloway.home (given or sold back to the Guild afterwards). CALLS THAT ARE MINE: the mechanic is Inez or Ivo Calloway by whoever stands on that lot, and nobody says he or she of the lot; what the room pays is not said aloud by Mother Ledger, since a figure cannot be recorded; 'the player's own sales pay 15 per cent' and where Calloway turns up afterwards are not built; a dead Vale leaves the Guild with no bidder.",
+ "key": "c3",
+ "name": "Shill",
+ "faction": "chainmen",
+ "giver": "Mother Ledger, at her table on Block Square",
+ "steps": [
+  [
+   2,
+   "The Scrappers' Guild has sent Orrin Vale to buy back its mechanic, Calloway: the last lot of the day's sale. The book has the lot at 38 L. Mother Ledger wants the Guild to pay 76 L or more, or to go home without. Bid against Vale at Margin's table; or see that he comes short (he drinks at The Sump on Rotgut Row before a sale); or see what the lot card by the scale could be made to say. Then go back to Mother Ledger."
+  ],
+  [
+   100,
+   "The Guild paid what Mother Ledger wanted, or went home without its mechanic."
+  ],
+  [
+   101,
+   "The Guild bought its mechanic back at the book's price. Mother Ledger wrote that down."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Calloway comes under the hammer",
+   "when": "calloway.sold|held.calloway|calloway.home"
+  },
+  {
+   "words": "Back to Mother Ledger",
+   "when": "c3>=100"
+  }
+ ],
+ "lots": [
+  {
+   "when": "c3=2",
+   "mark": "calloway",
+   "name": "Ivo Calloway",
+   "name_woman": "Inez Calloway",
+   "billing": "A mechanic, Guild-trained: engines, winches, pumps. Signed for a brother's water in the dry month. The Guild is said to want its mechanic back.",
+   "strength": 2,
+   "speed": 1,
+   "nerve": 2,
+   "cunning": 3,
+   "price": 38,
+   "bidders": [
+    {
+     "name": "the Scrappers' guild",
+     "limit": 46,
+     "when": "c3.told !took.vale"
+    },
+    {
+     "name": "the Scrappers' guild",
+     "limit": 58,
+     "when": "c3.short !c3.told !took.vale"
+    },
+    {
+     "name": "the Scrappers' guild",
+     "limit": 84,
+     "when": "!c3.short !c3.told !took.vale"
+    },
+    {
+     "name": "a man at the rope",
+     "limit": 80,
+     "when": "c3.card"
+    },
+    {
+     "name": "a woman at the back",
+     "limit": 72,
+     "when": "c3.card"
+    }
+   ]
+  }
+ ],
+ "always": [
+  {
+   "when": "took.vale.out=1 !c3.short",
+   "does": "c3.short=1 heat+1 st.scrappers-5",
+   "said": "Orrin Vale will come to the Block with a lighter purse and a split lip.",
+   "log": "Leaned on Orrin Vale, the Guild's bidder, behind Rotgut Row."
+  },
+  {
+   "when": "took.vale.out=2 !c3.dead",
+   "does": "c3.dead=1 heat+1 st.scrappers-20",
+   "said": "The Guild has nobody to bid for its mechanic now.",
+   "log": "Killed Orrin Vale, the Guild's bidder, behind Rotgut Row."
+  }
+ ],
+ "places": {
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "c3_offer",
+      "opens": true,
+      "when": "c2>=100 !c3 st.chainmen>=-19",
+      "words": "Sit. I will read you your line, since you have never asked to hear it. Taken in the Kiln, no tag. Forty litres, to Mr Rask, for the Gut. Bought out at the gate, on a bill. It is a short line. Harrow says you have been lengthening it. I have work that is not Harrow's kind of work.",
+      "answers": [
+       {
+        "words": "What work?",
+        "next": "c3_what"
+       },
+       {
+        "words": "I came about what I owe.",
+        "next": "book"
+       },
+       {
+        "words": "Not tonight."
+       }
+      ]
+     },
+     {
+      "id": "c3_what",
+      "words": "The Scrappers' Guild has sent a man to buy back one of its own. A mechanic, Calloway, the last lot of the day. My book has the lot at thirty-eight litres. The Guild will pay a great deal more than thirty-eight for a mechanic, if somebody makes it. I want seventy-six from the Guild, or I want it to go home without. Sixty litres to you, either way.",
+      "answers": [
+       {
+        "words": "I will push the price.",
+        "next": "c3_how",
+        "does": "c3=2",
+        "log": "Took Mother Ledger's work: make the Guild pay double for its mechanic, Calloway, or lose the lot."
+       },
+       {
+        "words": "And if the Guild drops out?",
+        "next": "c3_stuck"
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "c3_stuck",
+      "words": "Then the last hand up was yours, and you own a mechanic at whatever you said last. That is how a bid works. I did not say it was safe. I said it paid sixty.",
+      "answers": [
+       {
+        "words": "I will push the price.",
+        "next": "c3_how",
+        "does": "c3=2",
+        "log": "Took Mother Ledger's work: make the Guild pay double for its mechanic, Calloway, or lose the lot."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "c3_how",
+      "words": "Bid at Margin's table when the caller has the lot up. Their man is Orrin Vale. He takes one cup at The Sump before any sale, for his nerves. And the lot cards hang by the scale, where anybody may read them. I have never asked how a price was made. I ask what it was."
+     },
+     {
+      "id": "c3_waiting",
+      "opens": true,
+      "when": "c3=2 !calloway.sold !held.calloway",
+      "words": "The last lot of the day. If today's are all gone, it is tomorrow's last. I can wait. I have had a great deal of practice.",
+      "answers": [
+       {
+        "words": "About what I owe.",
+        "next": "book"
+       },
+       {
+        "words": "Then I will wait too."
+       }
+      ]
+     },
+     {
+      "id": "c3_paid",
+      "opens": true,
+      "when": "c3=2 calloway.sold calloway.to=1 calloway.went>=76",
+      "words": "The Guild has its mechanic, and I have the Guild's water. More than double. They will go without something else this month to cover it, and next month they will be in to see me about that.",
+      "answers": [
+       {
+        "words": "Sixty litres.",
+        "next": "c3_done",
+        "does": "water+60 st.chainmen+15 (!c3.card)st.scrappers-15 st.freetags-5 c3=100",
+        "log": "The Guild paid more than double for Calloway. Mother Ledger paid sixty litres for it."
+       }
+      ]
+     },
+     {
+      "id": "c3_lost",
+      "opens": true,
+      "when": "c3=2 calloway.sold calloway.to!=1",
+      "words": "The Guild went home without its mechanic. Vale stood there with his hand half up and watched it go. That will do as well as their water. Better. They will remember who was at the table.",
+      "answers": [
+       {
+        "words": "Sixty litres.",
+        "next": "c3_done",
+        "does": "water+60 st.chainmen+15 (!c3.card)st.scrappers-15 st.freetags-5 c3=100",
+        "log": "The Guild lost its mechanic at the Block. Mother Ledger paid sixty litres for it."
+       }
+      ]
+     },
+     {
+      "id": "c3_yours",
+      "opens": true,
+      "when": "c3=2 held.calloway|calloway.home",
+      "words": "So the last hand up was yours. The Guild went home without, which is what I asked for, and you own a mechanic, which is not. Feed it, sell it, or walk it over to the Guildmaster and see what he says. Your line gets longer either way.",
+      "answers": [
+       {
+        "words": "Sixty litres.",
+        "next": "c3_done",
+        "does": "water+60 st.chainmen+15 st.scrappers-15 c3=100",
+        "log": "Outbid the Guild for Calloway, and was paid sixty litres by Mother Ledger."
+       }
+      ]
+     },
+     {
+      "id": "c3_cheap",
+      "opens": true,
+      "when": "c3=2 calloway.sold calloway.to=1 calloway.went<76",
+      "words": "The Guild has its mechanic at very little over my book. I asked for double. You stood in this square and watched thirty-eight litres of my water walk off the Block.",
+      "answers": [
+       {
+        "words": "It could not be pushed.",
+        "next": "c3_failed",
+        "does": "st.chainmen-5 (c3.told)st.chainmen-5 (c3.told)st.scrappers+10 c3=101",
+        "log": "The Guild bought Calloway back cheap. Mother Ledger paid nothing."
+       }
+      ]
+     },
+     {
+      "id": "c3_failed",
+      "words": "Their man knew where to stop. Somebody told him. I have written that down, without a name. I do not need the name tonight."
+     },
+     {
+      "id": "c3_done",
+      "words": "Sixty, counted. Margin will take fifteen parts in a hundred of your own sales from now, and not twenty. People who work for the book pay the book less. Remember who told you."
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Write a line on Calloway's lot card (the cards hang by the scale)",
+     "x": 25.4,
+     "y": 141.0,
+     "when": "c3=2 !c3.card !calloway.sold !held.calloway",
+     "does": "c3.card=1",
+     "said": "A stub of the clerk's own pencil is tied to the hook. Under 'engines, winches' you add, in a fair copy of her hand: 'Wells and pumps. Worked the Pump's own bore.' Nobody is looking. Anybody who wants a pump kept running will read that before the hammer.",
+     "log": "Wrote a skill on Calloway's lot card that Calloway does not have."
+    }
+   ]
+  },
+  "Rotgut Row": {
+   "people": [
+    {
+     "name": "Orrin Vale",
+     "prompt": "Talk to the man with the Guild's chest key round his neck",
+     "body": "Vale",
+     "cloth": [
+      0.05,
+      0.05,
+      0.04
+     ],
+     "x": -46.4,
+     "y": 305.4,
+     "facing": 300,
+     "stand": "stand",
+     "of": "scrappers",
+     "taken": "took.vale",
+     "fights": [
+      1,
+      1,
+      0,
+      2
+     ],
+     "when": "c3=2 !took.vale !calloway.sold !held.calloway",
+     "bumped": [
+      "Mind the cup.",
+      "Easy. I've got a sale to get to.",
+      "Watch it, will you."
+     ],
+     "lines": [
+      {
+       "id": "c3_cup",
+       "opens": true,
+       "when": "!took.vale.out !c3.told",
+       "words": "One cup. That's all it is. I bid for the Guild, and I've got eighty-four litres of other people's water round my neck and a mechanic to bring home with it. So unless you're pouring, I'm busy being nervous.",
+       "answers": [
+        {
+         "words": "You are going to come short tonight. (Lean on him: it will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Stop at the book price. Nobody will push you past it. I am the one she sent to push.",
+         "next": "c3_told",
+         "does": "c3.told=1",
+         "log": "Told Orrin Vale where to stop, and that nobody would push him past it."
+        },
+        {
+         "words": "Good luck with it."
+        }
+       ]
+      },
+      {
+       "id": "c3_told",
+       "words": "You're hers, and you're telling me that? Then I bid till the room's done, and not a litre past it, and the Guild keeps forty it thought it'd lost. The Guildmaster'll hear who said so. I don't know what that costs you. More than a cup."
+      },
+      {
+       "id": "c3_knows",
+       "opens": true,
+       "when": "c3.told",
+       "words": "I heard you. Now go and stand somewhere else, before somebody counts the two of us."
+      },
+      {
+       "id": "c3_leaned",
+       "opens": true,
+       "when": "took.vale.out=1",
+       "words": "You've had what was on me. I'll bid what's left and I'll tell the Guildmaster why it wasn't enough. Don't. Just don't."
+      },
+      {
+       "id": "c3_stood",
+       "opens": true,
+       "when": "took.vale.out=3",
+       "words": "Eighty-four litres round my neck, and you thought I'd walk about with it and not know how to keep it. Go home."
+      }
+     ]
+    }
+   ]
+  },
+  "The Scrappers' Yard": {
+   "lines": {
+    "Guildmaster Okafor-Reyes": [
+     {
+      "id": "c3_back",
+      "opens": true,
+      "when": "held.calloway",
+      "words": "That is Calloway behind you, on a rope. The Guild sent eighty-four litres to bring that mechanic home, and it came back with nothing. So. You have what we wanted, and you have walked it across my plate. Say what you came to say.",
+      "answers": [
+       {
+        "words": "Forty litres, and the rope is yours.",
+        "next": "c3_bought",
+        "does": "hand:calloway water+40 calloway.home=1 st.scrappers+5",
+        "log": "Sold Calloway back to the Guild for forty litres."
+       },
+       {
+        "words": "Cut the rope. I want nothing for it.",
+        "next": "c3_given",
+        "does": "hand:calloway calloway.home=2 st.scrappers+15 trust+2",
+        "log": "Gave Calloway back to the Guild for nothing."
+       },
+       {
+        "words": "Only that I have a mechanic now."
+       }
+      ]
+     },
+     {
+      "id": "c3_bought",
+      "words": "Forty. Counted across the plate, like everything else. The Guild pays for its own. It also remembers who it had to pay."
+     },
+     {
+      "id": "c3_given",
+      "words": "For nothing. I have weighed a great many things on this plate, and nobody has ever put that on it. Calloway will be under the winch truck by morning. Come to the yard when you need something mended."
+     }
+    ]
+   }
+  }
+ }
+}

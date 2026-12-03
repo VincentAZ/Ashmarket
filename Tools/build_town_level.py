@@ -96,7 +96,7 @@ DEEDS = {"": unreal.TownDeed.NONE, "fight": unreal.TownDeed.FIGHT, "fight_afresh
          "buy": unreal.TownDeed.BUY, "borrow": unreal.TownDeed.BORROW, "repay": unreal.TownDeed.REPAY,
          "armor": unreal.TownDeed.ARMOR, "trade": unreal.TownDeed.TRADE, "pit": unreal.TownDeed.PIT, "rest": unreal.TownDeed.REST,
          "rack": unreal.TownDeed.RACK, "take": unreal.TownDeed.TAKE, "sell": unreal.TownDeed.SELL,
-         "rob": unreal.TownDeed.ROB, "stand": unreal.TownDeed.STAND, "visit": unreal.TownDeed.VISIT}
+         "rob": unreal.TownDeed.ROB, "stand": unreal.TownDeed.STAND, "visit": unreal.TownDeed.VISIT, "beat": unreal.TownDeed.BEAT}
 
 # the clip somebody with their wrists tied has their arms taken from (AGutFighter::BoundArms), which nobody else in a town stands in
 BOUND_STANCE = "crowd_watch_hands_behind"
@@ -593,11 +593,55 @@ def story():
             tally.append(one)
 
         mission.set_editor_property("tally", tally)
+
+        # whoever it has on the Block (FTownMissionLot)
+        lots = []
+
+        for wanted in entry.get("lots", []):
+            lot = unreal.TownMissionLot()
+            lot.set_editor_property("when", wanted.get("when", ""))
+            lot.set_editor_property("mark", unreal.Name(wanted["mark"]))
+            lot.set_editor_property("name", wanted["name"])
+            lot.set_editor_property("name_woman", wanted.get("name_woman", ""))
+            lot.set_editor_property("billing", wanted.get("billing", ""))
+
+            for figure in ("strength", "speed", "nerve", "cunning"):
+                lot.set_editor_property(figure, int(wanted.get(figure, 1)))
+
+            lot.set_editor_property("price", float(wanted.get("price", 0.0)))
+            lot.set_editor_property("only_these", bool(wanted.get("only_these")))
+
+            bidders = []
+
+            for who in wanted.get("bidders", []):
+                bidder = unreal.TownMissionBidder()
+                bidder.set_editor_property("name", who["name"])
+                bidder.set_editor_property("limit", float(who["limit"]))
+                bidder.set_editor_property("when", who.get("when", ""))
+                bidders.append(bidder)
+
+            lot.set_editor_property("bidders", bidders)
+            lots.append(lot)
+
+        mission.set_editor_property("lots", lots)
         missions.append(mission)
 
     data.set_editor_property("factions", factions)
     data.set_editor_property("missions", missions)
     data.set_editor_property("starts", {unreal.Name(key): int(value) for key, value in told.get("starts", {}).items()})
+
+    # what is so whenever its time comes (FTownRule): the town's own, and any a piece of work adds
+    rules = []
+
+    for entry in told.get("always", []) + [rule for mission in told.get("missions", []) for rule in mission.get("always", [])]:
+        rule = unreal.TownRule()
+        rule.set_editor_property("when", entry["when"])
+        rule.set_editor_property("does", entry["does"])
+        rule.set_editor_property("said", entry.get("said", ""))
+        rule.set_editor_property("log", entry.get("log", ""))
+        rules.append(rule)
+
+    data.set_editor_property("always", rules)
 
     log("the story: {} powers, {} pieces of work".format(len(factions), len(missions)))
 
@@ -636,7 +680,30 @@ def main():
             if actor.get_actor_label() == "NightSky":
                 actor.set_actor_location(place(listed["sky"]["x"], listed["sky"]["y"], listed["sky"]["z"]), False, False)
                 actor.set_editor_property("Size", float(listed["sky"]["size"]))
+
+                # 'turn' turns the photograph round, so that its moon stands where the place's own moonlight comes from
+                if "turn" in listed["sky"]:
+                    was = actor.get_actor_rotation()
+                    actor.set_actor_rotation(unreal.Rotator(roll=was.roll, pitch=was.pitch, yaw=float(listed["sky"]["turn"])), False)
+                    log("the sky is turned to {} degrees (it was at {:.0f})".format(listed["sky"]["turn"], was.yaw))
                 log("the sky is centred on ({}, {}), its ground at {} m, size {}".format(listed["sky"]["x"], listed["sky"]["y"], listed["sky"]["z"], listed["sky"]["size"]))
+
+    # Open country has the moon: where a place lies outside the town's lamps, the one the sky's photograph has in it
+    # lights the ground. 'moon' says where in the sky it stands (a compass bearing, and how high) and how bright: far
+    # brighter than a real one, since the camera is set for floodlights (see 'bulbs_about' in the lists).
+    if listed.get("moon"):
+        moon = listed["moon"]
+        light = actors.spawn_actor_from_class(unreal.DirectionalLight, unreal.Vector(0.0, 0.0, 5000.0),
+                                              unreal.Rotator(roll=0.0, pitch=-float(moon.get("elevation", 24.0)), yaw=float(moon.get("bearing", 15.0)) + 180.0))
+        part = light.get_component_by_class(unreal.DirectionalLightComponent)
+        part.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
+        part.set_editor_property("intensity", float(moon.get("lux", 4.0)))
+        colour = moon.get("colour", [150, 176, 255])
+        part.set_editor_property("light_color", unreal.Color(r=int(colour[0]), g=int(colour[1]), b=int(colour[2]), a=255))
+        part.set_editor_property("cast_shadows", True)
+        part.set_editor_property("atmosphere_sun_light", False)
+        light.set_actor_label(PREFIX + "Moon")
+        log("the moon stands at {} degrees, {} high, {} lux".format(moon.get("bearing", 15.0), moon.get("elevation", 24.0), moon.get("lux", 4.0)))
 
     cube = unreal.load_asset("/Engine/BasicShapes/Cube")
     counts = {}
@@ -1308,6 +1375,7 @@ def main():
             line.set_editor_property("note", said.get("note", ""))
             line.set_editor_property("next", ids.get(said.get("next"), -1))
             line.set_editor_property("opens", bool(said.get("opens")))
+            line.set_editor_property("work", unreal.Name(said.get("work", "")))
             line.set_editor_property("when", said.get("when", ""))
             line.set_editor_property("does", said.get("does", ""))
             line.set_editor_property("log", said.get("log", ""))
@@ -1325,6 +1393,7 @@ def main():
                 answer.set_editor_property("deed", DEEDS[back.get("deed", "")])
                 answer.set_editor_property("next", ids.get(back.get("next"), -1))
                 answer.set_editor_property("when", back.get("when", ""))
+                answer.set_editor_property("other", bool(back.get("other")))
                 answer.set_editor_property("needs", back.get("needs", ""))
                 answer.set_editor_property("does", back.get("does", ""))
                 answer.set_editor_property("log", back.get("log", ""))
@@ -1341,6 +1410,7 @@ def main():
         # whose they are, and what they say when the player walks into them: spoken, if they have a voice
         person.set_editor_property("of", entry.get("of", ""))
         person.set_editor_property("taken", entry.get("taken", ""))
+        person.set_editor_property("fights", [int(figure) for figure in entry.get("fights", [])])
 
         barks = []
 

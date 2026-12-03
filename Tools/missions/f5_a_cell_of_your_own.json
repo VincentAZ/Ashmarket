@@ -1,0 +1,209 @@
+{
+ "about": "F5, A cell of your own (for-review/design/faction-quests.md, 2.4 and 2.6). Weir, for the last time: cells only know their own. Stand up a new cell: a house, three members, a way out of town; then it is the player's. The house: a back room on Rotgut Row, rented of Mash for 80 L; or the far end of the wall drain at the Tailwater, cleared of the raider who sleeps in it (a fight in the dead end: deed 'beat'); or the bricked-off East Gallery, if Weir has shown which bricks (P4). The three: Cal Brody, at the boat house in the Bones, who wants a wage (9 L down); Dita Vance, there too, who wants Mace, Harrow's driver, put down at the truck under the dam (deed 'beat'); and Marrow, who wants one more person bought off the Block and brought to him (anybody on the rope: 'hand:*'). And one of them knows what the player has done: if the player ever put anybody on Harrow's truck or sold anybody at the Block, Vance will not sit in a room with them until a tag is bought for one such person (30 L). Somebody with a seat at the Block is known by sight to every collared person in town, and is not offered this at all. Or the three and Weir's last door are sold to Harrow, for 150 L. Marks: f5 (2 in hand, 100 the cell stands, 101 sold), f5.house (1 the room on the Row, 2 the Tailwater, 3 the East Gallery), f5.brody, f5.vance, f5.marrow (each is in), f5.known (Vance has said what she knows), f5.squared (it is made good), cell (1), cell.paid (the last day its upkeep was taken), took.tail.out, took.mace.out, weir.gone. CALLS THAT ARE MINE: the first job the cell runs is not built; nor are forged tags at 10 L, collectors raiding the house, or a landlord who sells what the room is for. Upkeep is 6 L a day, as days go by.",
+ "key": "f5",
+ "name": "A cell of your own",
+ "faction": "freetags",
+ "giver": "Weir, at the back of the bus called Detention, at the north end of Rotgut Row",
+ "steps": [
+  [2, "Stand up a cell of your own. A house: Mash rents the room behind Detention; or the far end of the wall drain, at the Tailwater outside the wall, has somebody sleeping in it; or there is a way Weir may have shown you. Three members: Cal Brody and Dita Vance are at the boat house in the Bones, with Marrow. Each has a price. Then tell Weir."],
+  [100, "You have a cell of your own. Weir is gone, and you will not see her again."],
+  [101, "You sold Weir's last door, and the three who would have been yours."]
+ ],
+ "tally": [
+  {"words": "A house", "when": "f5.house"},
+  {"words": "Cal Brody", "when": "f5.brody"},
+  {"words": "Dita Vance", "when": "f5.vance"},
+  {"words": "Marrow", "when": "f5.marrow"},
+  {"words": "Tell Weir", "when": "f5>=100"}
+ ],
+ "always": [
+  {"when": "took.tail.out=1 f5=2 !f5.house", "does": "f5.house=2", "said": "The man who slept in the drain's mouth is face down in the Tailwater's trickle. The far end of the wall drain is yours.", "log": "Cleared the far end of the wall drain, at the Tailwater, for a house."},
+  {"when": "took.tail.out=2 f5=2 !f5.house", "does": "f5.house=2", "said": "The man who slept in the drain's mouth is dead in it. Outside the wall, nobody asks. The far end of the wall drain is yours.", "log": "Killed the man who held the far end of the wall drain, and took it for a house."},
+  {"when": "took.mace.out=1 f5=2 f5.vance=1", "does": "f5.vance=2 st.chainmen-15", "said": "Mace is down under his own truck's tail. Dita Vance will hear of it before you are up the Zigzag."},
+  {"when": "took.mace.out=2 f5=2 f5.vance=1", "does": "f5.vance=2 st.chainmen-25", "said": "Mace is dead under his own truck's tail. Dita Vance will hear of it before you are up the Zigzag."},
+  {"when": "cell=1 day>@cell.paid", "does": "water-6 cell.paid=@day", "said": "Your cell: a day's bread, lamp oil and silence. Six litres."}
+ ],
+ "places": {
+  "Rotgut Row": {
+   "lines": {
+    "Weir": [
+     {
+      "id": "f5_offer", "opens": true, "when": "f4>=100 !f5 !seat !weir.sold st.freetags>=40",
+      "words": "This is the last time you'll find me at this bus. Don't look like that. It's how it's done. A cell knows its own people and nobody else's. You've walked four out, you've read her lists, you put her lights out. You're past being one of mine. You're due one of your own.",
+      "answers": [
+       {"words": "What does a cell need?", "next": "f5_what"},
+       {"words": "I am not ready."}
+      ]
+     },
+     {
+      "id": "f5_what",
+      "words": "A house nobody can see into. Three people who'd sooner hang than say your name. And a way out of the town that isn't the gate. Mash'll rent you the room behind the bus, for eighty. Or there's the far end of the drain, if you shift who's sleeping in it. Brody and Vance are up at the boat house with Marrow. Ask them. They'll each want something.",
+      "answers": [
+       {"words": "I will stand one up.", "next": "f5_go", "does": "f5=2 gate.out=1 hatch=1", "log": "Took Weir's offer: a cell of my own. A house, three members, a way out."},
+       {"words": "I am not ready."}
+      ]
+     },
+     {"id": "f5_go", "words": "One thing. Whatever you've done in this town, one of the three will know it. People on a rope remember a face. If you've ever put one on Harrow's truck, or stood at Margin's table with a rope in your hand, you'll have to make that good before they'll sit in a room with you. I can't make it good for you."},
+     {
+      "id": "f5_waiting", "opens": true, "when": "f5=2",
+      "words": "A house, three people, a way out. Tell me when you've all of it.",
+      "answers": [
+       {"words": "A house, and three who are in. It stands.", "when": "f5.house f5.brody f5.vance=3 f5.marrow=2", "next": "f5_done", "does": "cell=1 cell.paid=@day f5=100 st.freetags+30 st.chainmen-20 weir.gone=1 walk:out", "log": "A cell of my own stands. Weir has gone, as she said she would."},
+       {"words": "Harrow would pay a great deal for three names and your last door.", "next": "f5_threat"},
+       {"words": "Not yet."}
+      ]
+     },
+     {"id": "f5_threat", "words": "He would. A hundred and fifty, I should think. I've known what you could do since the night you brought Pell on a rope. I gave you the door anyway. That's what this is. Somebody has to be given the door."},
+     {"id": "f5_done", "words": "Then it's yours, and I don't know where it is, and I never will. Here's the last of what I have: the die's still striking, ten litres a tag to a cell. Get people out. You'll lose some. You'll remember those ones' faces longer than the others. Goodbye. Don't follow me. I mean it kindly."}
+    ],
+    "Mash": [
+     {
+      "id": "f5_room", "opens": true, "when": "f5=2 !f5.house",
+      "words": "Weir says you're wanting the room behind the bus. It's got a floor, a bolt, and a hatch you already know about. Eighty litres, and I've never been in it, and I don't know who has. That's what the eighty's for.",
+      "answers": [
+       {"words": "Eighty litres for the room.", "needs": "water>=80", "next": "f5_rented", "does": "water-80 f5.house=1", "log": "Rented the back room behind Detention of Mash, for eighty litres, as a house for the cell."},
+       {"words": "Not yet."}
+      ]
+     },
+     {"id": "f5_rented", "words": "Eighty. There's the bolt key. If the Row changes hands, and it does, the next keeper gets told it's a store for mash tubs. Don't make a liar of me. Keep the noise down and the lamps low."}
+    ]
+   }
+  },
+  "The Flats": {
+   "people": [
+    {
+     "name": "A man in the drain's mouth", "prompt": "Talk to the man who sleeps in the drain's mouth", "body": "Meat17", "cloth": [0.08, 0.04, 0.03],
+     "x": 27.2, "y": -23.6, "facing": 160, "stand": "crossed",
+     "taken": "took.tail", "fights": [3, 2, 2, 1],
+     "when": "f5=2 !f5.house !took.tail",
+     "lines": [
+      {
+       "id": "f5_tail", "opens": true, "when": "!took.tail.out",
+       "words": "This pipe's mine. Dry, out of the wind, and nobody on the wall can see into it. I've had it since the spring. Find your own hole.",
+       "answers": [
+        {"words": "It is mine now. (It will be a fight.)", "deed": "beat"},
+        {"words": "Keep it."}
+       ]
+      },
+      {"id": "f5_tail_won", "opens": true, "when": "took.tail.out=3", "words": "Still mine. Still dry."}
+     ]
+    }
+   ],
+   "lines": {
+    "Mace": [
+     {
+      "id": "f5_mace", "opens": true, "when": "f5=2 f5.vance=1 !took.mace.out",
+      "words": "You again. There's nothing on for the truck tonight. What are you looking at me like that for?",
+      "answers": [
+       {"words": "Somebody you drove to the Block sends her regards. (It will be a fight.)", "deed": "beat"},
+       {"words": "Nothing."}
+      ]
+     }
+    ]
+   }
+  },
+  "Under the Dam": {
+   "doors": [
+    {
+     "prompt": "Push out the unmortared bricks at the end of the bus's bay", "x": -90.4, "y": -6.6, "when": "f5=2 !f5.house east.way",
+     "does": "f5.house=3",
+     "said": "Fourth course up. Push, not pull. Nine bricks come out in a block, and behind them is the East Gallery: dry, forty metres of it, sealed since before anybody alive was born, with a second way out onto the Low Bench at its far end. The Wardens think it is solid. You put the bricks back from the inside.",
+     "log": "Opened the bricked-off East Gallery, for a house."
+    }
+   ]
+  },
+  "The Bones": {
+   "people": [
+    {
+     "name": "Cal Brody", "prompt": "Talk to Cal Brody", "body": "Brody", "cloth": [0.04, 0.045, 0.04],
+     "x": 350.4, "y": 262.8, "facing": 20, "stand": "crossed",
+     "when": "f5=2 f2>=100",
+     "lines": [
+      {
+       "id": "f5_brody", "opens": true, "when": "!f5.brody",
+       "words": "You're the one who walked us out. I've not forgotten which end of the rope you were on. Weir says you're standing up a cell. I'll come. I watch doors, it's what I'm good at. But I've a mother in the container rows who eats what I send her. Three litres a day. Nine down.",
+       "answers": [
+        {"words": "Nine litres down, and three a day after.", "needs": "water>=9", "next": "f5_brody_in", "does": "water-9 f5.brody=1", "log": "Cal Brody is in, for a wage."},
+        {"words": "Not yet."}
+       ]
+      },
+      {"id": "f5_brody_in", "words": "Then I'm yours. Tell me where the door is, and I'll tell you inside a day who's been looking at it."},
+      {"id": "f5_brody_after", "opens": true, "when": "f5.brody", "words": "I'm in. I'm only waiting to be told where."}
+     ]
+    },
+    {
+     "name": "Dita Vance", "prompt": "Talk to Dita Vance", "body": "Vance", "cloth": [0.05, 0.045, 0.04],
+     "x": 346.4, "y": 263.2, "facing": 340, "stand": "stand_f",
+     "when": "f5=2 f2>=100",
+     "lines": [
+      {
+       "id": "f5_vance_knows", "opens": true, "when": "!f5.vance !f5.squared c2>=100|s1.sold|slip.f=3|slip.k=3|slip.a=3|f1=7",
+       "words": "No. I know you. I know the other thing you've done. There's a woman under this roof who was on Harrow's truck line the same week as us, and she told me who walked her there. You put people on that Block. I won't sit in a room with you. Not unless you've taken one of them off it again.",
+       "answers": [
+        {"words": "Thirty litres: a tag, struck at the Pump's own desk, for whoever she names.", "needs": "water>=30", "next": "f5_vance_squared", "does": "water-30 f5.squared=1 trust+2", "log": "Bought a tag for somebody I once put on the Block."},
+        {"words": "Then stay out of the room.", "does": "st.freetags-10"}
+       ]
+      },
+      {"id": "f5_vance_squared", "words": "A real one. In the register. All right. That's one. I'll remember the others for you, since you won't. Ask me again what I want."},
+      {
+       "id": "f5_vance", "opens": true, "when": "!f5.vance f5.squared|c2<100 f5.squared|!s1.sold f5.squared|slip.f!=3 f5.squared|slip.k!=3 f5.squared|slip.a!=3 f5.squared|f1!=7",
+       "words": "I'll come. I can hold four frightened people together in the dark, you saw that. I want one thing. The man who drives Harrow's truck. Mace. He counted my sister onto that bed like a crate. I'm not asking for him dead. I'm asking for him on the ground, so he knows what the ground's like.",
+       "answers": [
+        {"words": "Mace will be on the ground.", "next": "f5_vance_asked", "does": "f5.vance=1", "log": "Dita Vance will join, when Mace, Harrow's driver, has been put down."},
+        {"words": "Not yet."}
+       ]
+      },
+      {"id": "f5_vance_asked", "words": "Under the dam, outside the wall, at the tail of the truck. He never gets down off it, he says. See if that's true."},
+      {"id": "f5_vance_waiting", "opens": true, "when": "f5.vance=1", "words": "Is he on the ground yet? Then we've nothing to say."},
+      {
+       "id": "f5_vance_done", "opens": true, "when": "f5.vance=2",
+       "words": "I heard. Flat on his back under his own tail lamp. Good.",
+       "answers": [
+        {"words": "Then you are in.", "next": "f5_vance_in", "does": "f5.vance=3", "log": "Dita Vance is in."}
+       ]
+      },
+      {"id": "f5_vance_in", "words": "I'm in. I'll bring Petra, if she can walk by then. She can't run, but she can count, and a cell needs somebody who counts."},
+      {"id": "f5_vance_after", "opens": true, "when": "f5.vance=3", "words": "I'm in. Tell me where."}
+     ]
+    }
+   ],
+   "lines": {
+    "Marrow": [
+     {
+      "id": "f5_marrow", "opens": true, "when": "f5=2 !f5.marrow",
+      "words": "Weir said you'd be up. A cell wants a way out, and I'm the far end of one. I'll be your far end. One thing first. There's somebody on the Block's book this week I can't get to. I don't mind who it is you bring me. Buy one. Any one. Walk them up here, and they sleep under this roof tonight instead of somebody's yard.",
+      "answers": [
+       {"words": "I will bring you one off the Block.", "next": "f5_marrow_asked", "does": "f5.marrow=1"},
+       {"words": "Not yet."}
+      ]
+     },
+     {"id": "f5_marrow_asked", "words": "Margin's table, when the caller has one up. It'll cost what it costs. That's the point of it. I want to know you'll pay it."},
+     {
+      "id": "f5_marrow_here", "opens": true, "when": "f5=2 f5.marrow=1",
+      "words": "Have you somebody for me?",
+      "answers": [
+       {"words": "This one. Cut the rope.", "when": "tow", "next": "f5_marrow_in", "does": "hand:* f5.marrow=2 st.freetags+5", "log": "Bought somebody off the Block and brought them to Marrow at the boat house."},
+       {"words": "Not yet."}
+      ]
+     },
+     {"id": "f5_marrow_in", "words": "In you come. Stove's lit. You're nobody's now. And you: I'm your far end. Anybody you send up the Zigzag with my name in their mouth gets a blanket and a week. That's the whole of what I do, and I've never once been late."}
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Harrow": [
+     {
+      "id": "f5_sell", "opens": true, "when": "f5=2",
+      "words": "You've been up and down that Zigzag like a carter. I notice things like that.",
+      "answers": [
+       {"words": "Weir is standing up a new cell. Three names, a boat house in the Bones, and the last door she has. A hundred and fifty litres.", "next": "f5_sold", "does": "water+150 st.chainmen+20 st.freetags-100 f5=101 weir.sold=1", "log": "Sold Weir's last door, and the three who would have been my cell, to Harrow."},
+       {"words": "A long walk does me good."}
+      ]
+     },
+     {"id": "f5_sold", "words": "A hundred and fifty. A boat house. On a lakebed. Christ, they've a sense of humour. I'll have all of them on the line by the next sale. You could've had people who'd die for you. You've got a hundred and fifty litres instead. I'd have done the same, and I've never slept well either."}
+    ]
+   }
+  }
+ }
+}

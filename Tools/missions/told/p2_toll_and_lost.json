@@ -1,0 +1,90 @@
+{
+ "about": "Convoy water: taken from Tolliver; Joss's toll paid at the Narrows; Marsh rolls; Tolliver pays. Then, set back, the fight with Joss lost and the tanker with it.",
+ "water": 60,
+ "marks": "p1=100",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "filters are failing",
+   "say": [
+    "I will go out"
+   ]
+  },
+  {
+   "expect": "p2=2 gate.out=1"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "here": "Odile Marsh"
+  },
+  {
+   "here": "Joss"
+  },
+  {
+   "talk": "Joss",
+   "hears": "Twenty litres and the buggy moves",
+   "say": [
+    "Twenty litres. Move"
+   ]
+  },
+  {
+   "expect": "p2.clear=1 p2.how=2 water=40"
+  },
+  {
+   "gone": "Joss"
+  },
+  {
+   "talk": "Odile Marsh",
+   "hears": "Road's open",
+   "say": [
+    "Roll"
+   ]
+  },
+  {
+   "expect": "p2=3"
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "The tanker is in",
+   "say": [
+    "Forty litres"
+   ]
+  },
+  {
+   "expect": "p2=100 water=80 st.pump=10"
+  },
+  {
+   "set": "p2=2 p2.clear=0 p2.how=0"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "talk": "Joss",
+   "say": [
+    "Move it, or I move you"
+   ]
+  },
+  {
+   "outcome": 3
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "expect": "p2=101 marsh=1 st.pump=0"
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "did not come home"
+  }
+ ]
+}

@@ -1,0 +1,393 @@
+{
+ "about": "P5, The meeting (for-review/design/faction-quests.md, 2.3). The Pipe: bring the old world's log for this well, a steel box of bore records in the flooded basement of the county water office in the Bones, on Guild-marked ground. Out by the wicket and up the Zigzag. A raider sits on the office steps (the camp holds the upper floors): he is fought (deed 'beat') or paid 15 L, or a day's salvage right bought of Tinsnip for 30 L brings a Guild crew that sees him off. Then the box: delivered sealed, or the wire seal broken and the log read first. Read, it can also be copied and sold to Mother Ledger or to Okafor-Reyes for 150 L, and then the town hears that the well is falling. The Pipe asks whether it was read, and can tell from the answer. The offer is a meeting with the Boss, in the upper gallery, by the clerks' door at the pump house's east end. WHAT IS UP THERE IS MY CALL AND IS HIS TO OVERTURN: the design leaves the Boss's identity open with three candidate answers, and nothing can be built on all three at once. This builds the first, 'the empty chair': the Boss died eleven years ago; Meter Tolliver and the clerks have kept the pipe going since from a book of standing orders, with the Pipe as its one voice; the chair is empty, and the offer is the chair. True under every candidate, and said here: a depth gauge is in the gallery, the well is falling, the log says how long it has, and the drought was not weather. Marks: p5 (2 in hand, 3 the box is delivered and the meeting offered, 4 the room has been seen, 100 ended), p5.right (a salvage right), p5.paid (the raider paid), took.squat.out, p5.box (1 sealed, 2 read), p5.copy (a copy sold), p5.read (what the Pipe was told: 1 yes, 2 no and it was a lie), boss (1 the player took the chair, 2 would not, 3 told the town). CALLS THAT ARE MINE: besides the Boss's identity, what the chair gives (the price a day early, and a twentieth of it to move once a week) is told and not built, and so is the price jumping when a copy is sold.",
+ "key": "p5",
+ "name": "The meeting",
+ "faction": "pump",
+ "giver": "The Pipe, at the speaking tube round the west end of the pump house",
+ "steps": [
+  [
+   2,
+   "The old world kept a log of this well: a steel box of bore records, in the flooded basement of the county water office, on Lakeshore Drive in the Bones (out by the wicket, east along the dam's foot, and up the Zigzag). Bring the box to the Pipe."
+  ],
+  [
+   3,
+   "The Pipe has the box. The clerks' door, at the east end of the pump house, is open to you: go up."
+  ],
+  [
+   4,
+   "You have seen the upper gallery. Meter Tolliver is waiting by the price board."
+  ],
+  [
+   100,
+   "You know who sets the price of water."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "The box of bore records, from the water office",
+   "when": "p5.box|p5>=3"
+  },
+  {
+   "words": "To the Pipe",
+   "when": "p5>=3"
+  },
+  {
+   "words": "The upper gallery",
+   "when": "p5>=4"
+  },
+  {
+   "words": "Meter Tolliver",
+   "when": "p5>=100"
+  }
+ ],
+ "always": [
+  {
+   "when": "took.squat.out=1 p5=2 !p5.clear",
+   "does": "p5.clear=1",
+   "said": "The man on the steps has gone down them head first. Nobody comes out of the upper floors to see why."
+  },
+  {
+   "when": "took.squat.out=2 p5=2 !p5.clear",
+   "does": "p5.clear=1",
+   "said": "The man on the steps is dead on them. Nobody comes out of the upper floors to see why."
+  }
+ ],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "The Pipe": [
+     {
+      "id": "p5_offer",
+      "opens": true,
+      "when": "p4>=100 !p5 st.pump>=40",
+      "words": "Four one one seven. The Boss has one more thing, and then the Boss will see four one one seven in person. The old world kept a log of this well. Every year, how far down the water stood. It is in a steel box, in the basement of the county water office, in the Bones. The basement is under water. The Boss finds that fitting. Bring the box.",
+      "answers": [
+       {
+        "words": "I will bring the box.",
+        "next": "p5_how",
+        "does": "p5=2 gate.out=1",
+        "log": "Took the Pipe's work: the well's log, from the county water office in the Bones."
+       },
+       {
+        "words": "What is in it?",
+        "next": "p5_what"
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "p5_what",
+      "words": "Figures. The Boss knows what the well gives today. The Boss does not know what it gave forty years ago, and a thing that is falling cannot be measured from one day. The box has a wire seal. The Boss would prefer it arrived with one.",
+      "answers": [
+       {
+        "words": "I will bring the box.",
+        "next": "p5_how",
+        "does": "p5=2 gate.out=1",
+        "log": "Took the Pipe's work: the well's log, from the county water office in the Bones."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "p5_how",
+      "words": "Out by the wicket. East along the dam's foot. Up the Zigzag. It is Guild ground, and the Guild sells a day's right on its ground for thirty litres, to people it has no reason to refuse. There are others up there who hold the office and sell nothing."
+     },
+     {
+      "id": "p5_waiting",
+      "opens": true,
+      "when": "p5=2 !p5.box",
+      "words": "The box is in the Bones. The Boss has waited forty years without knowing it was waiting. The Boss can wait a day more. Not two."
+     },
+     {
+      "id": "p5_report",
+      "opens": true,
+      "when": "p5=2 p5.box",
+      "words": "That is a county box. Put it in the drawer. One question, before the drawer is shut. Has four one one seven read what is in it?",
+      "answers": [
+       {
+        "words": "No. The seal is whole.",
+        "when": "p5.box=1",
+        "next": "p5_sealed",
+        "does": "p5=3 p5.read=0 st.pump+20",
+        "log": "Gave the Pipe the well's log, sealed."
+       },
+       {
+        "words": "Yes. I know how long the well has.",
+        "when": "p5.box=2",
+        "next": "p5_read",
+        "does": "p5=3 p5.read=1 st.pump+20",
+        "log": "Gave the Pipe the well's log, and said that I had read it."
+       },
+       {
+        "words": "No.",
+        "when": "p5.box=2",
+        "next": "p5_lied",
+        "does": "p5=3 p5.read=2 st.pump+10 trust-2",
+        "log": "Gave the Pipe the well's log, and said that I had not read it."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "p5_sealed",
+      "words": "The wire is the county's. The Boss is obliged, and a little surprised. Most people who carry a sealed box across a desert open it. The clerks' door, at the east end of this house, is open to four one one seven. Go up. The Boss will receive you."
+     },
+     {
+      "id": "p5_read",
+      "words": "Then four one one seven knows the number, and said so. The Boss prefers that to the other thing. The clerks' door, at the east end of this house, is open. Go up. There is less to explain to somebody who has read it."
+     },
+     {
+      "id": "p5_lied",
+      "words": "The wire has been twisted back by somebody with strong hands and no pliers. The Boss notes the answer, and the wire, and that they do not agree. The clerks' door is open to four one one seven all the same. Go up. It is as well to know what one has lied to."
+     },
+     {
+      "id": "p5_after",
+      "opens": true,
+      "when": "p5>=3 p5<100",
+      "words": "The door is open. The Boss does not come down."
+     }
+    ],
+    "Meter Tolliver": [
+     {
+      "id": "p5_chair",
+      "opens": true,
+      "when": "p5=4",
+      "words": "You have been up. Sit on the board's step, you have gone a bad colour. Eleven years. The Boss died in the last drought, in that chair, with the gauge in front of him, and none of us dared say it. A living Boss can be bought, or blamed, or hanged. A Boss nobody has seen can only be obeyed. So I write, and the Pipe reads, and the queue holds.",
+      "answers": [
+       {
+        "words": "And the well?",
+        "next": "p5_well"
+       },
+       {
+        "words": "Why show me?",
+        "next": "p5_why"
+       }
+      ]
+     },
+     {
+      "id": "p5_well",
+      "words": "It is falling. A hand's width a year when I began. Four hands, this year. The log you carried says where the bottom is. The drought is not weather. I chalk the price up so that the town drinks less, because there is less. That is all the price has ever been. A gauge, with a queue in front of it.",
+      "answers": [
+       {
+        "words": "Why show me?",
+        "next": "p5_why"
+       }
+      ]
+     },
+     {
+      "id": "p5_why",
+      "words": "Because the standing orders run out. He wrote them for a well that was falling slowly. We are past the last page. Somebody has to decide what the price is tomorrow, and I am a clerk. I can only write what somebody decides. The chair is empty. It need not be.",
+      "answers": [
+       {
+        "words": "I will sit in it.",
+        "next": "p5_took",
+        "does": "boss=1 p5=100 st.pump+30",
+        "log": "Took the empty chair in the Pump's upper gallery. The price of water is mine to decide, and nobody outside that room knows it."
+       },
+       {
+        "words": "Not me. But nobody will hear of that room from me.",
+        "next": "p5_kept",
+        "does": "boss=2 p5=100 st.pump+20 trust+2",
+        "log": "Would not take the empty chair, and said nothing of it."
+       },
+       {
+        "words": "The town should know there is nobody up there.",
+        "next": "p5_told",
+        "does": "boss=3 p5=100 st.pump-60 st.wardens+5 trust+5",
+        "log": "Told the town that the Pump's Boss has been dead eleven years."
+       }
+      ]
+     },
+     {
+      "id": "p5_took",
+      "words": "Then tomorrow's figure is yours. I will bring it up to you each evening, with the gauge reading, and you will say up or down, and I will write it, and the Pipe will read it in the Boss's name. You may move it a twentieth, once a week, and nobody will ask why. Every time you move it up, somebody in that queue signs a page at the Block. I will bring you their names as well. He always asked for the names."
+     },
+     {
+      "id": "p5_kept",
+      "words": "No. I did not think so. You have the look of somebody who would rather know a thing than own it. Then I write tomorrow's price myself, as I have for eleven years, and am frightened, as I have been for eleven years. Come to the east window when you need water. You will not queue."
+     },
+     {
+      "id": "p5_told",
+      "words": "Then you have hanged nine clerks and a woman with a bad throat, and by the end of the week somebody with sixty Wardens or a book will be sitting in that chair instead of nobody. I hope they read the gauge. Go and tell them. I have a price to chalk while it is still mine to chalk."
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Go in at the clerks' door, and up to the upper gallery",
+     "x": -136.9,
+     "y": 10.4,
+     "when": "p5=3",
+     "does": "p5=4 dark:10",
+     "said": "Tolliver is waiting by the price board.",
+     "log": "The upper gallery of the pump house. A long room over the engines, and a door the clerks open with their eyes down. One chair, facing a brass gauge as tall as a man, with a needle that does not move while I watch it. A pair of work gloves laid on the rail, fresh, as if somebody had just taken them off. A book of orders in one hand, the last page written eleven years ago. Nobody in the chair. Nobody in the room at all, but nine clerks in the doorway behind me, waiting to see what I would do."
+    }
+   ]
+  },
+  "The Bones": {
+   "lines": {
+    "Tinsnip": [
+     {
+      "id": "p5_right",
+      "opens": true,
+      "when": "p5=2 !p5.right !p5.box",
+      "words": "The water office. That's ours, marked, and I know who you're fetching for. The Guildmaster says we sell a day's right to anybody we've no reason to refuse. Thirty litres. And for thirty I'll send two of mine to shift the bastard who's been sitting on the steps.",
+      "answers": [
+       {
+        "words": "A day's right. Thirty litres.",
+        "needs": "water>=30",
+        "next": "p5_bought",
+        "does": "water-30 p5.right=1 p5.clear=1 st.scrappers+5",
+        "log": "Bought a day's salvage right on the water office from the Guild."
+       },
+       {
+        "words": "I will go in without."
+       }
+      ]
+     },
+     {
+      "id": "p5_bought",
+      "words": "Thirty. You've the right till dark. Whatever you bring out of that basement is yours, and the Guild never saw it. My two will have the steps clear by the time you're there."
+     }
+    ]
+   },
+   "people": [
+    {
+     "name": "A raider on the steps",
+     "prompt": "Talk to the man sitting on the water office's steps",
+     "body": "Meat14",
+     "cloth": [
+      0.09,
+      0.04,
+      0.03
+     ],
+     "x": 372.6,
+     "y": 271.6,
+     "facing": 200,
+     "stand": "crossed",
+     "taken": "took.squat",
+     "fights": [
+      2,
+      2,
+      1,
+      1
+     ],
+     "when": "p5=2 !p5.box !p5.clear !took.squat",
+     "lines": [
+      {
+       "id": "p5_steps",
+       "opens": true,
+       "when": "!took.squat.out",
+       "words": "Office is Red's. Upstairs is Red's, downstairs is water, and the steps are mine. Nobody goes down. There's nothing down there but wet paper anyway.",
+       "answers": [
+        {
+         "words": "Fifteen litres, and you go for a walk.",
+         "needs": "water>=15",
+         "next": "p5_steps_paid",
+         "does": "water-15 p5.clear=1 p5.paid=1"
+        },
+        {
+         "words": "Get off the steps. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Then I will come back."
+        }
+       ]
+      },
+      {
+       "id": "p5_steps_paid",
+       "words": "Fifteen, for a walk. I can walk. Wet paper. You people. Don't drown in it."
+      },
+      {
+       "id": "p5_steps_won",
+       "opens": true,
+       "when": "took.squat.out=3",
+       "words": "Told you. Nobody goes down."
+      }
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Go down into the water office's basement, and find the box",
+     "x": 369.8,
+     "y": 271.4,
+     "when": "p5=2 !p5.box p5.clear",
+     "does": "p5.box=1 (!p5.right)p5.roll=?2 (p5.roll=1)st.scrappers-10",
+     "said": "The water is black and comes to your chest, and is colder than anything in this country has a right to be. Filing cabinets, on their sides. A drowned desk. And on the top shelf of a steel rack, above the tide line, a deed box with the county's stamp and a wire seal, dry as the day it was put there. It is heavier than it looks.",
+     "log": "Brought the well's log up out of the water office's basement."
+    },
+    {
+     "prompt": "Break the wire seal, and read the well's log",
+     "x": 368.0,
+     "y": 271.2,
+     "when": "p5=2 p5.box=1",
+     "does": "p5.box=2",
+     "said": "Twelve columns, in four clerks' hands, forty years to the page. How far down the water stood in the bore, each first of the month. The figure gets larger on every page and never once smaller. The last entry is forty years old. You carry the line on with your finger, down the empty paper, to where the bore's screen is marked in red. Nineteen years, at the rate they wrote. It has not been falling at that rate for a long time.",
+     "log": "Broke the seal and read the well's log. The well has been falling for as long as anybody has measured it."
+    }
+   ]
+  },
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "p5_ledger",
+      "opens": true,
+      "when": "p5=2 p5.box=2 !p5.copy",
+      "words": "You have read something. It is all over your face. People who have read a figure they did not want to know stand like debtors.",
+      "answers": [
+       {
+        "words": "The well's log, forty years of it, copied fair. A hundred and fifty litres.",
+        "next": "p5_ledger_bought",
+        "does": "p5.copy=1 water+150 st.pump-40 st.chainmen+10",
+        "log": "Sold Mother Ledger a copy of the well's log, for a hundred and fifty litres. The town will hear that the well is falling."
+       },
+       {
+        "words": "Nothing that is for sale."
+       }
+      ]
+     },
+     {
+      "id": "p5_ledger_bought",
+      "words": "A hundred and fifty. So it is falling, and has always been falling, and the Pump has known. That is the most valuable page I have bought in twenty years. Every debt in my book is written in litres. Do you understand what a litre is worth, in a town that has just learned the well has a bottom?"
+     }
+    ]
+   }
+  },
+  "The Scrappers' Yard": {
+   "lines": {
+    "Guildmaster Okafor-Reyes": [
+     {
+      "id": "p5_guild",
+      "opens": true,
+      "when": "p5=2 p5.box=2 !p5.copy",
+      "words": "You have been down in our water office, and you have come up carrying something. I do not ask what the Pump wants with a county box. I ask what was in it.",
+      "answers": [
+       {
+        "words": "The well's log, forty years of it, copied fair. A hundred and fifty litres.",
+        "next": "p5_guild_bought",
+        "does": "p5.copy=1 water+150 st.pump-40 st.scrappers+10",
+        "log": "Sold Okafor-Reyes a copy of the well's log, for a hundred and fifty litres. The town will hear that the well is falling."
+       },
+       {
+        "words": "Wet paper."
+       }
+      ]
+     },
+     {
+      "id": "p5_guild_bought",
+      "words": "A hundred and fifty, from the chest, and it is the best water the Guild has ever spent. Falling. For forty years. Then the tank under the fire station is not a comfort. It is the only other thing there is. I will not say where I had this. But I will say it, at the next count, to all seven."
+     }
+    ]
+   }
+  }
+ }
+}

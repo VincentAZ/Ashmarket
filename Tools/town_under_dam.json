@@ -1,0 +1,160 @@
+{
+ "about": "Under the dam (for-review/design/map-of-ashmarket.md: the West Gallery, the Main Drain and the east branch): one long inspection gallery in the foot of the dam, with the Pump's main along its south wall and four chambers off its north side. From the west: the stair up to the gallery door in the Pump's yard; the room under the gatehouse where Captain Voss keeps a cistern of his own; the Gut's flood valve, on a line laid off the main; Hollis Quay's bench, where the town's one forged die is cut and kept; the ladder up to the Still Shed behind Detention on Rotgut Row; the room the Free Tags keep people in until a night they can be walked out; the Stump Bus, which is their safe house; and the wall drain, out under the dam to the Tailwater. Read by Tools/build_town_level.py (GUT_TOWN_LIST=$PWD/Tools/town_under_dam.json Tools/build_town_level.sh). BUILT SHORT AND STRAIGHT: the map has three galleries on two levels and half a kilometre of them; this is 80 m of one. It is its own level, so where on the map it lies does not matter: x runs east along the gallery. The press, the cots, the valve, the cistern, the doors, the grate, the main and the bus were made in Mixar for this place (ArtSource/mixar/dam_*). Nothing lights it that is not seen to burn.",
+
+ "name": "Under the Dam",
+ "level": "/Game/Town/Lvl_UnderDam",
+ "data": "/Game/Town/DA_Town_UnderDam",
+ "origin": {"x": 95.0, "y": 208.0, "z": 3.0},
+
+ "street_height": 0.5,
+ "alley": {"from_y": 1000.0, "rise_per_metre": 0.0},
+ "sky": {"x": -128.0, "y": -10.0, "z": -3.0, "size": 300},
+
+ "start": {"x": -166.0, "y": -4.4, "facing": 180},
+ "arrivals": [
+  {"name": "from_the_pump", "x": -166.0, "y": -4.4, "facing": 180},
+  {"name": "from_the_row", "x": -112.0, "y": -12.4, "facing": 0},
+  {"name": "from_the_drain", "x": -92.6, "y": -12.0, "facing": 270}
+ ],
+
+ "beds": [],
+
+ "errand": [
+  "UNDER THE DAM",
+  "The gallery runs east from the Pump's stair to the wall drain.",
+  "West: the stair up to the Pump's yard.",
+  "Middle: the ladder up to the Still Shed, behind Detention on Rotgut Row.",
+  "East: the wall drain, out to the Tailwater."
+ ],
+
+ "surfaces": {
+  "Wall": {"from": "concrete_wall_008", "size": 420},
+  "Floor": {"from": "cracked_concrete", "size": 300},
+  "Roof": {"from": "dirty_concrete", "size": 500},
+  "Plate": {"existing": "MI_Gut_Plate"}
+ },
+
+ "ground": [
+  {"label": "Floor", "x": [-171.0, -85.0], "y": [-16.0, -1.0], "z": 0.5, "surface": "Floor"},
+  {"label": "Roof", "x": [-171.0, -85.0], "y": [-16.0, -1.0], "z": 4.1, "surface": "Roof"}
+ ],
+
+ "walk": [
+  {"x": [-168.0, -89.6], "y": [-14.0, -10.0], "note": "the gallery, as far as the wall drain's mouth"},
+  {"x": [-168.0, -164.5], "y": [-10.0, -3.0], "note": "the stair's foot, under the Pump's gallery door"},
+  {"x": [-152.0, -144.0], "y": [-10.0, -4.6], "note": "the room under the gatehouse: the Captain's cistern"},
+  {"x": [-130.0, -122.0], "y": [-10.0, -4.6], "note": "Quay's bench"},
+  {"x": [-108.0, -99.0], "y": [-10.0, -4.6], "note": "the room the Free Tags keep people in"},
+  {"x": [-97.0, -89.6], "y": [-10.0, -5.8], "note": "the bay the Stump Bus stands in"}
+ ],
+
+ "walls": [
+  {"label": "South", "x": [-170.0, -86.0], "y": [-14.8, -14.0], "height": 3.4, "surface": "Wall", "stained": ["north"]},
+  {"label": "WestEnd", "x": [-168.8, -168.0], "y": [-14.8, -2.2], "height": 3.4, "surface": "Wall", "stained": ["east"]},
+  {"label": "EastEnd", "x": [-89.6, -88.8], "y": [-14.8, -10.0], "height": 3.4, "surface": "Wall", "note": "the wall the drain's mouth is set in"},
+
+  {"label": "StairEast", "x": [-164.5, -163.7], "y": [-10.0, -2.2], "height": 3.4, "surface": "Wall", "stained": ["west"]},
+  {"label": "StairHead", "x": [-168.0, -164.5], "y": [-3.0, -2.2], "height": 3.4, "surface": "Wall"},
+
+  {"label": "North_stair_to_cistern", "x": [-164.5, -152.0], "y": [-10.0, -9.2], "height": 3.4, "surface": "Wall", "stained": ["south"]},
+  {"label": "CisternWest", "x": [-152.8, -152.0], "y": [-9.2, -3.8], "height": 3.4, "surface": "Wall"},
+  {"label": "CisternEast", "x": [-144.0, -143.2], "y": [-9.2, -3.8], "height": 3.4, "surface": "Wall"},
+  {"label": "CisternBack", "x": [-152.8, -143.2], "y": [-4.6, -3.8], "height": 3.4, "surface": "Wall", "stained": ["south"]},
+
+  {"label": "North_cistern_to_bench", "x": [-144.0, -130.0], "y": [-10.0, -9.2], "height": 3.4, "surface": "Wall", "stained": ["south"]},
+  {"label": "BenchWest", "x": [-130.8, -130.0], "y": [-9.2, -3.8], "height": 3.4, "surface": "Wall"},
+  {"label": "BenchEast", "x": [-122.0, -121.2], "y": [-9.2, -3.8], "height": 3.4, "surface": "Wall"},
+  {"label": "BenchBack", "x": [-130.8, -121.2], "y": [-4.6, -3.8], "height": 3.4, "surface": "Wall", "stained": ["south"]},
+
+  {"label": "North_bench_to_room", "x": [-122.0, -108.0], "y": [-10.0, -9.2], "height": 3.4, "surface": "Wall", "stained": ["south"]},
+  {"label": "RoomWest", "x": [-108.8, -108.0], "y": [-9.2, -3.8], "height": 3.4, "surface": "Wall"},
+  {"label": "RoomEast", "x": [-99.0, -97.0], "y": [-10.0, -3.8], "height": 3.4, "surface": "Wall", "stained": ["south"]},
+  {"label": "RoomBack", "x": [-108.8, -98.2], "y": [-4.6, -3.8], "height": 3.4, "surface": "Wall", "stained": ["south"]},
+
+  {"label": "BayBack", "x": [-97.0, -88.8], "y": [-5.8, -5.0], "height": 3.4, "surface": "Wall", "stained": ["south"]},
+  {"label": "BayEast", "x": [-89.6, -88.8], "y": [-10.0, -5.0], "height": 3.4, "surface": "Wall"}
+ ],
+
+ "rows": [],
+
+ "runs": [
+  {"label": "MainWest", "model": "dam_pipe_run", "from": [-163.0, -13.45], "to": [-115.0, -13.45], "note": "the Pump's main, along the foot of the south wall: eight lengths"},
+  {"label": "MainEast", "model": "dam_pipe_run", "from": [-109.0, -13.45], "to": [-97.0, -13.45], "note": "and on past the ladder, two lengths, to where it goes down into the floor"}
+ ],
+
+ "things": [
+  {"model": "dam_bulkhead_door", "x": -166.0, "y": -3.2, "yaw": 90, "note": "the door at the stair's head: the Pump's yard is the other side"},
+  {"model": "dam_cistern", "x": -148.0, "y": -6.1, "yaw": 90, "note": "the Captain's cistern, under the gatehouse"},
+  {"model": "dam_valve", "x": -137.0, "y": -12.9, "yaw": 270, "note": "the Gut's flood valve, on a line laid off the main"},
+  {"model": "dam_die_press", "x": -126.0, "y": -5.2, "yaw": 90, "note": "Quay's bench"},
+  {"model": "dam_cot", "x": -106.6, "y": -5.3, "yaw": 90},
+  {"model": "dam_cot", "x": -103.6, "y": -5.3, "yaw": 90},
+  {"model": "dam_cot", "x": -100.2, "y": -6.6, "yaw": 0},
+  {"model": "dam_stump_bus", "x": -93.2, "y": -7.4, "yaw": 90, "note": "the Stump Bus: the Free Tags' safe house, in a bay at the gallery's east end"},
+  {"model": "dam_drain_grate", "x": -89.8, "y": -12.35, "yaw": 180, "z": -0.3, "blocking": false, "note": "the wall drain, in the gallery's east end: out under the dam to the Tailwater"},
+  {"model": "dam_valve", "x": -99.6, "y": -10.5, "yaw": 0, "note": "a tap on the main, round the corner from the bus"},
+
+  {"model": "main_lantern", "x": -165.0, "y": -9.4, "yaw": 30, "light": {"candela": 900, "reach": 7, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "at the stair's foot"}},
+  {"model": "main_lantern", "x": -145.0, "y": -8.6, "yaw": 100, "light": {"candela": 800, "reach": 6, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "by the cistern"}},
+  {"model": "main_lantern", "x": -123.2, "y": -5.4, "yaw": 200, "light": {"candela": 1100, "reach": 7, "colour": "lantern", "off": 0.2, "size": 0.1, "shadows": true, "note": "Quay's lamp"}},
+  {"model": "main_fire_drum", "x": -102.2, "y": -8.6, "yaw": 40, "light": {"candela": 1500, "reach": 8, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "shadows": true, "note": "a small fire in the room"}},
+  {"model": "main_lantern", "x": -96.4, "y": -9.4, "yaw": 300, "light": {"candela": 800, "reach": 6, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "at the drain"}},
+
+  {"model": "wooden_crate_02", "x": -128.9, "y": -5.4, "yaw": 20},
+  {"model": "metal_stool_02", "x": -124.4, "y": -6.6, "yaw": 0},
+  {"model": "oil_tin", "x": -127.6, "y": -8.4, "yaw": 70},
+  {"model": "metal_jerrycan", "x": -150.8, "y": -5.6, "yaw": 10},
+  {"model": "plastic_jerrycan", "x": -150.6, "y": -6.6, "yaw": 50},
+  {"model": "plastic_crate_02", "x": -105.0, "y": -8.8, "yaw": 40},
+  {"model": "plastic_bottle_gallon", "x": -100.6, "y": -9.0, "yaw": 120},
+  {"model": "cardboard_box_01", "x": -107.0, "y": -8.4, "yaw": 15},
+  {"model": "can_rusted", "x": -118.4, "y": -11.6, "yaw": 30},
+  {"model": "trashbag", "x": -156.0, "y": -10.6, "yaw": 0}
+ ],
+
+ "pictures": [
+  {"picture": "flood_tally_by_hand", "x": -134.8, "y": -14.0, "faces": "north", "up": 1.75, "tall": 0.8, "deep": 0.2, "note": "the pit boss's tally, chalked by the Gut's valve"}
+ ],
+ "pasted": [],
+
+ "bulbs": [
+  {"x": -158.0, "y": -12.0, "up": 2.7, "candela": 700, "reach": 8, "hung": true, "note": "gallery, west"},
+  {"x": -140.0, "y": -12.0, "up": 2.7, "candela": 700, "reach": 8, "hung": true, "shadows": true, "note": "gallery, at the valve"},
+  {"x": -116.0, "y": -12.0, "up": 2.7, "candela": 700, "reach": 8, "hung": true, "note": "gallery, at the ladder"},
+  {"x": -95.0, "y": -12.0, "up": 2.7, "candela": 700, "reach": 8, "hung": true, "shadows": true, "note": "gallery, east"},
+  {"x": -148.0, "y": -8.0, "up": 2.7, "candela": 1100, "reach": 7, "hung": true, "shadows": true, "note": "over the Captain's cistern"},
+  {"x": -126.4, "y": -7.2, "up": 2.7, "candela": 1300, "reach": 7, "hung": true, "shadows": true, "note": "over Quay's bench"},
+  {"x": -93.4, "y": -9.4, "up": 2.7, "candela": 1000, "reach": 7, "hung": true, "note": "at the Stump Bus"},
+  {"x": -127.0, "y": -12.0, "up": 2.7, "candela": 700, "reach": 8, "hung": true, "note": "gallery, at the bench"},
+  {"x": -104.0, "y": -12.0, "up": 2.7, "candela": 700, "reach": 8, "hung": true, "note": "gallery, at the room"}
+ ],
+
+ "bystanders": [],
+
+ "people": [
+  {
+   "name": "Hollis Quay", "prompt": "Talk to the old man at the press", "body": "Quay", "cloth": [0.05, 0.045, 0.04],
+   "x": -125.4, "y": -6.4, "facing": 200, "stand": "stand", "of": "freetags",
+   "when": "quay!=2",
+   "bumped": ["Mind the bench.", "Easy. I'm older than the dam.", "Careful, there's a blade on that."],
+   "lines": [
+    {"id": "bench", "words": "There's no bench down here. There's no old man either. You came down for the quiet, same as me, and you'll go back up and say how quiet it was."}
+   ]
+  }
+ ],
+
+ "doors": [
+  {"prompt": "Up the stair, to the Pump's yard", "x": -166.0, "y": -4.0, "deed": "go", "to": "/Game/Town/Lvl_Pump", "arrive": "from_the_gallery"},
+  {"prompt": "Up the ladder, to the Still Shed behind Detention", "x": -112.0, "y": -13.4, "deed": "go", "to": "/Game/Town/Lvl_RotgutRow", "arrive": "from_the_drain_hatch"},
+  {"prompt": "Out by the wall drain, to the Tailwater", "x": -91.4, "y": -12.0, "deed": "go", "to": "/Game/Town/Lvl_Flats", "arrive": "from_the_drain", "when": "drain.open",
+   "shut": "The wall drain: a pipe a tall man could walk in, and a bar grate across it with a Warden's lock. Air comes up it that smells of salt and nothing else. Somebody has a key. It is not you."},
+  {"prompt": "Look at the cistern", "x": -148.0, "y": -7.2, "shut": "A riveted tank on blocks, a brass tap, a tin cup on a chain. A line as thick as your wrist comes off the Pump's main, through the wall, and into it. Nobody pays at a window for what is in here. The room is directly under the gatehouse."},
+  {"prompt": "Look at the valve", "x": -137.0, "y": -11.9, "shut": "A gate valve with a red wheel, on a line laid off the main and away north under the town. Chalked on the wall beside it, in a pit boss's hand: FLOOD, and a row of tally marks, one for each fight night."},
+  {"prompt": "Look in at the bus", "x": -91.4, "y": -9.4, "shut": "The front third of a city bus, got down here in pieces and put together again. Boarded windows, a blanket for a door. Somebody inside stops breathing until you move on."}
+ ],
+
+ "finds": [
+  {"good": "flask", "x": -160.4, "y": -10.6, "facing": 40},
+  {"good": "scrap", "x": -119.0, "y": -10.5, "facing": 110}
+ ]
+}

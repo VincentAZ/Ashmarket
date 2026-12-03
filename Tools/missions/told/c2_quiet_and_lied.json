@@ -1,0 +1,58 @@
+{
+ "about": "Four off the salt, the other ways: the four taken in their sleep; and, set back, Keziah told of tags on credit.",
+ "water": 20,
+ "owner": true,
+ "marks": "c1=100 c2=2 gate.out=1",
+ "steps": [
+  {
+   "place": "The Flats"
+  },
+  {
+   "door": "Wait until the drifters' fire burns down"
+  },
+  {
+   "expect": "c2.quiet=1 tow=4"
+  },
+  {
+   "gone": "Keziah"
+  },
+  {
+   "talk": "Mace",
+   "say": [
+    "One for the bed",
+    "One for the bed",
+    "One for the bed",
+    "One for the bed",
+    "That is four"
+   ]
+  },
+  {
+   "expect": "c2=3 c2.got=4"
+  },
+  {
+   "set": "c2=2 c2.got=0 c2.quiet=0 c2.soft=0 took.the_flats_a_drifter_1=0 took.the_flats_a_drifter_2=0 took.the_flats_a_drifter_3=0 took.the_flats_a_drifter_4=0"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "talk": "Keziah",
+   "hears": "I talk for them",
+   "say": [
+    "tags on credit"
+   ]
+  },
+  {
+   "expect": "c2.lied=1 c2.got=4"
+  },
+  {
+   "talk": "Mace",
+   "say": [
+    "That is four"
+   ]
+  },
+  {
+   "expect": "c2=3"
+  }
+ ]
+}

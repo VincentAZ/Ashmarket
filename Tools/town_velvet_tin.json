@@ -111,6 +111,8 @@
   {
    "name": "Captain Voss", "prompt": "Talk to Captain Voss, at the back table", "body": "Voss", "cloth": [0.035, 0.04, 0.055],
    "x": -111.2, "y": 205.0, "facing": 135, "stand": "stand_f",
+   "when": "!voss",
+   "ways": {"out": {"points": [[-104.0, 198.0], [-90.0, 191.0], [-86.4, 188.8]]}},
    "lines": [
     {"id": "table", "words": "The Toll. That is what they call me past the gate, and they are right to. Everything on that wall has a price, and I know all of them. You have nothing I am selling tonight."}
    ]

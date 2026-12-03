@@ -1,0 +1,208 @@
+{
+ "about": "The Pump (for-review/design/map-of-ashmarket.md, location 5): the pump house against the foot of the dam, 150 m west of the gate along Wallfoot Road, and the yard in front of it where the town queues. Three sale windows in its north face, the price board, the tag desk, the Pipe's speaking tube round the west end by the gallery door, the clerks' door and the grill carts' water round the east end, Doc Stitch's truck on its off days, and the grills along the east rail. Read by Tools/build_town_level.py (GUT_TOWN_LIST=$PWD/Tools/town_pump.json Tools/build_town_level.sh). Places are in the map's own metres (x east, y north); 'yaw' turns a model's own front (east at 0, south at 90, west at 180, north at 270), 'facing' is a compass bearing. BUILT SHORT: the map's yard is 50 by 32 m; this is 40 by 26 m of it, with an apron down each end of the pump house. The windows, the tube, the price board, the standpipes, the rails, the manifold, the tanks on the crest, the grill carts, the surgeon's truck and the crates of caps were made in Mixar for this place (ArtSource/mixar/pump_*). Nothing lights it that is not seen to burn.",
+
+ "name": "The Pump",
+ "level": "/Game/Town/Lvl_Pump",
+ "data": "/Game/Town/DA_Town_Pump",
+ "origin": {"x": 95.0, "y": 208.0, "z": 3.0},
+
+ "street_height": 1.7,
+ "alley": {"from_y": 1000.0, "rise_per_metre": 0.0},
+ "sky": {"x": -150.0, "y": 30.0, "z": 0.0, "size": 800},
+
+ "start": {"x": -131.6, "y": 28.0, "facing": 270},
+ "arrivals": [
+  {"name": "from_the_gate", "x": -131.6, "y": 28.0, "facing": 270},
+  {"name": "from_the_gallery", "x": -166.0, "y": 2.6, "facing": 0}
+ ],
+
+ "beds": ["market"],
+
+ "errand": [
+  "THE PUMP",
+  "The sale windows, in the pump house's north face. The price is on the board.",
+  "Meter Tolliver, the head clerk, by the board. The tag desk, at the east window.",
+  "The Pipe's tube, round the west end. Doc Stitch's truck, west side of the yard.",
+  "East: Wallfoot Road, back to the Gate Yard."
+ ],
+
+ "surfaces": {
+  "Yard": {"from": "concrete_floor_worn_001", "size": 320},
+  "Earth": {"from": "dry_ground_01", "size": 360},
+  "Dam": {"from": "dirty_concrete", "size": 2600},
+  "House": {"from": "dirty_concrete", "size": 900},
+  "Blockwork": {"from": "concrete_block_wall", "size": 200},
+  "Sheet": {"from": "rusty_corrugated_iron", "size": 200},
+  "Plate": {"existing": "MI_Gut_Plate"}
+ },
+
+ "ground": [
+  {"label": "Beyond", "x": [-270.0, -30.0], "y": [-40.0, 160.0], "z": 1.62, "surface": "Earth"},
+  {"label": "YardFloor", "x": [-171.0, -129.0], "y": [0.0, 43.0], "z": 1.7, "surface": "Yard"}
+ ],
+
+ "walk": [
+  {"x": [-170.0, -130.0], "y": [16.3, 42.0], "note": "the yard, from the pump house's north face up to the Shade Stacks"},
+  {"x": [-170.0, -162.3], "y": [0.3, 16.3], "note": "the west apron: the Pipe's tube, and the gallery door in the dam"},
+  {"x": [-137.7, -130.0], "y": [0.3, 16.3], "note": "the east apron: the clerks' door, and the grill carts' water"}
+ ],
+
+ "walls": [
+  {"label": "Dam", "x": [-270.0, -30.0], "y": [-19.5, 0.0], "height": 25.2, "raise": -1.2, "surface": "Dam", "stained": ["north"]},
+  {"label": "PumpHouse", "x": [-162.0, -138.0], "y": [0.0, 16.0], "height": 9.0, "surface": "House", "stained": ["north", "west", "east"]},
+  {"label": "PumpHouseRoofKerb", "x": [-162.3, -137.7], "y": [-0.3, 16.3], "raise": 9.0, "height": 0.35, "surface": "House"},
+  {"label": "WestWall", "x": [-170.6, -170.2], "y": [0.0, 42.6], "height": 3.2, "surface": "Blockwork", "stained": ["east"]},
+  {"label": "EastWallSouth", "x": [-129.8, -129.4], "y": [0.0, 25.9], "height": 1.1, "surface": "Blockwork"},
+  {"label": "EastWallNorth", "x": [-130.6, -129.4], "y": [30.1, 42.6], "height": 1.1, "surface": "Blockwork"},
+  {"label": "EastPierSouth", "x": [-130.0, -129.3], "y": [25.3, 25.9], "height": 2.6, "surface": "Blockwork"},
+  {"label": "EastPierNorth", "x": [-130.0, -129.3], "y": [30.1, 30.7], "height": 2.6, "surface": "Blockwork"}
+ ],
+
+ "rows": [
+  {"label": "ShadeStacks", "model": ["town_container_blue", "town_container_blue", "town_container_red", "town_container_blue", "town_container_blue"], "yaw": 90, "high": 3, "along": "x", "from": -170.2, "to": -130.45, "face": 42.3, "side": "north", "note": "the Shade Stacks, three high, along the yard's north side"}
+ ],
+
+ "runs": [
+  {"label": "Queue1West", "model": "pump_queue_rail", "from": [-156.8, 17.3], "to": [-156.8, 23.3]},
+  {"label": "Queue1East", "model": "pump_queue_rail", "from": [-155.2, 17.3], "to": [-155.2, 23.3]},
+  {"label": "Queue2West", "model": "pump_queue_rail", "from": [-150.8, 17.3], "to": [-150.8, 23.3]},
+  {"label": "Queue2East", "model": "pump_queue_rail", "from": [-149.2, 17.3], "to": [-149.2, 23.3]},
+  {"label": "Queue3West", "model": "pump_queue_rail", "from": [-144.8, 17.3], "to": [-144.8, 23.3]},
+  {"label": "Queue3East", "model": "pump_queue_rail", "from": [-143.2, 17.3], "to": [-143.2, 23.3]},
+  {"label": "TrunkEast", "model": "main_pipe_trestle", "from": [-137.9, 3.0], "to": [-120.74, 3.0], "hollow": true, "posts": [-3.25, 3.15], "post": [0.4, 1.35], "note": "the Pump's trunk, out of the pump house's east end and away along the dam's foot to the town"}
+ ],
+
+ "things": [
+  {"model": "pump_sale_window", "x": -156.0, "y": 16.05, "yaw": 270, "note": "the west window"},
+  {"model": "pump_sale_window", "x": -150.0, "y": 16.05, "yaw": 270, "note": "the middle window"},
+  {"model": "pump_sale_window", "x": -144.0, "y": 16.05, "yaw": 270, "note": "the east window"},
+  {"model": "pump_manifold", "x": -140.3, "y": 16.4, "yaw": 270, "note": "the manifold the trunk and the standpipes are fed from"},
+  {"model": "pump_speaking_tube", "x": -162.2, "y": 9.0, "yaw": 180, "note": "the Pipe: the tube from the office upstairs"},
+  {"model": "dam_bulkhead_door", "x": -166.0, "y": 0.2, "yaw": 270, "note": "the gallery door, in the dam"},
+  {"model": "street_door", "x": -137.85, "y": 9.0, "yaw": 0, "note": "the clerks' door"},
+  {"model": "pump_price_board", "x": -134.4, "y": 23.6, "yaw": 0, "note": "the price board, facing whoever comes in off Wallfoot Road"},
+  {"model": "square_table", "x": -141.0, "y": 19.4, "yaw": 90, "note": "the tag desk"},
+  {"model": "pump_standpipe", "x": -167.6, "y": 38.6, "yaw": 0},
+  {"model": "pump_standpipe", "x": -137.0, "y": 39.6, "yaw": 180},
+  {"model": "pump_doc_truck", "x": -166.9, "y": 29.6, "yaw": 0, "note": "Doc Stitch's truck, on the days there is no fight: the hatch to the yard"},
+  {"model": "pump_grill_cart", "x": -132.4, "y": 20.6, "yaw": 180, "note": "the first of the grills along the east rail"},
+  {"model": "pump_grill_cart", "x": -132.4, "y": 34.2, "yaw": 180},
+  {"model": "pump_grill_cart", "x": -132.4, "y": 38.6, "yaw": 180},
+  {"model": "square_water_cart", "x": -133.4, "y": 7.6, "yaw": 90, "note": "the cart the grills' water goes out on"},
+  {"model": "pump_caps_crate", "x": -135.4, "y": 10.4, "yaw": 20},
+  {"model": "pump_caps_crate", "x": -135.5, "y": 11.2, "yaw": 100},
+  {"model": "pump_caps_crate", "x": -134.6, "y": 5.4, "yaw": 60},
+  {"model": "pump_tank", "x": -156.0, "y": -9.0, "yaw": 90, "z": 25.7, "blocking": false, "note": "the crest tanks: the head for the water line"},
+  {"model": "pump_tank", "x": -146.0, "y": -9.0, "yaw": 90, "z": 25.7, "blocking": false},
+
+  {"model": "main_lamp_mast", "x": -169.2, "y": 22.0, "yaw": 0, "light": {"kind": "spot", "candela": 18000, "reach": 34, "cone": 70, "colour": "lamp", "shadows": true, "off": 0.15, "size": 0.12, "note": "the work lamp over the queue, west"}},
+  {"model": "main_lamp_mast", "x": -131.0, "y": 31.6, "yaw": 180, "light": {"kind": "spot", "candela": 18000, "reach": 34, "cone": 70, "colour": "lamp", "shadows": true, "off": 0.15, "size": 0.12, "note": "the work lamp at the way in"}},
+  {"model": "main_fire_drum", "x": -147.2, "y": 31.4, "yaw": 40, "light": {"candela": 4200, "reach": 13, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "shadows": true, "note": "the queue's fire"}},
+  {"model": "main_fire_drum", "x": -162.6, "y": 32.6, "yaw": 100, "light": {"candela": 3800, "reach": 12, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "note": "a fire by the surgeon's truck"}},
+  {"model": "main_fire_drum", "x": -134.6, "y": 36.4, "yaw": 70, "light": {"candela": 3800, "reach": 12, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "note": "the grills' fire"}},
+  {"model": "main_lantern", "x": -163.3, "y": 10.4, "yaw": 30, "light": {"candela": 900, "reach": 6, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "a lantern under the tube"}},
+  {"model": "main_lantern", "x": -136.9, "y": 11.6, "yaw": 200, "light": {"candela": 900, "reach": 6, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "a lantern at the clerks' door"}},
+  {"model": "main_lantern", "x": -141.9, "y": 19.9, "yaw": 80, "light": {"candela": 700, "reach": 5, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "the tag desk's lantern"}},
+
+  {"model": "Barrel_01", "x": -168.8, "y": 12.4},
+  {"model": "barrel_03", "x": -168.9, "y": 13.5},
+  {"model": "metal_jerrycan", "x": -164.4, "y": 26.4, "yaw": 10},
+  {"model": "wooden_crate_02", "x": -164.2, "y": 33.4, "yaw": 30},
+  {"model": "metal_stool_02", "x": -164.4, "y": 31.6, "yaw": 0},
+  {"model": "plastic_jerrycan", "x": -152.6, "y": 25.2, "yaw": 50},
+  {"model": "plastic_bottle_gallon", "x": -146.4, "y": 24.6, "yaw": 120},
+  {"model": "plastic_crate_02", "x": -133.6, "y": 18.2, "yaw": 40},
+  {"model": "old_tyre", "x": -131.4, "y": 13.0},
+  {"model": "can_rusted", "x": -148.4, "y": 29.8, "yaw": 30},
+  {"model": "trashbag", "x": -169.0, "y": 40.4, "yaw": 0}
+ ],
+
+ "pictures": [
+  {"picture": "price_board_by_hand", "x": -134.36, "y": 23.6, "faces": "east", "up": 1.45, "tall": 1.3, "deep": 0.2, "note": "the day's notice, chalked on the price board"}
+ ],
+ "pasted": [],
+
+ "bulbs": [
+  {"x": -156.0, "y": 16.9, "up": 2.9, "candela": 2400, "reach": 10, "hung": true, "shadows": true, "note": "over the west window"},
+  {"x": -150.0, "y": 16.9, "up": 2.9, "candela": 2400, "reach": 10, "hung": true, "note": "over the middle window"},
+  {"x": -144.0, "y": 16.9, "up": 2.9, "candela": 2400, "reach": 10, "hung": true, "note": "over the east window"},
+  {"x": -140.6, "y": 17.4, "up": 3.0, "candela": 2200, "reach": 9, "hung": true, "shadows": true, "note": "over the tag desk and the manifold"},
+  {"x": -134.6, "y": 22.6, "up": 3.2, "candela": 2600, "reach": 10, "hung": true, "shadows": true, "note": "over the price board"},
+  {"x": -162.9, "y": 9.0, "up": 3.0, "candela": 2200, "reach": 9, "hung": true, "shadows": true, "note": "over the Pipe's tube"},
+  {"x": -166.0, "y": 1.2, "up": 2.9, "candela": 1600, "reach": 8, "hung": true, "note": "over the gallery door"},
+  {"x": -137.2, "y": 9.0, "up": 2.9, "candela": 2200, "reach": 9, "hung": true, "shadows": true, "note": "over the clerks' door"},
+  {"x": -165.1, "y": 29.6, "up": 2.6, "candela": 2200, "reach": 8, "hung": true, "shadows": true, "note": "under the surgeon's flap"},
+  {"x": -133.6, "y": 20.6, "up": 2.5, "candela": 1500, "reach": 7, "hung": true, "note": "at the first grill"},
+  {"x": -133.6, "y": 36.4, "up": 2.5, "candela": 1500, "reach": 7, "hung": true, "note": "at the far grills"}
+ ],
+
+ "bystanders": [
+  {"label": "QueueWest", "count": 3, "x": [-156.4, -155.6], "y": [18.0, 22.6], "apart": 1.2, "look": [-156.0, 16.3]},
+  {"label": "QueueMiddle", "count": 4, "x": [-150.4, -149.6], "y": [17.8, 23.0], "apart": 1.1, "look": [-150.0, 16.3]},
+  {"label": "QueueTail", "count": 4, "x": [-152.6, -146.6], "y": [24.4, 28.6], "apart": 1.2, "look": [-150.0, 16.3]},
+  {"label": "AtTheQueueFire", "count": 3, "x": [-148.8, -145.8], "y": [30.0, 33.0], "apart": 1.1, "look": [-147.2, 31.4]},
+  {"label": "AtTheGrills", "count": 3, "x": [-135.2, -133.8], "y": [33.6, 38.8], "apart": 1.2, "look": [-132.4, 36.4]}
+ ],
+
+ "people": [
+  {
+   "name": "Meter Tolliver", "prompt": "Talk to Meter Tolliver, the Pump's head clerk", "body": "Tolliver", "cloth": [0.045, 0.045, 0.05],
+   "x": -135.0, "y": 21.4, "facing": 80, "stand": "stand", "of": "pump",
+   "bumped": ["Mind the book.", "There is a queue. You are not in it.", "Careful."],
+   "lines": [
+    {"id": "board", "words": "Tolliver. They call me Meter, and they do not mean it kindly. The price is on the board. I do not set it. I write it down, and the Pipe reads it out. Windows for water, the desk for tags, and the queue for everybody."}
+   ]
+  },
+  {
+   "name": "A Pump clerk", "prompt": "Talk to the clerk at the tag desk", "body": "Clerk", "cloth": [0.05, 0.05, 0.055],
+   "x": -141.0, "y": 18.3, "facing": 0, "stand": "stand_f", "of": "pump",
+   "bumped": ["Queue's over there.", "Don't lean on the desk.", "One at a time."],
+   "lines": [
+    {"id": "desk", "words": "Tags. Thirty litres, struck while you wait, and your name goes in the register with the number. No tag, no name. No name, and the first collector who looks at your neck owns you. Next."}
+   ]
+  },
+  {
+   "name": "The Pipe", "prompt": "Speak into the tube", "body": "Pipe", "cloth": [0.03, 0.03, 0.03],
+   "x": -161.3, "y": 9.0, "facing": 270, "stand": "stand_f", "of": "pump",
+   "lines": [
+    {"id": "tube", "words": "The Boss does not take callers. The price is on the board in the yard. The Boss wishes you to know that the head clerk has a face, and is paid to use it."}
+   ]
+  },
+  {
+   "name": "Doc Stitch", "prompt": "Talk to Doc Stitch", "body": "Stitch", "cloth": [0.06, 0.06, 0.055],
+   "x": -164.5, "y": 29.2, "facing": 90, "stand": "crossed",
+   "sells": ["splint"],
+   "bumped": ["Watch it. Sterile. Mostly.", "If you break something on me, I charge.", "Hands."],
+   "lines": [
+    {"id": "truck", "words": "Stitch. Fight nights I'm behind the Gut. Other days I'm here, because the queue faints and the Pump would rather they fainted near me. Bindings and splints. I don't ask whose blood it is.",
+     "answers": [
+      {"words": "Show me what you have.", "deed": "trade"},
+      {"words": "Nothing today."}]}
+   ]
+  },
+  {
+   "name": "Dov Castellan", "prompt": "Talk to the man loading the water cart", "body": "Castellan", "cloth": [0.05, 0.045, 0.035],
+   "x": -134.7, "y": 9.2, "facing": 300, "stand": "stand", "of": "pump",
+   "when": "castellan!=1 p1.cut!=2",
+   "bumped": ["Mind the caps!", "Easy. These are counted.", "Watch your feet."],
+   "lines": [
+    {"id": "cart", "words": "Grill water. Forty caps a night, out of that door and onto the carts. Sealed and counted, both ends. If you want a litre, the windows are round the front."}
+   ]
+  }
+ ],
+
+ "doors": [
+  {"prompt": "East along Wallfoot Road, to the Gate Yard", "x": -130.4, "y": 28.0, "deed": "go", "to": "/Game/Town/Lvl_MainStreet", "arrive": "from_the_pump", "walk_through": true,
+   "mouth": {"x": [-130.6, -129.4], "y": [25.9, 30.1]}},
+  {"prompt": "The gallery door, under the dam", "x": -166.0, "y": 1.3, "deed": "go", "to": "/Game/Town/Lvl_UnderDam", "arrive": "from_the_pump", "when": "gallery", "shut": "A bulkhead door in the foot of the dam, with a wheel that has been oiled this week. It is locked from the other side. Cold air comes round its edges, and the sound of water a long way off."},
+  {"prompt": "Look in at the west window", "x": -156.0, "y": 17.6, "shut": "Bars, a steel shelf worn bright, and a brass spigot with a seal on it. A clerk's hands take a chit, turn the spigot for the count of it, and close it. Nobody's face comes to the bars."},
+  {"prompt": "Try the clerks' door", "x": -136.9, "y": 9.0, "shut": "The clerks' door: plate, no handle on this side. A slot at eye height opens, looks at your tag, and shuts."},
+  {"prompt": "Read the price board", "x": -133.2, "y": 23.6, "shut": "PRICE HOLDS. QUEUE HOLDS. WHOEVER PUSHES DRINKS LAST. And under it: ONE TAG, THIRTY LITRES, NO CREDIT. THE BOSS DOES NOT KEEP A BOOK. Lower down, in another hand, small: the well is fine."}
+ ],
+
+ "finds": [
+  {"good": "flask", "x": -168.6, "y": 24.4, "facing": 40},
+  {"good": "tag", "x": -151.6, "y": 40.6, "facing": 110},
+  {"good": "smokes", "x": -139.2, "y": 30.2, "facing": 200}
+ ]
+}

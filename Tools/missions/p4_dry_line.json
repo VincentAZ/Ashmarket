@@ -1,0 +1,313 @@
+{
+ "about": "P4, Dry line (for-review/design/faction-quests.md, 2.3). After the drought has begun. The Pipe: the main loses 400 L a day between the pump house and the standpipes. Walk the line under the dam and find where it goes. There are three taps: Captain Voss's private cistern, in the room under the gatehouse; the Gut's flood valve, on a line laid off the main; and a tap under the Free Tags' bus at the gallery's east end. Each is found by a way under the dam. Each can then be named to the Pipe (the Pump cannot hang the Captain or Mr Rask and fines them 150 L each; the keeper of the bus hangs), shut quietly and called a leak (nobody hangs; each owner knows who did it), or left alone for a price: 40 L from Voss at the Velvet Tin, 40 L from Mr Rask by way of Chalk at the window on Pool Street, and from Weir, who cannot pay, a way. The Pipe is told gallery by gallery, and pays by how many have stopped losing water: 80 L for three, 50 for two, 25 for one. Marks: p4 (2 in hand, 100 done), gallery, p4.cistern / p4.valve / p4.bus (1 found, 2 named, 3 shut quietly, 4 silence sold, 5 told as a leak), p4.n (how many have stopped), bus.named (the safe house was named: the bed there is gone), east.way (Weir's way: nothing reads it yet). CALLS THAT ARE MINE: the fines, the toll doubling, no flooded floor for nine days and the posted price falling a twentieth are told and not built.",
+ "key": "p4",
+ "name": "Dry line",
+ "faction": "pump",
+ "giver": "The Pipe, at the speaking tube round the west end of the pump house",
+ "steps": [
+  [
+   2,
+   "The Pump's main loses 400 L a day somewhere under the dam. Go in by the gallery door beside the Pipe's tube and walk the line east: the room under the gatehouse, the valve on the main, the gallery's east end. Find each place the water goes. Then decide what the Pipe hears."
+  ],
+  [
+   100,
+   "The Pipe has been told what was found on the line."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "The West Gallery, under the gatehouse",
+   "when": "p4.cistern"
+  },
+  {
+   "words": "The Main Drain",
+   "when": "p4.valve"
+  },
+  {
+   "words": "The east branch",
+   "when": "p4.bus"
+  },
+  {
+   "words": "Tell the Pipe",
+   "when": "p4>=100"
+  }
+ ],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "The Pipe": [
+     {
+      "id": "p4_offer",
+      "opens": true,
+      "when": "p3>=100 drought !p4 st.pump>=20",
+      "words": "Four one one seven. The main loses four hundred litres a day between this house and the standpipes. In a wet year the Boss would not ask. This is not a wet year. Walk the line. The West Gallery, the Main Drain, the east branch. The Boss wishes to know where its water goes. Eighty litres, if it stops going.",
+      "answers": [
+       {
+        "words": "I will walk the line.",
+        "next": "p4_how",
+        "does": "p4=2 gallery=1",
+        "log": "Took the Pipe's work: find where the Pump's main loses 400 L a day."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "p4_how",
+      "words": "The door in the dam's foot. Follow the pipe along the south wall. Wherever a smaller pipe leaves it, somebody is drinking who has not paid at a window. Law Five applies. The Boss reminds four one one seven that the Law does not apply equally, and that the Boss did not write it."
+     },
+     {
+      "id": "p4_waiting",
+      "opens": true,
+      "when": "p4=2 !p4.cistern !p4.valve !p4.bus",
+      "words": "The line is under the dam. Four one one seven is not."
+     },
+     {
+      "id": "p4_report",
+      "opens": true,
+      "when": "p4=2 p4.cistern|p4.valve|p4.bus",
+      "words": "Four one one seven has walked the line. The Boss will hear it gallery by gallery.",
+      "answers": [
+       {
+        "words": "The West Gallery: a cistern in the room under the gatehouse. Captain Voss's own.",
+        "when": "p4.cistern=1",
+        "does": "p4.cistern=2 p4.n+1 st.wardens-15",
+        "log": "Named Captain Voss's private cistern to the Pipe.",
+        "next": "p4_noted"
+       },
+       {
+        "words": "The West Gallery: a leak. It is mended.",
+        "when": "p4.cistern=3",
+        "does": "p4.cistern=5 p4.n+1",
+        "next": "p4_noted"
+       },
+       {
+        "words": "The Main Drain: a valve on a line to the Gut's floor. Mr Rask's.",
+        "when": "p4.valve=1",
+        "does": "p4.valve=2 p4.n+1 st.chainmen-10",
+        "log": "Named the Gut's flood valve to the Pipe.",
+        "next": "p4_noted"
+       },
+       {
+        "words": "The Main Drain: a leak. It is mended.",
+        "when": "p4.valve=3",
+        "does": "p4.valve=5 p4.n+1",
+        "next": "p4_noted"
+       },
+       {
+        "words": "The east branch: a tap under a bus the Free Tags keep people in.",
+        "when": "p4.bus=1",
+        "does": "p4.bus=2 p4.n+1 st.freetags-20 bus.named=1",
+        "log": "Named the Free Tags' safe house under the dam to the Pipe. Its keeper hangs.",
+        "next": "p4_noted"
+       },
+       {
+        "words": "The east branch: a leak. It is mended.",
+        "when": "p4.bus=3",
+        "does": "p4.bus=5 p4.n+1",
+        "next": "p4_noted"
+       },
+       {
+        "words": "That is all there is to tell.",
+        "next": "p4_sum"
+       },
+       {
+        "words": "I have not finished walking it."
+       }
+      ]
+     },
+     {
+      "id": "p4_noted",
+      "words": "The Boss has that written. Go on."
+     },
+     {
+      "id": "p4_sum",
+      "words": "The Boss has it written.",
+      "answers": [
+       {
+        "words": "",
+        "when": "p4.n>=3",
+        "next": "p4_three",
+        "does": "p4=100 water+80 st.pump+15"
+       },
+       {
+        "words": "",
+        "when": "p4.n=2",
+        "next": "p4_two",
+        "does": "p4=100 water+50 st.pump+10"
+       },
+       {
+        "words": "",
+        "when": "p4.n=1",
+        "next": "p4_one",
+        "does": "p4=100 water+25 st.pump+5"
+       },
+       {
+        "words": "",
+        "next": "p4_none",
+        "does": "p4=100"
+       }
+      ]
+     },
+     {
+      "id": "p4_three",
+      "words": "Three. The line is whole. Eighty litres at the east window. The price comes down a twentieth in the morning, and the Boss will let the queue believe it was kindness. The Boss cannot hang a Captain or a pit boss. The Boss can fine them. Where there was a name that could be hanged, it will be.",
+      "log": "All three taps on the Pump's main have stopped. Eighty litres from the Pipe."
+     },
+     {
+      "id": "p4_two",
+      "words": "Two of three. Fifty litres at the east window. The Boss observes that the main still loses water somewhere four one one seven has walked. The Boss does not ask where. The Boss will remember that it did not ask.",
+      "log": "Two taps on the Pump's main have stopped. Fifty litres from the Pipe."
+     },
+     {
+      "id": "p4_one",
+      "words": "One. Twenty-five litres at the east window. The Boss sent four one one seven to walk three galleries, and has been told about one of them.",
+      "log": "One tap on the Pump's main has stopped. Twenty-five litres from the Pipe."
+     },
+     {
+      "id": "p4_none",
+      "words": "Nothing. Four hundred litres a day leave the main, and four one one seven walked the whole of it and saw nothing leave. The Boss pays for water that stays. There is nothing at the window.",
+      "log": "Told the Pipe nothing of what was found on the line."
+     }
+    ]
+   }
+  },
+  "Under the Dam": {
+   "doors": [
+    {
+     "prompt": "Follow the small pipe through the wall, into the cistern",
+     "x": -148.0,
+     "y": -8.6,
+     "when": "p4=2 !p4.cistern",
+     "does": "p4.cistern=1",
+     "said": "A line as thick as your wrist leaves the main, goes through the wall, and ends in the riveted tank. No meter. No seal. The cup on its chain is good tin with a W stamped in it, and the room is directly under the gatehouse. Captain Voss does not queue.",
+     "log": "Found a private cistern on the Pump's main, in the room under the gatehouse: Captain Voss's."
+    },
+    {
+     "prompt": "Shut the cistern's line and pack the joint with clay, as a leak is mended",
+     "x": -146.4,
+     "y": -8.8,
+     "when": "p4=2 p4.cistern=1",
+     "does": "p4.cistern=3 st.wardens-5",
+     "said": "The stopcock is stiff. You shut it, break the handle off at the stem, and pack clay round the joint until it looks like every other mended leak on the line. She will know by evening that her cup is dry, and by whom."
+    },
+    {
+     "prompt": "Follow the line the red valve is on",
+     "x": -135.6,
+     "y": -11.9,
+     "when": "p4=2 !p4.valve",
+     "does": "p4.valve=1",
+     "said": "The valve is on a branch laid off the main and away north, under the town, in new pipe. The tally on the wall is one mark for each fight night. Every one of those nights, somebody opened this and put the Pump's water on the floor of the Gut for the crowd to watch people drown in. Ham Rask's.",
+     "log": "Found the Gut's flood valve on the Pump's main: Ham Rask's."
+    },
+    {
+     "prompt": "Shut the red valve, and take the wheel off it",
+     "x": -138.4,
+     "y": -11.9,
+     "when": "p4=2 p4.valve=1",
+     "does": "p4.valve=3 st.chainmen-5",
+     "said": "It turns easily: it is used often. You shut it, knock the pin out, and put the red wheel down the drain. The Gut's floor stays dry until somebody comes down here with a wrench, and Mr Rask will ask who was under the dam this week."
+    },
+    {
+     "prompt": "Look under the bus's nose, where the pipe goes down",
+     "x": -98.4,
+     "y": -11.4,
+     "when": "p4=2 !p4.bus",
+     "does": "p4.bus=1",
+     "said": "Where the main goes down into the floor, a tap, with a rag tied round it to keep it quiet, and nine jugs in a row. The people in the bus drink off the Pump's main. So does everybody Weir has ever hidden down here.",
+     "log": "Found a tap on the Pump's main under the Free Tags' bus."
+    },
+    {
+     "prompt": "Shut the tap under the bus, and solder it",
+     "x": -100.6,
+     "y": -11.6,
+     "when": "p4=2 p4.bus=1",
+     "does": "p4.bus=3 st.freetags-5",
+     "said": "You shut it and run lead into the thread from a candle and a spoon. Somebody inside the bus watches you do it through a crack in the boards and says nothing. They will have to carry water down the hatch now, a jug at a time, past Mash."
+    }
+   ]
+  },
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "p4_voss",
+      "opens": true,
+      "when": "p4=2 p4.cistern=1 !voss",
+      "words": "You've been in the room under my gatehouse. Don't tell me you haven't, there's clay on your knees. I've had that cistern since before the Pipe had that voice. Sixty Wardens drink from a standpipe. Their Captain doesn't. That's all it is.",
+      "answers": [
+       {
+        "words": "Forty litres, and the Pipe hears of a gallery with nothing in it.",
+        "next": "p4_voss_paid",
+        "does": "water+40 p4.cistern=4",
+        "log": "Took forty litres from Captain Voss to leave her cistern out of what the Pipe hears."
+       },
+       {
+        "words": "The Pipe will hear what I found."
+       }
+      ]
+     },
+     {
+      "id": "p4_voss_paid",
+      "words": "Forty. Cheap, for a secret you could've sold to the well itself. You'll go far here. Not up. Far."
+     }
+    ]
+   }
+  },
+  "Pool Street": {
+   "lines": {
+    "Chalk": [
+     {
+      "id": "p4_rask",
+      "opens": true,
+      "when": "p4=2 p4.valve=1",
+      "words": "Mr Rask says he hears you've been reading the wall under the dam. He says the floor floods because the crowd pays to see it flood, and the crowd's water goes to the Pump in the end like everybody's. And he says forty litres, if the Pipe never hears about a valve.",
+      "answers": [
+       {
+        "words": "Forty litres. I saw no valve.",
+        "next": "p4_rask_paid",
+        "does": "water+40 p4.valve=4",
+        "log": "Took forty litres from Ham Rask, by Chalk, to leave the Gut's valve out of what the Pipe hears."
+       },
+       {
+        "words": "Tell Mr Rask I am still thinking."
+       }
+      ]
+     },
+     {
+      "id": "p4_rask_paid",
+      "words": "Forty. I've chalked it under 'house'. He says you're an investment again. I wouldn't be pleased about that, if I was you."
+     }
+    ]
+   }
+  },
+  "Rotgut Row": {
+   "lines": {
+    "Weir": [
+     {
+      "id": "p4_weir",
+      "opens": true,
+      "when": "p4=2 p4.bus=1",
+      "words": "Somebody was under the bus's nose with a lamp. That was you. I can't pay you what Voss can, or Rask. I've got twenty litres and nine people who drink a jug a day each. What I can give you is a way. The East Gallery's bricked off, and I know which bricks aren't mortared.",
+      "answers": [
+       {
+        "words": "Keep your water. Show me the bricks.",
+        "next": "p4_weir_way",
+        "does": "p4.bus=4 east.way=1 st.freetags+5",
+        "log": "Left the Free Tags' tap out of what the Pipe hears. Weir showed me the way into the East Gallery."
+       },
+       {
+        "words": "The Pipe will hear what I found."
+       }
+      ]
+     },
+     {
+      "id": "p4_weir_way",
+      "words": "Fourth course up, east end of the bus's bay. Push, don't pull. It comes out on the Low Bench, above the Tip. Nobody who's ever come through it has been asked for a tag on the far side. That's worth more than forty litres, some night. You'll know the night."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,146 @@
+{
+ "about": "Outside the wall (for-review/design/map-of-ashmarket.md, 'The wasteland'): the foot of the dam on its dry side, Gate Road going south between the bluffs to the Narrows, and the salt beginning. Out by the wicket in the outer gate. Here: the Chainmen's truck waiting under the dam for whatever a collecting party brings in; the Tailwater, where the wall drain comes out under the dam's east end, and the Zigzag up the east bluff to the Bones; a drifter convoy broken down west of the road; the Pump's tanker stopped at a raiders' block where the road goes into the Narrows; and the Drive-In, the raider camp that sells people, under what is left of a cinema screen. Read by Tools/build_town_level.py (GUT_TOWN_LIST=$PWD/Tools/town_flats.json Tools/build_town_level.sh). BUILT SHORT: the map has 550 m of road to the Narrows and the Flats beyond; this is 80 m square of the Outwash with everything the work outside the wall needs stood in it. The tanker, the van, the carts, the wrecks, the pylon, the lean-to, the screen, the sign, the buggy and the drain's mouth were made in Mixar for this place (ArtSource/mixar/flats_*, dam_drain_grate). Nothing lights it that is not seen to burn, but the sky.",
+
+ "name": "The Flats",
+ "level": "/Game/Town/Lvl_Flats",
+ "data": "/Game/Town/DA_Town_Flats",
+ "origin": {"x": 95.0, "y": 208.0, "z": 3.0},
+
+ "street_height": 1.2,
+ "alley": {"from_y": 1000.0, "rise_per_metre": 0.0},
+ "sky": {"x": 0.0, "y": -60.0, "z": 0.0, "size": 900, "turn": 180},
+ "moon": {"bearing": 195, "elevation": 34, "lux": 55.0},
+
+ "start": {"x": 1.75, "y": -22.4, "facing": 180},
+ "arrivals": [
+  {"name": "from_the_gate", "x": 1.75, "y": -22.4, "facing": 180},
+  {"name": "from_the_drain", "x": 29.4, "y": -24.6, "facing": 200},
+  {"name": "from_the_zigzag", "x": 38.6, "y": -60.0, "facing": 270}
+ ],
+
+ "arrive_does": "(f2.led=1)f2.cry=?3 (f2.led=1)f2.risk=1 (f2.watch)f2.risk=0 (f2.risk=1)f2.seen=1 (f2.dosed)f2.cry=2 (f2.cry=1)f2.seen=1 (f2.led=1)f2.led=2",
+
+ "beds": [],
+
+ "errand": [
+  "OUTSIDE THE WALL",
+  "The wicket, in the outer gate: back in to the Gate Yard.",
+  "East, under the dam: the Tailwater, and the Zigzag up to the Bones.",
+  "South, down Gate Road: the Narrows. West of the road: somebody's fire.",
+  "South-east: a screen with no picture on it."
+ ],
+
+ "surfaces": {
+  "Salt": {"from": "mud_cracked_dry_03", "size": 520},
+  "Road": {"from": "road_damaged", "size": 320},
+  "Dam": {"from": "dirty_concrete", "size": 2600},
+  "Rock": {"from": "cliff_side", "size": 900},
+  "Plate": {"existing": "MI_Gut_Plate"}
+ },
+
+ "ground": [
+  {"label": "Salt", "x": [-160.0, 160.0], "y": [-280.0, -20.0], "z": 1.2, "surface": "Salt"},
+  {"label": "GateRoad", "x": [-4.0, 4.0], "y": [-112.0, -20.0], "z": 1.23, "surface": "Road"}
+ ],
+
+ "walk": [
+  {"x": [-41.0, 41.0], "y": [-100.0, -20.2], "note": "the Outwash, between the bluffs, from the dam's foot to where the road goes into the Narrows"}
+ ],
+
+ "walls": [
+  {"label": "Dam_west", "x": [-160.0, -2.5], "y": [-20.0, 0.0], "height": 25.2, "raise": -1.2, "surface": "Dam", "stained": ["south"]},
+  {"label": "Dam_east", "x": [2.5, 160.0], "y": [-20.0, 0.0], "height": 25.2, "raise": -1.2, "surface": "Dam", "stained": ["south"]},
+  {"label": "Dam_over_the_gate", "x": [-2.5, 2.5], "y": [-20.0, 0.0], "height": 19.7, "raise": 4.3, "surface": "Dam"},
+  {"label": "OuterGate", "x": [-2.5, 1.2], "y": [-20.0, -19.0], "height": 6.7, "raise": -1.2, "surface": "Plate", "note": "the outer gate, down for the night, with the wicket left in its east end"},
+  {"label": "OuterGate_jamb", "x": [2.3, 2.5], "y": [-20.0, -19.0], "height": 6.7, "raise": -1.2, "surface": "Plate"},
+  {"label": "OuterGate_over_the_wicket", "x": [1.2, 2.3], "y": [-20.0, -19.0], "height": 3.4, "raise": 2.1, "surface": "Plate"},
+  {"label": "Wicket", "x": [1.2, 2.3], "y": [-20.0, -19.8], "height": 2.1, "surface": "Plate", "note": "the wicket itself, shut behind whoever came out"},
+
+  {"label": "BluffWest", "x": [-60.0, -41.0], "y": [-130.0, -20.0], "height": 16.0, "raise": -1.2, "surface": "Rock"},
+  {"label": "BluffEast_north", "x": [41.0, 60.0], "y": [-57.6, -20.0], "height": 16.0, "raise": -1.2, "surface": "Rock"},
+  {"label": "BluffEast_south", "x": [41.0, 60.0], "y": [-130.0, -62.4], "height": 16.0, "raise": -1.2, "surface": "Rock"},
+  {"label": "Zigzag_first_turn", "x": [45.0, 60.0], "y": [-62.4, -57.6], "height": 16.0, "raise": -1.2, "surface": "Rock", "note": "the back of the cut the Zigzag goes up by"},
+  {"label": "NarrowsWest", "x": [-60.0, -4.6], "y": [-112.0, -100.0], "height": 5.0, "raise": -1.2, "surface": "Rock"},
+  {"label": "NarrowsEast", "x": [4.6, 60.0], "y": [-112.0, -100.0], "height": 5.0, "raise": -1.2, "surface": "Rock"}
+ ],
+
+ "rows": [],
+
+ "runs": [
+  {"label": "StuckMile", "model": "concrete_road_barrier", "from": [-4.6, -100.3], "to": [4.6, -100.3], "note": "the road is shut where it goes into the Narrows"}
+ ],
+
+ "things": [
+  {"model": "flats_road_sign", "x": 6.2, "y": -31.0, "yaw": 90, "note": "the old distance sign: it faces whoever comes up the road"},
+  {"model": "square_truck_bed", "x": -12.0, "y": -27.0, "yaw": 90, "note": "the Chainmen's truck, waiting under the dam for what a collecting party brings in"},
+  {"model": "dam_drain_grate", "x": 30.0, "y": -20.2, "yaw": 90, "z": 0.4, "blocking": false, "note": "the Tailwater: the wall drain's mouth"},
+  {"model": "flats_pylon", "x": -31.0, "y": -44.0, "yaw": 30, "blocking": true},
+  {"model": "flats_wreck", "x": -14.0, "y": -40.6, "yaw": 20},
+  {"model": "flats_wreck", "x": 18.6, "y": -52.4, "yaw": 250},
+  {"model": "flats_wreck", "x": 11.0, "y": -96.4, "yaw": 100, "note": "one of the Stuck Mile's"},
+  {"model": "flats_wreck", "x": -12.4, "y": -95.8, "yaw": 285},
+
+  {"model": "flats_van", "x": -24.0, "y": -71.0, "yaw": 200, "note": "the drifters' van, bonnet up"},
+  {"model": "flats_handcart", "x": -18.2, "y": -67.6, "yaw": 140},
+  {"model": "flats_handcart", "x": -29.6, "y": -66.0, "yaw": 20},
+  {"model": "flats_lean_to", "x": -27.4, "y": -77.6, "yaw": 300, "note": "where the drifters sleep"},
+  {"model": "flats_lean_to", "x": -33.6, "y": -84.6, "yaw": 320, "note": "the far tarp: the four who sleep furthest out"},
+  {"model": "main_fire_drum", "x": -21.2, "y": -75.4, "yaw": 40, "light": {"candela": 4200, "reach": 13, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "shadows": true, "note": "the drifters' fire"}},
+
+  {"model": "flats_tanker", "x": 0.4, "y": -84.0, "yaw": 180, "note": "the Pump's tanker, nose south, stopped at the block"},
+  {"model": "flats_parts_cart", "x": 3.4, "y": -77.6, "yaw": 0, "note": "the cart the filter parts come home on"},
+  {"model": "flats_buggy", "x": -1.0, "y": -93.4, "yaw": 90, "note": "the raiders' buggy, across the road"},
+  {"model": "main_fire_drum", "x": 5.6, "y": -91.0, "yaw": 80, "light": {"candela": 4200, "reach": 13, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "shadows": true, "note": "the fire at the block"}},
+  {"model": "main_lantern", "x": 3.0, "y": -80.6, "yaw": 20, "light": {"candela": 1300, "reach": 7, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "the tanker's lantern"}},
+
+  {"model": "flats_drive_in", "x": 27.0, "y": -108.6, "yaw": 270, "blocking": false, "note": "the Drive-In's screen, over the Narrows' east wall"},
+  {"model": "flats_buggy", "x": 34.4, "y": -88.2, "yaw": 160, "note": "the Drive-In: Crane's buggy"},
+  {"model": "flats_lean_to", "x": 23.4, "y": -94.6, "yaw": 0, "note": "where the Drive-In keeps what it sells"},
+  {"model": "main_fire_drum", "x": 27.6, "y": -88.0, "yaw": 140, "light": {"candela": 4200, "reach": 13, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "shadows": true, "note": "the Drive-In's fire"}},
+
+  {"model": "main_lamp_mast", "x": 4.4, "y": -21.4, "yaw": 90, "light": {"kind": "spot", "candela": 18000, "reach": 34, "cone": 70, "colour": "lamp", "shadows": true, "off": 0.15, "size": 0.12, "note": "the gate's lamp, on the dry side"}},
+  {"model": "main_lantern", "x": -8.2, "y": -24.6, "yaw": 200, "light": {"candela": 1300, "reach": 7, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "on the truck's tail"}},
+  {"model": "main_lantern", "x": 27.6, "y": -22.4, "yaw": 60, "light": {"candela": 900, "reach": 6, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "somebody's lantern at the Tailwater"}},
+  {"model": "main_lantern", "x": 39.6, "y": -57.4, "yaw": 100, "light": {"candela": 900, "reach": 6, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "at the foot of the Zigzag"}},
+
+  {"model": "old_tyre", "x": -22.0, "y": -68.6},
+  {"model": "old_tyre", "x": 9.2, "y": -93.0},
+  {"model": "metal_jerrycan", "x": -19.6, "y": -73.0, "yaw": 10},
+  {"model": "plastic_jerrycan", "x": -25.4, "y": -74.6, "yaw": 50},
+  {"model": "plastic_bottle_gallon", "x": -17.4, "y": -76.8, "yaw": 120},
+  {"model": "wooden_crate_02", "x": 25.4, "y": -90.6, "yaw": 30},
+  {"model": "Barrel_01", "x": 36.6, "y": -91.6},
+  {"model": "barrel_03", "x": 6.8, "y": -86.4},
+  {"model": "can_rusted", "x": -4.6, "y": -52.0, "yaw": 30},
+  {"model": "can_rusted", "x": 14.6, "y": -70.0, "yaw": 200},
+  {"model": "trashbag", "x": -10.6, "y": -22.6, "yaw": 0}
+ ],
+
+ "pictures": [
+  {"picture": "sign_water_by_hand", "x": 6.2, "y": -31.33, "faces": "south", "up": 2.62, "tall": 1.9, "deep": 0.3, "note": "painted over the old distance sign"}
+ ],
+ "pasted": [],
+ "bulbs": [],
+
+ "bystanders": [],
+
+ "people": [],
+
+ "doors": [
+  {"prompt": "In by the wicket, to the Gate Yard", "x": 1.75, "y": -21.0, "deed": "go", "to": "/Game/Town/Lvl_MainStreet", "arrive": "from_the_flats"},
+  {"prompt": "In by the wall drain, under the dam", "x": 29.6, "y": -22.6, "deed": "go", "to": "/Game/Town/Lvl_UnderDam", "arrive": "from_the_drain", "when": "drain.open",
+   "shut": "The Tailwater: a pipe mouth as high as a door, a thread of water, and a bar grate with a Warden's lock on it. From the wall above, somebody could count everybody who stood here."},
+  {"prompt": "Up the Zigzag, to the Bones", "x": 40.2, "y": -60.0, "deed": "go", "to": "/Game/Town/Lvl_Bones", "arrive": "from_the_zigzag", "walk_through": true, "when": "f2!=2|!f2.seen|f2.clear",
+   "shut": "Somebody is standing in the cut the Zigzag goes up by, with a lamp held low, and he has seen you. There is no going up past him as if he were not there.",
+   "mouth": {"x": [40.6, 41.8], "y": [-62.4, -57.6]}},
+  {"prompt": "Look down the road", "x": 0.0, "y": -98.6, "shut": "The Narrows: the road goes on between the bluffs, with the Stuck Mile's dead cars nose to tail across it, and then the Flats, white to the edge of the sky. Meridian is two hundred and ten miles of that. Nobody has asked you to walk it yet."},
+  {"prompt": "Read the old sign", "x": 6.2, "y": -32.6, "shut": "Green once. Three names and three distances, shot out long ago. Somebody has painted over them, with a brush: WATER, and an arrow pointing at the dam. Somebody else has added, smaller: FOR A PRICE."}
+ ],
+
+ "finds": [
+  {"good": "flask", "x": -13.0, "y": -42.6, "facing": 40},
+  {"good": "scrap", "x": 17.4, "y": -50.6, "facing": 110},
+  {"good": "scrap", "x": -31.6, "y": -47.4, "facing": 200},
+  {"good": "tag", "x": 12.6, "y": -94.4, "facing": 10}
+ ]
+}

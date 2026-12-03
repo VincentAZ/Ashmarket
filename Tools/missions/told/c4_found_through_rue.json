@@ -1,0 +1,56 @@
+{
+ "about": "The long lot: taken from Mother Ledger; Rue paid for where the cell meets; told; the sale held.",
+ "water": 40,
+ "marks": "c1=100 c2=100 c3=100 drought=1 st.chainmen=25",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "forty pages",
+   "say": [
+    "I will see the long lot sold"
+   ]
+  },
+  {
+   "expect": "c4=2"
+  },
+  {
+   "place": "Inside the Velvet Tin"
+  },
+  {
+   "talk": "Rue",
+   "hears": "book's errand",
+   "say": [
+    "Weir's cell"
+   ],
+   "off": [
+    110,
+    0
+   ]
+  },
+  {
+   "expect": "c4.found=1 water=20"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "Three evenings",
+   "say": [
+    "The cell meets in a bus"
+   ]
+  },
+  {
+   "expect": "c4=100 longlot=1 water=100 weir.sold=1 st.freetags=-40 st.chainmen=40 coat=2"
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "gone": "Weir"
+  }
+ ]
+}

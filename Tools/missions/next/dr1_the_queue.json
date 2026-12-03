@@ -1,0 +1,46 @@
+{
+ "about": "The drought's first piece of work, The queue (for-review/design/faction-quests.md, 3, D1; its mark is 'dr1', since 'd1' is the Last Call's tabs). The first drought morning, at the Pump: six hundred people are in line at the standpipes, and the clerks close the windows at noon. Meter Tolliver asks the player what kind of morning it is to be. Hold the rope with the Wardens, and somebody in the line is hurt. Buy a drum, 100 L, and stand it at the end of the line for those who would have got nothing. Sell places in the line. Or open a standpipe, which is touching the supply. Marks: dr1 (100 done), dr1.how (1 the rope, 2 the drum, 3 places sold, 4 the standpipe opened), gate.sealed (nothing reads it yet). CALLS THAT ARE MINE: it is offered and settled in one talk, or at the standpipe; the line itself is the Pump's standing queue and is not six hundred; vendors charging the player a twentieth more or less for the rest of the drought is not built.",
+ "key": "dr1",
+ "name": "The queue",
+ "faction": "",
+ "giver": "Meter Tolliver, by the price board in the Pump's yard, on the first morning of the drought",
+ "steps": [
+  [2, "The first morning of the drought. Six hundred are in line at the Pump, and the windows close at noon. Meter Tolliver, by the price board, wants to know what kind of morning it is to be."],
+  [100, "The first morning of the drought is over."]
+ ],
+ "tally": [
+  {"words": "Decide what kind of morning it is", "when": "dr1>=100"}
+ ],
+ "always": [
+  {"when": "drought !dr1", "does": "dr1=2", "said": "At the Pump the queue runs out of the yard and away along the dam's foot. The windows close at noon."}
+ ],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "Meter Tolliver": [
+     {
+      "id": "dr1_morning", "opens": true, "when": "dr1=2",
+      "words": "You have seen the board. Double. I wrote it at four this morning and my hand shook. There are six hundred people in that line, and I have water for four hundred at the new price, and I close the windows at noon whatever is left of the line. The Sergeant has twelve Wardens on a rope. Somebody has to decide what kind of morning this is. It will not be me. I am a clerk.",
+      "answers": [
+       {"words": "Hold the rope with the Wardens. Nobody pushes.", "next": "dr1_rope", "does": "dr1=100 dr1.how=1 fear+2 st.wardens+5 st.pump+5 trust-1", "log": "Held the rope with the Wardens on the first morning of the drought. The back of the line got nothing, and a woman's arm was broken."},
+       {"words": "Sell me a drum. A hundred litres, stood at the end of the line, for whoever would have got nothing.", "needs": "water>=100", "next": "dr1_drum", "does": "water-100 dr1=100 dr1.how=2 trust+3 st.freetags+5", "log": "Bought a drum of a hundred litres and stood it at the end of the Pump's line, on the first morning of the drought."},
+       {"words": "There are places near the front that could be had for two litres each.", "next": "dr1_places", "does": "water+30 dr1=100 dr1.how=3 trust-2", "log": "Sold places in the Pump's line on the first morning of the drought. About thirty litres."},
+       {"words": "I am thinking."}
+      ]
+     },
+     {"id": "dr1_rope", "words": "Then it is that kind of morning. The rope held. The windows shut at noon on two hundred people, and one of them, a woman who cooks on the grill row, had her arm broken against the rail when the line found out. The Sergeant has her name. So have I. So has the line, and it has yours."},
+     {"id": "dr1_drum", "words": "A hundred litres, of your own, for people who will never know your name. I have sold water for thirty years and nobody has ever bought it to give away. Stand it by the east rail. I will tell the Pipe to say nothing about it. That is the kindest thing the Pump knows how to do."},
+     {"id": "dr1_places", "words": "I did not hear that, and I am not looking at the front of the line. But I count, and I know fifteen people are standing where fifteen other people were standing an hour ago, and I know who was walking up and down it with a purse. So does the line."}
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Break the padlock, and open the standpipe to the line", "x": -137.0, "y": 38.6, "when": "dr1=2",
+     "does": "dr1=100 dr1.how=4 heat+5 st.freetags+15 st.pump-30 st.wardens-10 trust+4 gate.sealed=1",
+     "said": "The chain is older than the padlock. One blow. The wheel turns, and water comes out of the standpipe onto the concrete, at nobody's price, and for one breath six hundred people do not move. Then they do. Behind you a Warden is shouting a Law by its number, and the Pipe has started to say something and stopped.",
+     "log": "Opened a standpipe to the line on the first morning of the drought. That is touching the supply."
+    }
+   ]
+  }
+ }
+}

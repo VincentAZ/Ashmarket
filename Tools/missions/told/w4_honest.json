@@ -1,0 +1,64 @@
+{
+ "about": "Who pays more: both answers carried back as given, and the Chainmen pay the Wardens.",
+ "water": 60,
+ "marks": "w1=100 w2=100 w3=100 p2=100 drought=1 st.wardens=25",
+ "steps": [
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "month late",
+   "say": [
+    "Who else",
+    "I will carry it"
+   ]
+  },
+  {
+   "expect": "w4=2"
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "carries a figure",
+   "say": [
+    "I will carry a hundred and sixty"
+   ],
+   "off": [
+    0,
+    -160
+   ]
+  },
+  {
+   "expect": "w4.pump=1"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "Say it",
+   "say": [
+    "Two hundred litres a month"
+   ]
+  },
+  {
+   "expect": "w4.ledger=1"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "gate worth",
+   "say": [
+    "The Pump says a hundred and sixty"
+   ]
+  },
+  {
+   "expect": "w4=100 wardens.paid=2 water=120 st.wardens=40"
+  }
+ ]
+}

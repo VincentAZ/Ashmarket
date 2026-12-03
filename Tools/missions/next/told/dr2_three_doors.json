@@ -1,0 +1,84 @@
+{
+ "about": "Default day: one slip covered, one debtor walked to Harrow, one promised the tunnels and sent down the hatch; and the day let end.",
+ "water": 60,
+ "owner": true,
+ "marks": "drought=1 dr1=100 f1=100",
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "expect": "dr2=2"
+  },
+  {
+   "here": "Hester Quill"
+  },
+  {
+   "talk": "Hester Quill",
+   "hears": "Fourteen litres",
+   "say": [
+    "I will cover it"
+   ]
+  },
+  {
+   "expect": "dr2.s1=1 dr2.n=1 water=46"
+  },
+  {
+   "talk": "Abel Morrow",
+   "hears": "Nine",
+   "say": [
+    "Hold out your wrists"
+   ]
+  },
+  {
+   "expect": "held.dr2.p2 tow=1 dr2.n=2"
+  },
+  {
+   "gone": "Abel Morrow"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Harrow",
+   "hears": "Default day",
+   "say": [
+    "One for the line"
+   ]
+  },
+  {
+   "expect": "dr2.harrow=1 tow=0 water=50 st.chainmen=2"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Nessa Holt",
+   "hears": "Twelve litres",
+   "say": [
+    "Come with me"
+   ]
+  },
+  {
+   "expect": "dr2.promised=1 tow=1 dr2.n=3"
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "door": "Send one of them down the hatch"
+  },
+  {
+   "expect": "dr2.weir=1 tow=0 st.freetags=2 dr2.promised=0"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "door": "Let default day end"
+  },
+  {
+   "expect": "dr2=100"
+  }
+ ]
+}

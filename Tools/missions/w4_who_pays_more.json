@@ -1,0 +1,89 @@
+{
+ "about": "W4, Who pays more (for-review/design/faction-quests.md, 2.2). After the drought has begun. Captain Voss, at the back table in the Velvet Tin's court: the Pump's pay to the Wardens is late. Carry her price for the gate, 200 L a month, to the Pump (the Pipe's tube) and to Mother Ledger, and bring back the better offer. The Pump will go to 160, as it always has; Mother Ledger writes 210. Ways: carry both back as given (the town trusts it); shade it for the Pump (it takes the Pump's regard) or for the Chainmen; put 50 L of the player's own on the Pump's offer, so that it wins honestly; tell Mother Ledger the Captain asked 250, and keep the fifty (she writes down every figure she is told); or tell the Pipe that the Captain is for sale. Marks: w4 (2 in hand, 100 done), w4.pump (1 its offer is heard, 2 the player has added to it), w4.ledger (1 her offer is heard), w4.skim (the fifty: read by Mother Ledger's own last piece of work), w4.told (the Pipe knows Voss is for sale), wardens.paid (who pays the Wardens from now: 1 the Pump, 2 the Chainmen). CALLS THAT ARE MINE: what the town remembers of who pays (the posted price up a twentieth, or tagged people going missing from the container rows) is said in the lines and not built.",
+ "key": "w4",
+ "name": "Who pays more",
+ "faction": "wardens",
+ "giver": "Captain Voss, at the back table in the Velvet Tin's court",
+ "steps": [
+  [2, "The Pump's pay to the Wardens is late. Captain Voss wants 200 L a month for the gate. Carry that figure to the Pipe, at the tube round the west end of the pump house, and to Mother Ledger, at her table on Block Square. Bring both answers back to the Captain."],
+  [100, "It is settled who pays the Wardens."]
+ ],
+ "tally": [
+  {"words": "The Pump's answer", "when": "w4.pump"},
+  {"words": "Mother Ledger's answer", "when": "w4.ledger"},
+  {"words": "Back to Captain Voss", "when": "w4>=100"}
+ ],
+ "places": {
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "w4_offer", "opens": true, "when": "w3>=100 drought !w4 st.wardens>=20",
+      "words": "Sit down. You've stood my gate, you've carried my cut, and you brought me a man when I asked for one. So you'll have noticed the Pump's a month late with what it owes my people. It says the well's late. Two hundred litres a month keeps sixty Wardens on that wall. I don't much mind whose two hundred it is.",
+      "answers": [
+       {"words": "Who else would pay it?", "next": "w4_who"},
+       {"words": "Not my business."}
+      ]
+     },
+     {
+      "id": "w4_who",
+      "words": "There's only one other purse in this town that deep, and it's got a book on top of it. Take my figure to the Pipe. Take the same figure to Mother Ledger. Bring me what each of them says, in their words, and I'll pay you sixty for the walking.",
+      "answers": [
+       {"words": "I will carry it to both.", "next": "w4_go", "does": "w4=2", "log": "Took Captain Voss's work: her price for the gate, 200 L a month, carried to the Pump and to Mother Ledger."},
+       {"words": "Not my business."}
+      ]
+     },
+     {"id": "w4_go", "words": "Two hundred. Say it exactly. The Pipe will pretend it's talking for somebody else, and Ledger will pretend she's only writing it down. They're both lying, and they both pay on time when they're frightened."},
+     {"id": "w4_waiting", "opens": true, "when": "w4=2 !w4.pump|!w4.ledger", "words": "Both of them. I want two answers on this table, not one and an opinion."},
+     {
+      "id": "w4_back", "opens": true, "when": "w4=2 w4.pump w4.ledger",
+      "words": "Well. What's the gate worth this month, and to who?",
+      "answers": [
+       {"words": "The Pump says a hundred and sixty. Mother Ledger says two hundred and ten.", "next": "w4_ledger_wins", "does": "wardens.paid=2 trust+2 w4=100 water+60 st.wardens+15", "log": "Carried both answers to Captain Voss as they were given. The Chainmen pay the Wardens now."},
+       {"words": "The Pump has gone to two hundred and ten. Mother Ledger says the same. Stay with the well.", "when": "w4.pump=2", "next": "w4_pump_wins", "does": "wardens.paid=1 w4=100 water+60 st.wardens+15 st.pump+10", "log": "Put fifty litres of my own on the Pump's offer. The Pump still pays the Wardens."},
+       {"words": "The Pump will go to two hundred and twenty. Mother Ledger stopped at two ten.", "when": "w4.pump=1", "needs": "st.pump>=20", "next": "w4_pump_wins", "does": "wardens.paid=1 w4=100 water+60 st.wardens+15 st.pump+10 st.chainmen-10", "log": "Shaded the Pump's answer to Captain Voss. The Pump still pays the Wardens."},
+       {"words": "The Pump says a hundred and forty. Mother Ledger says two hundred and fifty.", "next": "w4_ledger_wins", "does": "wardens.paid=2 w4=100 water+60 st.wardens+15 st.chainmen+10 st.pump-10", "log": "Shaded Mother Ledger's answer to Captain Voss. The Chainmen pay the Wardens now."},
+       {"words": "Not yet."}
+      ]
+     },
+     {"id": "w4_ledger_wins", "words": "Then the book pays the wall. Sixty for you. From tonight my people stop asking where a collar came from, because the woman who writes down where it came from is the woman who feeds them. That's not corruption. That's a payroll."},
+     {"id": "w4_pump_wins", "words": "Then the well keeps the wall, and the price goes up a twentieth to cover it, and everybody in that queue pays my Wardens a cupful at a time without knowing. Sixty for you. Tidy."}
+    ]
+   }
+  },
+  "The Pump": {
+   "lines": {
+    "The Pipe": [
+     {
+      "id": "w4_pump", "opens": true, "when": "w4=2 !w4.pump",
+      "words": "Four one one seven carries a figure for the Captain. The Boss has heard it. Two hundred. The Boss has paid one hundred and sixty for eleven years, and pays it late this month because the well is late. The Boss does not bid. The Boss states. One hundred and sixty.",
+      "answers": [
+       {"words": "I will carry a hundred and sixty back.", "does": "w4.pump=1"},
+       {"words": "Fifty litres of my own go on top of it. Say two hundred and ten.", "needs": "water>=50", "next": "w4_added", "does": "water-50 w4.pump=2 st.pump+5", "log": "Put fifty litres of my own on the Pump's offer for the gate."},
+       {"words": "The Captain is for sale. Mother Ledger is being asked the same question today.", "next": "w4_sold", "does": "w4.pump=1 w4.told=1 st.pump+15 st.wardens-20", "log": "Told the Pipe that Captain Voss is for sale to Mother Ledger."}
+      ]
+     },
+     {"id": "w4_added", "words": "The Boss does not understand why four one one seven would pay the Captain out of its own neck. The Boss does not need to understand it. Two hundred and ten is noted."},
+     {"id": "w4_sold", "words": "The Boss is obliged. The Boss has wondered, some mornings, whose wall it is. From tonight the clerks at the windows will have something under the shelf besides a ledger. One hundred and sixty. Carry it."}
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "w4_ledger", "opens": true, "when": "w4=2 !w4.ledger",
+      "words": "The Captain sends you with a figure. Say it. I like to hear a figure said before I write it.",
+      "answers": [
+       {"words": "Two hundred litres a month, for the gate.", "next": "w4_written", "does": "w4.ledger=1"},
+       {"words": "Two hundred and fifty litres a month, for the gate.", "next": "w4_written_more", "does": "w4.ledger=1 w4.skim=1 water+50", "log": "Told Mother Ledger the Captain asked 250 L, and kept the fifty."},
+       {"words": "Another time."}
+      ]
+     },
+     {"id": "w4_written", "words": "Two hundred. I will write two hundred and ten, so that the Captain begins by owing me nothing, and thinks well of it. A gate is a small thing to buy. Everybody who comes through it is in my book within a year. Tell her two hundred and ten."},
+     {"id": "w4_written_more", "words": "Two hundred and fifty. I had heard two hundred. No matter. The fifty over is counted into your hand now, since you are the one carrying. I have written what I was told, and by whom, and the day. Tell the Captain two hundred and ten is what the book will bear."}
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "about": "The Meridian tanker: the five cards read at the Last Call; the raiders' toll paid; the water taken to the Tailwater.",
+ "water": 60,
+ "marks": "drought=1 dr1=100 dr2=100 drain.open=1",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "door": "Read the five cards"
+  },
+  {
+   "expect": "dr3=2 gate.out=1"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "here": "The Meridian driver"
+  },
+  {
+   "talk": "A raider with a tally stick",
+   "hears": "A notch",
+   "say": [
+    "Forty litres"
+   ]
+  },
+  {
+   "expect": "dr3.clear=1 water=20"
+  },
+  {
+   "talk": "The Meridian driver",
+   "hears": "Road's open",
+   "say": [
+    "To the Tailwater"
+   ]
+  },
+  {
+   "expect": "dr3=100 dr3.to=5 meridian=1 st.freetags=10 trust=43"
+  }
+ ]
+}

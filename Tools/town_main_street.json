@@ -16,7 +16,9 @@
  "start": {"x": 0.5, "y": 123.5, "facing": 180},
 
  "arrivals": [
-  {"name": "from_square", "x": 0.5, "y": 123.5, "facing": 180}
+  {"name": "from_square", "x": 0.5, "y": 123.5, "facing": 180},
+  {"name": "from_the_pump", "x": -10.2, "y": 4.4, "facing": 90},
+  {"name": "from_the_flats", "x": 1.75, "y": -17.4, "facing": 0}
  ],
 
  "beds_about": "What the street sounds like under everything, over the night every place has: kinds of sound from Tools/gut_sounds.json, each a bed that goes from one recording to another.",
@@ -84,8 +86,8 @@
    "along": "y", "from": 66.35, "to": 114.12, "face": 8.0, "side": "east"},
   {"label": "EastStacksC", "model": ["town_container_blue"], "yaw": 180, "high": 2,
    "along": "y", "from": 119.3, "to": 127.67, "face": 8.0, "side": "east"},
-  {"label": "GateYardWest", "model": ["town_container_blue", "town_container_red", "town_container_red", "town_container_blue", "town_container_red", "town_container_red"], "yaw": 0, "high": 2,
-   "along": "y", "from": 0.1, "to": 41.6, "face": -12.0, "side": "west", "note": "the Stacks, down the west side of the Gate Yard to the dam"},
+  {"label": "GateYardWest", "model": ["town_container_red", "town_container_red", "town_container_blue", "town_container_red", "town_container_red"], "yaw": 0, "high": 2,
+   "along": "y", "from": 8.6, "to": 41.6, "face": -12.0, "side": "west", "note": "the Stacks, down the west side of the Gate Yard: they stop short of the dam, where Wallfoot Road goes west along its foot to the Pump"},
   {"label": "GateYardEast", "model": ["town_bus", "town_container_red", "town_bus", "town_container_red", "town_container_red"], "yaw": 180, "high": 1,
    "along": "y", "from": 0.1, "to": 41.0, "face": 12.0, "side": "east", "note": "the first of the Bus Rows, down the east side"},
 
@@ -308,6 +310,8 @@
   {
    "name": "Sergeant Rook", "prompt": "Talk to Sergeant Rook, at the tally desk", "body": "Rook", "cloth": [0.035, 0.04, 0.055],
    "x": 5.3, "y": 9.35, "facing": 180, "stand": "stand",
+   "when": "rook!=1 rook!=2",
+   "ways": {"out": {"points": [[1.75, 7.6], [1.75, -17.4]]}},
    "lines": [
     {"id": "post", "words": "Gate Post. Tags are read here and tolls are taken here, and at the bell the gate comes down. If you were thinking of going out, you are not. Not tonight."}
    ]
@@ -415,6 +419,8 @@
   {"prompt": "Try the outer gate", "x": -0.4, "y": -18.3, "shut": "The outer gate: plate and rebar, down for the night. The wicket in it is the Wardens': people come in by it until the bell, and nobody goes out."},
   {"prompt": "Out by the wicket", "x": 1.75, "y": -18.9, "deed": "go", "to": "/Game/Town/Lvl_Flats", "arrive": "from_the_gate", "walk_through": true, "when": "gate.out",
    "mouth": {"x": [1.2, 2.3], "y": [-19.2, -18.6]}, "note": "the way out to the Flats, which is not built: nothing sets 'gate.out' yet"},
+  {"prompt": "West along Wallfoot Road, to the Pump", "x": -11.7, "y": 4.4, "deed": "go", "to": "/Game/Town/Lvl_Pump", "arrive": "from_the_gate", "walk_through": true,
+   "mouth": {"x": [-12.6, -11.6], "y": [0.3, 8.5]}},
   {"prompt": "Look in at the Gate Post", "x": 8.6, "y": 6.0, "shut": "The booth. A die, a hammer, a box of blank discs, and the register. A tag is thirty litres, struck while you wait, and nobody is waiting."}
  ],
  "finds_about": "What lies about to be found and picked up (E, or X): a good by the name the town knows it by, where it lies on the map, and which way it is turned. Each is there once: picked up, it is in the bag and gone from the street for good.",

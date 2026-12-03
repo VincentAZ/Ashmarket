@@ -119,11 +119,31 @@ TOWN = {"Rook": ("Walter", "Isaiah"), "Wynn": ("Celeste", "Etta"), "Mash": ("Tuy
         # the Velvet Tin (30 November: "what the fuck is this? Certainly not a brothel!!"): six of the twelve who work
         # there, the barkeep, and the one on the door. Added last, so that nobody drawn before them is changed.
         "Marigold": ("Vivian", "Lani"), "Aster": ("Aera", "Sook-ja"), "Clover": ("Zuri", "Celeste"), "Fennel": ("Asha", "Tuya"),
-        "Rue": ("Etta", "Jelena"), "Yarrow": ("Mikel", "Lorenzo"), "Dram": ("Walter", "Cameron"), "Haw": ("Dominic", "Victor")}
+        "Rue": ("Etta", "Jelena"), "Yarrow": ("Mikel", "Lorenzo"), "Dram": ("Walter", "Cameron"), "Haw": ("Dominic", "Victor"),
+        # the rest of Act 2 (December). The Guild's bidder, the three crew bosses who have not chalked and the man running
+        # against the Guildmaster, a claim jumper, the Block's runner, and one more of the Velvet Tin's twelve
+        "Vale": ("Orlando", "Kelvin"), "Coyle": ("Etta", "Tuya"), "Dace": ("Isaiah", "Walter"), "Dellarosa": ("Mateo", "Dominic"),
+        "Stoat": ("Aoi", "Trey"), "Runner": ("Trey", "Aoi"), "Sorrel": ("Celeste", "Sook-ja"),
+        # the Pump: its head clerk, a clerk at the sale window, the voice at the tube, who fills the short caps, the surgeon,
+        # the die cutter under the dam, and who rides the tanker
+        "Tolliver": ("Grace", "Vivian"), "Clerk": ("Asha", "Vivian"), "Pipe": ("Vivian", "Grace"), "Castellan": ("Jorge", "Mateo"),
+        "Stitch": ("Sunita", "Lani"), "Quay": ("Omari", "Walter"), "Marsh": ("Vivian", "Asha"), "Teague": ("Cameron", "Bo"), "Joss": ("Tuya", "Etta"),
+        # the Free Tags' four for the wall drain
+        "Lund": ("Aera", "Celeste"), "Marlowe": ("Kelvin", "Omari"), "Vance": ("Zuri", "Ada"), "Brody": ("Bo", "Cameron"),
+        # the Scrappers: a crew boss, a collared crew's minder, one of the collared, a raider chief
+        "Tinsnip": ("Jelena", "Tuya"), "Minder": ("Dominic", "Bo"), "Abara": ("Asha", "Zuri"), "AnselRed": ("Mikel", "Trey"),
+        # out on the Flats: who speaks for the drifters, and who sells people at the Drive-In
+        "Keziah": ("Lani", "Sook-ja"), "Crane": ("Mateo", "Mikel"),
+        # townspeople with no part but one: drifters on the salt, and the twelve whose slips are called on default day.
+        # Eight men and six women, dressed as people who live in the container rows are.
+        "Folk01": ("Bo", "Orlando"), "Folk02": ("Cameron", "Jorge"), "Folk03": ("Kelvin", "Mateo"), "Folk04": ("Mikel", "Aoi"),
+        "Folk05": ("Trey", "Victor"), "Folk06": ("Lorenzo", "Omari"), "Folk07": ("Jorge", "Isaiah"), "Folk08": ("Victor", "Bo"),
+        "Folk09": ("Ada", "Lani"), "Folk10": ("Celeste", "Asha"), "Folk11": ("Sunita", "Vivian"), "Folk12": ("Tuya", "Jelena"),
+        "Folk13": ("Zuri", "Aera"), "Folk14": ("Sook-ja", "Etta")}
 MIXES.update(TOWN)
 
 # who works at the Velvet Tin: what they have on is dyed the house's colours and not the town's drab
-TIN_HOUSE = ["Marigold", "Aster", "Clover", "Fennel", "Rue", "Yarrow"]
+TIN_HOUSE = ["Marigold", "Aster", "Clover", "Fennel", "Rue", "Yarrow", "Sorrel"]
 
 # a medic four days off the salt does not have Celeste's dyed bob: her hair is tied back
 GROOMING["Wynn"] = {"Hair": GROOMS + "Hair/WI_Hair_S_LowPonytail"}
@@ -139,6 +159,35 @@ GROOMING["Rue"] = {"Hair": GROOMS + "Hair/WI_Hair_S_PulledBack"}
 GROOMING["Yarrow"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Messy"}
 GROOMING["Dram"] = {"Hair": GROOMS + "Hair/WI_Hair_S_RecedeMessy", "Beard": GROOMS + "Beards/WI_Beard_S_Full"}
 GROOMING["Haw"] = {"Hair": GROOMS + "Hair/WI_Hair_S_BrushCut"}
+GROOMING["Sorrel"] = {"Hair": GROOMS + "Hair/WI_Hair_S_UpdoBuns"}
+GROOMING["Coyle"] = {"Hair": GROOMS + "Hair/WI_Hair_S_PulledBack"}
+GROOMING["Dace"] = {"Hair": GROOMS + "Hair/WI_Hair_S_HairLoss", "Beard": GROOMS + "Beards/WI_Beard_L_Full"}
+GROOMING["Dellarosa"] = {"Hair": GROOMS + "Hair/WI_Hair_S_RecedeMessy", "Beard": GROOMS + "Beards/WI_Beard_S_Stubble"}
+GROOMING["Stoat"] = {"Hair": GROOMS + "Hair/WI_Hair_M_FauxMohawk"}
+GROOMING["Runner"] = {"Hair": GROOMS + "Hair/WI_Hair_S_BuzzCut"}
+GROOMING["Tolliver"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Updo"}
+GROOMING["Clerk"] = {"Hair": GROOMS + "Hair/WI_Hair_S_LowPonytail"}
+GROOMING["Stitch"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Pixie"}
+GROOMING["Quay"] = {"Hair": GROOMS + "Hair/WI_Hair_S_RecedeMessy", "Beard": GROOMS + "Beards/WI_Beard_S_Full"}
+GROOMING["Marsh"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Cornrows"}
+GROOMING["Joss"] = {"Hair": GROOMS + "Hair/WI_Hair_M_Mohawk"}
+GROOMING["Tinsnip"] = {"Hair": GROOMS + "Hair/WI_Hair_S_BuzzCut"}
+GROOMING["AnselRed"] = {"Hair": GROOMS + "Hair/WI_Hair_M_Mohawk", "Beard": GROOMS + "Beards/WI_Beard_L_Full"}
+GROOMING["Keziah"] = {"Hair": GROOMS + "Hair/WI_Hair_S_UpdoBraids"}
+GROOMING["Folk01"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Messy", "Beard": GROOMS + "Beards/WI_Beard_M_Stubble"}
+GROOMING["Folk02"] = {"Hair": GROOMS + "Hair/WI_Hair_S_BrushCut"}
+GROOMING["Folk03"] = {"Hair": GROOMS + "Hair/WI_Hair_S_CurlyFade", "Beard": GROOMS + "Beards/WI_Beard_S_Uneven"}
+GROOMING["Folk04"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Casual"}
+GROOMING["Folk05"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Coil"}
+GROOMING["Folk06"] = {"Hair": GROOMS + "Hair/WI_Hair_S_RecedeMessy", "Beard": GROOMS + "Beards/WI_Beard_L_Messy"}
+GROOMING["Folk07"] = {"Hair": GROOMS + "Hair/WI_Hair_S_SweptUp"}
+GROOMING["Folk08"] = {"Hair": GROOMS + "Hair/WI_Hair_S_HairLoss", "Beard": GROOMS + "Beards/WI_Beard_S_Full"}
+GROOMING["Folk09"] = {"Hair": GROOMS + "Hair/WI_Hair_S_LowPonytail"}
+GROOMING["Folk10"] = {"Hair": GROOMS + "Hair/WI_Hair_M_BobMessy"}
+GROOMING["Folk11"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Updo"}
+GROOMING["Folk12"] = {"Hair": GROOMS + "Hair/WI_Hair_S_PulledBack"}
+GROOMING["Folk13"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Cornrows"}
+GROOMING["Folk14"] = {"Hair": GROOMS + "Hair/WI_Hair_S_UpdoBuns"}
 
 # People dressed out of what Vincent has from Fab (2026-11-19; unpacked into Content/Outfits by Tools/unpack_fab_outfits.py,
 # and never in the repository). Each is (the preset it is, the wardrobe items it wears): one whole outfit, or pieces worn
@@ -243,6 +292,48 @@ DRESSED = {
     "Yarrow": (None, [TEE_PUSH, JEANS_SLIM]),                  # an easy smile
     "Dram": (None, [SWEATER, JEANS, BOOTS]),                   # the barkeep
     "Haw": (None, [HOODIE, CARGO, BOOTS]),                     # on the door
+
+    # the rest of Act 2 (December)
+    "Vale": (None, [SWEATER, CARGO, BOOTS]),                   # Orrin Vale, who bids for the Guild
+    "Coyle": (None, [SURVIVOR]),                               # a crew boss who has not chalked
+    "Dace": (None, [HOODIE, JEANS, BOOTS]),                    # Old Dace, another
+    "Dellarosa": (None, [TEE_LONG, JEANS_CUFFED, CHELSEA]),    # Wick Dellarosa, who is running against the Guildmaster
+    "Stoat": (None, [PA_07]),                                  # who jumped Coyle's marked house
+    "Runner": (None, [TEE, CARGO, HIGHTOPS]),                  # the Block's runner
+    "Sorrel": (None, [TUCKED_LONG, LEATHER_SKIRT, THIGH_BOOTS]),   # the caller's favourite, at the Velvet Tin
+    "Tolliver": (None, [SWEATER, JEANS_SLIM, CHELSEA]),        # Meter Tolliver (Imelda, in the book), the Pump's head clerk
+    "Clerk": (None, [TEE_LONG, JEANS, FLATS]),                 # a clerk at the Pump's sale window
+    "Pipe": (None, [TECHWEAR]),                                # the Pipe, who is heard and not seen
+    "Castellan": (None, [TEE_PUSH, CARGO, BOOTS]),             # Dov Castellan, who loads the grill carts' water
+    "Stitch": (None, [TEE_CUFF, CARGO, BOOTS]),                # Doc Stitch
+    "Quay": (None, [SCAVENGER]),                               # Hollis Quay, who cut the die
+    "Marsh": (None, [SURVIVOR]),                               # Odile Marsh, who drives the Pump's tanker
+    "Teague": (None, [SOLDIER]),                               # Teague, who guards it
+    "Joss": (None, [WRAPPED]),                                 # Joss, who takes the raiders' toll
+    "Lund": (None, [TEE_LONG, LEGGINGS, FLATS]),               # Petra Lund, with a broken ankle
+    "Marlowe": (None, [TEE, SHORTS]),                          # Osei Marlowe, two days off Hush
+    "Vance": (None, [HOODIE, JEANS_ANKLE, FLATS]),             # Dita Vance
+    "Brody": (None, [TEE_3Q, JEANS, BOOTS]),                   # Cal Brody
+    "Tinsnip": (None, [SCAVENGER]),                            # Tinsnip, a Guild crew boss
+    "Minder": (None, [VEST, TEE, CARGO, BOOTS]),               # who minds Thole's collared crew
+    "Abara": (None, [TEE, SHORTS]),                            # Juno Abara, one of the five
+    "AnselRed": (None, [WRAPPED]),                             # Ansel Red, a raider chief
+    "Keziah": (None, [WRAPPED]),                               # who speaks for the drifters on the salt
+    "Crane": (None, [PA_07]),                                  # who sells people at the Drive-In
+    "Folk01": (None, [HOODIE, JEANS, BOOTS]),
+    "Folk02": (None, [TEE_LONG, CARGO, BOOTS]),
+    "Folk03": (None, [SWEATER, JEANS_CUFFED, HIGHTOPS]),
+    "Folk04": (None, [TEE_3Q, JEANS_SLIM, CHELSEA]),
+    "Folk05": (None, [TEE_PUSH, CARGO, HIGHTOPS]),
+    "Folk06": (None, [SWEATER, CARGO, BOOTS]),
+    "Folk07": (None, [HOODIE, JEANS_ANKLE, FLIPFLOPS]),
+    "Folk08": (None, [TEE, JEANS, BOOTS]),
+    "Folk09": (None, [TEE_LONG, JEANS_ANKLE, FLATS]),
+    "Folk10": (None, [SWEATER, LEGGINGS, BOOTS]),
+    "Folk11": (None, [TEE_CUFF, JEANS_SLIM, FLATS]),
+    "Folk12": (None, [HOODIE, LEGGINGS, HIGHTOPS]),
+    "Folk13": (None, [TEE_3Q, CARGO, BOOTS]),
+    "Folk14": (None, [TEE_PUSH, JEANS, FLATS]),
 
     # the first people the wardrobe was tried on, kept for the pictures of them
     "Try01": ("Vivian", [SCAVENGER]),

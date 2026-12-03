@@ -1,0 +1,64 @@
+{
+ "about": "Four off the salt: taken from Harrow; four bought at the Drive-In; handed up to Mace one at a time; Harrow pays.",
+ "water": 120,
+ "owner": true,
+ "marks": "c1=100",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Harrow",
+   "hears": "Law Three",
+   "say": [
+    "Four. I will bring them"
+   ]
+  },
+  {
+   "expect": "c2=2 gate.out=1"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "here": "Keziah"
+  },
+  {
+   "talk": "Crane",
+   "hears": "by the head",
+   "say": [
+    "Four. Ninety-six"
+   ]
+  },
+  {
+   "expect": "water=24 tow=4 c2.soft=1"
+  },
+  {
+   "talk": "Mace",
+   "hears": "Harrow said four",
+   "say": [
+    "One for the bed",
+    "One for the bed",
+    "One for the bed",
+    "One for the bed",
+    "That is four"
+   ]
+  },
+  {
+   "expect": "c2.got=4 c2=3 tow=0"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Harrow",
+   "hears": "Truck's in",
+   "say": [
+    "Thirty-five litres"
+   ]
+  },
+  {
+   "expect": "c2=100 water=59 st.chainmen=10 st.freetags=-5"
+  }
+ ]
+}

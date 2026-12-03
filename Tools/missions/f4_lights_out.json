@@ -1,0 +1,267 @@
+{
+ "about": "F4, Lights out (for-review/design/faction-quests.md, 2.4 and 2.6). After the drought has begun. Weir: on the night of the long lot, put out the Block's floodlights, open the holding trucks, and get at least twelve of the forty into the tunnels. It is the same night as Mother Ledger's fourth piece of work (c4_the_long_lot.json). Beforehand, Captain Voss will have the Wardens come late for 60 L, or 20 L from somebody they trust. On the night (waited for by the lane at the north end of Block Square): cut the generator's feed, and open the trucks in the dark with the collar pick, and nobody dies; or take the truck line by force (one collector: a fight in the dead end, deed 'beat') and open them under the lights. The sale table's water can be taken as well, which the Free Tags do not thank anybody for. Or the raid is sold to Mother Ledger, who pays as for her own work, and the cell walks into it. Marks: f4 (2 in hand, 100 the twelve are out, 101 the raid failed or was sold), night, longlot (2 raided), f4.late (the Wardens come late), f4.dark (the lights are out), f4.forced (the line was taken by force), f4.out (the trucks are open), f4.dbl, f4.roll, f4.table, f4.sold, tunnelmap (1), took.linehand.out. CALLS THAT ARE MINE: the twelve are told and not seen walking; the Block shut for two evenings, captive prices up a quarter and the Gut's windows closing to the player are not built.",
+ "key": "f4",
+ "name": "Lights out",
+ "faction": "freetags",
+ "giver": "Weir, at the back of the bus called Detention, at the north end of Rotgut Row",
+ "steps": [
+  [
+   2,
+   "On the night of the long lot, forty people will stand on the truck line along the Holding Yard's fence. Wait for the night by the lane at the north end of Block Square. Then: the generator that feeds the floodlights is in the south-east corner of the square; the trucks are at the fence. Get twelve of them out."
+  ],
+  [
+   100,
+   "Twelve of the forty went into the tunnels."
+  ],
+  [
+   101,
+   "The long lot was sold, and the cell that came for it with it."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "The night of the long lot",
+   "when": "night|longlot"
+  },
+  {
+   "words": "The lights out, or the truck line taken",
+   "when": "f4.dark|f4.forced|longlot"
+  },
+  {
+   "words": "The trucks open",
+   "when": "f4.out|longlot=2"
+  }
+ ],
+ "always": [
+  {
+   "when": "took.linehand.out=1 f4=2 !longlot !f4.forced",
+   "does": "f4.forced=1 heat+2",
+   "said": "The collector is down at the fence. Everybody in the square has seen who did it."
+  },
+  {
+   "when": "took.linehand.out=2 f4=2 !longlot !f4.forced",
+   "does": "f4.forced=1 heat+3",
+   "said": "The collector is dead at the fence, inside the walls, under the lights. Everybody in the square has seen who did it."
+  },
+  {
+   "when": "took.linehand.out=3 f4=2 !longlot",
+   "does": "longlot=1 f4=101 st.freetags-10 weir.sold=1",
+   "said": "You come round with your face on the square's ground and a boot on your neck. The caller has not stopped. The cell came out of the dark on time, and walked into every lamp the Chainmen had.",
+   "log": "The raid on the long lot failed at the truck line."
+  },
+  {
+   "when": "f4.out f4=2 !longlot",
+   "does": "(c4=2)f4.dbl=1 longlot=2 f4=100 st.freetags+20 st.wardens-10 tunnelmap=1 (f4.dbl)st.chainmen-10 (!f4.dbl)st.chainmen-40 (f4.dbl)f4.roll=?5 (c4=2)c4=101 (!f4.late)heat+1",
+   "said": "Twelve, counted through the hatch behind Detention with a hand on each shoulder. Weir presses a fold of oilcloth into your hand: every gallery under the dam, drawn in her own hand.",
+   "log": "Twelve of the forty went into the tunnels on the night of the long lot."
+  },
+  {
+   "when": "f4.roll=1 f4=100 !f4.seen",
+   "does": "f4.seen=1 st.chainmen-40",
+   "said": "A collector saw whose key it was in the truck's lock."
+  },
+  {
+   "when": "f4.roll=2 f4=100 !f4.seen",
+   "does": "f4.seen=1 st.chainmen-40",
+   "said": "A collector saw whose key it was in the truck's lock."
+  }
+ ],
+ "places": {
+  "Rotgut Row": {
+   "lines": {
+    "Weir": [
+     {
+      "id": "f4_offer",
+      "opens": true,
+      "when": "f3>=100 drought !f4 !longlot st.freetags>=20",
+      "words": "You've read the lists. So you know what's three evenings off. Forty, at one sale. I've got nine people and a hatch. I can't take forty. I can take twelve, if the square's dark for the length of time it takes to open a truck, and if the Wardens are slow. I need somebody who can stand in that square without being looked at.",
+      "answers": [
+       {
+        "words": "I will put the lights out.",
+        "next": "f4_how",
+        "does": "f4=2",
+        "log": "Took Weir's work: the night of the long lot, the Block's lights out and twelve into the tunnels."
+       },
+       {
+        "words": "Twelve. And the other twenty-eight?",
+        "next": "f4_rest"
+       },
+       {
+        "words": "Not this one."
+       }
+      ]
+     },
+     {
+      "id": "f4_rest",
+      "words": "Are sold. By name. I'll hear every one of them called, from the dark, and not move. Don't ask me that again. You get the ones you can reach, and you learn the faces of the ones you couldn't, and the next time there's a list you start with them.",
+      "answers": [
+       {
+        "words": "I will put the lights out.",
+        "next": "f4_how",
+        "does": "f4=2",
+        "log": "Took Weir's work: the night of the long lot, the Block's lights out and twelve into the tunnels."
+       },
+       {
+        "words": "Not this one."
+       }
+      ]
+     },
+     {
+      "id": "f4_how",
+      "words": "The floodlights run off one generator, south-east corner. Cut the feed and you've got a minute before somebody finds a lamp. The pick Marrow gave you opens a collar in the time it takes to say a name. If you can't do it dark, do it loud, and I'll have my people on the fence either way. Voss sells lateness. Sixty litres. Less, if she likes you."
+     },
+     {
+      "id": "f4_waiting",
+      "opens": true,
+      "when": "f4=2 !longlot",
+      "words": "Wait for it by the lane at the top of the square. I'll be at the fence. You won't see me."
+     },
+     {
+      "id": "f4_done",
+      "opens": true,
+      "when": "f4=100 !f5",
+      "words": "Twelve. A grill cook. A porter. A man who taught letters. They're on forged tags by the end of the week, and you'll see them about, and they won't nod. That's how you'll know it worked."
+     }
+    ]
+   }
+  },
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "f4_voss",
+      "opens": true,
+      "when": "f4=2 !f4.late !longlot !voss",
+      "words": "The long lot. Everybody wants something from me about the long lot. What do you want?",
+      "answers": [
+       {
+        "words": "Your Wardens, a quarter of an hour late to the square, whatever they hear. Sixty litres.",
+        "when": "st.wardens<20",
+        "needs": "water>=60",
+        "next": "f4_voss_paid",
+        "does": "water-60 f4.late=1",
+        "log": "Paid Captain Voss sixty litres for the Wardens to come late on the night of the long lot."
+       },
+       {
+        "words": "Your Wardens, a quarter of an hour late to the square. Twenty litres, between friends.",
+        "when": "st.wardens>=20",
+        "needs": "water>=20",
+        "next": "f4_voss_paid",
+        "does": "water-20 f4.late=1",
+        "log": "Paid Captain Voss twenty litres for the Wardens to come late on the night of the long lot."
+       },
+       {
+        "words": "Nothing tonight."
+       }
+      ]
+     },
+     {
+      "id": "f4_voss_paid",
+      "words": "Late. I can do late. My people are very thorough about lacing their boots when I ask them to be. I don't want to know why. If Ledger asks, the gate was busy."
+     }
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "f4_sell",
+      "opens": true,
+      "when": "f4=2 !longlot",
+      "words": "You have the look of somebody carrying a plan that is not their own.",
+      "answers": [
+       {
+        "words": "Weir means to put out your lights on the night of the long lot, and open the trucks. I can tell you how, and where she will be standing.",
+        "next": "f4_sold",
+        "does": "f4.sold=1 longlot=1 f4=101 water+80 st.chainmen+15 st.freetags-10 weir.sold=1 f4.roll=?5 (c4=2)c4=100",
+        "log": "Sold the raid on the long lot to Mother Ledger, for eighty litres."
+       },
+       {
+        "words": "About what I owe.",
+        "next": "book"
+       },
+       {
+        "words": "Nothing."
+       }
+      ]
+     },
+     {
+      "id": "f4_sold",
+      "words": "The generator. The fence. A hatch behind a bus. I will have a second generator in the counting house and Harrow under the trailer with twenty. Eighty litres. They will be the last four lots of the forty, and she will stand on my Block with her wrists tied and look for you in the crowd. I would not be in it."
+     }
+    ]
+   },
+   "people": [
+    {
+     "name": "A collector at the truck line",
+     "prompt": "Talk to the collector at the trucks",
+     "body": "Try04",
+     "cloth": [
+      0.05,
+      0.04,
+      0.03
+     ],
+     "x": 29.4,
+     "y": 131.8,
+     "facing": 300,
+     "stand": "crossed",
+     "of": "chainmen",
+     "taken": "took.linehand",
+     "fights": [
+      3,
+      2,
+      2,
+      1
+     ],
+     "when": "night=1 f4=2 !f4.out !longlot !took.linehand",
+     "lines": [
+      {
+       "id": "f4_line",
+       "opens": true,
+       "when": "!took.linehand.out",
+       "words": "Back from the fence. Buyers stand in the square. If you want one of these, there's a table and a caller. Nobody touches the trucks.",
+       "answers": [
+        {
+         "words": "I am opening the trucks. (It will be a fight, under the lights.)",
+         "deed": "beat"
+        },
+        {
+         "words": "I was only looking."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Cut the feed from the generator to the floodlights",
+     "x": 22.4,
+     "y": 132.4,
+     "when": "night=1 f4=2 !f4.dark !longlot",
+     "does": "f4.dark=1",
+     "said": "One cable, as thick as your thumb, run along the ground under a board. You cut it between two heartbeats. Every light in the square goes out at once, and four hundred people draw the same breath. Somewhere the caller is still saying a name.",
+     "log": "Cut the feed to the Block's floodlights."
+    },
+    {
+     "prompt": "Open the holding trucks, and pick the collars",
+     "x": 30.3,
+     "y": 141.0,
+     "when": "night=1 f4=2 !longlot f4.dark|f4.forced",
+     "does": "f4.out=1",
+     "said": "The first lock, then the first collar, then a hand on a shoulder and a push toward the lane. You do not look at faces. You count. At twelve, somebody on the far side of the fence finds a lamp."
+    },
+    {
+     "prompt": "Take the sale table's water as well",
+     "x": 24.8,
+     "y": 145.0,
+     "when": "night=1 f4=2 f4.dark !f4.table !longlot",
+     "does": "water+120 st.freetags-5 f4.table=1",
+     "said": "Margin's strongbox is under the table, and in the dark nobody is sitting on it. A hundred and twenty litres in sealed caps. Behind you, at the fence, Weir says, not loudly: we came for people.",
+     "log": "Took a hundred and twenty litres from the Block's sale table, in the dark."
+    }
+   ]
+  }
+ }
+}

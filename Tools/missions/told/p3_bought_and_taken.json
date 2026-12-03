@@ -1,0 +1,82 @@
+{
+ "about": "The price of a tag: taken at the Pipe's tube; the die bought of Quay under the dam; handed in. Then, set back, Ox fought for it.",
+ "water": 80,
+ "marks": "p1=100 p2=100",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "four one one seven",
+   "say": [
+    "I will bring the die"
+   ],
+   "off": [
+    0,
+    -160
+   ]
+  },
+  {
+   "expect": "p3=2 gallery=1"
+  },
+  {
+   "place": "Under the Dam"
+  },
+  {
+   "here": "Ox"
+  },
+  {
+   "talk": "Hollis Quay",
+   "hears": "isn't a clerk",
+   "say": [
+    "Sixty litres for the die"
+   ]
+  },
+  {
+   "expect": "p3.die=1 p3.how=2 water=20"
+  },
+  {
+   "gone": "Ox"
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "The Boss is listening",
+   "say": [
+    "The die. (Hold it up"
+   ],
+   "off": [
+    0,
+    -160
+   ]
+  },
+  {
+   "expect": "p3=100 water=80 st.pump=15 quay=2"
+  },
+  {
+   "set": "p3=2 p3.die=0 p3.how=0 quay=0"
+  },
+  {
+   "place": "Under the Dam"
+  },
+  {
+   "talk": "Ox",
+   "hears": "Nobody takes anything",
+   "say": [
+    "I am taking the die"
+   ]
+  },
+  {
+   "outcome": 1
+  },
+  {
+   "place": "Under the Dam"
+  },
+  {
+   "expect": "p3.die=1 p3.how=1 st.freetags=-20"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+ "place": "Under the Dam",
+ "marks": "f2=2 p3=2 gallery=1 hatch=1",
+ "views": [
+  {"name": "people_dam_1_quay_and_ox", "from": [-127.6, -12.6, 2.1], "at": [-125.8, -6.6, 1.7], "fov": 64},
+  {"name": "people_dam_2_the_room", "from": [-103.4, -12.6, 2.1], "at": [-103.6, -7.0, 1.6], "fov": 72},
+  {"name": "people_dam_3_vance", "from": [-100.2, -9.6, 2.1], "at": [-101.4, -7.6, 1.9], "fov": 50}
+ ]
+}

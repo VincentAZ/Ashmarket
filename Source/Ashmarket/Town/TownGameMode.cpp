@@ -199,6 +199,9 @@ namespace TownConstants
 		{ TEXT("scrap"), TEXT("Scrap"), TEXT("the scrap seller pays for it"), TEXT("A fist of bolts, a coil of copper wire, a gear. Worth nothing to you, and a litre to anybody who mends things: the scrap seller on Main Street."), 0.0f, 1.0f, 0.0f },
 		{ TEXT("smokes"), TEXT("Dry smokes"), TEXT("somebody will thank you for them"), TEXT("Four, rolled by hand, dry, in a tin. Nothing to smoke has been grown here in years. Given to somebody walking with you, it is remembered. The tea seller on Main Street will take them off you too."), 0.0f, 1.5f, 0.0f },
 		{ TEXT("tag"), TEXT("A fighter's tag"), TEXT("the scrap seller pays for it"), TEXT("A stamped disc on a cord. Whoever wore it has no more use for it, and steel is steel: two litres from the scrap seller on Main Street."), 0.0f, 2.0f, 0.0f },
+
+		// what a piece of work pays in, or puts in the player's hands: not sold and not found lying about
+		{ TEXT("forged"), TEXT("A forged tag"), TEXT("passes a Warden's lamp, not the register"), TEXT("A blank disc struck from a die the gate has never caught, with a number that belongs to nobody. It will pass a Warden's lamp at the gate. Laid against the register at the Pump office, it is a hanging."), 0.0f, 0.0f, 0.0f },
 	};
 
 	/** The folder a find's model is kept in, as far as the name of the good */
@@ -989,6 +992,12 @@ void ATownGameMode::Settle()
 	if (PlaceData && !PlaceData->ArriveDoes.IsEmpty())
 	{
 		Apply(PlaceData->ArriveDoes);
+	}
+
+	// and what has come to be so since the player was last out in the town (a day gone by in the yard, a fight won)
+	if (const FString Came = ApplyAlways(); !Came.IsEmpty())
+	{
+		ShowNotice(Came);
 	}
 
 	UE_LOG(LogTown, Log, TEXT("Street: %s, %d people, %d doors, %d fires"), PlaceData ? *PlaceData->Name : TEXT("nowhere"), People.Num(), PlaceData ? PlaceData->Doors.Num() : 0, Fires.Num());
@@ -2001,6 +2010,13 @@ void ATownGameMode::Interact()
 
 			WriteLog(Used.Log);
 
+			// what it does may be something nobody is shown: the screen goes dark on it, with the player's own account of it
+			if (DarkAsked > 0.0f)
+			{
+				BeginDark(Used.Log, DarkAsked);
+				DarkAsked = 0.0f;
+			}
+
 			ShowNotice(Used.Said.IsEmpty() ? Came : (Came.IsEmpty() ? Used.Said : Used.Said + TEXT("   ") + Came));
 			NoticeUntil = GetWorld()->GetTimeSeconds() + TownConstants::GivenTime + 2.0f;
 			NoticeAt = GetWalker() ? GetWalker()->GetActorLocation() : FVector::ZeroVector;
@@ -2033,6 +2049,7 @@ void ATownGameMode::BeginTalk(int32 Person, const FString& AtLine)
 	}
 
 	TalkingTo = Person;
+	TalkPassed.Reset();
 	TalkLine = GetOpeningLine(Person);
 
 	// (begun at a line of theirs that is not how they are usually begun with: something they came to say)
@@ -2376,11 +2393,11 @@ void ATownGameMode::AdvanceTalk()
 			OpenSale(Keeper);
 			return;
 		}
-		else if (Answer.Deed == ETownDeed::Take || Answer.Deed == ETownDeed::Rob || Answer.Deed == ETownDeed::Stand)
+		else if (Answer.Deed == ETownDeed::Take || Answer.Deed == ETownDeed::Rob || Answer.Deed == ETownDeed::Stand || Answer.Deed == ETownDeed::Beat)
 		{
-			// whoever was being talked to is who is gone for: for themselves, for their water, or for the player's own
+			// whoever was being talked to is who is gone for: for themselves, for their water, for the player's own, or for nothing but who is left standing
 			const int32 Whom = TalkingTo;
-			const int32 Kind = Answer.Deed == ETownDeed::Take ? 0 : (Answer.Deed == ETownDeed::Rob ? 1 : 2);
+			const int32 Kind = Answer.Deed == ETownDeed::Take ? 0 : (Answer.Deed == ETownDeed::Rob ? 1 : (Answer.Deed == ETownDeed::Stand ? 2 : 3));
 
 			EndTalk();
 			GoFor(Whom, Kind);
@@ -2394,6 +2411,14 @@ void ATownGameMode::AdvanceTalk()
 		}
 
 		Next = Answer.Next;
+
+		// "Something else.": on to whatever else they would have begun with
+		if (Answer.bOther)
+		{
+			TalkPassed.AddUnique(AskedLine);
+
+			Next = FindOpening(TalkingTo, TalkPassed);
+		}
 
 		// what the lender says back is the line for how it came out, where she has one
 		if (Answer.Deed == ETownDeed::Borrow || Answer.Deed == ETownDeed::Repay)
@@ -2412,6 +2437,15 @@ void ATownGameMode::AdvanceTalk()
 		}
 
 		TalkAsked.Add((AskedLine * 100) + Shown[TalkChoice]);
+	}
+
+	if (!Lines.IsValidIndex(Next) && !Asked && Line.bOpens)
+	{
+		// Somebody who began with something that wants no answer may have something else to begin with: other work, or
+		// what they always say. They go on to it, and are not left at the first thing a piece of work gave them to say.
+		TalkPassed.AddUnique(TalkLine);
+
+		Next = FindOpening(TalkingTo, TalkPassed);
 	}
 
 	if (!Lines.IsValidIndex(Next))
@@ -3774,6 +3808,15 @@ bool ATownGameMode::GoFor(int32 Index, int32 Kind)
 	Taking.Who.Speed = Draw.RandRange(0, 2);
 	Taking.Who.Nerve = Draw.RandRange(0, 1);
 	Taking.Who.Cunning = Draw.RandRange(0, 1);
+
+	// (somebody the town knows has what the town knows them to have)
+	if (Person.Fights.Num() >= 4)
+	{
+		Taking.Who.Strength = Person.Fights[0];
+		Taking.Who.Speed = Person.Fights[1];
+		Taking.Who.Nerve = Person.Fights[2];
+		Taking.Who.Cunning = Person.Fights[3];
+	}
 	Taking.Who.bOwned = true;
 	// (nobody thanks whoever put the collar on)
 	Taking.Who.Resentment = 70.0f;
@@ -3784,7 +3827,7 @@ bool ATownGameMode::GoFor(int32 Index, int32 Kind)
 	// looked at. What the player stands to lose is a third of what is held, and not less than six litres of it.
 	Taking.Kind = Kind;
 
-	if (Kind != 0)
+	if (Kind == 1 || Kind == 2)
 	{
 		const float Held = static_cast<float>(GetMark(FName("water")));
 
@@ -4222,6 +4265,34 @@ void ATownGameMode::SettleTaking()
 	const FString Name = Taking.Who.FighterName.ToString();
 
 	FString Told;
+
+	// Fought for nothing but who is left standing: how it went is kept under their mark for the work that asked for it,
+	// and they stand where they stood unless they are dead.
+	if (Taking.Kind == 3)
+	{
+		SetMark(FName(*(Taking.Mark.ToString() + TEXT(".out"))), Taking.Outcome);
+
+		if (Taking.Outcome == 2)
+		{
+			SetMark(Taking.Mark, 1);
+		}
+
+		const FString Came = Apply(Taking.Outcome == 1 ? TEXT("fear+2") : (Taking.Outcome == 2 ? TEXT("fear+3 heat+1") : TEXT("fear-2")));
+
+		Told = Taking.Outcome == 1 ? FString::Printf(TEXT("%s is down, and knows who put %s there.   %s"), *Name, Who.Him(), *Came)
+			: (Taking.Outcome == 2 ? FString::Printf(TEXT("%s is dead in the dead end. That will be talked about.   %s"), *Name, *Came)
+				: FString::Printf(TEXT("%s put you down, and walked back the way %s came.   %s"), *Name, Who.He(), *Came));
+
+		GameInstance->SaveRun();
+
+		Notice = Told;
+		NoticeUntil = GetWorld()->GetTimeSeconds() + 14.0f;
+		NoticeLeave = 0.0f;
+
+		UE_LOG(LogTown, Log, TEXT("Street: %s"), *Told);
+
+		return;
+	}
 
 	// Fought over water, theirs or the player's: it is water that changes hands, and what is thought of the player. They
 	// stand where they stood, unless they are dead; and nobody is gone for twice for what they have already lost.
@@ -5557,29 +5628,41 @@ void ATownGameMode::GetBookOffers(TArray<FGutStableFighter>& OutOffers, TArray<i
 		OutLots.Add(Lot);
 	}
 
-	// A piece of work may have somebody of its own on the Block. While the Free Tags' first is in hand ("f1" at 2:
-	// Tools/missions/f1_a_tag.json) the last lot of the day's sale is the medic Pell, under the mark "pell": bid for like
-	// anybody else, the player's if theirs is the hand that is up ("held.pell"), and somebody else's if it is not
-	// ("pell.sold", set where the hammer falls: EndAuction).
-	if (GetMark(FName("f1")) == 2 && GetMark(FName("pell.sold")) == 0 && FindHeld(FName("pell")) == INDEX_NONE)
+	// A piece of work may have somebody of its own on the Block (FTownMissionLot): while its time holds, the last lot of
+	// the day's sale that is not already somebody's is that person, under their mark: bid for like anybody else, the
+	// player's if theirs is the hand that is up ("held.pell"), and somebody else's if it is not ("pell.sold", set where
+	// the hammer falls: EndAuction).
+	int32 Below = OutOffers.Num();
+
+	for (const FTownMission& Mission : StoryData ? StoryData->Missions : TArray<FTownMission>())
 	{
-		for (int32 i = OutOffers.Num() - 1; i >= 0; --i)
+		for (const FTownMissionLot& Wanted : Mission.Lots)
 		{
-			if (OutOffers[i].bOwned && OutLots.IsValidIndex(i) && OutLots[i] > 0)
+			if (Wanted.Mark.IsNone() || !Holds(Wanted.When) || GetMark(FName(*(Wanted.Mark.ToString() + TEXT(".sold")))) != 0 || FindHeld(Wanted.Mark) != INDEX_NONE)
 			{
-				FGutStableFighter& Pell = OutOffers[i];
+				continue;
+			}
 
-				Pell.FighterName = FText::FromString(UGutSoundSubsystem::WhoIs(this, Pell.Body).bWoman ? TEXT("Joan Pell") : TEXT("Jonah Pell"));
-				Pell.TakenAs = FName("pell");
-				Pell.Billing = FText::FromString(TEXT("A medic. Set bones at the Pump's works until the works had no more use for a medic."));
-				Pell.Strength = 1;
-				Pell.Speed = 1;
-				Pell.Nerve = 2;
-				Pell.Cunning = 3;
-				Pell.Weapon = nullptr;
-				Pell.Price = FMath::Max(Pell.Price, 48.0f);
+			for (int32 i = Below - 1; i >= 0; --i)
+			{
+				if (OutOffers[i].bOwned && OutLots.IsValidIndex(i) && OutLots[i] > 0)
+				{
+					FGutStableFighter& Theirs = OutOffers[i];
 
-				break;
+					Theirs.FighterName = FText::FromString((!Wanted.NameWoman.IsEmpty() && UGutSoundSubsystem::WhoIs(this, Theirs.Body).bWoman) ? Wanted.NameWoman : Wanted.Name);
+					Theirs.TakenAs = Wanted.Mark;
+					Theirs.Billing = FText::FromString(Wanted.Billing);
+					Theirs.Strength = Wanted.Strength;
+					Theirs.Speed = Wanted.Speed;
+					Theirs.Nerve = Wanted.Nerve;
+					Theirs.Cunning = Wanted.Cunning;
+					Theirs.Weapon = nullptr;
+					Theirs.Price = FMath::Max(Theirs.Price, Wanted.Price);
+
+					Below = i;
+
+					break;
+				}
 			}
 		}
 	}

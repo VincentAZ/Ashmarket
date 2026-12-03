@@ -92,6 +92,33 @@ def missions():
     return [json.load(open(path)) for path in sorted(glob.glob(os.path.join(TOOLS, "missions", "*.json")))]
 
 
+def talks(listed):
+    """Several pieces of work may each give one person something to begin a talk with. Two things are seen to here so
+    that none of them is shut out by another (ATownGameMode::FindOpening):
+
+    "work": every line a piece of work gave somebody to say carries that work's mark (place() writes it as it grafts).
+    A talk begins at a line of work that is in hand before one of work that is not.
+
+    "Something else.": every line a talk can begin at that has answers is given one more, which goes on to whatever else
+    they would have begun with (and is there only while there is something else worth going on to)."""
+    for person in listed["people"]:
+        lines = person.get("lines") or []
+
+        for line in lines:
+            if not line.get("opens"):
+                continue
+
+            answers = line.get("answers") or []
+
+            # (a line whose answers have no words only sends the talk one way or another)
+            if len(lines) > 1 and any(answer.get("words") for answer in answers) and not any(answer.get("other") for answer in answers):
+                # before the leave-taking, where the last thing that can be said is one
+                last = answers[-1]
+                leaving = not (last.get("next") or last.get("does") or last.get("deed") or last.get("needs"))
+
+                line["answers"] = answers[:-1] + [{"words": "Something else.", "other": True}, last] if leaving else answers + [{"words": "Something else.", "other": True}]
+
+
 def story():
     """The town's powers, where its marks begin, and every piece of work there is."""
     told = json.load(open(STORY)) if os.path.exists(STORY) else {}
@@ -113,7 +140,8 @@ def place(path):
             continue
 
         for person in graft.get("people", []):
-            listed["people"].append(dict(person, mission=mission["key"]))
+            # (what somebody says who is there for a piece of work is that work's)
+            listed["people"].append(dict(person, mission=mission["key"], lines=[dict(line, work=line.get("work", mission["key"])) for line in person.get("lines") or []]) if person.get("lines") else dict(person, mission=mission["key"]))
 
         for speaker, lines in graft.get("lines", {}).items():
             name, _, nth = speaker.partition("#")
@@ -129,11 +157,12 @@ def place(path):
                 if line.get("id") in taken:
                     raise RuntimeError("{}: {} in {} already has a line called {}".format(mission["key"], speaker, listed["name"], line.get("id")))
 
-            same[which]["lines"] = same[which]["lines"] + lines
+            same[which]["lines"] = same[which]["lines"] + [dict(line, work=line.get("work", mission["key"])) for line in lines]
 
         listed.setdefault("doors", []).extend(graft.get("doors", []))
 
     untagged(listed)
     bumped(listed)
+    talks(listed)
 
     return listed

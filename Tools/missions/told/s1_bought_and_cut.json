@@ -1,0 +1,55 @@
+{
+ "about": "Claim jumpers, the quiet ways: the haul bought for fifteen litres; and, set back, the five cut loose while the minder sleeps.",
+ "water": 40,
+ "marks": "s1=3 skip=1",
+ "steps": [
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "Brace",
+   "say": [
+    "Fifteen litres"
+   ]
+  },
+  {
+   "expect": "s1.how=2 water=25"
+  },
+  {
+   "gone": "Juno Abara"
+  },
+  {
+   "talk": "Tinsnip",
+   "say": [
+    "I bought what was on the cart"
+   ]
+  },
+  {
+   "expect": "s1=100 water=55"
+  },
+  {
+   "set": "s1=3 s1.how=0"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "door": "Wait behind the house"
+  },
+  {
+   "expect": "s1.how=3 st.freetags=5 st.chainmen=-10"
+  },
+  {
+   "gone": "Brace"
+  },
+  {
+   "talk": "Tinsnip",
+   "say": [
+    "I cut the five loose"
+   ]
+  },
+  {
+   "expect": "s1=100 s1.freed=1"
+  }
+ ]
+}

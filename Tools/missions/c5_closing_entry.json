@@ -1,0 +1,284 @@
+{
+ "about": "C5, Closing entry (for-review/design/faction-quests.md, 2.1 and 2.6). Mother Ledger: a seat at the Block is bought by closing one large line in the book. She offers three, and the player picks one. The Scrappers' Guild owes 300 L for drought water; Captain Voss owes 140 L, lost at the Gut's window; Ham Rask owes 200 L, borrowed against the Gut. A line is closed by paying it at its face (the debt is then the player's), or by bringing what the debtor is hiding: the Guild's water chest, taken from the cab on the weighbridge at night; the Captain's own tag, which is off Quay's die and in no register (it takes having seen the register, or Quay's word); Mr Rask's second set of sums, which Chalk will sell for 30 L. With the book open, a page can be copied for Weir or for the Pipe, and she will know. If the long lot was raided on the player's watch, she has counted the twelve, and the seat has one more price: the cell's name. Nobody holds both a seat and a cell. Marks: c5 (2 the offer is made, 3 a line is chosen, 100 seated, 101 refused), c5.line (1 the Guild, 2 Voss, 3 Rask), c5.closed (how: 1 paid, 2 by what was hidden), c5.chest / c5.tag / c5.sums (the hidden thing is in hand), c5.copied (1 for Weir, 2 for the Pipe), seat (1), seat.paid (the last day the seat paid), weir.sold. CALLS THAT ARE MINE: nothing is seized by force, and the Gut's champion is not fought; what each closed line does to the town afterwards (a Chainmen boss at Ridgeline, the Captain collecting for the book, an auctioneer at the window) is said and not built; the seat pays 8 L a day, as days go by.",
+ "key": "c5",
+ "name": "Closing entry",
+ "faction": "chainmen",
+ "giver": "Mother Ledger, at her table on Block Square",
+ "steps": [
+  [
+   2,
+   "A seat at the Block is bought by closing one large line in Mother Ledger's book. She has offered three: the Scrappers' Guild, 300 L; Captain Voss, 140 L; Ham Rask, 200 L. Choose one, at her table."
+  ],
+  [
+   3,
+   "Close the line you chose: pay it at its face, at her table, or bring her what the debtor is hiding."
+  ],
+  [
+   100,
+   "You have a seat at the Block."
+  ],
+  [
+   101,
+   "The seat was offered, and its price was one you would not pay."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Choose a line",
+   "when": "c5.line"
+  },
+  {
+   "words": "Close it",
+   "when": "c5.closed"
+  },
+  {
+   "words": "The seat",
+   "when": "c5>=100"
+  }
+ ],
+ "always": [
+  {
+   "when": "seat=1 day>@seat.paid",
+   "does": "water+8 seat.paid=@day",
+   "said": "Your seat at the Block: a twentieth of the day's sales. Eight litres."
+  }
+ ],
+ "places": {
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "c5_offer",
+      "opens": true,
+      "when": "c4>=100 !c5 !cell st.chainmen>=40",
+      "words": "Sit. There are five seats at this Block, and four people sitting in them. A seat is not given. It is bought, by closing one large line in my book that I have not been able to close myself. I have three such lines. I will read them to you, and you will choose.",
+      "answers": [
+       {
+        "words": "Read them.",
+        "next": "c5_read",
+        "does": "c5=2",
+        "log": "Mother Ledger has offered a seat at the Block, for the closing of one large line in her book."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "c5_read",
+      "words": "I read from the back of the book forward. It keeps people from looking over my shoulder.",
+      "answers": [
+       {
+        "words": "",
+        "when": "c4=101 !weir.sold",
+        "next": "c5_named"
+       },
+       {
+        "words": "",
+        "next": "c5_lines"
+       }
+      ]
+     },
+     {
+      "id": "c5_named",
+      "opens": true,
+      "when": "c4=101 c5=2 !weir.sold !c5.line",
+      "words": "Before you choose. Twelve went off my line in the dark, and you were standing at the trucks. I have not asked you about it, and I am not asking now. I am telling you the seat has one more price than I said. The cell's name, and where it sits.",
+      "answers": [
+       {
+        "words": "Weir. A bus under the dam. A hatch in the still shed behind Detention.",
+        "next": "c5_lines",
+        "does": "weir.sold=1 st.freetags-60",
+        "log": "Named Weir's cell to Mother Ledger, as the price of a seat."
+       },
+       {
+        "words": "Then there is no seat.",
+        "next": "c5_noseat",
+        "does": "c5=101 st.chainmen-10",
+        "log": "Would not name the cell. Mother Ledger withdrew the seat."
+       }
+      ]
+     },
+     {
+      "id": "c5_noseat",
+      "words": "No. Then you are somebody who works for the book, and not somebody who sits at it. I will go on paying you. I will not go on trusting you. Those are different pages."
+     },
+     {
+      "id": "c5_lines",
+      "opens": true,
+      "when": "c5=2 c4=100|weir.sold",
+      "words": "The Scrappers' Guild: three hundred litres, for drought water. Close it, and Ridgeline is the book's. Captain Voss: a hundred and forty, lost at Mr Rask's window and bought up by me. Close it, and I have a hand on the gate. Mr Rask: two hundred, borrowed against the Gut itself. Close it, and the Gut is mine. Which?",
+      "answers": [
+       {
+        "words": "The Guild's three hundred.",
+        "next": "c5_chosen",
+        "does": "c5=3 c5.line=1"
+       },
+       {
+        "words": "The Captain's hundred and forty.",
+        "next": "c5_chosen",
+        "does": "c5=3 c5.line=2"
+       },
+       {
+        "words": "Mr Rask's two hundred.",
+        "next": "c5_chosen",
+        "does": "c5=3 c5.line=3"
+       },
+       {
+        "words": "I will think."
+       }
+      ]
+     },
+     {
+      "id": "c5_chosen",
+      "words": "Then close it. Pay it at its face, here, and the debt is yours to do with as you like. Or bring me whatever it is they have that is worth more to them than the figure. Everybody who owes me is hiding something. It is how they came to owe me."
+     },
+     {
+      "id": "c5_close",
+      "opens": true,
+      "when": "c5=3",
+      "words": "The line is open in front of me. I am waiting to draw the rule under it.",
+      "answers": [
+       {
+        "words": "The Guild's line, at its face. Three hundred litres.",
+        "when": "c5.line=1",
+        "needs": "water>=300",
+        "next": "c5_seated",
+        "does": "water-300 c5.closed=1 st.scrappers-40 seat=1 seat.paid=@day c5=100 st.chainmen+30 st.freetags-20",
+        "log": "Paid the Guild's line of 300 L, and took a seat at the Block."
+       },
+       {
+        "words": "The Guild's water chest. They have nothing to drink but what is in it.",
+        "when": "c5.line=1 c5.chest",
+        "next": "c5_seated",
+        "does": "c5.closed=2 st.scrappers-40 seat=1 seat.paid=@day c5=100 st.chainmen+30 st.freetags-20",
+        "log": "Brought Mother Ledger the Guild's water chest, and took a seat at the Block."
+       },
+       {
+        "words": "The Captain's line, at its face. A hundred and forty litres.",
+        "when": "c5.line=2",
+        "needs": "water>=140",
+        "next": "c5_seated",
+        "does": "water-140 c5.closed=1 st.wardens-20 seat=1 seat.paid=@day c5=100 st.chainmen+30 st.freetags-20",
+        "log": "Paid Captain Voss's line of 140 L, and took a seat at the Block."
+       },
+       {
+        "words": "The Captain's own tag is off a forger's die. It is in no register. Under Law Three she belongs to whoever proves it.",
+        "when": "c5.line=2 register|c5.tag",
+        "next": "c5_seated",
+        "does": "c5.closed=2 st.wardens-20 seat=1 seat.paid=@day c5=100 st.chainmen+30 st.freetags-20",
+        "log": "Gave Mother Ledger the proof that Captain Voss's tag is forged, and took a seat at the Block."
+       },
+       {
+        "words": "Mr Rask's line, at its face. Two hundred litres.",
+        "when": "c5.line=3",
+        "needs": "water>=200",
+        "next": "c5_seated",
+        "does": "water-200 c5.closed=1 rask.cold=1 seat=1 seat.paid=@day c5=100 st.chainmen+30 st.freetags-20",
+        "log": "Paid Ham Rask's line of 200 L, and took a seat at the Block."
+       },
+       {
+        "words": "Mr Rask keeps a second set of sums. Here it is.",
+        "when": "c5.line=3 c5.sums",
+        "next": "c5_seated",
+        "does": "c5.closed=2 rask.cold=1 seat=1 seat.paid=@day c5=100 st.chainmen+30 st.freetags-20",
+        "log": "Brought Mother Ledger Ham Rask's second set of sums, and took a seat at the Block."
+       },
+       {
+        "words": "While the book is open: copy the page beside it, for Weir.",
+        "when": "!c5.copied !weir.sold",
+        "next": "c5_copy",
+        "does": "c5.copied=1 st.freetags+10"
+       },
+       {
+        "words": "While the book is open: copy the page beside it, for the Pipe.",
+        "when": "!c5.copied",
+        "next": "c5_copy",
+        "does": "c5.copied=2 st.pump+10"
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "c5_copy",
+      "words": "You read quickly, for somebody who came off the Block with a number on. I saw your eyes go down the wrong page. I will not say anything about it tonight. I will say it the next time you are in this room, and by then I will know who it was for."
+     },
+     {
+      "id": "c5_seated",
+      "words": "The rule is drawn. Sit there. No, the chair on the left: the right-hand one is Harrow's, and he is particular. A twentieth of every sale. No cut on your own lots. One hand of five when the seats vote. And any line in this book, read to you, when you ask. You were forty litres to Mr Rask, on this Block, not so long ago. I told you your line would get longer."
+     }
+    ]
+   }
+  },
+  "The Scrappers' Yard": {
+   "doors": [
+    {
+     "prompt": "Take the Guild's water chest out of the cab, while the yard sleeps",
+     "x": 128.6,
+     "y": 197.6,
+     "when": "c5=3 c5.line=1 !c5.chest",
+     "does": "c5.chest=1",
+     "said": "The cab's door has never had a lock: nobody in this yard has ever needed one. Under the seat, a steel chest the size of a child's coffin, and sixty car keys chiming on the mirror as you lift it. Three hundred litres in sealed caps: everything the Guild has to drink until the price comes down. Nobody wakes.",
+     "log": "Took the Guild's water chest from the cab on the weighbridge."
+    }
+   ]
+  },
+  "Under the Dam": {
+   "lines": {
+    "Hollis Quay": [
+     {
+      "id": "c5_quay",
+      "opens": true,
+      "when": "c5=3 c5.line=2 !c5.tag !register",
+      "words": "You want to know whose necks I've struck for. I don't keep a list. I'd be a fool to. But there's one I remember, because she came down here herself, alone, twelve years back, with a sergeant's stripes on, and paid me in a Warden's lamp.",
+      "answers": [
+       {
+        "words": "Captain Voss.",
+        "next": "c5_quay_said",
+        "does": "c5.tag=1",
+        "log": "Hollis Quay struck Captain Voss's own tag, twelve years ago."
+       },
+       {
+        "words": "I never asked."
+       }
+      ]
+     },
+     {
+      "id": "c5_quay_said",
+      "words": "I didn't say the name. You did. But lay any tag I ever struck beside my die and they'll fit like a key. Hers would. She's known it every day since. It's why she's never once sent a Warden down that gallery."
+     }
+    ]
+   }
+  },
+  "Pool Street": {
+   "lines": {
+    "Chalk": [
+     {
+      "id": "c5_chalk",
+      "opens": true,
+      "when": "c5=3 c5.line=3 !c5.sums",
+      "words": "You're asking about the house's sums. There's the slate, which is what the window pays on. And there's a book Mr Rask keeps in the lid of the cash box, which is what the Gut's really taken. They've not agreed since the drought began.",
+      "answers": [
+       {
+        "words": "Thirty litres for the book in the lid.",
+        "needs": "water>=30",
+        "next": "c5_chalk_sold",
+        "does": "water-30 c5.sums=1",
+        "log": "Bought Ham Rask's second set of sums from Chalk, for thirty litres."
+       },
+       {
+        "words": "I was only asking."
+       }
+      ]
+     },
+     {
+      "id": "c5_chalk_sold",
+      "words": "Thirty. I chalk for him eleven hours a night for six. Here. He'll think he mislaid it for a day or two. Then he'll think of me. I'll be on the other side of the gate by then, with thirty litres, and you can have my window."
+     }
+    ]
+   }
+  }
+ }
+}

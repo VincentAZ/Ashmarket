@@ -8,6 +8,10 @@
 #   GUT_MODE=tin Tools/play_gut.sh                 the Velvet Tin's court, which is otherwise a walk west out of Block Square
 #   GUT_MODE=yard Tools/play_gut.sh                the Scrappers' yard, which is otherwise in at the gate at the east end of Pool Street
 #   GUT_MODE=call Tools/play_gut.sh                the Last Call's Apron, which is otherwise south round the tail from Rotgut Row
+#   GUT_MODE=pump Tools/play_gut.sh                the Pump's yard, which is otherwise west along the dam's foot from the Gate Yard
+#   GUT_MODE=dam Tools/play_gut.sh                 under the dam, which is otherwise by the Pump's gallery door or the hatch behind Detention
+#   GUT_MODE=flats Tools/play_gut.sh               outside the wall, which is otherwise out by the wicket in the outer gate
+#   GUT_MODE=bones Tools/play_gut.sh               the Bones, which is otherwise up the Skip from the Scrappers' yard or the Zigzag from the Outwash
 #   GUT_RANK=butcher GUT_MODE=main Tools/play_gut.sh   the same as a Butcher holding 60 L, to buy armor at Hide & Plate: a fighter made up
 #                                                  for the sitting, with nothing read from or written to the run kept on disk
 #   GUT_MODE=card Tools/play_gut.sh                the street as the card it was before it was a place, with the ways in listed on it
@@ -48,6 +52,14 @@ elif [[ "${GUT_MODE:-}" == "yard" && -f "$PROJECT_DIR/Content/Town/Lvl_Scrappers
 	MAP="/Game/Town/Lvl_ScrappersYard"
 elif [[ "${GUT_MODE:-}" == "call" && -f "$PROJECT_DIR/Content/Town/Lvl_LastCall.umap" ]]; then
 	MAP="/Game/Town/Lvl_LastCall"
+elif [[ "${GUT_MODE:-}" == "pump" && -f "$PROJECT_DIR/Content/Town/Lvl_Pump.umap" ]]; then
+	MAP="/Game/Town/Lvl_Pump"
+elif [[ "${GUT_MODE:-}" == "dam" && -f "$PROJECT_DIR/Content/Town/Lvl_UnderDam.umap" ]]; then
+	MAP="/Game/Town/Lvl_UnderDam"
+elif [[ "${GUT_MODE:-}" == "flats" && -f "$PROJECT_DIR/Content/Town/Lvl_Flats.umap" ]]; then
+	MAP="/Game/Town/Lvl_Flats"
+elif [[ "${GUT_MODE:-}" == "bones" && -f "$PROJECT_DIR/Content/Town/Lvl_Bones.umap" ]]; then
+	MAP="/Game/Town/Lvl_Bones"
 elif [[ "${GUT_MODE:-}" == "card" || ( -z "${GUT_MODE:-}" && -z "${GUT_WEAPONS:-}" && "${GUT_NEW:-0}" != "1" ) ]]; then
 	MAP="$MAP?Door=1"
 elif [[ "${GUT_MODE:-}" == "window" ]]; then

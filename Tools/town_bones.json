@@ -1,0 +1,179 @@
+{
+ "about": "The Bones (for-review/design/map-of-ashmarket.md, 'The wasteland'): what is left of the old town on the lake's floor, silted to its upstairs sills and picked over by the Guild's crews. One street of it, Lakeshore Drive, running east from the head of the Zigzag. Along its north side: Ridgeline, the Guild's yard out here, with a winch and its carts; a house with the Guild's mark on it; the county works depot, which a raider camp holds; the county water office, down steps into the silt; and the fire station. On its south side: a boat house on the dry lakebed, and an open lot nobody has claimed. Read by Tools/build_town_level.py (GUT_TOWN_LIST=$PWD/Tools/town_bones.json Tools/build_town_level.sh). It is its own level, and where on the map it lies does not matter: x runs east along the street. BUILT SHORT: one street, 100 m of it. The house, the depot, the office, the fire station, the boat house, the winch, the carts, the tents, the crate, the box and the dead trees were made in Mixar for this place (ArtSource/mixar/bones_*). Nothing lights it that is not seen to burn, but the sky.",
+
+ "name": "The Bones",
+ "level": "/Game/Town/Lvl_Bones",
+ "data": "/Game/Town/DA_Town_Bones",
+ "origin": {"x": 95.0, "y": 208.0, "z": 3.0},
+
+ "street_height": 6.0,
+ "alley": {"from_y": 1000.0, "rise_per_metre": 0.0},
+ "sky": {"x": 350.0, "y": 267.0, "z": 4.0, "size": 900, "turn": 215},
+ "moon": {"bearing": 230, "elevation": 34, "lux": 55.0},
+
+ "start": {"x": 303.6, "y": 267.0, "facing": 90},
+ "arrivals": [
+  {"name": "from_the_zigzag", "x": 303.6, "y": 267.0, "facing": 90},
+  {"name": "from_the_skip", "x": 306.0, "y": 270.4, "facing": 120}
+ ],
+
+ "beds": [],
+
+ "errand": [
+  "THE BONES",
+  "Lakeshore Drive runs east. Ridgeline, the Guild's yard, is first on the left.",
+  "Then a marked house, the works depot, the water office, the fire station.",
+  "On the right: a boat house, and an open lot.",
+  "West: the Zigzag, down to the Outwash. The Skip, down to the Scrappers' yard."
+ ],
+
+ "surfaces": {
+  "Lakebed": {"from": "dry_mud_field_001", "size": 600},
+  "Silt": {"from": "mud_cracked_dry_riverbed_002", "size": 420},
+  "Road": {"from": "road_damaged", "size": 320},
+  "Sheet": {"from": "rusty_corrugated_iron", "size": 200}
+ },
+
+ "ground": [
+  {"label": "Lakebed", "x": [150.0, 550.0], "y": [100.0, 440.0], "z": 6.0, "surface": "Lakebed"},
+  {"label": "LakeshoreDrive", "x": [296.0, 402.0], "y": [262.0, 272.0], "z": 6.03, "surface": "Road"}
+ ],
+
+ "walk": [
+  {"x": [300.6, 398.0], "y": [262.0, 272.0], "note": "Lakeshore Drive"},
+  {"x": [304.0, 322.0], "y": [272.0, 286.0], "note": "Ridgeline: the Guild's yard"},
+  {"x": [343.0, 358.0], "y": [272.0, 277.9], "note": "the ground in front of the works depot: the raiders' camp"},
+  {"x": [372.0, 392.0], "y": [252.0, 262.0], "note": "the open lot"}
+ ],
+
+ "walls": [
+  {"label": "Bank_west_south", "x": [299.6, 300.6], "y": [261.4, 264.0], "height": 1.5, "surface": "Silt"},
+  {"label": "Bank_west_north", "x": [299.6, 300.6], "y": [270.0, 272.6], "height": 1.5, "surface": "Silt"},
+  {"label": "Bank_n1", "x": [299.6, 304.0], "y": [272.0, 272.7], "height": 1.5, "surface": "Silt"},
+  {"label": "Ridgeline_west", "x": [303.3, 304.0], "y": [272.0, 286.7], "height": 2.2, "surface": "Sheet"},
+  {"label": "Ridgeline_north", "x": [303.3, 322.7], "y": [286.0, 286.7], "height": 2.2, "surface": "Sheet"},
+  {"label": "Ridgeline_east", "x": [322.0, 322.7], "y": [272.0, 286.7], "height": 2.2, "surface": "Sheet"},
+  {"label": "Bank_n2", "x": [322.0, 327.8], "y": [272.0, 272.7], "height": 1.5, "surface": "Silt"},
+  {"label": "Bank_n3", "x": [336.2, 343.0], "y": [272.0, 272.7], "height": 1.5, "surface": "Silt"},
+  {"label": "Camp_west", "x": [342.3, 343.0], "y": [272.0, 278.6], "height": 1.5, "surface": "Silt"},
+  {"label": "Camp_back_west", "x": [342.3, 344.2], "y": [277.9, 278.6], "height": 1.5, "surface": "Silt"},
+  {"label": "Camp_back_east", "x": [355.8, 358.7], "y": [277.9, 278.6], "height": 1.5, "surface": "Silt"},
+  {"label": "Camp_east", "x": [358.0, 358.7], "y": [272.0, 278.6], "height": 1.5, "surface": "Silt"},
+  {"label": "Bank_n4", "x": [358.0, 363.6], "y": [272.0, 272.7], "height": 1.5, "surface": "Silt"},
+  {"label": "Bank_n5", "x": [378.4, 384.2], "y": [272.0, 272.7], "height": 1.5, "surface": "Silt"},
+  {"label": "Bank_n6", "x": [395.8, 399.0], "y": [272.0, 272.7], "height": 1.5, "surface": "Silt"},
+  {"label": "Bank_east", "x": [398.0, 399.0], "y": [261.4, 272.7], "height": 1.5, "surface": "Silt"},
+  {"label": "Bank_s1", "x": [299.6, 342.9], "y": [261.3, 262.0], "height": 1.5, "surface": "Silt"},
+  {"label": "Bank_s2", "x": [347.1, 372.0], "y": [261.3, 262.0], "height": 1.5, "surface": "Silt"},
+  {"label": "Lot_west", "x": [371.3, 372.0], "y": [251.3, 262.0], "height": 1.5, "surface": "Silt"},
+  {"label": "Lot_south", "x": [371.3, 392.7], "y": [251.3, 252.0], "height": 1.5, "surface": "Silt"},
+  {"label": "Lot_east", "x": [392.0, 392.7], "y": [251.3, 262.0], "height": 1.5, "surface": "Silt"},
+  {"label": "Bank_s3", "x": [392.0, 399.0], "y": [261.3, 262.0], "height": 1.5, "surface": "Silt"}
+ ],
+
+ "rows": [],
+ "runs": [],
+
+ "things": [
+  {"model": "bones_winch", "x": 312.6, "y": 282.6, "yaw": 0, "note": "Ridgeline's winch"},
+  {"model": "bones_cart", "x": 306.4, "y": 278.6, "yaw": 20, "note": "a loaded cart, waiting for the Skip"},
+  {"model": "bones_cart", "x": 318.6, "y": 276.0, "yaw": 100},
+  {"model": "main_fire_drum", "x": 311.0, "y": 276.4, "yaw": 40, "light": {"candela": 4200, "reach": 13, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "shadows": true, "note": "Ridgeline's fire"}},
+  {"model": "main_lamp_mast", "x": 320.8, "y": 284.8, "yaw": 200, "light": {"kind": "spot", "candela": 14000, "reach": 30, "cone": 70, "colour": "lamp", "shadows": true, "off": 0.15, "size": 0.12, "note": "the yard's work lamp"}},
+
+  {"model": "main_lantern", "x": 309.8, "y": 272.9, "yaw": 60, "light": {"candela": 1500, "reach": 8, "colour": "lantern", "off": 0.2, "size": 0.1, "shadows": true, "note": "Tinsnip's lantern, at the yard's mouth"}},
+  {"model": "bones_house", "x": 332.0, "y": 275.45, "yaw": 90, "note": "the marked house"},
+  {"model": "bones_cart", "x": 338.6, "y": 270.4, "yaw": 80, "note": "what has been stripped out of it so far"},
+  {"model": "main_lantern", "x": 334.4, "y": 271.6, "yaw": 30, "light": {"candela": 1500, "reach": 8, "colour": "lantern", "off": 0.2, "size": 0.1, "shadows": true, "note": "the minder's lantern"}},
+
+  {"model": "bones_depot", "x": 350.0, "y": 281.0, "yaw": 90, "note": "the county works depot"},
+  {"model": "bones_motor_crate", "x": 351.8, "y": 277.2, "yaw": 90, "note": "the crated pump motor, dragged as far as the door"},
+  {"model": "bones_tent", "x": 345.6, "y": 275.4, "yaw": 90},
+  {"model": "bones_tent", "x": 356.0, "y": 275.4, "yaw": 90},
+  {"model": "main_fire_drum", "x": 349.4, "y": 274.6, "yaw": 80, "light": {"candela": 4200, "reach": 13, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "shadows": true, "note": "the raiders' fire"}},
+
+  {"model": "bones_office", "x": 371.0, "y": 279.6, "yaw": 90, "z": 4.7, "note": "the county water office, down in the silt"},
+  {"model": "main_lantern", "x": 369.4, "y": 271.4, "yaw": 300, "light": {"candela": 1200, "reach": 7, "colour": "lantern", "off": 0.2, "size": 0.1, "note": "a lantern somebody left at the head of the steps"}},
+  {"model": "bones_fire_station", "x": 390.0, "y": 274.6, "yaw": 90, "note": "the fire station"},
+
+  {"model": "bones_boathouse", "x": 345.0, "y": 255.8, "yaw": 270, "note": "the boat house, on the dry lakebed"},
+  {"model": "main_lantern", "x": 347.8, "y": 262.6, "yaw": 100, "light": {"candela": 1300, "reach": 7, "colour": "lantern", "off": 0.2, "size": 0.1, "shadows": true, "note": "the boat house's lantern"}},
+
+  {"model": "bones_dead_tree", "x": 325.0, "y": 259.0, "yaw": 0, "blocking": false},
+  {"model": "bones_dead_tree", "x": 362.0, "y": 258.6, "yaw": 40, "blocking": false},
+  {"model": "bones_dead_tree", "x": 381.0, "y": 276.0, "yaw": 0, "blocking": false},
+  {"model": "bones_dead_tree", "x": 396.4, "y": 256.0, "yaw": 20, "blocking": false},
+  {"model": "flats_wreck", "x": 316.0, "y": 264.0, "yaw": 80},
+  {"model": "flats_wreck", "x": 364.6, "y": 269.6, "yaw": 260},
+  {"model": "flats_wreck", "x": 388.4, "y": 258.6, "yaw": 30, "note": "a hulk on the open lot"},
+  {"model": "flats_pylon", "x": 310.0, "y": 252.0, "yaw": 100, "blocking": false},
+
+  {"model": "old_tyre", "x": 309.0, "y": 274.4},
+  {"model": "old_tyre", "x": 347.6, "y": 273.0},
+  {"model": "metal_jerrycan", "x": 313.4, "y": 277.6, "yaw": 10},
+  {"model": "wooden_crate_02", "x": 316.4, "y": 284.0, "yaw": 30},
+  {"model": "Barrel_01", "x": 305.0, "y": 285.0},
+  {"model": "barrel_03", "x": 353.4, "y": 273.6},
+  {"model": "plastic_jerrycan", "x": 351.4, "y": 275.6, "yaw": 50},
+  {"model": "can_rusted", "x": 329.4, "y": 268.0, "yaw": 30},
+  {"model": "can_rusted", "x": 377.6, "y": 264.4, "yaw": 200},
+  {"model": "trashbag", "x": 341.0, "y": 263.0, "yaw": 0}
+ ],
+
+ "pictures": [
+  {"picture": "guild_mark_by_hand", "x": 334.7, "y": 271.97, "faces": "south", "up": 1.9, "tall": 1.2, "deep": 0.3, "note": "the Guild's mark, on the marked house"}
+ ],
+ "pasted": [],
+ "bulbs": [],
+
+ "bystanders": [
+  {"label": "RidgelineCrew", "count": 3, "x": [309.4, 312.8], "y": [274.6, 278.2], "apart": 1.2, "look": [311.0, 276.4]}
+ ],
+
+ "people": [
+  {
+   "name": "Tinsnip", "prompt": "Talk to Tinsnip, the crew boss", "body": "Tinsnip", "cloth": [0.05, 0.05, 0.04],
+   "x": 308.6, "y": 273.6, "facing": 150, "stand": "crossed", "of": "scrappers",
+   "bumped": ["Oi.", "Watch the cart.", "You're in the way of the winch."],
+   "lines": [
+    {"id": "yard", "words": "Ridgeline. Guild ground, Guild winch, Guild marks on every house from here to the fire station. If it's got our mark, you don't touch it. If it hasn't, it's already been stripped."}
+   ]
+  },
+  {
+   "name": "Marrow", "prompt": "Talk to the man at the boat house", "body": "Try03", "cloth": [0.04, 0.045, 0.05],
+   "x": 348.6, "y": 263.4, "facing": 330, "stand": "stand",
+   "bumped": ["Easy.", "Mind the rails.", "Nothing here for you."],
+   "lines": [
+    {"id": "boats", "words": "Boat house. There's no boats and there's no lake. I mend nets nobody fishes with. That's all I do here, and that's all anybody'll tell you I do."}
+   ]
+  },
+  {
+   "name": "Ansel Red", "prompt": "Talk to the man at the raiders' fire", "body": "AnselRed", "cloth": [0.09, 0.03, 0.02],
+   "x": 350.6, "y": 273.4, "facing": 180, "stand": "hips",
+   "taken": "took.red", "fights": [3, 2, 3, 2],
+   "when": "!took.red",
+   "bumped": ["Careful.", "You're on my ground.", "Do that again and see."],
+   "lines": [
+    {"id": "camp", "words": "Red's camp. The shed behind me is mine, and what's in it is mine, and the road's free. Keep to the road."}
+   ]
+  }
+ ],
+
+ "doors": [
+  {"prompt": "Down the Zigzag, to the Outwash", "x": 301.2, "y": 267.0, "deed": "go", "to": "/Game/Town/Lvl_Flats", "arrive": "from_the_zigzag", "walk_through": true,
+   "mouth": {"x": [300.2, 301.4], "y": [264.0, 270.0]}},
+  {"prompt": "Ride the Skip down, to the Scrappers' yard", "x": 305.0, "y": 273.4, "deed": "go", "to": "/Game/Town/Lvl_ScrappersYard", "arrive": "from_the_skip"},
+  {"prompt": "Look at the marked house", "x": 330.4, "y": 271.4, "shut": "Two storeys, silt to the upstairs sills, the roof half gone. On the wall by the door, in white: a gear with a slash through it, and under it a number. The Guild's mark. It means somebody has weighed this house already, and it is spoken for."},
+  {"prompt": "Look in at the works depot", "x": 351.8, "y": 276.0, "shut": "A corrugated shed with its sliding door jammed half open. Inside, dark, and the shapes of county machines nobody has started in forty years."},
+  {"prompt": "Go down the steps to the water office", "x": 371.4, "y": 271.4, "shut": "Steps cut down into the silt, to a door that is half buried and open a hand's width. Black water stands inside to the height of a desk. Whatever the county kept in its basement is still in its basement."},
+  {"prompt": "Look in under the fire station's door", "x": 392.6, "y": 271.4, "shut": "The buckled door hangs a metre off the ground. A concrete floor, hose racks, and in the middle of the floor a steel hatch with a new padlock on it. Somebody oils that padlock."},
+  {"prompt": "Look in at the boat house", "x": 345.0, "y": 262.6, "shut": "Rails run out of it onto a lakebed. Inside: nets hung to dry that have never been wet, a stove, and more blankets than one man needs."}
+ ],
+
+ "finds": [
+  {"good": "scrap", "x": 327.4, "y": 264.6, "facing": 60},
+  {"good": "scrap", "x": 362.6, "y": 266.4, "facing": 190},
+  {"good": "flask", "x": 380.4, "y": 255.4, "facing": 20},
+  {"good": "smokes", "x": 395.6, "y": 268.6, "facing": 130}
+ ]
+}

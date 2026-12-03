@@ -1,0 +1,48 @@
+{
+ "about": "Dead weight, seen: the wall is not paid, a collector stands in the cut, Lund is given up, and three reach the boat house.",
+ "water": 50,
+ "marks": "f1=100 f2=2 hatch=1 drain.open=1",
+ "steps": [
+  {
+   "place": "Under the Dam"
+  },
+  {
+   "talk": "Dita Vance",
+   "say": [
+    "Wrists out"
+   ],
+   "off": [
+    0,
+    110
+   ]
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "expect": "f2.seen=1 tow=4"
+  },
+  {
+   "talk": "A Chainmen collector",
+   "hears": "Four on a rope",
+   "say": [
+    "Take the one who cannot walk"
+   ]
+  },
+  {
+   "expect": "f2.clear=1 f2.left=1 !held.f2.lund tow=3"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "Marrow",
+   "say": [
+    "They are yours now"
+   ]
+  },
+  {
+   "expect": "f2=100 f2.got=3 st.chainmen=-10 st.freetags=5"
+  }
+ ]
+}

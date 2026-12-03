@@ -1146,7 +1146,8 @@ bool FTownTheCutTest::RunTest(const FString& Parameters)
 		Town->Interact();
 
 		TestTrue(TEXT("Rook asks for the count"), Town->GetWords().Contains(TEXT("Count")));
-		TestEqual(TEXT("There are three things that could be told him"), Town->GetAnswers().Num(), 3);
+		// (and "Something else.", which goes on to whatever other work he has)
+		TestEqual(TEXT("There are three things that could be told him"), Town->GetAnswers().FilterByPredicate([](const FString& Answer) { return Answer != TEXT("Something else."); }).Num(), 3);
 		TestTrue(TEXT("He is told who"), Say(TEXT("your own man's vest")) && Town->GetWords().Contains(TEXT("Off my own shift")));
 		TestEqual(TEXT("He pays the walk"), Town->GetMark(FName("water")), 65);
 		TestEqual(TEXT("And thinks the better of who told him"), Town->GetMark(FName("st.wardens")), 25);
@@ -1388,7 +1389,8 @@ bool FTownRopeTest::RunTest(const FString& Parameters)
 		Town->Interact();
 
 		TestTrue(*FString::Printf(TEXT("The Guildmaster names a price (%s)"), *Town->GetWords()), Town->GetWords().Contains(TEXT("Forty litres")));
-		TestEqual(TEXT("There are four things to say to it"), Town->GetAnswers().Num(), 4);
+		// (and "Something else.", which goes on to whatever other work he has)
+		TestEqual(TEXT("There are four things to say to it"), Town->GetAnswers().FilterByPredicate([](const FString& Answer) { return Answer != TEXT("Something else."); }).Num(), 4);
 
 		GutTests::Screenshot(TEXT("61_the_guildmaster_names_a_price"));
 	} });

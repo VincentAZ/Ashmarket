@@ -1,0 +1,17 @@
+{
+ "place": "The Pump",
+ "views": [
+  {"name": "pump_01_coming_in", "from": [-131.0, 28.0, 3.3], "at": [-150.0, 22.0, 3.6], "fov": 78},
+  {"name": "pump_02_the_windows", "from": [-150.0, 27.0, 3.3], "at": [-150.0, 16.0, 3.4], "fov": 74},
+  {"name": "pump_03_a_window_close", "from": [-154.4, 19.6, 3.3], "at": [-156.0, 16.3, 3.3], "fov": 60},
+  {"name": "pump_04_tolliver_and_the_board", "from": [-131.6, 21.0, 3.3], "at": [-135.0, 22.6, 3.1], "fov": 66},
+  {"name": "pump_05_the_tag_desk", "from": [-141.0, 22.6, 3.3], "at": [-141.0, 18.0, 3.0], "fov": 62},
+  {"name": "pump_06_the_tube", "from": [-166.6, 11.6, 3.3], "at": [-162.2, 9.0, 3.1], "fov": 64},
+  {"name": "pump_07_the_gallery_door", "from": [-166.0, 7.4, 3.3], "at": [-166.0, 0.2, 2.8], "fov": 62},
+  {"name": "pump_08_doc_stitch", "from": [-160.4, 27.0, 3.3], "at": [-166.0, 29.6, 3.0], "fov": 68},
+  {"name": "pump_09_the_east_apron", "from": [-131.4, 14.6, 3.3], "at": [-136.0, 7.0, 2.8], "fov": 72},
+  {"name": "pump_10_the_grills", "from": [-137.4, 30.4, 3.3], "at": [-132.4, 36.0, 2.9], "fov": 70},
+  {"name": "pump_11_from_above", "from": [-150.0, 26.0, 60.0], "at": [-150.0, 20.0, 1.7], "fov": 62},
+  {"name": "pump_12_the_yard_from_the_west", "from": [-168.6, 40.0, 3.6], "at": [-145.0, 20.0, 4.0], "fov": 80}
+ ]
+}

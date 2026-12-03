@@ -1,0 +1,12 @@
+{
+ "place": "The Bones",
+ "marks": "s1=3 skip=1 p5=2 f5=2 f2=100",
+ "views": [
+  {"name": "people_bones_1_tinsnip", "from": [311.0, 270.6, 7.6], "at": [308.6, 273.6, 7.4], "fov": 50},
+  {"name": "people_bones_2_the_marked_house", "from": [333.0, 264.6, 7.6], "at": [332.6, 272.0, 7.4], "fov": 70},
+  {"name": "people_bones_3_brace", "from": [334.4, 268.2, 7.6], "at": [335.8, 270.6, 7.4], "fov": 50},
+  {"name": "people_bones_4_red_at_his_fire", "from": [350.6, 269.4, 7.6], "at": [350.6, 273.4, 7.4], "fov": 55},
+  {"name": "people_bones_5_the_steps", "from": [370.6, 267.0, 7.6], "at": [372.0, 272.0, 7.0], "fov": 60},
+  {"name": "people_bones_6_the_boat_house", "from": [348.4, 268.4, 7.6], "at": [348.4, 262.6, 7.2], "fov": 64}
+ ]
+}

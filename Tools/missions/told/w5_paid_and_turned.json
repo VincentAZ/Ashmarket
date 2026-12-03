@@ -1,0 +1,99 @@
+{
+ "about": "The badge: the shift's back pay put up, Rook out by the gate, and the lever worked. Then, set back, the shift walked into the Velvet Tin, Voss's badge taken, and the lever refused.",
+ "water": 150,
+ "marks": "w1=100 w2=100 w3=100 w4=100 st.wardens=45",
+ "steps": [
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "lamps down",
+   "say": [
+    "I will see to Rook"
+   ]
+  },
+  {
+   "expect": "w5=2"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Sergeant Rook",
+   "hears": "paper in your coat",
+   "say": [
+    "back pay"
+   ]
+  },
+  {
+   "expect": "rook=2 water=50"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "You paid them",
+   "say": [
+    "I will work the lever"
+   ]
+  },
+  {
+   "expect": "w5=100 badge=1 st.wardens=75 drain.open=1"
+  },
+  {
+   "wait": 9
+  },
+  {
+   "set": "w5=2 rook=0 badge=0 w5.paid=0"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "here": "Sergeant Rook"
+  },
+  {
+   "talk": "Sergeant Rook",
+   "say": [
+    "standing with the shift"
+   ]
+  },
+  {
+   "expect": "w5.side=1"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "hands free",
+   "say": [
+    "Take off the badge"
+   ]
+  },
+  {
+   "expect": "voss=1 rook=3"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Sergeant Rook",
+   "hears": "I never wanted the word",
+   "say": [
+    "I did not do this"
+   ]
+  },
+  {
+   "expect": "w5=101"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "gone": "Captain Voss"
+  }
+ ]
+}

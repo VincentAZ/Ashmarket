@@ -1,0 +1,138 @@
+{
+ "about": "P2, Convoy water (for-review/design/faction-quests.md, 2.3). Meter Tolliver, at the Pump: ride with the Pump's tanker to the Salt Works and bring the cart of filter parts back. Raiders out of the Kiln know the day. Outside the wall the tanker stands stopped where the road goes into the Narrows, with a buggy across the road in front of it: Odile Marsh drives, Teague guards, and Joss takes the raiders' toll. Ways: pay the toll (20 L); move Joss (a fight in the dead end: deed 'beat'); have Marsh turn round and go the long way by the edge of the Bones with a Scrapper guide (10 L, and the Guild thinks the better of it); or sell Joss the day and the road of the next tanker for 100 L, and walk home. Then Marsh rolls, two days go by on a dark screen, and Tolliver pays. Marks: p2 (2 taken, 3 the parts are home, 100 done, 101 the tanker did not come home), gate.out (the wicket lets the player out), p2.clear (the road is open), p2.how (1 fought, 2 paid, 3 the long way, 4 sold), took.joss.out, marsh (1 dead on the salt). CALLS THAT ARE MINE: the tanker is met at the block, not ridden from the gate; nobody is seen to drive; the price board the next morning, the food row running short and the drought coming sooner are not built; the tanker stands on the road outside the wall whether or not this work is in hand.",
+ "key": "p2",
+ "name": "Convoy water",
+ "faction": "pump",
+ "giver": "Meter Tolliver, the Pump's head clerk, by the price board in the Pump's yard",
+ "steps": [
+  [2, "The Pump's tanker is out for filter parts and has not come back. Go out by the wicket in the outer gate (the Warden there has been told), and south down Gate Road to where it goes into the Narrows. Odile Marsh drives it. See it to the Salt Works and home."],
+  [3, "The filter parts are home. Tell Meter Tolliver."],
+  [100, "The Pump's tanker came home with its filter parts."],
+  [101, "The Pump's tanker did not come home."]
+ ],
+ "tally": [
+  {"words": "Open the road at the Narrows", "when": "p2.clear|p2>=3"},
+  {"words": "See the tanker to the Salt Works and home", "when": "p2>=3"},
+  {"words": "Tell Meter Tolliver", "when": "p2>=100"}
+ ],
+ "always": [
+  {"when": "took.joss.out=1 !p2.clear p2=2", "does": "p2.clear=1 p2.how=1", "said": "Joss is down. Her people are moving the buggy off the road without being asked.", "log": "Put Joss down at the Narrows. The raiders moved their buggy."},
+  {"when": "took.joss.out=2 !p2.clear p2=2", "does": "p2.clear=1 p2.how=1", "said": "Joss is dead. Her people have left the buggy where it is and gone into the dark.", "log": "Killed Joss at the Narrows."},
+  {"when": "took.joss.out=3 p2=2", "does": "p2=101 marsh=1 st.pump-10", "said": "When you come round, the buggy is gone and so is the tanker. Teague is lying in the road. Odile Marsh is not anywhere.", "log": "Lost the Pump's tanker to Joss at the Narrows."}
+ ],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "Meter Tolliver": [
+     {
+      "id": "p2_offer", "opens": true, "when": "p1>=100 !p2 p1.cut!=2 st.pump>=-19",
+      "words": "You found my leak. So I will tell you something the queue does not know. The filters are failing. The tanker went out two nights ago for parts from the Salt Works, and it should be back, and it is not. Odile Marsh drives it. She has never once been late. Somebody told the Kiln what night it went.",
+      "answers": [
+       {"words": "I will go out and bring it home.", "next": "p2_how", "does": "p2=2 gate.out=1", "log": "Took Meter Tolliver's work: the Pump's tanker is overdue from the Salt Works."},
+       {"words": "What does it pay?", "next": "p2_pay"},
+       {"words": "The salt is not my trade."}
+      ]
+     },
+     {
+      "id": "p2_pay",
+      "words": "Forty litres. And every cup in this town for a month tastes of what those filters did not take out, if it does not come home. I should not have said that part.",
+      "answers": [
+       {"words": "I will go out and bring it home.", "next": "p2_how", "does": "p2=2 gate.out=1", "log": "Took Meter Tolliver's work: the Pump's tanker is overdue from the Salt Works."},
+       {"words": "The salt is not my trade."}
+      ]
+     },
+     {"id": "p2_how", "words": "Out by the wicket in the outer gate. I have sent word to the Warden there. South down Gate Road. If she is anywhere, she is where the road goes into the Narrows, because that is where I would stop a tanker."},
+     {
+      "id": "p2_waiting", "opens": true, "when": "p2=2",
+      "words": "Nothing has come in at the gate. I would have been told."
+     },
+     {
+      "id": "p2_home", "opens": true, "when": "p2=3",
+      "words": "The gate sent a boy. The tanker is in, and the cart behind it. I counted the crates myself.",
+      "answers": [
+       {"words": "Forty litres.", "next": "p2_done", "does": "p2=100 water+40 st.pump+10", "log": "The Pump's tanker came home with its filter parts. Forty litres from Meter Tolliver."}
+      ]
+     },
+     {"id": "p2_done", "words": "Forty. The price comes down a little for three days, while the new filters bed in, and the Pipe will say the Boss is pleased. Odile says you did not waste her time. From Odile, that is a great deal."},
+     {
+      "id": "p2_lost", "opens": true, "when": "p2=101 !p2.said",
+      "words": "It did not come home. The gate would have sent word. Do not tell me how. I have a board to write, and tomorrow's price to put on it, and now I know which way it goes.",
+      "answers": [
+       {"words": "I am sorry.", "does": "p2.said=1"},
+       {"words": "It was always going to be taken.", "does": "p2.said=1 st.pump-5"}
+      ]
+     }
+    ]
+   }
+  },
+  "The Flats": {
+   "people": [
+    {
+     "name": "Odile Marsh", "prompt": "Talk to the tanker's driver", "body": "Marsh", "cloth": [0.05, 0.05, 0.045],
+     "x": 2.9, "y": -81.6, "facing": 150, "stand": "crossed", "of": "pump",
+     "when": "p2=2|p2=3 !marsh",
+     "bumped": ["Mind the rig.", "Don't.", "I've had a long night."],
+     "lines": [
+      {"id": "hello", "words": "Pump's tanker. Don't lean on it."},
+      {
+       "id": "p2_stuck", "opens": true, "when": "p2=2 !p2.clear",
+       "words": "Meter sent you? Good. See that buggy? Joss. She wants twenty litres to move it, or a tenth of the tank. Teague wants to shoot her, and there's six more of hers in the rocks. I want to get to the Salt Works and home, and I've been wanting it for a day and a half.",
+       "answers": [
+        {"words": "I will talk to her."},
+        {"words": "Turn the rig round. We go by the edge of the Bones. I will pay a Guild guide. (10 L)", "needs": "water>=10", "next": "p2_round", "does": "water-10 st.scrappers+5 p2.clear=1 p2.how=3", "log": "Had the tanker go the long way, by the edge of the Bones, with a Guild guide."}
+       ]
+      },
+      {"id": "p2_round", "words": "The long way. A day longer and a day thirstier, and Joss sits here all night with her arse on a cold road. I can live with that. Tell me when you're ready and I'll roll."},
+      {
+       "id": "p2_ready", "opens": true, "when": "p2=2 p2.clear",
+       "words": "Road's open, or we're going round it. Climb up. It's two days there and back, and you'll want to have drunk first.",
+       "answers": [
+        {"words": "Roll.", "next": "p2_back", "does": "p2=3 dark:8", "log": "Two days on the salt with Odile Marsh. The Salt Works is a shed and nine people who never look up. The crates went on the cart. Nobody said a word the whole way home, and nobody had to."},
+        {"words": "Not yet."}
+       ]
+      },
+      {"id": "p2_back", "opens": true, "when": "p2=3", "words": "Home. The gate's opening for the rig. Go and tell Meter, he'll be chewing his book. And thanks. I don't say that."}
+     ]
+    },
+    {
+     "name": "Teague", "prompt": "Talk to the tanker's guard", "body": "Teague", "cloth": [0.04, 0.045, 0.04],
+     "x": -2.4, "y": -86.6, "facing": 190, "stand": "stand", "of": "pump",
+     "when": "p2=2|p2=3 !marsh",
+     "bumped": ["Careful.", "Not now.", "Watch the rocks, not me."],
+     "lines": [
+      {"id": "guard", "words": "Six in the rocks and one on the road. I've got nine rounds. Odile says no. So I'm standing here with nine rounds, counting to six, over and over."}
+     ]
+    },
+    {
+     "name": "Joss", "prompt": "Talk to the woman on the buggy", "body": "Joss", "cloth": [0.09, 0.04, 0.03],
+     "x": 0.6, "y": -90.6, "facing": 0, "stand": "hips",
+     "taken": "took.joss", "fights": [2, 3, 2, 2],
+     "when": "p2=2 !p2.clear !took.joss",
+     "bumped": ["Touch me again.", "Oh, do that twice.", "Back."],
+     "lines": [
+      {
+       "id": "p2_toll", "opens": true, "when": "!took.joss.out",
+       "words": "Another one from the Pump. Twenty litres and the buggy moves. Or a tenth of what's in that tank, and I'll help them hook the hose up myself. It's a toll, sweetheart. Your lot charge one at the gate. This is the same thing, with fewer hats.",
+       "answers": [
+        {"words": "Twenty litres. Move the buggy.", "needs": "water>=20", "next": "p2_paid", "does": "water-20 p2.clear=1 p2.how=2", "log": "Paid Joss her toll of twenty litres at the Narrows."},
+        {"words": "Move it, or I move you. (It will be a fight.)", "deed": "beat"},
+        {"words": "What is the next tanker's night worth to you, and the road it takes?", "next": "p2_sell"},
+        {"words": "I am thinking."}
+       ]
+      },
+      {"id": "p2_paid", "words": "Twenty. See how easy? Shift it, boys. Tell the Pump the Narrows is open for business, same time next month."},
+      {
+       "id": "p2_sell",
+       "words": "Now that's a different conversation. A hundred litres. You tell me the night and the road, and then you walk home to the gate and say the tanker never came through. And these two? That's my business, not yours.",
+       "answers": [
+        {"words": "A hundred. Next dark of the moon, by the Pylon Track.", "next": "p2_sold", "does": "water+100 p2=101 p2.how=4 marsh=1 st.pump-30 trust-3", "log": "Sold Joss the night and the road of the Pump's next tanker, for a hundred litres, and left Odile Marsh and Teague to her."},
+        {"words": "No."}
+       ]
+      },
+      {"id": "p2_sold", "words": "A hundred, counted. Walk north and don't look round. You won't like what you hear, and it won't be anything to do with you."}
+     ]
+    }
+   ]
+  }
+ }
+}

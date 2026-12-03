@@ -72,6 +72,13 @@ enum class ETownDeed : uint8
 
 	/** A paid visit with Fennel in the back trailer */
 	Visit,
+
+	/**
+	 *  Fights whoever is being talked to, for nothing but who is left standing: no collar and no water changes hands.
+	 *  Settled as a taking is, under their mark: "<mark>.out" is 1 they were beaten down, 2 they are dead (and gone
+	 *  from where they stood), 3 it was the player who went down. What comes of it is the work's own to say.
+	 */
+	Beat,
 };
 
 /** One thing the player can say back */
@@ -94,6 +101,14 @@ struct FTownAnswer
 	/** It can be said only while this holds of the town's marks ("w1=2 !wynn"): otherwise it is not there. See ATownGameMode::Holds. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Talk")
 	FString When;
+
+	/**
+	 *  "Something else.": it goes on to whatever else they would have begun with, had this not been what they began
+	 *  with. Several pieces of work may each have something for one person to say first; the one that speaks first is
+	 *  answered, and this is how the rest are got to. It is there only while there is something else.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Talk")
+	bool bOther = false;
 
 	/**
 	 *  What saying it takes ("water>=30"). It is always there to be read; said without what it takes, the player is told
@@ -150,6 +165,15 @@ struct FTownLine
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Talk")
 	bool bOpens = false;
+
+	/**
+	 *  The piece of work a line belongs to, by its mark ("w2"), where a piece of work gave somebody the line to say
+	 *  (Tools/town_lists.py). A talk begins at a line of work that is in hand before any that is not (an offer of other
+	 *  work, what is said once work is done, what they always say), whichever list happened to be read last. None is a
+	 *  line they always had.
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Talk")
+	FName Work;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Talk")
 	FString When;
@@ -312,6 +336,13 @@ struct FTownPerson
 	/** Whose they are, by the power's key ("wardens"): walking into them is taken up with that power. None is nobody's. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Person")
 	FName Of;
+
+	/**
+	 *  What they have in them if it comes to a fight: strength, speed, nerve, cunning, each nought to five. Empty is
+	 *  nobody much, drawn from who and where they are (ATownGameMode::GoFor).
+	 */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Person")
+	TArray<int32> Fights;
 
 	/** What they say when the player walks into them: one of these, in turn */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Person")

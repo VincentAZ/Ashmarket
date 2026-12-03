@@ -1,0 +1,77 @@
+{
+ "about": "Claim jumpers: sent up the Skip by the Guildmaster; Tinsnip; the minder beaten; the five led to Ridgeline on a rope and handed over as hands.",
+ "water": 40,
+ "steps": [
+  {
+   "place": "The Scrappers' Yard"
+  },
+  {
+   "talk": "Guildmaster Okafor-Reyes",
+   "hears": "no mark on you",
+   "say": [
+    "I will go up"
+   ]
+  },
+  {
+   "expect": "s1=2 skip=1"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "Tinsnip",
+   "hears": "The Guildmaster sent one",
+   "say": [
+    "I will see to it"
+   ]
+  },
+  {
+   "expect": "s1=3"
+  },
+  {
+   "here": "Brace"
+  },
+  {
+   "here": "Juno Abara"
+  },
+  {
+   "talk": "Brace",
+   "hears": "Thole's crew",
+   "say": [
+    "The mark stands"
+   ]
+  },
+  {
+   "outcome": 1
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "expect": "took.brace.out=1 s1.how=1"
+  },
+  {
+   "gone": "Brace"
+  },
+  {
+   "talk": "Juno Abara",
+   "hears": "He's down",
+   "say": [
+    "Hold out your wrists"
+   ]
+  },
+  {
+   "expect": "s1.led=1 held.s1.w1 held.s1.w5 tow=5"
+  },
+  {
+   "talk": "Tinsnip",
+   "hears": "gone quiet",
+   "say": [
+    "hands for hire"
+   ]
+  },
+  {
+   "expect": "s1=100 s1.freed=1 !s1.sold tow=0 water=70 st.scrappers=10 st.freetags=5"
+  }
+ ]
+}

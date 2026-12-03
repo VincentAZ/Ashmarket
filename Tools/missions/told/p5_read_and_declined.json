@@ -1,0 +1,92 @@
+{
+ "about": "The meeting: a salvage right bought, the box brought up and read, the Pipe told so, the upper gallery seen, and the chair declined.",
+ "water": 60,
+ "marks": "p4=100 st.pump=45 gate.out=1",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "steel box",
+   "say": [
+    "I will bring the box"
+   ],
+   "off": [
+    0,
+    -160
+   ]
+  },
+  {
+   "expect": "p5=2"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "here": "A raider on the steps"
+  },
+  {
+   "talk": "Tinsnip",
+   "hears": "water office",
+   "say": [
+    "A day's right"
+   ]
+  },
+  {
+   "expect": "p5.right=1 p5.clear=1 water=30"
+  },
+  {
+   "gone": "A raider on the steps"
+  },
+  {
+   "door": "Go down into the water office"
+  },
+  {
+   "expect": "p5.box=1"
+  },
+  {
+   "door": "Break the wire seal"
+  },
+  {
+   "expect": "p5.box=2"
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "county box",
+   "say": [
+    "Yes. I know"
+   ],
+   "off": [
+    0,
+    -160
+   ]
+  },
+  {
+   "expect": "p5=3 p5.read=1"
+  },
+  {
+   "door": "Go in at the clerks' door"
+  },
+  {
+   "expect": "p5=4"
+  },
+  {
+   "wait": 11
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "You have been up",
+   "say": [
+    "Why show me",
+    "Not me"
+   ]
+  },
+  {
+   "expect": "p5=100 boss=2 st.pump=85"
+  }
+ ]
+}

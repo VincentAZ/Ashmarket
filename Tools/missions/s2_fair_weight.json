@@ -1,0 +1,88 @@
+{
+ "about": "S2, Fair weight (for-review/design/faction-quests.md, 2.5). Tinsnip, at Ridgeline: the Wardens take one salvage cart in five at the gate as their cut. Get the Guild a month at one in ten or better. Ways: 40 L to Captain Voss, at the back table in the Velvet Tin's court, buys the month (it costs nothing to somebody the Wardens trust: st.wardens>=20); face down Sergeant Rook's shift at the tally desk (it takes fear of 5 or more, and is talked about: heat); run three loads in by the wall drain at night with a Guild crew (it takes the Free Tags' hatch, f1 done, or their regard; one time in three the wall watch sees it); or sell the Guild's drain route to Voss for 40 L. Marks: s2 (2 in hand, 100 done, 101 the route sold), s2.how (1 Voss paid, 2 Voss owed it, 3 the shift faced down, 4 by the drain), s2.roll, drain.barred (the Wardens have barred the wall drain: read by the Free Tags' work), rig (a Scrapper's rig, lent: nothing reads it yet). CALLS THAT ARE MINE: the three loads through the drain are told and not walked; repairs a tenth cheaper while the cut is low is not built.",
+ "key": "s2",
+ "name": "Fair weight",
+ "faction": "scrappers",
+ "giver": "Tinsnip, at Ridgeline, the Guild's yard in the Bones (up the Skip from the Scrappers' yard)",
+ "steps": [
+  [2, "The Wardens take one Guild cart in five at the gate. Tinsnip wants a month at one in ten. Captain Voss sells that sort of thing, at the back table in the Velvet Tin's court. Sergeant Rook's shift does the taking, at the tally desk in the Gate Yard. And there is a way into the town that passes no gate at all. Then tell Tinsnip."],
+  [100, "The Guild's carts pay one in ten at the gate for a month."],
+  [101, "Captain Voss knows how the Guild meant to bring its carts in."]
+ ],
+ "tally": [
+  {"words": "A month at one cart in ten", "when": "s2.how"},
+  {"words": "Tell Tinsnip", "when": "s2>=100"}
+ ],
+ "always": [
+  {"when": "s2.roll=1 s2.how=4 !s2.seen", "does": "s2.seen=1 st.wardens-5", "said": "The wall watch counted three carts coming out of the dam's foot that never went in at the gate."}
+ ],
+ "places": {
+  "The Bones": {
+   "lines": {
+    "Tinsnip": [
+     {
+      "id": "s2_offer", "opens": true, "when": "s1>=100 !s2 st.scrappers>=-19",
+      "words": "You did the house. So here's the thing that's actually killing us. Every fifth cart we push through the gate, the Wardens keep. Not a fifth of what's on it. The cart. One in five, for standing there. I want a month at one in ten. I don't care how. Forty-five litres, and I'll put a rig on your back so the yard knows you.",
+      "answers": [
+       {"words": "A month at one in ten. I will get it.", "next": "s2_how", "does": "s2=2", "log": "Took Tinsnip's work: a month at one cart in ten at the gate."},
+       {"words": "Not this one."}
+      ]
+     },
+     {"id": "s2_how", "words": "Voss sells the gate by the month, same as she sells everything, and she drinks at the Tin. Rook's shift does the counting, and Rook can't be bought, but his shift can be stared at. Or. There's a pipe under the dam that comes out below the wall. We've never dared it. You might know people who have."},
+     {
+      "id": "s2_waiting", "opens": true, "when": "s2=2 !s2.how",
+      "words": "One in five. I counted them out through the gate this morning. Four for us and one for a man with a lamp.",
+      "answers": [
+       {"words": "There is a hatch on Rotgut Row, and a drain under the dam. Give me a crew and three carts, tonight.", "when": "f1>=100|st.freetags>=10 !drain.barred", "next": "s2_drain", "does": "s2.roll=?3 s2.how=4 dark:7", "log": "Three of the Guild's loads went into town by the wall drain, at the change of the wall watch, and paid nobody anything."},
+       {"words": "Not yet."}
+      ]
+     },
+     {"id": "s2_drain", "words": "Three carts, down a pipe, in the dark, and my crew's still shaking. And not one of them counted at the gate. If the watch didn't see, we can do that every dark of the moon. That's better than one in ten. That's none."},
+     {
+      "id": "s2_report", "opens": true, "when": "s2=2 s2.how",
+      "words": "Well? I've a cart loaded and I'd like to know if I'm losing it.",
+      "answers": [
+       {"words": "One cart in ten, for a month. It is settled.", "next": "s2_done", "does": "s2=100 water+45 st.scrappers+10 rig=1", "log": "Got the Guild a month at one cart in ten at the gate. Forty-five litres, and a Scrapper's rig."}
+      ]
+     },
+     {"id": "s2_done", "words": "A month. That's six carts I keep. Forty-five litres, and here, put this on. It's a rig. Leather, hooks, a crew's chalk mark. Wear it in the yard and nobody asks who you are. The Guildmaster'll want to see you. The vote's coming, and he's short of people who get things done."},
+     {"id": "s2_sold", "opens": true, "when": "s2=101", "words": "Voss's lot barred the drain this morning. Welded. Nobody knew about that pipe but us and whoever we told. I told one person. Get off Guild ground."}
+    ]
+   }
+  },
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "s2_voss", "opens": true, "when": "s2=2 !s2.how",
+      "words": "The Guild's sent somebody to talk about its carts. I can tell by the way you're not looking at my glass. One in five is the gate's cut. It's been one in five since before I had the badge.",
+      "answers": [
+       {"words": "Forty litres, for a month at one in ten.", "when": "st.wardens<20", "needs": "water>=40", "next": "s2_voss_paid", "does": "water-40 s2.how=1", "log": "Paid Captain Voss forty litres for a month at one Guild cart in ten."},
+       {"words": "I stood your gate and collected your cut. A month at one in ten, for that.", "when": "st.wardens>=20", "next": "s2_voss_owed", "does": "s2.how=2", "log": "Captain Voss gave the Guild a month at one cart in ten, for what the Wardens owe me."},
+       {"words": "The Guild means to bring its carts in by the wall drain, and pay you nothing.", "next": "s2_voss_told", "does": "water+40 st.wardens+10 st.scrappers-20 s2=101 drain.barred=1 drain.open=0", "log": "Sold the Guild's way in by the wall drain to Captain Voss, for forty litres."},
+       {"words": "Nothing. Enjoy the glass."}
+      ]
+     },
+     {"id": "s2_voss_paid", "words": "Forty, for a month. I'll tell Rook the Guild's carts are one in ten till the moon's back. He'll hate it. He'll do it, because it's an order, and Rook's the last man alive who thinks that's a reason."},
+     {"id": "s2_voss_owed", "words": "You did, and the count was right, which is more than I can say for my own people. A month. One in ten. Don't come back for a second month on the same favour."},
+     {"id": "s2_voss_told", "words": "The drain. Under my own wall. Forty litres, and I'll have a welder on that grate before the watch changes. You've just cost the Guild every cart it'll push for a year. I do like somebody who knows which way a thing is going."}
+    ]
+   }
+  },
+  "Main Street": {
+   "lines": {
+    "Sergeant Rook": [
+     {
+      "id": "s2_rook", "opens": true, "when": "s2=2 !s2.how",
+      "words": "Guild carts. One in five, by the Captain's order. I count them through and I mark the fifth. I don't set it.",
+      "answers": [
+       {"words": "This month your shift counts to ten. Look at me, and tell me it will not.", "needs": "fear>=5", "next": "s2_rook_stared", "does": "s2.how=3 heat+1 st.wardens-5", "log": "Faced down the gate shift: the Guild's carts go through at one in ten."},
+       {"words": "Then I am asking the wrong man."}
+      ]
+     },
+     {"id": "s2_rook_stared", "words": "I've read your line. I know what you did in the Gut and I know what's been said since. My shift has families. One in ten, this month, and I'll write down why. You'll find I write everything down."}
+    ]
+   }
+  }
+ }
+}

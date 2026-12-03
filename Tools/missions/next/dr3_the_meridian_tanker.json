@@ -1,0 +1,198 @@
+{
+ "about": "The drought's third piece of work, The Meridian tanker (for-review/design/faction-quests.md, 3, D3; its mark is 'dr3'). During the drought, five cards go up on the Last Call's board in five hands about one thing: a 4,000 L tanker the Scrappers' Guild has bought from Meridian, 210 miles east, has come in along the Pylon Track and stopped at the Stuck Mile, with raiders on it. Each of the town's powers wants something different done with it. Outside the wall, where the road goes into the Narrows: the raiders' toll is 40 L, or their tallyman is fought (deed 'beat'); then the Meridian driver is told where to take it. To the Guild's scale (the price drops at once, and the Meridian road is open). Home again, on the Pump's water (the drought runs its length, and Meridian sends no more). Sold to the book on the road (two hundred new slips). In by the gate, with a quarter to the Wardens (they are paid for a month by nobody's leave). To the Tailwater, and in by the wall drain, to be given away under the overpass (it takes the drain). Or kept: four thousand litres, and every power in the town against the player. Marks: dr3 (2 in hand, 100 done), gate.out, dr3.clear (the raiders are dealt with), dr3.to (1 the Guild, 2 turned back, 3 the Chainmen, 4 the Wardens, 5 the Free Tags, 6 kept), meridian (1 the road is open: one of the five things 'Burn it' counts), took.tally.out. CALLS THAT ARE MINE: nobody asks in person, the five cards are read at the board; forty litres is paid for the bringing by whoever got it; kept, it is the design's 4,000 L in the player's purse, which is more water than anything else in the game costs: HIS TO RULE ON; what the price does afterwards is not built.",
+ "key": "dr3",
+ "name": "The Meridian tanker",
+ "faction": "",
+ "giver": "Five cards, in five hands, on the Last Call's board",
+ "steps": [
+  [
+   2,
+   "A tanker from Meridian, 4,000 L, bought by the Guild, is stopped outside the wall where Gate Road goes into the Narrows, with raiders on it. The Guild wants it at its scale. The Pump wants it turned back. The Chainmen want it bought on the road. The Wardens want it in by the gate, and a quarter of it. The Free Tags want it at the Tailwater. Go out by the wicket, and decide."
+  ],
+  [
+   100,
+   "It is settled where Meridian's water went."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "The raiders at the Stuck Mile",
+   "when": "dr3.clear"
+  },
+  {
+   "words": "Tell the driver where it goes",
+   "when": "dr3>=100"
+  }
+ ],
+ "always": [
+  {
+   "when": "took.tally.out=1 dr3=2 !dr3.clear",
+   "does": "dr3.clear=1",
+   "said": "The tallyman is down, and his people are getting off the tanker's running boards without being told."
+  },
+  {
+   "when": "took.tally.out=2 dr3=2 !dr3.clear",
+   "does": "dr3.clear=1",
+   "said": "The tallyman is dead in the road, and there is nobody on the tanker's running boards any more."
+  }
+ ],
+ "places": {
+  "The Last Call": {
+   "doors": [
+    {
+     "prompt": "Read the five cards about the Meridian tanker",
+     "x": -38.2,
+     "y": 262.6,
+     "when": "drought dr1>=100 !dr3",
+     "does": "dr3=2 gate.out=1",
+     "said": "Five cards, pinned one over another, in five hands. A square hand, on Guild weigh-tickets: BRING IT TO THE SCALE. A clerk's copperplate: IT GOES HOME. THE BOSS WILL BE OBLIGED. Bookkeeper's ink, no capitals: buy it on the road. A Warden's block letters: IN BY THE GATE. ONE QUARTER. And a card with a clipped corner, in pencil: the Tailwater. They are all about the same four thousand litres.",
+     "log": "Five cards on the Last Call's board: a tanker from Meridian is stopped outside the wall, and everybody wants it."
+    }
+   ]
+  },
+  "The Flats": {
+   "people": [
+    {
+     "name": "The Meridian driver",
+     "prompt": "Talk to the tanker's driver",
+     "body": "Mix14",
+     "cloth": [
+      0.06,
+      0.055,
+      0.04
+     ],
+     "x": -3.0,
+     "y": -80.4,
+     "facing": 200,
+     "stand": "stand",
+     "when": "dr3=2",
+     "bumped": [
+      "Hey now.",
+      "Easy, friend.",
+      "Long road. Mind me."
+     ],
+     "lines": [
+      {
+       "id": "dr3_stuck",
+       "opens": true,
+       "when": "!dr3.clear",
+       "words": "Two hundred and ten miles of salt, and I get stopped in sight of the wall. Ezra Pym, out of Meridian. Four thousand litres, bought and paid for by your Guild. Those people on my running boards say there's a toll, and the man with the notched stick says it's forty."
+      },
+      {
+       "id": "dr3_where",
+       "opens": true,
+       "when": "dr3.clear",
+       "words": "Road's open. I've had five different people shout at me from that wall since sunup, and every one of them told me where this water's going. You're the first who's come out and stood in front of the truck. So you tell me.",
+       "answers": [
+        {
+         "words": "To the Guild's scale. They paid for it.",
+         "next": "dr3_done",
+         "does": "dr3.to=1 dr3=100 meridian=1 water+40 st.scrappers+15 st.pump-15",
+         "log": "Brought Meridian's tanker in to the Guild's scale. The price fell that evening."
+        },
+        {
+         "words": "Turn round. The Pump will pay you more to go home than the Guild paid you to come.",
+         "next": "dr3_done",
+         "does": "dr3.to=2 dr3=100 water+40 st.pump+15 st.scrappers-20",
+         "log": "Turned Meridian's tanker back, for the Pump."
+        },
+        {
+         "words": "Sell it here, on the road, to the book. They will sell it in town on credit.",
+         "next": "dr3_done",
+         "does": "dr3.to=3 dr3=100 water+40 st.chainmen+10 st.scrappers-10",
+         "log": "Had Meridian's tanker sold to the Chainmen on the road. Two hundred new slips."
+        },
+        {
+         "words": "In by the gate. The Wardens take a quarter of it.",
+         "next": "dr3_done",
+         "does": "dr3.to=4 dr3=100 meridian=1 water+40 st.wardens+10 st.scrappers-5",
+         "log": "Brought Meridian's tanker in by the gate. The Wardens took a quarter."
+        },
+        {
+         "words": "To the Tailwater, under the dam. It goes in by the wall drain, and is given away.",
+         "when": "drain.open",
+         "next": "dr3_done",
+         "does": "dr3.to=5 dr3=100 meridian=1 st.freetags+10 trust+3 st.pump-15",
+         "log": "Took Meridian's tanker to the Tailwater. Its water went in by the wall drain and was given away under the overpass."
+        },
+        {
+         "words": "It is mine. Get down from the cab.",
+         "next": "dr3_kept",
+         "does": "dr3.to=6 dr3=100 water+4000 st.scrappers-20 st.pump-20 st.chainmen-20 st.wardens-20 st.freetags-20 heat+4 trust-5",
+         "log": "Kept Meridian's tanker. Four thousand litres, and nobody in the town who does not want me dead for it."
+        },
+        {
+         "words": "Wait here a while longer."
+        }
+       ]
+      },
+      {
+       "id": "dr3_done",
+       "words": "Then that's where it goes. I'll tell Meridian who came out and stood in the road. Whether we send another depends a good deal on what I say."
+      },
+      {
+       "id": "dr3_kept",
+       "words": "Yours. All right. I'm getting down. I've a wife in Meridian, and I'd like to tell her this myself. You know there's nowhere on this side of the salt you can hide four thousand litres. Not from all of them at once."
+      }
+     ]
+    },
+    {
+     "name": "A raider with a tally stick",
+     "prompt": "Talk to the man with the notched stick",
+     "body": "Meat19",
+     "cloth": [
+      0.09,
+      0.04,
+      0.03
+     ],
+     "x": -2.4,
+     "y": -90.0,
+     "facing": 0,
+     "stand": "hips",
+     "taken": "took.tally",
+     "fights": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "when": "dr3=2 !dr3.clear !took.tally",
+     "lines": [
+      {
+       "id": "dr3_toll",
+       "opens": true,
+       "when": "!took.tally.out",
+       "words": "Forty. A notch for every load that comes up this road, and forty for every notch. That's a big load. I'd be within my rights to say eighty. Call it my good nature.",
+       "answers": [
+        {
+         "words": "Forty litres. Get off the truck.",
+         "needs": "water>=40",
+         "next": "dr3_paid",
+         "does": "water-40 dr3.clear=1",
+         "log": "Paid the raiders' toll of forty litres on Meridian's tanker."
+        },
+        {
+         "words": "No notch today. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "I am counting my water."
+        }
+       ]
+      },
+      {
+       "id": "dr3_paid",
+       "words": "Forty, and a notch. Off the boards, all of you. Pleasure doing business with the big town."
+      },
+      {
+       "id": "dr3_won",
+       "opens": true,
+       "when": "took.tally.out=3",
+       "words": "That's a notch for you, as well. It's still forty."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,110 @@
+{
+ "about": "A cell of your own: offered; the room rented of Mash; Brody for a wage; Vance for Mace put down; Marrow (set as done); and it stands.",
+ "water": 150,
+ "owner": true,
+ "marks": "f1=100 f2=100 f3=100 f4=100 longlot=2 st.freetags=45 gate.out=1 hatch=1",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "Weir",
+   "hears": "last time",
+   "say": [
+    "What does a cell need",
+    "I will stand one up"
+   ]
+  },
+  {
+   "expect": "f5=2"
+  },
+  {
+   "talk": "Mash",
+   "hears": "room behind the bus",
+   "say": [
+    "Eighty litres"
+   ]
+  },
+  {
+   "expect": "f5.house=1 water=70"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "Cal Brody",
+   "hears": "which end of the rope",
+   "say": [
+    "Nine litres down"
+   ]
+  },
+  {
+   "expect": "f5.brody=1 water=61"
+  },
+  {
+   "talk": "Dita Vance",
+   "hears": "I'll come",
+   "say": [
+    "Mace will be on the ground"
+   ]
+  },
+  {
+   "expect": "f5.vance=1"
+  },
+  {
+   "talk": "Marrow",
+   "hears": "far end",
+   "say": [
+    "I will bring you one"
+   ]
+  },
+  {
+   "expect": "f5.marrow=1"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "talk": "Mace",
+   "hears": "You again",
+   "say": [
+    "sends her regards"
+   ]
+  },
+  {
+   "outcome": 1
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "expect": "f5.vance=2"
+  },
+  {
+   "talk": "Dita Vance",
+   "hears": "I heard",
+   "say": [
+    "Then you are in"
+   ]
+  },
+  {
+   "expect": "f5.vance=3"
+  },
+  {
+   "set": "f5.marrow=2"
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "Weir",
+   "hears": "A house, three people",
+   "say": [
+    "It stands"
+   ]
+  },
+  {
+   "expect": "f5=100 cell=1 st.freetags=75"
+  }
+ ]
+}

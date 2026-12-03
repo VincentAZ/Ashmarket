@@ -1,0 +1,23 @@
+{
+ "about": "The queue: the first drought morning begins by itself; a drum is bought for the end of the line.",
+ "water": 120,
+ "marks": "drought=1",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "expect": "dr1=2"
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "Double",
+   "say": [
+    "Sell me a drum"
+   ]
+  },
+  {
+   "expect": "dr1=100 dr1.how=2 water=20 trust=43 st.freetags=5"
+  }
+ ]
+}

@@ -259,7 +259,16 @@ void AGutHUD::DrawHUD()
 
 		const FGutTaking Taking = GameMode->GetTaking();
 
-		if (Taking.Kind == 0)
+		if (Taking.Kind == 3)
+		{
+			// fought for nothing but who is left standing
+			DrawLabel(Outcome == 1 ? FString::Printf(TEXT("%s IS DOWN"), *Name.ToUpper()) : (Outcome == 2 ? FString::Printf(TEXT("%s IS DEAD"), *Name.ToUpper()) : FString::Printf(TEXT("%s PUT YOU DOWN"), *Name.ToUpper())),
+				CenterX, 170.0f, 54, Outcome == 1 ? GutHUDColors::Text : GutHUDColors::Warning, true);
+			DrawLabel(Outcome == 1 ? FString::Printf(TEXT("%s will remember who put %s there."), Who.HeCap(), Who.Him())
+				: (Outcome == 2 ? FString(TEXT("You hit too hard. That will be talked about.")) : FString::Printf(TEXT("%s left you on the ground, and walked away."), Who.HeCap())),
+				CenterX, 255.0f, 24, GutHUDColors::Text, true);
+		}
+		else if (Taking.Kind == 0)
 		{
 			DrawLabel(Outcome == 1 ? FString::Printf(TEXT("%s IS DOWN"), *Name.ToUpper()) : (Outcome == 2 ? FString::Printf(TEXT("%s IS DEAD"), *Name.ToUpper()) : FString::Printf(TEXT("%s GOT AWAY"), *Name.ToUpper())),
 				CenterX, 170.0f, 54, Outcome == 1 ? GutHUDColors::Text : GutHUDColors::Warning, true);
@@ -352,7 +361,12 @@ void AGutHUD::DrawHUD()
 			DrawPanel(CenterX, 164.0f, 1260.0f, 300.0f);
 			DrawLabel(TEXT("THE DEAD END"), CenterX, 170.0f, 54, GutHUDColors::Text, true);
 
-			if (Taking.Kind == 0)
+			if (Taking.Kind == 3)
+			{
+				DrawLabel(FString::Printf(TEXT("It has come to this. Beat %s down."), Who.Him()), CenterX, 250.0f, 24, GutHUDColors::Text, true);
+				DrawLabel(FString::Printf(TEXT("A killing will be talked about. And %s will hurt you if %s can."), Who.He(), Who.He()), CenterX, 284.0f, 20, GutHUDColors::DimText, true);
+			}
+			else if (Taking.Kind == 0)
 			{
 				DrawLabel(FString::Printf(TEXT("No tag, and nowhere left to run. Beat %s down."), Who.Him()), CenterX, 250.0f, 24, GutHUDColors::Text, true);
 				DrawLabel(FString::Printf(TEXT("Do not kill %s: nobody buys the dead. And %s will hurt you if %s can."), Who.Him(), Who.He(), Who.He()), CenterX, 284.0f, 20, GutHUDColors::DimText, true);

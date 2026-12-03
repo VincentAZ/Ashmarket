@@ -12,8 +12,11 @@
 
  "start": {"x": 114.4, "y": 176.2, "facing": 90},
  "arrivals": [
-  {"name": "from_pool_street", "x": 114.4, "y": 176.2, "facing": 90}
+  {"name": "from_pool_street", "x": 114.4, "y": 176.2, "facing": 90},
+  {"name": "from_the_skip", "x": 135.6, "y": 194.4, "facing": 270}
  ],
+
+ "arrive_does": "(guildmaster=2)dellarosa.plate=1",
 
  "beds": [],
 
@@ -70,6 +73,7 @@
   {"model": "main_lamp_mast", "x": 136.6, "y": 197.6, "yaw": 270, "light": {"kind": "spot", "candela": 6000, "reach": 18, "cone": 60, "colour": "lamp", "shadows": true, "off": 0.15, "size": 0.12, "note": "the work lamp over the weighbridge"}},
   {"model": "street_lamp_01", "x": 113.6, "y": 180.4, "lamp": true},
 
+  {"model": "main_lantern", "x": 136.9, "y": 188.9, "yaw": 200, "light": {"candela": 1500, "reach": 8, "colour": "lantern", "off": 0.2, "size": 0.1, "shadows": true, "note": "Old Dace's lantern, by the stacks"}},
   {"model": "main_fire_drum", "x": 120.4, "y": 205.6, "yaw": 70, "light": {"candela": 2400, "reach": 10, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "note": "a fire at the plate bay"}},
   {"model": "old_tyre", "x": 121.9, "y": 206.6},
   {"model": "old_tyre", "x": 122.5, "y": 205.9},
@@ -119,6 +123,8 @@
  "doors": [
   {"prompt": "Out of the gate, to Pool Street", "x": 112.4, "y": 176.2, "deed": "go", "to": "/Game/Town/Lvl_PoolStreet", "arrive": "from_scrappers", "walk_through": true,
    "mouth": {"x": [111.9, 112.9], "y": [174.4, 178.15]}},
+  {"prompt": "Ride the Skip up, to the Bones", "x": 137.0, "y": 194.4, "deed": "go", "to": "/Game/Town/Lvl_Bones", "arrive": "from_the_skip", "when": "skip",
+   "shut": "The Skip: a cable up to the east rim and a cage that carries plate down and crews up. The winch hand looks at your neck, and then at the Guildmaster's cab. Nobody rides it who the Guild has not sent."},
   {"prompt": "Look in at the cab", "x": 127.9, "y": 196.9, "shut": "A scale's dial, a bundle of tickets on a spike, and a necklace of car keys hung on the mirror: sixty of them, more or less."}
  ],
 

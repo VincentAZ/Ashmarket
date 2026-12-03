@@ -1,0 +1,17 @@
+{
+ "about": "Shill, bid up at the table: the Guild's bidder goes to 84, and the player stops in time. (An owner: in a test run somebody who has never owned anybody bids with the yard's first 70 L and not the purse.)",
+ "water": 120,
+ "owner": true,
+ "marks": "c1=100 c2=100",
+ "steps": [
+  {"place": "Block Square"},
+  {"talk": "Mother Ledger", "hears": "read you your line", "say": ["What work", "I will push the price"]},
+  {"expect": "c3=2"},
+  {"put_up": "calloway"},
+  {"bid": 10},
+  {"hammer": true},
+  {"expect": "calloway.sold calloway.to=1 calloway.went>=76 !held.calloway"},
+  {"talk": "Mother Ledger", "hears": "more than double", "say": ["Sixty litres"]},
+  {"expect": "c3=100 st.chainmen>=15 st.scrappers<=-15 water=180"}
+ ]
+}

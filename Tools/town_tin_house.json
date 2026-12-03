@@ -119,7 +119,7 @@
       {"words": "A cup, then.", "deed": "trade"},
       {"words": "Who's working tonight?", "next": "who"},
       {"words": "Nothing."}]},
-    {"id": "who", "words": "Six on the floor. Marigold, Aster, Clover, Fennel, Rue, and Yarrow there, losing at nothing. The other six have company. You pay whoever you go with, first, and I never saw it."}
+    {"id": "who", "words": "Seven on the floor. Marigold, Aster, Clover, Fennel, Rue, Sorrel, and Yarrow there, losing at nothing. The other five have company. You pay whoever you go with, first, and I never saw it."}
    ]
   },
   {
@@ -221,6 +221,23 @@
     {"id": "room", "opens": true, "when": "tin.with=6", "words": "Here. The good pillow's yours. I'll tell you how I lost everything in one night. It takes about an hour, and it's a better story than it should be. After that nobody talks.",
      "answers": [
       {"words": "Stay the night.", "does": "tin.with=0 tin.yarrow+8 tin.nights+1 mend:30 compose dark:8 walk:back", "log": "A night at the Velvet Tin with Yarrow, who told me how he lost it all at the window and made it sound like winning. He asked me for nothing, and I had the feeling that cost him."},
+      {"words": "Leave. (The water stays paid.)", "does": "tin.with=0 walk:back"}]}
+   ]
+  },
+  {
+   "name": "Sorrel", "prompt": "Talk to Sorrel", "body": "Sorrel", "cloth": [0.075, 0.012, 0.05],
+   "x": 0.4, "y": 1.0, "facing": 200, "stand": "stand_f",
+   "ways": {"room": {"points": [[2.9, 0.0], [4.1, 0.0], [4.55, 0.6]], "facing": 235}, "back": {"points": [[4.1, 0.0], [2.9, 0.0], [0.4, 1.0]], "facing": 200}},
+   "lines": [
+    {"id": "hello", "words": "Sorrel. Ten litres. I was a cloth merchant, before the book took the stock and the debt took me, so I'll tell you for nothing that your seams are a disgrace. The caller comes to me every sixth night. I hear a sale before the Block does.",
+     "answers": [
+      {"words": "Go with Sorrel. (10 L)", "when": "!tin.with", "needs": "water>=10", "does": "water-10 tin.with=7 walk:room"},
+      {"words": "What do you hear, Sorrel?", "next": "hears"},
+      {"words": "Not tonight."}]},
+    {"id": "hears", "words": "Which bidders at the rope are the house's own, pushing a price for it. Which reserves are lies. That Strand's lot book and the big book don't agree, and which of them is wrong on purpose. I keep an account of everything. Kindnesses too. You haven't any on it yet."},
+    {"id": "room", "opens": true, "when": "tin.with=7", "words": "Take that off. No, give it here, you'll tear it. I'll turn that collar while you sleep. It's been wearing a line into your neck since the Block, and nobody's told you.",
+     "answers": [
+      {"words": "Stay the night.", "does": "tin.with=0 tin.sorrel+8 tin.nights+1 mend:20 compose dark:8 walk:back", "log": "A night at the Velvet Tin with Sorrel. She mended my coat by the lamp while I slept, and wrote the hour's work down in a book of her own, under 'given'."},
       {"words": "Leave. (The water stays paid.)", "does": "tin.with=0 walk:back"}]}
    ]
   }

@@ -1,0 +1,72 @@
+{
+ "about": "Dead weight: taken from Weir; the four tied and led out of the room, Marlowe dosed; the wall's lamp paid; out at the Tailwater unseen; up to the boat house, and handed to Marrow.",
+ "water": 50,
+ "marks": "f1=100",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "Weir",
+   "hears": "still shed",
+   "say": [
+    "I will walk them out"
+   ]
+  },
+  {
+   "expect": "f2=2 hatch=1 drain.open=1"
+  },
+  {
+   "place": "Under the Dam"
+  },
+  {
+   "here": "Petra Lund"
+  },
+  {
+   "here": "Cal Brody"
+  },
+  {
+   "talk": "Dita Vance",
+   "hears": "You're Weir's",
+   "say": [
+    "Give Osei the dose",
+    "Wrists out"
+   ],
+   "off": [
+    0,
+    110
+   ]
+  },
+  {
+   "expect": "f2.dosed=1 f2.led=1 held.f2.vance held.f2.lund held.f2.marlowe held.f2.brody tow=4"
+  },
+  {
+   "gone": "Petra Lund"
+  },
+  {
+   "door": "Hold up ten litres"
+  },
+  {
+   "expect": "f2.watch=1 water=40"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "expect": "f2.led=2 !f2.seen tow=4"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "Marrow",
+   "hears": "off the drain",
+   "say": [
+    "They are yours now"
+   ]
+  },
+  {
+   "expect": "f2=100 f2.got=4 tow=0 water=55 st.freetags=10 pick=1"
+  }
+ ]
+}

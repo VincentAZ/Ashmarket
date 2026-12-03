@@ -112,6 +112,46 @@ void ATownGameMode::GetBidders(int32 Line, const FGutStableFighter& Offer, TArra
 
 		Left.RemoveAt(Picked);
 	}
+
+	// Somebody a piece of work has on the Block has whoever the work says wants them: besides the houses, or instead of
+	// them. They come first, in the order the work names them, so that who took the lot can be told by number
+	// ("calloway.to"). A name given more than once goes as far as the first of its entries whose time it is; somebody
+	// whose time it is not at all is still listed, so that the numbers stay the same, and will not open.
+	if (const FTownMissionLot* Wanted = FindMissionLot(Offer.TakenAs))
+	{
+		if (Wanted->bOnlyThese)
+		{
+			OutBidders.Reset();
+		}
+
+		TArray<FTownBidder> Named;
+
+		for (const FTownMissionBidder& One : Wanted->Bidders)
+		{
+			FTownBidder* Known = Named.FindByPredicate([&One](const FTownBidder& Other) { return Other.Name == One.Name; });
+
+			if (!Known)
+			{
+				Known = &Named.AddDefaulted_GetRef();
+				Known->Name = One.Name;
+				Known->Limit = -1.0f;
+			}
+
+			if (Known->Limit < 0.0f && Holds(One.When))
+			{
+				Known->Limit = One.Limit;
+			}
+		}
+
+		for (FTownBidder& One : Named)
+		{
+			One.Limit = FMath::Max(One.Limit, 0.0f);
+
+			OutBidders.RemoveAll([&One](const FTownBidder& Other) { return Other.Name == One.Name; });
+		}
+
+		OutBidders.Insert(Named, 0);
+	}
 }
 
 bool ATownGameMode::IsSoldAway(int32 Line, FString* OutTo) const
@@ -688,6 +728,17 @@ bool ATownGameMode::PutUp(int32 Line)
 	return true;
 }
 
+bool ATownGameMode::PutUpMarked(const FName& Mark)
+{
+	TArray<FGutStableFighter> Offers;
+	TArray<int32> Lots;
+	GetBookOffers(Offers, Lots);
+
+	const int32 Line = Offers.IndexOfByPredicate([&Mark](const FGutStableFighter& One) { return One.TakenAs == Mark; });
+
+	return Line != INDEX_NONE && !Mark.IsNone() && PutUp(Line);
+}
+
 bool ATownGameMode::PlaceBid(int32 Option)
 {
 	const TArray<FTownShopLine> Lines = GetAuctionLines();
@@ -933,6 +984,21 @@ void ATownGameMode::EndAuction()
 	SayAuction({ TEXT("sold"), GetFigurePart(Done.Bid), Done.Leader == 0 ? FString(TEXT("to_the_table")) : TownAuctionRules::GetHousePart(Done.Rivals[Done.Leader - 1].Name) });
 
 	AuctionCall.Words = FString::Printf(TEXT("Sold. %.0f litres, to %s."), Done.Bid, Done.Leader == 0 ? TEXT("the table") : *Done.Rivals[Done.Leader - 1].Name);
+
+	// what a piece of work's own lot went at, and to which of those the work named (nought: the player, or a house)
+	if (const FTownMissionLot* Wanted = FindMissionLot(Done.Offer.TakenAs))
+	{
+		SetMark(FName(*(Done.Offer.TakenAs.ToString() + TEXT(".went"))), FMath::RoundToInt32(Done.Bid));
+		// (those the work named come first among the rivals, each name once)
+		TArray<FString> Named;
+
+		for (const FTownMissionBidder& One : Wanted->Bidders)
+		{
+			Named.AddUnique(One.Name);
+		}
+
+		SetMark(FName(*(Done.Offer.TakenAs.ToString() + TEXT(".to"))), (Done.Leader >= 1 && Done.Leader <= Named.Num()) ? Done.Leader : 0);
+	}
 
 	if (Done.Leader == 0)
 	{

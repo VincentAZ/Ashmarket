@@ -1,0 +1,134 @@
+{
+ "about": "S1, Claim jumpers (for-review/design/faction-quests.md, 2.5). The Guildmaster, at the weigh-house, sends the player up the Skip to Tinsnip at Ridgeline, the Guild's yard in the Bones: a crew with no Guild mark is stripping a marked house on Lakeshore Drive. It is five collared workers owned by Garrick Thole, with one armed minder, Brace. Ways: put the minder down (a fight in the dead end: deed 'beat'); buy what is on the cart for 15 L and tell him the mark stands; cut the five collars while he sleeps and send them to Ridgeline as paid hands; or, the minder down or asleep, walk the five to the Block on a rope and sell them at Margin's table like anybody else. Marks: s1 (2 sent up the Skip, 3 Tinsnip has said where, 100 done), skip (the Skip carries the player), s1.how (1 the minder beaten, 2 the haul bought, 3 the collars cut), s1.led (the five are on the player's rope), s1.freed (handed to Tinsnip as hands, or cut loose), s1.sold (sold at the Block), took.brace.out. CALLS THAT ARE MINE: the Guildmaster gives it, since Tinsnip is out in the Bones and nobody rides the Skip unsent; a dead minder is not asked about; Thole's quarter of the player's sales and Juno Abara at the Guild's scale are not built; the house does not become a place to scavenge.",
+ "key": "s1",
+ "name": "Claim jumpers",
+ "faction": "scrappers",
+ "giver": "Guildmaster Okafor-Reyes, at the cab on the weighbridge in the Scrappers' yard",
+ "steps": [
+  [2, "The Guildmaster says a crew with no mark is stripping a marked house in the Bones. Ride the Skip up from the east side of the Scrappers' yard, and find Tinsnip at Ridgeline, the Guild's yard there."],
+  [3, "The marked house is east along Lakeshore Drive from Ridgeline: two storeys, the roof half gone. Five people in collars are stripping it, and one man with a club is minding them. Stop it, however you stop it, and tell Tinsnip."],
+  [100, "The Guild's mark on the house on Lakeshore Drive stands."]
+ ],
+ "tally": [
+  {"words": "Find Tinsnip at Ridgeline", "when": "s1>=3"},
+  {"words": "Stop the stripping of the marked house", "when": "s1.how|s1.sold"},
+  {"words": "Tell Tinsnip", "when": "s1>=100"}
+ ],
+ "always": [
+  {"when": "took.brace.out=1 !s1.how s1=3", "does": "s1.how=1", "said": "Brace is down in the silt. The five have stopped working, and are looking at you.", "log": "Put down Brace, who minds Garrick Thole's collared crew, at the marked house."},
+  {"when": "took.brace.out=2 !s1.how s1=3", "does": "s1.how=1 heat+1 st.chainmen-5", "said": "Brace is dead. The five have stopped working, and are looking at you.", "log": "Killed Brace, who minded Garrick Thole's collared crew, at the marked house."},
+  {"when": "s1.led !s1.freed !s1.sold !held.s1.w1 !held.s1.w2 !held.s1.w3 !held.s1.w4 !held.s1.w5", "does": "s1.sold=1 st.chainmen+5 st.freetags-10", "log": "Sold the five from the marked house."}
+ ],
+ "places": {
+  "The Scrappers' Yard": {
+   "lines": {
+    "Guildmaster Okafor-Reyes": [
+     {
+      "id": "s1_offer", "opens": true, "when": "!s1 !guildmaster st.scrappers>=-19",
+      "words": "You have water of your own and no mark on you. I can use that. A crew is stripping a house in the Bones that has the Guild's mark on it. Not a Guild crew. Tinsnip has Ridgeline, our yard up there, and four hands to hold it with. I cannot spare her more. Go up and stop it. Thirty litres.",
+      "answers": [
+       {"words": "I will go up.", "next": "s1_skip", "does": "s1=2 skip=1", "log": "Took the Guildmaster's work: a crew with no mark is stripping a marked house in the Bones."},
+       {"words": "What is a mark worth?", "next": "s1_mark"},
+       {"words": "Not my quarrel."}
+      ]
+     },
+     {
+      "id": "s1_mark",
+      "words": "A mark says a crew of ours has weighed a house and will come back for it. Nobody guards it. Nobody has to. If a mark can be painted over, then every house in the Bones belongs to whoever is standing in it with a club, and the Guild is forty people with a winch.",
+      "answers": [
+       {"words": "I will go up.", "next": "s1_skip", "does": "s1=2 skip=1", "log": "Took the Guildmaster's work: a crew with no mark is stripping a marked house in the Bones."},
+       {"words": "Not my quarrel."}
+      ]
+     },
+     {"id": "s1_skip", "words": "The Skip is at the east stacks. Tell the winch hand I sent you. He will look at the cab, and I will nod. Tinsnip is at Ridgeline, at the head of the cable."}
+    ]
+   }
+  },
+  "The Bones": {
+   "lines": {
+    "Tinsnip": [
+     {
+      "id": "s1_where", "opens": true, "when": "s1=2",
+      "words": "The Guildmaster sent one. One. All right. East along the Drive, two storeys, roof half off. Five of them pulling copper out of a house I marked myself in the spring. Collars on all five. One fucker with a club watching them work. I'd go myself, and I've got a winch to mind.",
+      "answers": [
+       {"words": "Whose are they?", "next": "s1_thole", "does": "s1=3"},
+       {"words": "I will see to it.", "does": "s1=3"}
+      ]
+     },
+     {"id": "s1_thole", "words": "Garrick Thole's. He buys them at the Block and works them till they're no use, and then he sells them back. The one with the club is Brace. The five didn't choose the house. Remember that when you're deciding who to hit."},
+     {
+      "id": "s1_waiting", "opens": true, "when": "s1=3 !s1.how !s1.sold",
+      "words": "I can hear them from here. Every sheet they pull off that roof is a week of mine."
+     },
+     {
+      "id": "s1_report", "opens": true, "when": "s1=3 s1.how|s1.sold",
+      "words": "It's gone quiet up the Drive. So. What did you do?",
+      "answers": [
+       {"words": "The minder is down. These five are hands for hire now.", "when": "s1.led !s1.freed !s1.sold", "next": "s1_hands", "does": "hand:s1.w1 hand:s1.w2 hand:s1.w3 hand:s1.w4 hand:s1.w5 s1.freed=1 st.freetags+5 st.chainmen-10 s1=100 water+30 st.scrappers+10", "log": "Brought the five from the marked house to Ridgeline, as paid hands. Thirty litres from the Guild."},
+       {"words": "The minder is down. The five are still at the house.", "when": "s1.how=1 !s1.led", "next": "s1_left", "does": "s1=100 water+30 st.scrappers+10", "log": "Stopped the stripping of the marked house. Thirty litres from the Guild."},
+       {"words": "I bought what was on the cart, and told him the mark stands.", "when": "s1.how=2", "next": "s1_bought", "does": "s1=100 water+30 st.scrappers+10", "log": "Bought off the crew at the marked house. Thirty litres from the Guild."},
+       {"words": "I cut the five loose in the night. They are coming here for work.", "when": "s1.how=3", "next": "s1_hands", "does": "s1.freed=1 s1=100 water+30 st.scrappers+10", "log": "Cut the five at the marked house out of their collars and sent them to Ridgeline. Thirty litres from the Guild."},
+       {"words": "The mark stands. The five are sold.", "when": "s1.sold", "next": "s1_sold", "does": "s1=100 water+30 st.scrappers+5", "log": "The mark on the house stands. The five who were stripping it went to the Block."}
+      ]
+     },
+     {"id": "s1_hands", "words": "Five. Christ. I've work for five and water for three. Fine. They can sleep under the winch. One of them, Abara, weighs by eye better than my scale does. Thirty litres, off the Guild. You've made Thole an enemy, and that's the best thing anybody's said about you yet."},
+     {"id": "s1_left", "words": "Then Thole sends another Brace tomorrow, and the same five go back up the same ladder. But tonight the mark stands. Thirty litres. It's what was offered."},
+     {"id": "s1_bought", "words": "You paid him. For our copper. Out of our house. Well, it's stopped, and I said however. Thirty litres, which leaves you fifteen up. Don't tell the Guildmaster it was done with water."},
+     {"id": "s1_sold", "words": "Sold. All five. You went up there for the Guild and came down a collector. The mark stands, so here's your thirty, and the Guildmaster will hear how. Don't expect him to shake your hand across the plate."},
+     {"id": "s1_after", "opens": true, "when": "s1>=100 s2", "words": "Ridgeline. Guild ground. You know where everything is by now."}
+    ]
+   },
+   "people": [
+    {
+     "name": "Brace", "prompt": "Talk to the man with the club", "body": "Minder", "cloth": [0.04, 0.04, 0.045],
+     "x": 335.8, "y": 270.6, "facing": 210, "stand": "crossed", "of": "chainmen",
+     "taken": "took.brace", "fights": [3, 1, 2, 1],
+     "when": "s1>=2 !took.brace !s1.how !s1.sold",
+     "bumped": ["Back off.", "You want this across your teeth?", "Walk round."],
+     "lines": [
+      {
+       "id": "s1_brace", "opens": true, "when": "!took.brace.out",
+       "words": "Mr Thole's crew, Mr Thole's house. I don't see a mark. I see some paint. You from the Guild? You don't look Guild. You look like something the Gut coughed up.",
+       "answers": [
+        {"words": "The mark stands. Get them off that roof. (It will be a fight.)", "when": "s1=3", "deed": "beat"},
+        {"words": "Fifteen litres for what is on the cart. Then you tell Thole the mark stands.", "when": "s1=3", "needs": "water>=15", "next": "s1_brace_paid", "does": "water-15 s1.how=2", "log": "Bought what Thole's crew had stripped from the marked house, for fifteen litres."},
+        {"words": "Nothing. Looking at the house."}
+       ]
+      },
+      {"id": "s1_brace_paid", "words": "Fifteen, and I don't have to hit anybody? Done. I'll tell Mr Thole the Guild came in strength. You lot! Down! We're done here. He won't like it. He never likes anything."},
+      {"id": "s1_brace_won", "opens": true, "when": "took.brace.out=3", "words": "Still here? Go and tell the Guild what their mark's worth."}
+     ]
+    },
+    {
+     "name": "Juno Abara", "prompt": "Talk to the woman in the collar", "body": "Abara", "cloth": [0.05, 0.045, 0.04], "collared": true,
+     "x": 331.6, "y": 271.0, "facing": 170, "stand": "stand_f",
+     "taken": "s1.w1",
+     "when": "s1>=2 !s1.w1 s1.how!=2 s1.how!=3",
+     "lines": [
+      {"id": "s1_work", "opens": true, "when": "!s1.how", "words": "Don't talk to me. He counts how long we stop. Talk to him."},
+      {
+       "id": "s1_free", "opens": true, "when": "s1.how=1",
+       "words": "He's down. So now we're five people in collars standing in a house that isn't ours, and Thole's got our paper. Whoever you are, say what happens next. We've nowhere to run to that he doesn't own.",
+       "answers": [
+        {"words": "Hold out your wrists, all five. On a rope, nobody looks twice. I am walking you to Ridgeline.", "does": "lead:s1.w1 lead:s1.w2 lead:s1.w3 lead:s1.w4 lead:s1.w5 s1.led=1", "log": "Took the five from the marked house on a rope."},
+        {"words": "Stay here. I will tell the Guild."}
+       ]
+      }
+     ]
+    },
+    {"name": "A collared worker", "body": "Mix05", "cloth": [0.05, 0.045, 0.04], "collared": true, "x": 329.4, "y": 271.4, "facing": 200, "stand": "stand", "taken": "s1.w2", "when": "s1>=2 !s1.w2 s1.how!=2 s1.how!=3"},
+    {"name": "A collared worker", "body": "Mix09", "cloth": [0.05, 0.045, 0.04], "collared": true, "x": 333.6, "y": 271.5, "facing": 160, "stand": "stand_f", "taken": "s1.w3", "when": "s1>=2 !s1.w3 s1.how!=2 s1.how!=3"},
+    {"name": "A collared worker", "body": "Mix06", "cloth": [0.05, 0.045, 0.04], "collared": true, "x": 328.6, "y": 269.6, "facing": 120, "stand": "stand", "taken": "s1.w4", "when": "s1>=2 !s1.w4 s1.how!=2 s1.how!=3"},
+    {"name": "A collared worker", "body": "Aera", "cloth": [0.05, 0.045, 0.04], "collared": true, "x": 337.2, "y": 268.6, "facing": 250, "stand": "stand_f", "taken": "s1.w5", "when": "s1>=2 !s1.w5 s1.how!=2 s1.how!=3"}
+   ],
+   "doors": [
+    {
+     "prompt": "Wait behind the house until the minder sleeps, and cut the five loose", "x": 327.2, "y": 271.2, "when": "s1=3 !s1.how !took.brace.out",
+     "does": "s1.how=3 st.freetags+5 st.chainmen-10",
+     "said": "He sleeps sitting up, with the club across his knees, and he sleeps hard. A collar's pin is soft iron. Five pins, one after another, each one eased out and laid down on the silt without a sound. Nobody thanks you. They go west along the Drive in a line, toward Ridgeline's fire, and they do not run until they are past the last house.",
+     "log": "Cut five collars at the marked house while the minder slept, and sent the five to Ridgeline."
+    }
+   ]
+  }
+ }
+}

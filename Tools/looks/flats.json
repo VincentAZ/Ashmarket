@@ -1,0 +1,15 @@
+{
+ "place": "The Flats",
+ "views": [
+  {"name": "flats_01_out_of_the_wicket", "from": [1.75, -21.6, 2.8], "at": [0.0, -70.0, 2.6], "fov": 80},
+  {"name": "flats_02_the_dam_from_outside", "from": [0.0, -52.0, 2.8], "at": [0.0, -20.0, 8.0], "fov": 80},
+  {"name": "flats_03_the_chainmens_truck", "from": [-3.0, -31.6, 2.8], "at": [-8.6, -27.4, 2.4], "fov": 68},
+  {"name": "flats_04_the_tailwater", "from": [26.0, -28.6, 2.8], "at": [30.0, -20.4, 2.6], "fov": 68},
+  {"name": "flats_05_the_zigzag", "from": [30.0, -58.0, 2.8], "at": [41.4, -60.0, 3.4], "fov": 68},
+  {"name": "flats_06_the_drifters", "from": [-15.0, -66.0, 2.8], "at": [-24.6, -74.0, 2.4], "fov": 76},
+  {"name": "flats_07_the_far_tarp", "from": [-27.0, -80.0, 2.8], "at": [-33.6, -84.6, 2.0], "fov": 68},
+  {"name": "flats_08_the_block_on_the_road", "from": [-1.6, -70.0, 2.8], "at": [0.4, -90.0, 2.8], "fov": 74},
+  {"name": "flats_09_the_drive_in", "from": [20.0, -80.0, 2.8], "at": [28.0, -100.0, 5.4], "fov": 78},
+  {"name": "flats_10_from_above", "from": [0.0, -62.0, 95.0], "at": [0.0, -60.0, 1.2], "fov": 60}
+ ]
+}

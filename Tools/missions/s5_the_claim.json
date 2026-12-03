@@ -1,0 +1,125 @@
+{
+ "about": "S5, The claim (for-review/design/faction-quests.md, 2.5). At the weigh-house: an open lot on Lakeshore Drive in the Bones, past the fire station. Walk its bounds, post the Guild's mark at its four corners, hold it one night, and bring a tenth of the first haul to the plate to register it. Who comes in the night is who the player has wronged out here: Thole's man, if Thole's crew was beaten off the marked house or its five were taken from him (S1); Ansel Red's, if Red was neither paid nor put down (S4); the Wardens, if the Guild's way in by the drain was sold to Voss (S2). Owing nobody, nobody comes. Six Guild hands can be hired of Tinsnip for the night (30 L), and then nobody tries it. Otherwise one of them stands at the lot's edge at dawn, and is fought (deed 'beat') or paid 30 L. Registered, the claim is the player's: a day's salvage each day (12 L), weighed at the Guild's scale. Or it is registered and leased to Mother Ledger for 15 L a day, and the Guild votes it away. Marks: s5 (2 in hand, 3 the bounds are posted, 4 the night is held, 100 registered, 101 leased), s5.p1..p4 and s5.posts (the corners), s5.hands, s5.night, s5.thole / s5.raiders / s5.wardens (who comes), s5.clear, claim (1 the player's, 2 leased), claim.paid (the last day paid for), took.comer.out. CALLS THAT ARE MINE: one comer and not a crew; collared people cannot be put on the lot; the workshop where Heat falls twice as fast, a fifth more for scrap and the tank's water carted to the lot are not built; the day's salvage comes only as days go by, which they do in the yard.",
+ "key": "s5",
+ "name": "The claim",
+ "faction": "scrappers",
+ "giver": "Okafor-Reyes, at the cab on the weighbridge in the Scrappers' yard",
+ "steps": [
+  [2, "There is an open lot at the east end of Lakeshore Drive in the Bones, on the south side, past the fire station. Post the Guild's mark at each of its four corners."],
+  [3, "The bounds are posted. Hold the lot for one night: sit it out in the middle of the lot. Tinsnip, at Ridgeline, hires out hands by the night."],
+  [4, "The lot was held. Take a tenth of the first haul to the plate at the weigh-house, and register the claim."],
+  [100, "The lot on Lakeshore Drive is your claim."],
+  [101, "You registered the lot on Lakeshore Drive, and leased it away."]
+ ],
+ "tally": [
+  {"words": "Marks posted at the corners", "count": "s5.posts", "of": 4},
+  {"words": "Hold the lot for a night", "when": "s5>=4"},
+  {"words": "Register it at the weigh-house", "when": "s5>=100"}
+ ],
+ "always": [
+  {"when": "s5.posts>=4 s5=2", "does": "s5=3", "said": "Four marks, four corners. The lot's bounds are walked."},
+  {"when": "s5.night=1 s5=3 s5.hands", "does": "s5=4 s5.night=2", "said": "Six Guild hands at four fires. Twice in the night somebody came to the edge of the light, counted the fires, and went away again."},
+  {"when": "s5.night=1 s5=3 !s5.hands !s5.thole !s5.raiders !s5.wardens", "does": "s5=4 s5.night=2", "said": "Nobody came. Out here you owe nobody anything, and it turns out that is worth more than six hired hands."},
+  {"when": "took.comer.out=1 s5=3 !s5.clear", "does": "s5.clear=1 s5=4 s5.night=2", "said": "Whoever sent him will hear that the lot is held.", "log": "Held the lot against whoever came for it."},
+  {"when": "took.comer.out=2 s5=3 !s5.clear", "does": "s5.clear=1 s5=4 s5.night=2", "said": "He is dead on your ground. Out here, nobody asks.", "log": "Killed whoever came for the lot."},
+  {"when": "took.comer.out=3 s5=3 s5.night=1", "does": "s5.night=0 took.comer.out=0", "said": "You come round at the side of the Drive. Your four marks have been pulled up and thrown after you. The night is still to be held."},
+  {"when": "claim=1 day>@claim.paid", "does": "water+12 claim.paid=@day", "said": "Your claim: a day's salvage, weighed at the Guild's scale. Twelve litres."},
+  {"when": "claim=2 day>@claim.paid", "does": "water+15 claim.paid=@day", "said": "The lease on your claim: fifteen litres, from the counting house."}
+ ],
+ "places": {
+  "The Scrappers' Yard": {
+   "lines": {
+    "Guildmaster Okafor-Reyes": [
+     {
+      "id": "s5_offer", "opens": true, "when": "s4>=100 !s5 st.scrappers>=40",
+      "words": "You brought us the motor. The Guild does not pay a thing like that in water. There is an open lot on Lakeshore Drive, south side, past the fire station. Nobody has a mark on it. Walk its bounds. Post our mark at the four corners. Hold it for one night. Then bring a tenth of your first haul to this plate, and it is a claim, and it is yours.",
+      "answers": [
+       {"words": "I will post it and hold it.", "next": "s5_how", "does": "s5=2 skip=1", "log": "Took the Guild's offer of a claim: an open lot on Lakeshore Drive, to be posted and held for a night."},
+       {"words": "What does a claim-holder get?", "next": "s5_what"},
+       {"words": "I do not want ground."}
+      ]
+     },
+     {
+      "id": "s5_what",
+      "words": "What comes out of it. Ten or fifteen litres a day, in salvage, weighed here and paid here. No tithe: a claim-holder has paid in, and pays no more. And a place outside the walls that is yours, where no Warden counts who comes and goes. People have killed for less. Some will try.",
+      "answers": [
+       {"words": "I will post it and hold it.", "next": "s5_how", "does": "s5=2 skip=1", "log": "Took the Guild's offer of a claim: an open lot on Lakeshore Drive, to be posted and held for a night."},
+       {"words": "I do not want ground."}
+      ]
+     },
+     {"id": "s5_how", "words": "Four marks, one at each corner. Then the night. Who comes in the night is whoever you have given a reason to. If you have given nobody a reason, you will sleep. Tinsnip hires hands by the night, if you would rather not find out."},
+     {"id": "s5_waiting", "opens": true, "when": "s5=2|s5=3", "words": "A lot is not a claim until it has been held. Anybody can hammer in a post."},
+     {
+      "id": "s5_register", "opens": true, "when": "s5=4",
+      "words": "You held it. I heard it from three people before you were through the gate. Now the tenth. Whatever came out of that ground first, a tenth of it across this plate, and I write your name on the board.",
+      "answers": [
+       {"words": "The tenth is on the cart outside. Write it.", "next": "s5_claimed", "does": "claim=1 claim.paid=@day s5=100 st.scrappers+30", "log": "Registered the lot on Lakeshore Drive as my claim at the Guild's plate."},
+       {"words": "Write it. And write that Mother Ledger leases it of me, at fifteen litres a day.", "next": "s5_leased", "does": "claim=2 claim.paid=@day s5=101 st.scrappers-40 st.chainmen+10", "log": "Registered the lot on Lakeshore Drive, and leased it to Mother Ledger for fifteen litres a day."}
+      ]
+     },
+     {"id": "s5_claimed", "words": "It is written. A claim-holder. There are eleven of you now, in thirty years. What that lot gives, it gives to you, a day at a time. And when the pipe is on the tank, there will be a tap of ours standing on your ground. Guard it as you guarded the lot."},
+     {"id": "s5_leased", "words": "To her. You held Guild ground for one night, so that you could hand it to the counting house in the morning. I will write it, because the plate writes what it is given. The bosses will vote it away at the next count. I would not come up the Skip again."}
+    ]
+   }
+  },
+  "The Bones": {
+   "lines": {
+    "Tinsnip": [
+     {
+      "id": "s5_hands", "opens": true, "when": "s5=2|s5=3 !s5.hands",
+      "words": "The old man's given you the lot past the fire station. Good ground. Bad neighbours. I can let you have six of mine for the night. Five litres each. They won't fight for you. They'll sit at fires and be counted, and that's usually enough.",
+      "answers": [
+       {"words": "Six hands, for the night. Thirty litres.", "needs": "water>=30", "next": "s5_hired", "does": "water-30 s5.hands=1", "log": "Hired six Guild hands of Tinsnip to sit the night out on the lot."},
+       {"words": "I will hold it myself."}
+      ]
+     },
+     {"id": "s5_hired", "words": "Thirty. They'll be on your lot by dark, with their own fires. Post your corners first. Nobody's going to sit on ground that isn't marked."}
+    ]
+   },
+   "people": [
+    {
+     "name": "A man at the edge of the lot", "prompt": "Talk to the man at the edge of the lot", "body": "Try06", "cloth": [0.045, 0.045, 0.05],
+     "x": 374.6, "y": 259.6, "facing": 110, "stand": "crossed",
+     "taken": "took.comer", "fights": [3, 2, 2, 2],
+     "when": "s5=3 s5.night=1 !s5.hands !s5.clear !took.comer s5.thole|s5.raiders|s5.wardens",
+     "lines": [
+      {
+       "id": "s5_thole", "opens": true, "when": "s5.thole",
+       "words": "Mr Thole sends his regards, and wants to know how you'd like to make good a house, a crew and a minder. He thought this lot would about cover it. I'm to stand on it till you see sense.",
+       "answers": [
+        {"words": "Thirty litres, and Thole is made good.", "needs": "water>=30", "next": "s5_paid_off", "does": "water-30 s5.clear=1 s5=4 s5.night=2"},
+        {"words": "Get off my ground. (It will be a fight.)", "deed": "beat"}
+       ]
+      },
+      {
+       "id": "s5_raiders", "opens": true, "when": "s5.raiders !s5.thole",
+       "words": "Red says the Drive's his from the depot to the dead trees, and he doesn't remember being asked. He says thirty litres is what asking costs, and I'm to wait here while you find it.",
+       "answers": [
+        {"words": "Thirty litres. Tell Red he has been asked.", "needs": "water>=30", "next": "s5_paid_off", "does": "water-30 s5.clear=1 s5=4 s5.night=2"},
+        {"words": "Tell Red to come himself. (It will be a fight.)", "deed": "beat"}
+       ]
+      },
+      {
+       "id": "s5_wardens", "opens": true, "when": "s5.wardens !s5.thole !s5.raiders",
+       "words": "Captain's order. Ground outside the wall that's used to bring carts round the gate is forfeit. She says you'd know all about bringing carts round the gate. Thirty litres squares it, or I'm to post a Warden's mark over yours.",
+       "answers": [
+        {"words": "Thirty litres. Take your mark home with you.", "needs": "water>=30", "next": "s5_paid_off", "does": "water-30 s5.clear=1 s5=4 s5.night=2"},
+        {"words": "The Captain's order stops at the wall. (It will be a fight.)", "deed": "beat"}
+       ]
+      },
+      {"id": "s5_paid_off", "words": "Thirty. Then it's nothing to do with me any more, and I never liked standing out here anyway. It's a good lot. Mind the dead trees. Things sleep under them."}
+     ]
+    }
+   ],
+   "doors": [
+    {"prompt": "Post the Guild's mark at this corner of the lot", "x": 373.0, "y": 261.0, "when": "s5=2 !s5.p1", "does": "s5.p1=1 s5.posts+1", "said": "A length of pipe, hammered in with a rock, and the gear with a slash through it painted on a scrap of tin wired to its top. North-west corner."},
+    {"prompt": "Post the Guild's mark at this corner of the lot", "x": 391.0, "y": 261.0, "when": "s5=2 !s5.p2", "does": "s5.p2=1 s5.posts+1", "said": "North-east corner, hard against the bank. The silt takes the pipe like a nail in bread."},
+    {"prompt": "Post the Guild's mark at this corner of the lot", "x": 391.0, "y": 253.0, "when": "s5=2 !s5.p3", "does": "s5.p3=1 s5.posts+1", "said": "South-east corner. Beyond it the lakebed runs out white to the far shore, and nobody has ever put a mark on any of it."},
+    {"prompt": "Post the Guild's mark at this corner of the lot", "x": 373.0, "y": 253.0, "when": "s5=2 !s5.p4", "does": "s5.p4=1 s5.posts+1", "said": "South-west corner. From here you can see all four, and the hulk in the middle, and it looks, for the first time, like a place."},
+    {"prompt": "Sit out the night in the middle of the lot", "x": 381.0, "y": 257.0, "when": "s5=3 !s5.night",
+     "does": "(s1.how=1)s5.thole=1 (s1.freed)s5.thole=1 (s2=101)s5.wardens=1 s5.raiders=1 (red=2)s5.raiders=0 (took.red.out)s5.raiders=0 s5.night=1",
+     "said": "You put your back against the hulk and watch the four posts go grey, and then black, and then grey again."}
+   ]
+  }
+ }
+}

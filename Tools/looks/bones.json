@@ -1,0 +1,15 @@
+{
+ "place": "The Bones",
+ "views": [
+  {"name": "bones_01_the_head_of_the_zigzag", "from": [301.6, 267.0, 7.6], "at": [340.0, 268.0, 8.2], "fov": 80},
+  {"name": "bones_02_ridgeline", "from": [313.0, 270.6, 7.6], "at": [312.6, 281.0, 7.4], "fov": 80},
+  {"name": "bones_03_the_marked_house", "from": [331.0, 263.4, 7.6], "at": [332.0, 276.0, 9.4], "fov": 78},
+  {"name": "bones_04_the_depot_and_the_camp", "from": [350.0, 264.0, 7.6], "at": [350.4, 279.0, 8.2], "fov": 80},
+  {"name": "bones_05_the_water_office", "from": [371.4, 264.0, 7.6], "at": [371.2, 277.0, 6.8], "fov": 76},
+  {"name": "bones_06_the_fire_station", "from": [389.0, 263.6, 7.6], "at": [390.0, 274.0, 8.8], "fov": 76},
+  {"name": "bones_07_the_boat_house", "from": [348.6, 270.4, 7.6], "at": [345.2, 257.0, 7.4], "fov": 74},
+  {"name": "bones_08_the_open_lot", "from": [373.0, 263.4, 7.6], "at": [386.0, 254.6, 6.6], "fov": 78},
+  {"name": "bones_09_back_west", "from": [396.0, 267.0, 7.6], "at": [340.0, 267.0, 7.8], "fov": 74},
+  {"name": "bones_10_from_above", "from": [350.0, 262.0, 120.0], "at": [350.0, 266.0, 6.0], "fov": 60}
+ ]
+}

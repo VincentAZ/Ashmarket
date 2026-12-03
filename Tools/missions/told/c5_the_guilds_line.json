@@ -1,0 +1,31 @@
+{
+ "about": "Closing entry: the three lines read; the Guild's chosen and paid at its face; the seat.",
+ "water": 320,
+ "marks": "c4=100 longlot=1 st.chainmen=45",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "five seats",
+   "say": [
+    "Read them",
+    "The Guild's three hundred"
+   ]
+  },
+  {
+   "expect": "c5=3 c5.line=1"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "draw the rule",
+   "say": [
+    "The Guild's line, at its face"
+   ]
+  },
+  {
+   "expect": "c5=100 seat=1 water=20 st.chainmen=75 st.scrappers=-40"
+  }
+ ]
+}

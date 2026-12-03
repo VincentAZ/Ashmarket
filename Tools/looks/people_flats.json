@@ -1,0 +1,14 @@
+{
+ "place": "The Flats",
+ "marks": "c2=2 p2=2 gate.out=1",
+ "views": [
+  {"name": "people_flats_1_mace_at_the_truck", "from": [-3.4, -29.6, 2.8], "at": [-7.4, -25.6, 2.4], "fov": 60},
+  {"name": "people_flats_2_the_drifters", "from": [-16.4, -70.0, 2.8], "at": [-21.6, -75.0, 2.2], "fov": 70},
+  {"name": "people_flats_3_keziah", "from": [-18.0, -72.2, 2.8], "at": [-20.2, -73.6, 2.6], "fov": 50},
+  {"name": "people_flats_4_raiders_at_the_pylon", "from": [-25.0, -50.0, 2.8], "at": [-30.6, -44.6, 2.4], "fov": 60},
+  {"name": "people_flats_5_the_tanker_and_joss", "from": [4.6, -76.0, 2.8], "at": [0.6, -88.0, 2.4], "fov": 70},
+  {"name": "people_flats_6_marsh", "from": [5.0, -79.6, 2.8], "at": [2.9, -81.6, 2.6], "fov": 50},
+  {"name": "people_flats_7_the_drive_in", "from": [26.0, -85.6, 2.8], "at": [27.0, -92.0, 2.2], "fov": 70},
+  {"name": "people_flats_8_crane", "from": [27.6, -88.4, 2.8], "at": [29.6, -90.6, 2.6], "fov": 50}
+ ]
+}

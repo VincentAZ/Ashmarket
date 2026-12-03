@@ -1,0 +1,77 @@
+{
+ "about": "Dry line: three taps found; the bus's shut quietly; Voss's silence sold; the Pipe told of two.",
+ "water": 20,
+ "marks": "p3=100 drought=1 st.pump=25 gallery=1",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "four hundred litres",
+   "say": [
+    "I will walk the line"
+   ],
+   "off": [
+    0,
+    -160
+   ]
+  },
+  {
+   "expect": "p4=2"
+  },
+  {
+   "place": "Under the Dam"
+  },
+  {
+   "door": "Follow the small pipe"
+  },
+  {
+   "door": "Follow the line the red valve"
+  },
+  {
+   "door": "Look under the bus's nose"
+  },
+  {
+   "expect": "p4.cistern=1 p4.valve=1 p4.bus=1"
+  },
+  {
+   "door": "Shut the tap under the bus"
+  },
+  {
+   "expect": "p4.bus=3 st.freetags=-5"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "clay on your knees",
+   "say": [
+    "Forty litres"
+   ]
+  },
+  {
+   "expect": "p4.cistern=4 water=60"
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "gallery by gallery",
+   "say": [
+    "The Main Drain: a valve",
+    "The east branch: a leak",
+    "That is all"
+   ],
+   "off": [
+    0,
+    -160
+   ]
+  },
+  {
+   "expect": "p4=100 p4.n=2 water=110 st.pump=35 st.chainmen=-10"
+  }
+ ]
+}

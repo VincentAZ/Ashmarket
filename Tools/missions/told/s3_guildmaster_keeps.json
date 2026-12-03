@@ -1,0 +1,27 @@
+{
+ "about": "The vote for the Guildmaster: Coyle by seeing off Stoat, Old Dace by what Sorrel sells, and the count.",
+ "water": 60,
+ "marks": "s1=100 s2=100",
+ "steps": [
+  {"place": "The Scrappers' Yard"},
+  {"here": "Wick Dellarosa", "when": "s2"},
+  {"talk": "Guildmaster Okafor-Reyes", "hears": "I need two of the three", "say": ["I will talk to the three"]},
+  {"expect": "s3=2"},
+  {"talk": "Coyle", "hears": "Stoat", "say": ["I will see Stoat off"]},
+  {"expect": "s3.stoat=1"},
+  {"place": "Rotgut Row"},
+  {"talk": "Stoat", "hears": "Coyle sent you", "say": ["whose house it was"]},
+  {"outcome": 1},
+  {"place": "Inside the Velvet Tin"},
+  {"expect": "s3.stoat=2"},
+  {"talk": "Sorrel", "hears": "question on your face", "say": ["Whose water", "Eight litres"]},
+  {"expect": "s3.proof=1 water=52"},
+  {"place": "The Scrappers' Yard"},
+  {"talk": "Coyle", "say": ["Chalk for the Guildmaster"]},
+  {"talk": "Old Dace", "hears": "Thirty-one votes", "say": ["Mother Ledger's"]},
+  {"expect": "s3.coyle=1 s3.dace=1 !s3.pike"},
+  {"talk": "Guildmaster Okafor-Reyes", "hears": "Two of the three", "say": ["Call the count", "Sixty litres"]},
+  {"expect": "guildmaster=1 s3=100 water=112 st.scrappers>=15"},
+  {"gone": "Wick Dellarosa", "when": "s2"}
+ ]
+}

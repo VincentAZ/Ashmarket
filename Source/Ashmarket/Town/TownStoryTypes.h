@@ -84,6 +84,98 @@ struct FTownMissionTally
 	int32 Of = 0;
 };
 
+/** Somebody who wants a lot that a piece of work has put on the Block, and how far they will go for it */
+USTRUCT(BlueprintType)
+struct FTownMissionBidder
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString Name;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	float Limit = 0.0f;
+
+	/** They bid only while this holds of the town's marks */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString When;
+};
+
+/**
+ *  Somebody a piece of work has on the Block: while its time holds, one lot of the day's sale (the last that is free)
+ *  is this person, under this mark. Bid for like anybody else: the player's if theirs is the hand that is up
+ *  ("held.<mark>"), and somebody else's if it is not ("<mark>.sold"). Either way "<mark>.went" is what the hammer fell
+ *  at, and "<mark>.to" which of the bidders named here took it (1 the first; nought the player or one of the houses).
+ */
+USTRUCT(BlueprintType)
+struct FTownMissionLot
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString When;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FName Mark;
+
+	/** The name on the card, and the name if whoever stands on that lot is a woman (empty: the same) */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString Name;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString NameWoman;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString Billing;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	int32 Strength = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	int32 Speed = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	int32 Nerve = 1;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	int32 Cunning = 1;
+
+	/** The book has them at not less than this */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	float Price = 0.0f;
+
+	/** Who else wants them, besides the houses that want any lot */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	TArray<FTownMissionBidder> Bidders;
+
+	/** Nobody bids but the player and those named here */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	bool bOnlyThese = false;
+};
+
+/**
+ *  Something that is so whenever its time comes, whoever the player is talking to and wherever they are: asked after
+ *  everything that is done and as each place opens, and done once (it must undo its own time). The drought begins this way.
+ */
+USTRUCT(BlueprintType)
+struct FTownRule
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString When;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString Does;
+
+	/** Told to the player as it happens */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString Said;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString Log;
+};
+
 USTRUCT(BlueprintType)
 struct FTownMission
 {
@@ -111,6 +203,10 @@ struct FTownMission
 	/** What it is made of, in the order it is likely done: see FTownMissionTally. May be empty. */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
 	TArray<FTownMissionTally> Tally;
+
+	/** Whoever it has on the Block: see FTownMissionLot. May be empty. */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	TArray<FTownMissionLot> Lots;
 };
 
 /** The town's story as it is written down: its powers and its work. Written by Tools/build_town_story.py from Tools/town_story.json. */
@@ -130,6 +226,10 @@ public:
 	/** What a mark stands at before anything has changed it, where that is not nought: trust begins at 40 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
 	TMap<FName, int32> Starts;
+
+	/** What is so whenever its time comes: see FTownRule */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	TArray<FTownRule> Always;
 };
 
 /** A mission's mark at and over this is a mission ended */

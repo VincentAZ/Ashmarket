@@ -1,0 +1,79 @@
+{
+ "about": "The claim: offered; four corners posted; the night sat out with nobody owed; registered. Then, set back, with Red unpaid: his man comes, and is paid off.",
+ "water": 40,
+ "marks": "s1=100 s1.how=2 s2=100 s3=100 s4=100 guildmaster=1 red=2 st.scrappers=45 skip=1",
+ "steps": [
+  {
+   "place": "The Scrappers' Yard"
+  },
+  {
+   "talk": "Guildmaster Okafor-Reyes",
+   "hears": "open lot",
+   "say": [
+    "I will post it"
+   ]
+  },
+  {
+   "expect": "s5=2"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "door": "Post the Guild's mark"
+  },
+  {
+   "door": "Post the Guild's mark"
+  },
+  {
+   "door": "Post the Guild's mark"
+  },
+  {
+   "door": "Post the Guild's mark"
+  },
+  {
+   "expect": "s5.posts=4 s5=3"
+  },
+  {
+   "door": "Sit out the night"
+  },
+  {
+   "expect": "s5.night=2 s5=4"
+  },
+  {
+   "place": "The Scrappers' Yard"
+  },
+  {
+   "talk": "Guildmaster Okafor-Reyes",
+   "hears": "You held it",
+   "say": [
+    "The tenth is on the cart"
+   ]
+  },
+  {
+   "expect": "s5=100 claim=1 st.scrappers=75"
+  },
+  {
+   "set": "s5=3 s5.night=0 claim=0 red=0"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "door": "Sit out the night"
+  },
+  {
+   "expect": "s5.night=1 s5.raiders=1 s5=3"
+  },
+  {
+   "talk": "A man at the edge of the lot",
+   "hears": "Red says",
+   "say": [
+    "Thirty litres"
+   ]
+  },
+  {
+   "expect": "s5=4 water=10"
+  }
+ ]
+}

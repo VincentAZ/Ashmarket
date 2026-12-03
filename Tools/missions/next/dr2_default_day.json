@@ -1,0 +1,792 @@
+{
+ "about": "The drought's second piece of work, Default day (for-review/design/faction-quests.md, 3, D2; its mark is 'dr2'). After the first drought morning Mother Ledger calls every slip under 20 L in the container rows on one day: sixty people. Twelve of them can be reached before dark, three each on Main Street, Pool Street, the Pump's yard and Block Square, each standing at their own door. For each: cover the slip (7 to 19 L; four are Guild people, and the Guild thinks the better of it); promise them the tunnels, and lead them away; or put a rope on them for Harrow. Whoever is on the rope is handed up one at a time: to Harrow at the Block ('One for the line': 4 L and the Chainmen's regard each), or down the hatch behind Detention on Rotgut Row (the Free Tags' regard each). Somebody promised the tunnels and handed to Harrow costs trust. The day ends when all twelve doors have been knocked at and the rope is empty, or when the player lets it end, by the lane on Block Square. Marks: dr2 (2 the day, 100 over), dr2.n (doors knocked at), dr2.s1..12 (their slip is covered), dr2.p1..12 (they have left their door on a rope), dr2.kept, dr2.harrow, dr2.weir (how many each way), dr2.promised. CALLS THAT ARE MINE: nobody resists; buying a slip from Harrow at half its face, to be the creditor, is not built; the twelve are not tracked to an epilogue beyond these marks; the forty-eight are told.",
+ "key": "dr2",
+ "name": "Default day",
+ "faction": "",
+ "giver": "Harrow, at the Block; a clipped card at the Last Call; Tinsnip, at Ridgeline",
+ "steps": [
+  [
+   2,
+   "Mother Ledger has called every slip under 20 L in the container rows today: sixty people. Twelve can be reached before dark: three on Main Street (the west stacks), three on Pool Street, three along the Shade Stacks in the Pump's yard, three on Block Square. Each is at their own door. Cover the slip, take them to the hatch behind Detention on Rotgut Row, or walk them to Harrow at the Block."
+  ],
+  [
+   100,
+   "Default day is over. Sixty slips were called."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Doors knocked at",
+   "count": "dr2.n",
+   "of": 12
+  },
+  {
+   "words": "The day ends",
+   "when": "dr2>=100"
+  }
+ ],
+ "always": [
+  {
+   "when": "drought dr1>=100 !dr2",
+   "does": "dr2=2",
+   "said": "DEFAULT DAY. Mother Ledger has called every slip under twenty litres in the container rows, on the one day. Sixty people. Harrow's collectors start at the gate end and work north.",
+   "log": "Default day: every small slip in the container rows called at once."
+  },
+  {
+   "when": "dr2=2 dr2.n>=12 !tow",
+   "does": "dr2=100",
+   "said": "Dark. The container rows are quiet. Sixty slips were called today, and forty-eight of those people you never saw.",
+   "log": "Default day is over."
+  }
+ ],
+ "places": {
+  "Main Street": {
+   "people": [
+    {
+     "name": "Hester Quill",
+     "prompt": "Talk to the woman at the open container",
+     "body": "Folk09",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -6.9,
+     "y": 46.0,
+     "facing": 90,
+     "stand": "stand_f",
+     "taken": "dr2.p1",
+     "when": "dr2=2 !dr2.p1",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s1",
+       "words": "Fourteen litres. For soap. I wash for half this street, and nobody's paid me since the price went up, because nobody's washing. I've two girls asleep behind that door. If Harrow's man comes, he takes all three of us on the one slip. That's how it's written.",
+       "answers": [
+        {
+         "words": "I will cover it. (14 L)",
+         "needs": "water>=14",
+         "next": "dr2_covered",
+         "does": "water-14 dr2.s1=1 dr2.n+1 dr2.kept+1 trust+1",
+         "log": "Covered Hester Quill's slip of 14 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p1 dr2.n+1 dr2.promised+1",
+         "log": "Took Hester Quill off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p1 dr2.n+1",
+         "log": "Put a rope on Hester Quill on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Fourteen. To you. I'll wash everything you own until I'm dead, and I'll not charge, and you'll still be owed. Go on, before I cry in the street."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s1",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    },
+    {
+     "name": "Abel Morrow",
+     "prompt": "Talk to the man sitting on a cart shaft",
+     "body": "Folk03",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -6.9,
+     "y": 65.0,
+     "facing": 90,
+     "stand": "stand",
+     "taken": "dr2.p2",
+     "when": "dr2=2 !dr2.p2",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s2",
+       "words": "Nine. For a wheel. I'm a carter with a three-wheeled cart, which is a man with a slip and no cart. I was going to pay it off the first load. There hasn't been a first load. Nine litres, and they'll put me on the Block for it, and I'll fetch eighteen.",
+       "answers": [
+        {
+         "words": "I will cover it. (9 L)",
+         "needs": "water>=9",
+         "next": "dr2_covered",
+         "does": "water-9 dr2.s2=1 dr2.n+1 dr2.kept+1 trust+1",
+         "log": "Covered Abel Morrow's slip of 9 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p2 dr2.n+1 dr2.promised+1",
+         "log": "Took Abel Morrow off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p2 dr2.n+1",
+         "log": "Put a rope on Abel Morrow on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Nine litres. Christ. I'd have gone for eighteen. Whatever you need carried, in this town or out of it, it rides for nothing."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s2",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    },
+    {
+     "name": "Nessa Holt",
+     "prompt": "Talk to the woman with the oil jars",
+     "body": "Folk10",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -6.9,
+     "y": 84.0,
+     "facing": 90,
+     "stand": "stand_f",
+     "taken": "dr2.p3",
+     "when": "dr2=2 !dr2.p3",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s3",
+       "words": "Twelve litres, against lamp oil I bought before the drought and can't sell in it. Nobody burns a lamp when a litre costs double. I'm not asking you for anything. I'm telling you what's on the slip, because you asked, and because somebody ought to hear it said before I go.",
+       "answers": [
+        {
+         "words": "I will cover it. (12 L)",
+         "needs": "water>=12",
+         "next": "dr2_covered",
+         "does": "water-12 dr2.s3=1 dr2.n+1 dr2.kept+1 trust+1",
+         "log": "Covered Nessa Holt's slip of 12 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p3 dr2.n+1 dr2.promised+1",
+         "log": "Took Nessa Holt off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p3 dr2.n+1",
+         "log": "Put a rope on Nessa Holt on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Twelve. Paid. Take a jar. Take two. It's all I've got that's worth anything, and it'll be dark soon enough."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s3",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    }
+   ]
+  },
+  "Pool Street": {
+   "people": [
+    {
+     "name": "Dunstan Fry",
+     "prompt": "Talk to the man with chalk on his sleeves",
+     "body": "Folk04",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": 20.0,
+     "y": 177.4,
+     "facing": 180,
+     "stand": "stand",
+     "taken": "dr2.p4",
+     "when": "dr2=2 !dr2.p4",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s4",
+       "words": "Seven litres. I teach letters, a litre a week a child, in the bottom container there. The parents stopped paying when the price doubled. I didn't stop teaching. That's the seven. I know how that sounds. I'd do it again.",
+       "answers": [
+        {
+         "words": "I will cover it. (7 L)",
+         "needs": "water>=7",
+         "next": "dr2_covered",
+         "does": "water-7 dr2.s4=1 dr2.n+1 dr2.kept+1 trust+1",
+         "log": "Covered Dunstan Fry's slip of 7 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p4 dr2.n+1 dr2.promised+1",
+         "log": "Took Dunstan Fry off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p4 dr2.n+1",
+         "log": "Put a rope on Dunstan Fry on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Seven litres, and school's open in the morning. Send me anybody who can't read. Send me yourself, if it comes to that. I'll not ask."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s4",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    },
+    {
+     "name": "Marta Okoye",
+     "prompt": "Talk to the woman in a Guild apron",
+     "body": "Folk11",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": 46.0,
+     "y": 177.4,
+     "facing": 180,
+     "stand": "stand_f",
+     "taken": "dr2.p5",
+     "when": "dr2=2 !dr2.p5",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s5",
+       "words": "Sixteen. I sort for the Guild, plate from pipe, and the Guild's had no water to pay its sorters in for three weeks, so I signed at the Block to eat. The Guildmaster doesn't know. I couldn't stand on his plate and tell him. Sixteen litres, and I've sorted for him eleven years.",
+       "answers": [
+        {
+         "words": "I will cover it. (16 L)",
+         "needs": "water>=16",
+         "next": "dr2_covered",
+         "does": "water-16 dr2.s5=1 dr2.n+1 dr2.kept+1 trust+1 st.scrappers+3",
+         "log": "Covered Marta Okoye's slip of 16 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p5 dr2.n+1 dr2.promised+1",
+         "log": "Took Marta Okoye off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p5 dr2.n+1",
+         "log": "Put a rope on Marta Okoye on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Sixteen. I'll tell the Guildmaster who it was. He'll put it across the plate to you one day, in something better than water."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s5",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    },
+    {
+     "name": "Lew Garrity",
+     "prompt": "Talk to the man with burned forearms",
+     "body": "Folk05",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": 62.0,
+     "y": 172.6,
+     "facing": 0,
+     "stand": "stand",
+     "taken": "dr2.p6",
+     "when": "dr2=2 !dr2.p6",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s6",
+       "words": "Eleven. I turn meat on the grill row for a man who's gone. Just gone, the cart and all, the morning the price went up, owing me a month. So I signed for eleven to see the month out. You're the first person who's stood at this door today who wasn't carrying a rope.",
+       "answers": [
+        {
+         "words": "I will cover it. (11 L)",
+         "needs": "water>=11",
+         "next": "dr2_covered",
+         "does": "water-11 dr2.s6=1 dr2.n+1 dr2.kept+1 trust+1",
+         "log": "Covered Lew Garrity's slip of 11 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p6 dr2.n+1 dr2.promised+1",
+         "log": "Took Lew Garrity off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p6 dr2.n+1",
+         "log": "Put a rope on Lew Garrity on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Eleven. Done. You eat free anywhere I'm cooking. That's not much, the way things are. It's what there is."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s6",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    }
+   ]
+  },
+  "The Pump": {
+   "people": [
+    {
+     "name": "Sunny Achebe",
+     "prompt": "Talk to the man with a welder's mask pushed up",
+     "body": "Folk06",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -160.0,
+     "y": 41.2,
+     "facing": 180,
+     "stand": "stand",
+     "taken": "dr2.p7",
+     "when": "dr2=2 !dr2.p7",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s7",
+       "words": "Eighteen. Rod and gas, for a job the Guild never got paid for. I weld. There's four of us in the whole town who can, and three are owned already. If I go on the Block, somebody buys a welder for forty litres who'd cost them four hundred to train. Ledger knows that. That's why it's my slip she's called.",
+       "answers": [
+        {
+         "words": "I will cover it. (18 L)",
+         "needs": "water>=18",
+         "next": "dr2_covered",
+         "does": "water-18 dr2.s7=1 dr2.n+1 dr2.kept+1 trust+1 st.scrappers+3",
+         "log": "Covered Sunny Achebe's slip of 18 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p7 dr2.n+1 dr2.promised+1",
+         "log": "Took Sunny Achebe off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p7 dr2.n+1",
+         "log": "Put a rope on Sunny Achebe on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Eighteen, covered. Then I'm still the one welder in Ashmarket nobody owns. Bring me whatever's broken."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s7",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    },
+    {
+     "name": "Ottoline Reyes",
+     "prompt": "Talk to the woman with a midwife's bag",
+     "body": "Folk12",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -148.0,
+     "y": 41.2,
+     "facing": 180,
+     "stand": "stand_f",
+     "taken": "dr2.p8",
+     "when": "dr2=2 !dr2.p8",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s8",
+       "words": "Eight litres. I catch babies. Nobody pays for a baby in a drought, they pay when it's weaned, if it's weaned. There's a woman three doors down who's due tonight. If I'm on Harrow's truck tonight, she does it alone. That's the eight litres. That's what it buys.",
+       "answers": [
+        {
+         "words": "I will cover it. (8 L)",
+         "needs": "water>=8",
+         "next": "dr2_covered",
+         "does": "water-8 dr2.s8=1 dr2.n+1 dr2.kept+1 trust+1",
+         "log": "Covered Ottoline Reyes's slip of 8 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p8 dr2.n+1 dr2.promised+1",
+         "log": "Took Ottoline Reyes off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p8 dr2.n+1",
+         "log": "Put a rope on Ottoline Reyes on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Eight. Then I'm at her door tonight and not on a truck. If it's a girl, she'll have your name whether you like it or not."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s8",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    },
+    {
+     "name": "Piers Halloran",
+     "prompt": "Talk to the big man with a porter's yoke",
+     "body": "Folk07",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -140.0,
+     "y": 41.2,
+     "facing": 180,
+     "stand": "stand",
+     "taken": "dr2.p9",
+     "when": "dr2=2 !dr2.p9",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s9",
+       "words": "Thirteen. I carry for the west window. Two jugs a trip, forty trips a day, and the day the price doubled they halved what a trip pays. So thirteen. I'm as strong as I ever was. It just buys half as much. Tell me how a man's meant to carry his way out of that.",
+       "answers": [
+        {
+         "words": "I will cover it. (13 L)",
+         "needs": "water>=13",
+         "next": "dr2_covered",
+         "does": "water-13 dr2.s9=1 dr2.n+1 dr2.kept+1 trust+1",
+         "log": "Covered Piers Halloran's slip of 13 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p9 dr2.n+1 dr2.promised+1",
+         "log": "Took Piers Halloran off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p9 dr2.n+1",
+         "log": "Put a rope on Piers Halloran on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Thirteen litres. I'll carry for you till it's worked off, and then I'll carry for you because I want to."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s9",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    }
+   ]
+  },
+  "Block Square": {
+   "people": [
+    {
+     "name": "Cora Banks",
+     "prompt": "Talk to the woman coiling a cable",
+     "body": "Folk13",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -6.6,
+     "y": 138.0,
+     "facing": 90,
+     "stand": "stand_f",
+     "taken": "dr2.p10",
+     "when": "dr2=2 !dr2.p10",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s10",
+       "words": "Ten. I run a winch for Pike's crew. Lost two fingers to it in the spring, and the Guild paid for the cutter, and I signed for the time I couldn't work. Ten litres for six weeks of one hand. I can still run a winch. I can't run it from the Block.",
+       "answers": [
+        {
+         "words": "I will cover it. (10 L)",
+         "needs": "water>=10",
+         "next": "dr2_covered",
+         "does": "water-10 dr2.s10=1 dr2.n+1 dr2.kept+1 trust+1 st.scrappers+3",
+         "log": "Covered Cora Banks's slip of 10 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p10 dr2.n+1 dr2.promised+1",
+         "log": "Took Cora Banks off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p10 dr2.n+1",
+         "log": "Put a rope on Cora Banks on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Ten. Paid off. I'll be back on Pike's winch in the morning, with eight fingers and no slip. Tell the Guildmaster. No. I will."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s10",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    },
+    {
+     "name": "Jem Sadler",
+     "prompt": "Talk to the man plaiting rope",
+     "body": "Folk08",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -6.6,
+     "y": 149.5,
+     "facing": 90,
+     "stand": "stand",
+     "taken": "dr2.p11",
+     "when": "dr2=2 !dr2.p11",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s11",
+       "words": "Fifteen. For hemp. I make rope. Every rope they tie a wrist with in this square, I made, and sold them, and that's what I bought my bread with. And now I'm fifteen short and they'll walk me up those steps on one of my own. Go on. Say it's fitting. Everybody else has.",
+       "answers": [
+        {
+         "words": "I will cover it. (15 L)",
+         "needs": "water>=15",
+         "next": "dr2_covered",
+         "does": "water-15 dr2.s11=1 dr2.n+1 dr2.kept+1 trust+1",
+         "log": "Covered Jem Sadler's slip of 15 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p11 dr2.n+1 dr2.promised+1",
+         "log": "Took Jem Sadler off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p11 dr2.n+1",
+         "log": "Put a rope on Jem Sadler on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Fifteen. Well. Then the next one I plait, I'll plait badly. You'll know which they are. They'll be the ones that give."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s11",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    },
+    {
+     "name": "Wynne Tolland",
+     "prompt": "Talk to the woman with a carter's whip",
+     "body": "Folk14",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -4.5,
+     "y": 165.4,
+     "facing": 180,
+     "stand": "stand_f",
+     "taken": "dr2.p12",
+     "when": "dr2=2 !dr2.p12",
+     "lines": [
+      {
+       "id": "dr2_door",
+       "opens": true,
+       "when": "!dr2.s12",
+       "words": "Nineteen. The biggest slip on the list, I'm told. I cart for the Guild up the Skip road. A wheel went over my boy's foot in the spring, and I paid Stitch to save it, and it's saved. Nineteen litres. He walks. I'd sign it again tomorrow, on the Block itself, with the collar already on.",
+       "answers": [
+        {
+         "words": "I will cover it. (19 L)",
+         "needs": "water>=19",
+         "next": "dr2_covered",
+         "does": "water-19 dr2.s12=1 dr2.n+1 dr2.kept+1 trust+1 st.scrappers+3",
+         "log": "Covered Wynne Tolland's slip of 19 L on default day."
+        },
+        {
+         "words": "Come with me. There is a hatch, and a room under the dam the book has never found.",
+         "does": "lead:dr2.p12 dr2.n+1 dr2.promised+1",
+         "log": "Took Wynne Tolland off the container rows on default day, with a promise of the tunnels."
+        },
+        {
+         "words": "Hold out your wrists. You are for Harrow.",
+         "does": "lead:dr2.p12 dr2.n+1",
+         "log": "Put a rope on Wynne Tolland on default day."
+        },
+        {
+         "words": "Not this door."
+        }
+       ]
+      },
+      {
+       "id": "dr2_covered",
+       "words": "Nineteen litres, to a stranger, for a foot. He's nine. He'll be driving that cart for the Guild when you're old. I'll see he knows whose foot it is."
+      },
+      {
+       "id": "dr2_safe",
+       "opens": true,
+       "when": "dr2.s12",
+       "words": "Still here. Still nobody's. I've not forgotten whose doing that is."
+      }
+     ]
+    }
+   ],
+   "lines": {
+    "Harrow": [
+     {
+      "id": "dr2_harrow",
+      "opens": true,
+      "when": "dr2=2",
+      "words": "Default day. She's called every slip under twenty in the rows, all at once, and I've eleven men to fetch sixty. Four litres a head to anybody who walks one in. I don't care how they come. I care that they come before dark.",
+      "answers": [
+       {
+        "words": "One for the line.",
+        "when": "tow",
+        "next": "dr2_in",
+        "does": "hand:* dr2.harrow+1 water+4 st.chainmen+2 (dr2.promised)trust-1 (dr2.promised)dr2.promised-1"
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "dr2_in",
+      "words": "On the line. Next."
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Let default day end",
+     "x": 3.6,
+     "y": 168.6,
+     "when": "dr2=2 !tow",
+     "does": "dr2=100",
+     "said": "Dark. The container rows are quiet. Sixty slips were called today. Whoever you did not get to, Harrow's men did.",
+     "log": "Let default day end."
+    }
+   ]
+  },
+  "Rotgut Row": {
+   "doors": [
+    {
+     "prompt": "Send one of them down the hatch, to the room under the dam",
+     "x": -47.6,
+     "y": 331.6,
+     "when": "dr2=2 tow hatch|f1>=100",
+     "does": "hand:* dr2.weir+1 st.freetags+2 st.chainmen-1 (dr2.promised)dr2.promised-1",
+     "said": "The plate comes up. A hand comes up out of the dark and takes a wrist, and the rope is cut from below. Nobody says a name."
+    }
+   ]
+  },
+  "The Bones": {
+   "lines": {
+    "Tinsnip": [
+     {
+      "id": "dr2_guild",
+      "opens": true,
+      "when": "dr2=2",
+      "words": "Default day. Four of the sixty are ours. Okoye, who sorts. Achebe, who welds. Banks, off Pike's winch. Tolland, who carts the Skip road. The Guild can't cover them, the chest is dry. If you're going down there with water in your hand, start with those four. The Guild won't forget it."
+     }
+    ]
+   }
+  }
+ }
+}

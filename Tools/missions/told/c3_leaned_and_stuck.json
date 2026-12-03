@@ -1,0 +1,23 @@
+{
+ "about": "Shill, the Guild's bidder leaned on at The Sump: he stops at 58, the player bids past him and owns the mechanic, and gives the mechanic back to the Guild for nothing.",
+ "water": 120,
+ "owner": true,
+ "marks": "c1=100 c2=100 c3=2",
+ "steps": [
+  {"place": "Rotgut Row"},
+  {"here": "Orrin Vale"},
+  {"talk": "Orrin Vale", "hears": "One cup", "say": ["come short"]},
+  {"outcome": 1},
+  {"place": "Block Square"},
+  {"expect": "took.vale.out=1 c3.short=1 heat=1"},
+  {"put_up": "calloway"},
+  {"bid": 20},
+  {"hammer": true},
+  {"expect": "held.calloway calloway.went>=58 !calloway.sold"},
+  {"talk": "Mother Ledger", "hears": "last hand up was yours", "say": ["Sixty litres"]},
+  {"expect": "c3=100"},
+  {"place": "The Scrappers' Yard"},
+  {"talk": "Guildmaster Okafor-Reyes", "hears": "Calloway behind you", "say": ["Cut the rope"]},
+  {"expect": "!held.calloway calloway.home=2 st.scrappers=-5 tow=0"}
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "about": "The vote for Dellarosa: his twenty taken, Pike and Old Dace paid, the count, and who stands on the plate afterwards.",
+ "water": 40,
+ "marks": "s1=100 s2=100",
+ "steps": [
+  {"place": "The Scrappers' Yard"},
+  {"talk": "Wick Dellarosa", "when": "s2", "hears": "forty more hands", "say": ["What does it pay", "I am with you"]},
+  {"expect": "s3=3 water=60 st.chainmen=15 st.freetags=-15"},
+  {"talk": "Pike", "hears": "the fucking vote", "say": ["chalk for Dellarosa"]},
+  {"talk": "Old Dace", "say": ["Fifteen litres says you chalk for Dellarosa"]},
+  {"expect": "s3.pike=2 s3.dace=2 water=30"},
+  {"talk": "Wick Dellarosa", "when": "s2", "hears": "How are we doing", "say": ["Have the count called"]},
+  {"expect": "guildmaster=2 s3=100 water=70"},
+  {"place": "The Scrappers' Yard"},
+  {"here": "Wick Dellarosa", "when": "dellarosa.plate"},
+  {"talk": "Guildmaster Okafor-Reyes", "hears": "I keep the scale"}
+ ]
+}

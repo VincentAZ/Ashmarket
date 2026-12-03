@@ -1,0 +1,169 @@
+{
+ "about": "F2, Dead weight (for-review/design/faction-quests.md, 2.4). Weir, at the bus: four people are in the room under the dam, and have to be walked out by the wall drain in one night, to the boat house on Lakeshore Drive in the Bones. Petra Lund has a broken ankle; Osei Marlowe is two days off Hush; Dita Vance and Cal Brody can walk. Down the hatch behind Detention; in the room, the four come away on a rope (the verb 'lead': tied wrists are the disguise, and they follow as anybody bought is led), or a Guild carter takes them out by the gate at dawn under a salvage tarp (10 L). At the drain's mouth a Warden's lamp is on the wall above: 10 L turns it the other way. Coming out at the Tailwater, they are seen if the wall was not paid, or if Marlowe cries out (one time in three, unless he was given Vance's last dose first); and then a collector is standing in the cut the Zigzag goes up by: he can be told they were bought at the Block (it takes the Chainmen's regard), paid 20 L, fought (deed 'beat'), or given the one who cannot walk. Up the Zigzag, Marrow at the boat house takes whoever is still on the rope. Or all four are walked to Harrow at the Block, for 60 L. Marks: f2 (2 in hand, 100 done, 101 sold to Harrow or lost to the collector), hatch, drain.open (the ways under the dam are the player's), f2.led (1 on the rope, 2 and out of the drain), f2.lund / .marlowe / .vance / .brody (each has left the room), f2.dosed, f2.watch, f2.cry, f2.risk, f2.seen, f2.clear, f2.left (Lund was given up), f2.carted, f2.got (how many reached the boat house), pick (a collar pick), bed.boathouse (a bed there), took.zigzag.out. CALLS THAT ARE MINE: a carried person does not slow the player; nobody is chased; an ally Sable does not walk point; a bed that clears Heat and somebody of the four offering to work for a wage are not built.",
+ "key": "f2",
+ "name": "Dead weight",
+ "faction": "freetags",
+ "giver": "Weir, at the back of the bus called Detention, at the north end of Rotgut Row",
+ "steps": [
+  [2, "Four people are waiting in a room under the dam. Go down the hatch in the Still Shed, behind Detention on Rotgut Row, and east along the gallery. Walk them out by the wall drain at the gallery's end, and up the Zigzag from the Tailwater to the boat house on Lakeshore Drive, in the Bones. A man called Marrow is waiting there."],
+  [100, "Weir's four are out of the town, or as many of them as got there."],
+  [101, "Weir's four did not get out."]
+ ],
+ "tally": [
+  {"words": "Bring the four out of the room under the dam", "when": "f2.led|f2.carted"},
+  {"words": "Out by the wall drain", "when": "f2.led=2|f2.carted"},
+  {"words": "To Marrow, at the boat house in the Bones", "when": "f2>=100"}
+ ],
+ "always": [
+  {"when": "took.zigzag.out=1 !f2.clear f2=2", "does": "f2.clear=1 st.chainmen-10", "said": "The collector is down in the cut, and he has seen your face.", "log": "Put down a collector at the foot of the Zigzag."},
+  {"when": "took.zigzag.out=2 !f2.clear f2=2", "does": "f2.clear=1 st.chainmen-5", "said": "The collector is dead in the cut. Outside the wall, nobody asks.", "log": "Killed a collector at the foot of the Zigzag."},
+  {"when": "took.zigzag.out=3 f2=2", "does": "hand:f2.lund hand:f2.marlowe hand:f2.vance hand:f2.brody f2=101 st.freetags-15 st.chainmen-5", "said": "When you come round the rope is cut, and there is nobody on it. The truck under the dam has gone.", "log": "Lost Weir's four to a collector at the foot of the Zigzag."}
+ ],
+ "places": {
+  "Rotgut Row": {
+   "lines": {
+    "Weir": [
+     {
+      "id": "f2_offer", "opens": true, "when": "f1>=100 !f2 st.freetags>=-19",
+      "words": "You brought Pell. So I'll show you the door I told you about. Behind this bus, in the still shed, there's a hatch. Under it, the dam. There are four people sitting in a room down there, and they've been sitting for six days, because nobody I've got can walk four out in one night. One's got a broken ankle. One's two days off Hush. Two can run.",
+      "answers": [
+       {"words": "I will walk them out.", "next": "f2_how", "does": "f2=2 hatch=1 (!drain.barred)drain.open=1", "log": "Took Weir's work: four people, from under the dam, out by the wall drain to the boat house in the Bones."},
+       {"words": "Out to where?", "next": "f2_where"},
+       {"words": "Not this one."}
+      ]
+     },
+     {
+      "id": "f2_where",
+      "words": "East along the gallery to the wall drain. It comes out under the dam at the Tailwater. From there it's up the Zigzag to the Bones, and a boat house on Lakeshore Drive. A man called Marrow mends nets there. He'll know what you are by what's behind you.",
+      "answers": [
+       {"words": "I will walk them out.", "next": "f2_how", "does": "f2=2 hatch=1 (!drain.barred)drain.open=1", "log": "Took Weir's work: four people, from under the dam, out by the wall drain to the boat house in the Bones."},
+       {"words": "Not this one."}
+      ]
+     },
+     {"id": "f2_how", "words": "Here's the drain's key. Tie their wrists. I know. But four people on a rope behind somebody is a thing this town sees every night, and four people walking free in the dark is a thing it shoots at. There's a Warden's lamp on the wall over the drain. Ten litres turns it. And don't let Osei make a sound."},
+     {"id": "f2_waiting", "opens": true, "when": "f2=2", "words": "They're still down there. Every night they sit in that room is a night somebody might lift that hatch who isn't you."},
+     {"id": "f2_lost", "opens": true, "when": "f2=101 !f2.said", "words": "I've heard. Don't. I know exactly how many I sent down that pipe and how many came out the other end.",
+      "answers": [
+       {"words": "I could not get them through.", "does": "f2.said=1"}
+      ]}
+    ]
+   }
+  },
+  "Under the Dam": {
+   "people": [
+    {
+     "name": "Dita Vance", "prompt": "Talk to the woman by the fire", "body": "Vance", "cloth": [0.05, 0.045, 0.04],
+     "x": -101.4, "y": -7.6, "facing": 230, "stand": "stand_f",
+     "taken": "f2.vance", "when": "f2=2 !f2.vance",
+     "bumped": ["Careful.", "There's no room in here as it is.", "Shh."],
+     "lines": [
+      {
+       "id": "f2_room", "opens": true,
+       "words": "You're Weir's. Thank Christ. Six days. That's Petra on the cot, and she can't put weight on that ankle whatever she tells you. Osei's the one shaking. Two days off Hush. He's all right until he isn't, and then he's loud. Cal and me can run. Tell us what we're doing.",
+       "answers": [
+        {"words": "Wrists out, all four. On a rope, nobody looks twice. We go by the drain.", "next": "f2_tied", "does": "lead:f2.vance lead:f2.brody lead:f2.marlowe lead:f2.lund f2.led=1", "log": "Tied the four's wrists, and led them out of the room under the dam."},
+        {"words": "Give Osei the dose first.", "when": "!f2.dosed", "next": "f2_dose", "does": "f2.dosed=1"},
+        {"words": "A Guild carter takes you out by the gate at dawn, under a salvage tarp. I will pay him. (10 L)", "needs": "water>=10", "next": "f2_cart", "does": "water-10 st.scrappers+5 f2.carted=1 f2.vance=1 f2.brody=1 f2.marlowe=1 f2.lund=1", "log": "Paid a Guild carter ten litres to take Weir's four out by the gate at dawn, under a salvage tarp."},
+        {"words": "Not yet. Stay quiet."}
+       ]
+      },
+      {"id": "f2_tied", "words": "A rope. Right. Yes. I see it. Not too tight on Petra, she needs her hands for the wall. Go. We're behind you."},
+      {"id": "f2_dose", "words": "It's the last one I've got. It'll keep him quiet as far as the Bones. And tomorrow he'll want another, worse than he does now. You're sure? Then hold his head. There. He won't make a sound now."},
+      {"id": "f2_cart", "words": "A cart. Under scrap. Out through the gate itself, with the Wardens counting wheels. That's either very clever or it's how we all die. All right. Dawn. Tell the man at the boat house we're coming the long way round."}
+     ]
+    },
+    {
+     "name": "Petra Lund", "prompt": "Talk to the woman on the cot", "body": "Lund", "cloth": [0.045, 0.045, 0.05],
+     "x": -105.4, "y": -6.5, "facing": 160, "stand": "stand_f",
+     "taken": "f2.lund", "when": "f2=2 !f2.lund",
+     "lines": [
+      {"id": "ankle", "words": "It's broken. Don't let Dita tell you it's a sprain, she says that so I won't be the one left. I can do a wall if somebody gives me a shoulder. I can't do a run. I'd rather you knew that now than found it out at the bottom of a hill."}
+     ]
+    },
+    {
+     "name": "Osei Marlowe", "prompt": "Talk to the man who is shaking", "body": "Marlowe", "cloth": [0.05, 0.04, 0.035],
+     "x": -103.2, "y": -8.8, "facing": 40, "stand": "stand",
+     "taken": "f2.marlowe", "when": "f2=2 !f2.marlowe",
+     "lines": [
+      {"id": "shake", "words": "I'm fine. I'm fine, I'm fine. I can be quiet. I was a cantor, I know how to hold a breath. It's only when it comes up through my teeth. Don't look at me like that."}
+     ]
+    },
+    {
+     "name": "Cal Brody", "prompt": "Talk to the man at the door of the room", "body": "Brody", "cloth": [0.04, 0.045, 0.04],
+     "x": -106.6, "y": -9.2, "facing": 170, "stand": "crossed",
+     "taken": "f2.brody", "when": "f2=2 !f2.brody",
+     "lines": [
+      {"id": "door", "words": "I've been watching that gallery for six days. Twice a clerk's come along it with a lamp, checking the pipe. Never as far as here. If we're going, we go between lamps."}
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Hold up ten litres to the Warden's lamp, on the wall over the drain", "x": -92.6, "y": -13.3, "when": "f2=2 !f2.watch water>=10",
+     "does": "water-10 f2.watch=1",
+     "said": "You stand in the drain's mouth and hold the cap up where the lamp will catch the wax. The lamp stops. Then it swings away along the wall, slowly, and stays away. A quarter of an hour. That was the price, and nobody said a word.",
+     "log": "Paid the Warden on the wall ten litres to watch the Flats and not the drain.",
+     "shut": "A Warden's lamp moves along the top of the wall, above where the drain comes out. Ten litres, held up where the lamp would catch it, would turn it the other way for a quarter of an hour."
+    }
+   ]
+  },
+  "The Flats": {
+   "people": [
+    {
+     "name": "A Chainmen collector", "prompt": "Talk to the collector in the cut", "body": "Try04", "cloth": [0.05, 0.04, 0.03],
+     "x": 38.6, "y": -58.6, "facing": 280, "stand": "crossed", "of": "chainmen",
+     "taken": "took.zigzag", "fights": [2, 2, 2, 1],
+     "when": "f2=2 f2.seen !f2.clear !took.zigzag",
+     "bumped": ["Stand still.", "I said stand.", "Hands."],
+     "lines": [
+      {
+       "id": "f2_stop", "opens": true, "when": "!took.zigzag.out",
+       "words": "Stand there. Four on a rope, out of the wall drain, in the middle of the night, and going up to the Bones. I heard you before I saw you. Whose are they? Show me a bill of sale.",
+       "answers": [
+        {"words": "Mine. Bought at the Block. Ask Margin whose name is against them.", "needs": "st.chainmen>=10", "next": "f2_bluffed", "does": "f2.clear=1"},
+        {"words": "Twenty litres says you saw a Guild crew going home.", "needs": "water>=20", "next": "f2_bribed", "does": "water-20 f2.clear=1"},
+        {"words": "Take the one who cannot walk. The other three were never here.", "when": "held.f2.lund", "next": "f2_gave", "does": "hand:f2.lund f2.left=1 f2.clear=1 st.freetags-5", "log": "Gave Petra Lund to a collector at the foot of the Zigzag, so that the other three could go up."},
+        {"words": "They are going up that path. (It will be a fight.)", "deed": "beat"}
+       ]
+      },
+      {"id": "f2_bluffed", "words": "You. I know you. You closed Harrow's slips. Fine. If Margin's got your name, I've got no quarrel. Funny road to take them home by. Go on."},
+      {"id": "f2_bribed", "words": "Twenty. A Guild crew, going home. Heavy, were they? Go on, then. I'm looking at the dam."},
+      {"id": "f2_gave", "words": "One's better than a cold night for nothing. Come on, you. No, don't look at them. They're not looking at you."}
+     ]
+    }
+   ]
+  },
+  "The Bones": {
+   "lines": {
+    "Marrow": [
+     {
+      "id": "f2_here", "opens": true, "when": "f2=2 held.f2.vance|held.f2.brody|held.f2.marlowe|held.f2.lund|f2.carted",
+      "words": "You'll be the one off the drain. I counted lamps on the wall all night and none of them came this way, so you did something right. Let's see who's with you.",
+      "answers": [
+       {"words": "They are yours now. Cut the rope.", "when": "!f2.carted", "next": "f2_done", "does": "(held.f2.lund)f2.got+1 (held.f2.marlowe)f2.got+1 (held.f2.vance)f2.got+1 (held.f2.brody)f2.got+1 hand:f2.lund hand:f2.marlowe hand:f2.vance hand:f2.brody f2=100 water+15 st.freetags+10 pick=1 bed.boathouse=1 (f2.left)st.chainmen-10", "log": "Brought Weir's people to the boat house in the Bones."},
+       {"words": "Four are coming up on a Guild cart at dawn, under scrap.", "when": "f2.carted", "next": "f2_done", "does": "f2.got=4 f2=100 water+15 st.freetags+10 pick=1 bed.boathouse=1", "log": "Weir's four came out by the gate on a Guild cart."},
+       {"words": "Not yet."}
+      ]
+     },
+     {"id": "f2_done", "words": "In. Stove's lit. Fifteen litres from Weir, and this: a collar pick. Soft iron pins, you push and turn. And there's a blanket in there with your name on it now. Sleep here when the town's too hot to sleep in. You won't be asked a thing."},
+     {"id": "f2_short", "opens": true, "when": "f2>=100 f2.left", "words": "Three came up that path. The one who didn't will be on the Block inside the week, and she'll tell Harrow what the one who left her looks like. I'm not saying I'd have done different. I'm saying she will."}
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Harrow": [
+     {
+      "id": "f2_sell", "opens": true, "when": "f2=2 held.f2.vance|held.f2.brody|held.f2.marlowe|held.f2.lund",
+      "words": "That's a rope with no bill of sale on it. And I know two of those faces off a list.",
+      "answers": [
+       {"words": "Weir's. Out of a room under the dam. Sixty litres, and they are on your truck line.", "next": "f2_sold", "does": "hand:f2.lund hand:f2.marlowe hand:f2.vance hand:f2.brody water+60 st.chainmen+15 st.freetags-60 f2=101", "log": "Walked Weir's four into Harrow's hands, for sixty litres."},
+       {"words": "They are mine. Look somewhere else."}
+      ]
+     },
+     {"id": "f2_sold", "words": "Sixty. Out of a room under the dam. So that's where she keeps them. You've just told me more than those four are worth. On the line with the rest. Don't cry, it puts the bidders off."}
+    ]
+   }
+  }
+ }
+}

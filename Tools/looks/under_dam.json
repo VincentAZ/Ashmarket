@@ -1,0 +1,14 @@
+{
+ "place": "Under the Dam",
+ "views": [
+  {"name": "dam_01_from_the_stair", "from": [-166.0, -5.0, 2.1], "at": [-166.0, -12.0, 1.8], "fov": 78},
+  {"name": "dam_02_east_along_the_gallery", "from": [-166.5, -12.0, 2.1], "at": [-130.0, -12.0, 1.9], "fov": 74},
+  {"name": "dam_03_the_cistern", "from": [-148.0, -11.6, 2.1], "at": [-148.0, -5.0, 1.4], "fov": 72},
+  {"name": "dam_04_the_valve", "from": [-134.0, -10.6, 2.1], "at": [-137.0, -13.2, 1.3], "fov": 66},
+  {"name": "dam_05_quays_bench", "from": [-127.6, -11.4, 2.1], "at": [-125.6, -5.2, 1.5], "fov": 70},
+  {"name": "dam_06_the_room", "from": [-104.0, -11.6, 2.1], "at": [-103.6, -5.0, 1.2], "fov": 78},
+  {"name": "dam_07_the_bus", "from": [-95.6, -12.6, 2.1], "at": [-92.6, -7.4, 1.9], "fov": 74},
+  {"name": "dam_08_the_drain", "from": [-97.0, -12.2, 2.1], "at": [-89.8, -12.3, 1.8], "fov": 66},
+  {"name": "dam_09_west_along_the_gallery", "from": [-91.6, -12.0, 2.1], "at": [-130.0, -12.2, 1.8], "fov": 74}
+ ]
+}

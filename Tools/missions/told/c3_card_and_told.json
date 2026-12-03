@@ -1,0 +1,22 @@
+{
+ "about": "Shill, the lot card written on: the room pushes the Guild past 76 with no bid from the player. And, played again from the start, Vale told where to stop: the Guild pays the book's price and the work fails.",
+ "water": 50,
+ "marks": "c1=100 c2=100 c3=2",
+ "steps": [
+  {"place": "Block Square"},
+  {"door": "lot card"},
+  {"expect": "c3.card=1"},
+  {"put_up": "calloway"},
+  {"hammer": true},
+  {"expect": "calloway.sold calloway.went>=76"},
+  {"talk": "Mother Ledger", "say": ["Sixty litres"]},
+  {"expect": "c3=100 st.scrappers=0 water=110"},
+  {"set": "c3=2 c3.card=0 calloway.sold=0 calloway.went=0 calloway.to=0 c3.told=1"},
+  {"place": "Block Square"},
+  {"put_up": "calloway"},
+  {"hammer": true},
+  {"expect": "calloway.sold calloway.to=1 calloway.went<=46"},
+  {"talk": "Mother Ledger", "hears": "very little over my book", "say": ["could not be pushed"]},
+  {"expect": "c3=101 st.scrappers=10"}
+ ]
+}

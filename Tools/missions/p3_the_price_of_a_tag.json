@@ -1,0 +1,268 @@
+{
+ "about": "P3, The price of a tag (for-review/design/faction-quests.md, 2.3). The Pipe, through the speaking tube round the west end of the pump house: it is the first time it speaks to the player, by tag number. Forged tags are passing the gate, all off one die cut by Hollis Quay, somewhere under the dam. Bring the die. The gallery door in the dam's foot is unlocked for it. Under the dam, at Quay's bench: buy the die for 60 L, and he leaves town; take it (Ox, a Free Tags hand, stands at the bench: a fight in the dead end, deed 'beat'); carry the Free Tags' offer back instead, 5 L to the Pump for every tag struck and the Pump does not look (it takes their regard: st.freetags>=20); or hand in a blank and warn Quay, and in nine days forged tags pass again and the Pipe knows what it was sold. Marks: p3 (2 in hand, 100 done), gallery (the Pump's gallery door is open to the player), p3.die (1 the die, 2 a blank), p3.how (1 taken, 2 bought, 3 the deal, 4 the blank), p3.deal (the offer is carried), quay (2 gone from town), p3.until (the day the blank is found out), register (sight of the tag register: nothing reads it yet), took.ox.out. CALLS THAT ARE MINE: the player's tag is number 4117; a tag stays 30 L whoever has the die; the die as something to lay against the Captain's tag is said and not built.",
+ "key": "p3",
+ "name": "The price of a tag",
+ "faction": "pump",
+ "giver": "The Pipe, at the speaking tube round the west end of the pump house",
+ "steps": [
+  [
+   2,
+   "Forged tags are passing the gate, all struck off one die. Hollis Quay cut it, and keeps it somewhere under the dam. The gallery door in the dam's foot, beside the Pipe's tube, is unlocked for you. Bring the Pipe the die."
+  ],
+  [
+   100,
+   "The Pipe has what it was brought."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Find Hollis Quay under the dam",
+   "when": "p3.die|p3.deal"
+  },
+  {
+   "words": "Back to the Pipe's tube",
+   "when": "p3>=100"
+  }
+ ],
+ "always": [
+  {
+   "when": "took.ox.out=1 !p3.die p3=2",
+   "does": "p3.die=1 p3.how=1 st.freetags-15",
+   "said": "Ox is down across the mouth of the room. Quay has not moved. The die is on the bench, in a twist of oiled rag, and nobody stops you picking it up.",
+   "log": "Took Hollis Quay's die by force, under the dam."
+  },
+  {
+   "when": "took.ox.out=2 !p3.die p3=2",
+   "does": "p3.die=1 p3.how=1 st.freetags-25 heat+1",
+   "said": "Ox is dead across the mouth of the room. The die is on the bench, in a twist of oiled rag. Quay looks at you the whole time you are picking it up.",
+   "log": "Killed a Free Tags hand for Hollis Quay's die, under the dam."
+  },
+  {
+   "when": "p3.die=2 p3>=100 day>=@p3.until !p3.found",
+   "does": "p3.found=1 st.pump-20",
+   "said": "Forged tags are passing the gate again. The Pipe has read out a description this morning, and no name. It did not need a name.",
+   "log": "The blank die was found out."
+  },
+  {
+   "when": "p3>=100 p3.how=2 !quay",
+   "does": "quay=2"
+  }
+ ],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "The Pipe": [
+     {
+      "id": "p3_offer",
+      "opens": true,
+      "when": "p2>=100 !p3 st.pump>=-19",
+      "words": "Tag four one one seven. Stand closer to the pipe. The Boss has watched you carry for the head clerk, twice. The Boss has a thing that clerks cannot be sent to fetch. Tags are passing the gate that this office never struck. They come off one die. A man called Hollis Quay cut it, and he keeps it under the dam. The Boss wants the die.",
+      "answers": [
+       {
+        "words": "I will bring the die.",
+        "next": "p3_how",
+        "does": "p3=2 gallery=1",
+        "log": "Took the Pipe's work: Hollis Quay's die, from under the dam."
+       },
+       {
+        "words": "Why not send the Wardens?",
+        "next": "p3_why"
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "p3_why",
+      "words": "The Captain of the Wardens wears a tag. The Boss has never found its number in the register. The Boss prefers not to ask the Wardens to go looking for the die that struck it.",
+      "answers": [
+       {
+        "words": "I will bring the die.",
+        "next": "p3_how",
+        "does": "p3=2 gallery=1",
+        "log": "Took the Pipe's work: Hollis Quay's die, from under the dam."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "p3_how",
+      "words": "Sixty litres, and sight of the register. The door in the dam's foot, to your right, is unlocked for four one one seven. Go east along the gallery. The Boss does not ask how the die is come by. The Boss asks that it comes."
+     },
+     {
+      "id": "p3_report",
+      "opens": true,
+      "when": "p3=2 p3.die|p3.deal",
+      "words": "Four one one seven. The Boss is listening.",
+      "answers": [
+       {
+        "words": "The die. (Hold it up to the pipe's mouth.)",
+        "when": "p3.die=1",
+        "next": "p3_done",
+        "does": "p3=100 water+60 st.pump+15 register=1",
+        "log": "Gave the Pipe Hollis Quay's die. Sixty litres, and sight of the tag register."
+       },
+       {
+        "words": "The die. (Hold the blank up to the pipe's mouth.)",
+        "when": "p3.die=2",
+        "next": "p3_done",
+        "does": "p3=100 water+60 st.pump+15 st.freetags+10 register=1 p3.until=@day+9",
+        "log": "Gave the Pipe a blank, for Hollis Quay's die. Sixty litres."
+       },
+       {
+        "words": "The Free Tags will pay the Pump five litres for every tag they strike. The die stays where it is.",
+        "when": "p3.deal",
+        "next": "p3_dealt",
+        "does": "p3=100 water+40 st.pump+10 st.freetags+5 p3.how=3",
+        "log": "Carried the Free Tags' offer to the Pipe: five litres to the Pump for every forged tag, and the Pump does not look."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "p3_done",
+      "words": "Put it in the drawer under the pipe. The Boss is obliged. Sixty litres at the east window, on this tag. The register is open to four one one seven: who is tagged, who is not, and since when. A die can be laid against any tag in this town. The Boss wishes the Captain to know that. The Boss does not wish to be the one who tells her."
+     },
+     {
+      "id": "p3_dealt",
+      "words": "Five litres a tag. The Boss has considered it for as long as it took to hear it. The Boss does not look under the dam. Forty litres at the east window, for the carrying. The Boss observes that four one one seven has friends on both sides of a wall. The Boss finds that useful, for now."
+     },
+     {
+      "id": "p3_waiting",
+      "opens": true,
+      "when": "p3=2 !p3.die !p3.deal",
+      "words": "The door is unlocked. The die is east. The Boss is not accustomed to saying a thing three times."
+     }
+    ]
+   }
+  },
+  "Under the Dam": {
+   "lines": {
+    "Hollis Quay": [
+     {
+      "id": "p3_quay",
+      "opens": true,
+      "when": "p3=2 !p3.die !p3.deal",
+      "words": "So the Pipe's finally sent somebody who isn't a clerk. Sit. Forty years I cut dies for the county. Dog licences. Water meters. Then the county went, and the first thing anybody asked me for was a die that says a person's a person. I've struck three hundred off it. Every one's somebody not on a rope. What's it to be?",
+      "answers": [
+       {
+        "words": "Sixty litres for the die, and you leave town tonight.",
+        "needs": "water>=60",
+        "next": "p3_sold",
+        "does": "water-60 p3.die=1 p3.how=2 st.freetags-5",
+        "log": "Bought Hollis Quay's die for sixty litres. He is leaving town."
+       },
+       {
+        "words": "Give me the die. (Ox will not let you: it will be a fight.)",
+        "when": "!took.ox.out",
+        "next": "p3_ox"
+       },
+       {
+        "words": "The Free Tags pay the Pump for every tag you strike, and the Pump stops looking. Would Weir stand for that?",
+        "needs": "st.freetags>=20",
+        "next": "p3_deal",
+        "does": "p3.deal=1",
+        "log": "Hollis Quay and the Free Tags will pay the Pump five litres a tag to be left alone."
+       },
+       {
+        "words": "Give me a blank. I will tell the Pipe it is the die. You have nine days.",
+        "next": "p3_blank",
+        "does": "p3.die=2 p3.how=4",
+        "log": "Took a blank from Hollis Quay to give the Pipe in place of his die, and warned him."
+       },
+       {
+        "words": "Nothing yet."
+       }
+      ]
+     },
+     {
+      "id": "p3_sold",
+      "words": "Sixty. That's a seat on a cart to Meridian, and a week's water to get there. Here. It's lighter than you'd think, for what it's done. I'm old, and I'm tired of being the only man in this town who can make somebody free with a hammer. Tags'll be forty by the end of the month. You'll see."
+     },
+     {
+      "id": "p3_ox",
+      "words": "Then you'd better talk to Ox. He's the one standing between you and my bench, and he's not here for the conversation."
+     },
+     {
+      "id": "p3_deal",
+      "words": "Five a tag. Weir'd pay ten and call it cheap. The Pump gets paid twice for every neck, once at the window and once under it, and never has to look down. Tell the Pipe. It'll say yes. It always says yes to water."
+     },
+     {
+      "id": "p3_blank",
+      "words": "A blank. Same steel, same weight, and no face on it. It'll take the clerks nine days to strike a tag off it and find it says nothing. Nine days is a long time. I can have a second die cut and the first one down a hole by then. You're either a friend or the best liar I've met. Go."
+     },
+     {
+      "id": "p3_gone",
+      "opens": true,
+      "when": "p3.how=2",
+      "words": "I'm packing. Don't watch an old man pack."
+     },
+     {
+      "id": "p3_after",
+      "opens": true,
+      "when": "p3>=100 p3.how!=2",
+      "words": "Still here. Still striking. Mind the bench."
+     }
+    ]
+   },
+   "people": [
+    {
+     "name": "Ox",
+     "prompt": "Talk to the big man at the mouth of the room",
+     "body": "Try09",
+     "cloth": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "x": -126.6,
+     "y": -9.4,
+     "facing": 180,
+     "stand": "crossed",
+     "of": "freetags",
+     "taken": "took.ox",
+     "fights": [
+      4,
+      1,
+      3,
+      1
+     ],
+     "when": "p3=2 !p3.die !p3.deal !took.ox",
+     "bumped": [
+      "No.",
+      "Round.",
+      "Don't."
+     ],
+     "lines": [
+      {
+       "id": "p3_ox_door",
+       "opens": true,
+       "when": "!took.ox.out",
+       "words": "The old man talks to who he likes. Nobody takes anything off that bench.",
+       "answers": [
+        {
+         "words": "I am taking the die. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Then I will talk to him."
+        }
+       ]
+      },
+      {
+       "id": "p3_ox_won",
+       "opens": true,
+       "when": "took.ox.out=3",
+       "words": "Still nobody takes anything off that bench."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

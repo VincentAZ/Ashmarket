@@ -1,0 +1,147 @@
+{
+ "about": "C4, The long lot (for-review/design/faction-quests.md, 2.1 and 2.6). After the drought has begun. Mother Ledger: the first big sale of drought defaulters is three evenings off, forty lots, and a Free Tags cell means to hit it. Find the cell before the sale, or hold the truck line on the night. To find it: Rue, at the Velvet Tin, sells where it meets for 20 L; or the card with the clipped corner on the Last Call's board can be watched, and whoever takes it down followed, to the hatch behind Detention and along the gallery, and Harrow's mark chalked by the bus; or somebody who has done the Free Tags' own work (F3) simply knows, and says. Told to Mother Ledger, Harrow goes down the hatch that night and the cell is sold with the forty. Or the night is waited for (a way on Block Square, by the lane), and the line held: Captain Voss posts Wardens on it for 30 L and nobody tries it; or one of the cell comes to the trucks and is fought (deed 'beat'); or the player looks at the caller, and the raid goes through. It is the same night as the Free Tags' fourth piece of work (f4_lights_out.json), and somebody who has taken both stands on the truck line for one side. Marks: c4 (2 in hand, 100 held, 101 the raid got through), night (1 it is the night of the long lot), longlot (1 the sale was held, 2 it was raided), c4.found (1 the cell's place is known), c4.how (1 Rue, 2 followed, 3 known already), c4.followed, c4.wardens, c4.held, c4.let, c4.roll, weir.sold (Weir and the cell are sold: she is gone from the Row), coat (2 a collector's coat), took.cellhand.out. CALLS THAT ARE MINE: the forty are told and not stood on the Block; the sale is whenever the player waits for it; a fourth of the cell on the gantry, cells hunting the player afterwards and an ally Sable on the lot line are not built.",
+ "key": "c4",
+ "name": "The long lot",
+ "faction": "chainmen",
+ "giver": "Mother Ledger, at her table on Block Square",
+ "steps": [
+  [2, "Forty lots go up at one sale, and a Free Tags cell means to raid it. Find where the cell meets before the night, and tell Mother Ledger: somebody at the Velvet Tin hears who has been paid to hurt who; the Free Tags leave a card with a clipped corner on the Last Call's board. Or wait for the night by the lane at the north end of Block Square, and hold the truck line."],
+  [100, "The long lot was sold, all forty. The cell that came for it was sold with them."],
+  [101, "The long lot was raided on your watch."]
+ ],
+ "tally": [
+  {"words": "Find the cell, or hold the truck line on the night", "when": "c4.found|longlot"},
+  {"words": "The night of the long lot", "when": "longlot"}
+ ],
+ "always": [
+  {"when": "night=1 c4=2 c4.wardens !longlot !c4.held", "does": "c4.held=1", "said": "Wardens stand along the truck line with their lamps lit, as paid for. Somebody comes as far as the fence, counts them, and goes."},
+  {"when": "took.cellhand.out=1 c4=2 !longlot !c4.held", "does": "c4.held=1", "log": "Held the truck line on the night of the long lot."},
+  {"when": "took.cellhand.out=2 c4=2 !longlot !c4.held", "does": "c4.held=1 heat+2", "log": "Killed one of the cell at the truck line, on the night of the long lot."},
+  {"when": "took.cellhand.out=3 c4=2 !longlot", "does": "c4.let=1"},
+  {"when": "c4.held c4=2 !longlot", "does": "longlot=1 c4=100 water+80 st.chainmen+15 st.freetags-40 coat=2 weir.sold=1 (f4=2)f4=101", "said": "The long lot is sold, all forty, by name. Weir and three of hers go up at the end of it, on the same line. Eighty litres, and a collector's coat, from Mother Ledger's own hand.", "log": "The long lot was sold. Weir's cell was sold with it."},
+  {"when": "c4.let c4=2 !longlot", "does": "longlot=2 c4=101 st.freetags+20 st.chainmen-10 c4.roll=?5 (f4=2)f4=100", "said": "The lights go out all over the square. When they come back there are twelve empty collars on the truck line, and the caller is shouting at nobody.", "log": "The long lot was raided. Twelve of the forty went into the tunnels."},
+  {"when": "c4.roll=1 c4=101 !c4.seen", "does": "c4.seen=1 st.chainmen-40", "said": "One of Harrow's people saw whose back was turned when the trucks were opened."},
+  {"when": "c4.roll=2 c4=101 !c4.seen", "does": "c4.seen=1 st.chainmen-40", "said": "One of Harrow's people saw whose back was turned when the trucks were opened."}
+ ],
+ "places": {
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "c4_offer", "opens": true, "when": "c3>=100 drought !c4 !longlot st.chainmen>=20",
+      "words": "The price doubled, and a debt written in litres did not. I have forty pages come due at once. They go up three evenings from now, all forty, at one sale. The Free Tags know it as well as I do, and there is a cell of them that means to be there. Find it before the night, or stand on my truck line on the night. Eighty litres.",
+      "answers": [
+       {"words": "I will see the long lot sold.", "next": "c4_how", "does": "c4=2", "log": "Took Mother Ledger's work: the long lot, forty at one sale, and the cell that means to raid it."},
+       {"words": "Forty. At once.", "next": "c4_forty"},
+       {"words": "Not this one."}
+      ]
+     },
+     {
+      "id": "c4_forty",
+      "words": "Forty people who signed. A cook, two carters, a woman who sold lamp oil, a man who taught children their letters for a litre a week. I have each of them by name. I have never collared anybody. People sign. I only remember it for them, and the drought has reminded me of forty at once.",
+      "answers": [
+       {"words": "I will see the long lot sold.", "next": "c4_how", "does": "c4=2", "log": "Took Mother Ledger's work: the long lot, forty at one sale, and the cell that means to raid it."},
+       {"words": "Not this one."}
+      ]
+     },
+     {"id": "c4_how", "words": "They meet somewhere. Somebody at the Velvet Tin always knows who has been paid to hurt whom. They leave a card with a clipped corner on the board at the Last Call, and somebody takes it down. Or wait for the night, by the lane at the top of this square, and be standing at the trucks when they come. I will know which you chose by what is left on my line in the morning."},
+     {
+      "id": "c4_waiting", "opens": true, "when": "c4=2 !longlot",
+      "words": "Three evenings. I count them as I count everything.",
+      "answers": [
+       {"words": "The cell meets in a bus under the dam. The way down is a hatch in the still shed behind Detention.", "when": "c4.found", "next": "c4_told", "does": "c4.held=1", "log": "Told Mother Ledger where Weir's cell meets."},
+       {"words": "I have carried for Weir. Her cell sits in a bus under the dam, and I know the hatch.", "when": "f3>=100 !c4.found", "next": "c4_told", "does": "c4.found=1 c4.how=3 c4.held=1", "log": "Named Weir's cell to Mother Ledger, having worked for it."},
+       {"words": "About what I owe.", "next": "book"},
+       {"words": "Not yet."}
+      ]
+     },
+     {"id": "c4_told", "words": "Under the dam. So that is where she keeps them. Harrow will go down that hatch tonight with eight men and come up with a cell. They will be the last four lots of the forty. I think that is tidy. Eighty litres, and a coat. Wear it. People should know whose work you do."},
+     {"id": "c4_done", "opens": true, "when": "c4=100 !c5", "words": "Forty pages closed in one evening. I have not had a night like it in eleven years."},
+     {
+      "id": "c4_raided", "opens": true, "when": "c4=101 !c4.said",
+      "words": "Twelve. I had forty on that line at dusk, and twenty-eight at the hammer. I have counted the twelve, by name, and I have written beside each name who was standing at the trucks.",
+      "answers": [
+       {"words": "They came out of the dark. I could not hold it.", "does": "c4.said=1"}
+      ]
+     }
+    ]
+   },
+   "people": [
+    {
+     "name": "A woman from the cell", "prompt": "Talk to the woman who has come to the trucks", "body": "Try02", "cloth": [0.03, 0.03, 0.035],
+     "x": 21.0, "y": 137.4, "facing": 80, "stand": "stand_f", "of": "freetags",
+     "taken": "took.cellhand", "fights": [2, 3, 3, 2],
+     "when": "night=1 c4=2 !c4.wardens !longlot !took.cellhand",
+     "lines": [
+      {
+       "id": "c4_cell", "opens": true, "when": "!took.cellhand.out",
+       "words": "You're standing where I need to stand. There are forty people behind that fence, and in a minute the lights are going out. Step away from the trucks. I'm asking. Nobody's told me I have to ask.",
+       "answers": [
+        {"words": "Nobody opens these trucks tonight. (It will be a fight.)", "deed": "beat"},
+        {"words": "I am looking at the caller. I never saw you.", "does": "c4.let=1", "log": "Let the raid on the long lot through."}
+       ]
+      }
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Wait here for the night of the long lot", "x": 2.6, "y": 166.6, "when": "c4=2|f4=2 !night !longlot",
+     "does": "night=1",
+     "said": "Three evenings. Then the floodlights come on at dusk and stay on, and the truck line along the Holding Yard's fence fills with people who signed. Forty. The caller reads the first name. The square is fuller than you have ever seen it, and nobody in it is talking.",
+     "log": "The night of the long lot."
+    }
+   ]
+  },
+  "Inside the Velvet Tin": {
+   "lines": {
+    "Rue": [
+     {
+      "id": "c4_rue", "opens": true, "when": "c4=2 !c4.found !longlot",
+      "words": "You're wearing the book's errand. I can smell the ink. Go on.",
+      "answers": [
+       {"words": "Weir's cell. Where does it meet? Twenty litres.", "needs": "water>=20", "next": "c4_rue_told", "does": "water-20 c4.found=1 c4.how=1", "log": "Rue, at the Velvet Tin: Weir's cell meets in a bus under the dam, by the hatch behind Detention."},
+       {"words": "Another night.", "next": "hello"}
+      ]
+     },
+     {"id": "c4_rue_told", "words": "Twenty. Under the dam. There's a hatch in Mash's still shed, behind Detention, and a gallery, and at the far end of it the front of a bus. Nine people, and they drink off the Pump's own pipe. I've known for a year. Nobody's ever paid me for it before, and I'd hoped nobody would."}
+    ]
+   }
+  },
+  "The Last Call": {
+   "doors": [
+    {
+     "prompt": "Watch who takes down the card with the clipped corner, and follow", "x": -37.8, "y": 262.8, "when": "c4=2 !c4.followed !c4.found !longlot",
+     "does": "c4.followed=1 hatch=1",
+     "said": "An hour over one cup. Then a girl of about twenty takes the card off the board without reading it, the way you take down washing. North round the tail, up the Row, and behind Detention, into the still shed. A square of plate in the floor, with a ring in it. She is gone down it before you have reached the door.",
+     "log": "Followed whoever took the clipped card from the Last Call's board to a hatch behind Detention."
+    }
+   ]
+  },
+  "Under the Dam": {
+   "doors": [
+    {
+     "prompt": "Chalk Harrow's mark on the wall by the bus", "x": -96.6, "y": -10.6, "when": "c4=2 c4.followed !c4.found !longlot",
+     "does": "c4.found=1 c4.how=2",
+     "said": "Low down, where a lamp carried at the hip would catch it: a ring, with a bar through it. Inside the bus somebody coughs, and somebody else says a name, quietly, to settle them. You do not hear which name.",
+     "log": "Chalked Harrow's mark by the Free Tags' bus, under the dam."
+    }
+   ]
+  },
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "c4_voss", "opens": true, "when": "c4=2 !c4.wardens !longlot !voss",
+      "words": "The long lot. Forty at once, and half the town watching. Ledger wants it quiet, and she's sent you to want it quiet for her.",
+      "answers": [
+       {"words": "Thirty litres, for Wardens along the truck line on the night.", "needs": "water>=30", "next": "c4_voss_paid", "does": "water-30 c4.wardens=1 st.wardens+5", "log": "Paid Captain Voss thirty litres to post Wardens on the truck line on the night of the long lot."},
+       {"words": "Nothing tonight."}
+      ]
+     },
+     {"id": "c4_voss_paid", "words": "Thirty. Twelve lamps along the fence from dusk till the hammer. If anybody dies in front of them, the dead are mine and not yours. That's what the thirty buys. It's a bargain."}
+    ]
+   }
+  }
+ }
+}

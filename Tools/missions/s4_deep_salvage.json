@@ -1,0 +1,124 @@
+{
+ "about": "S4, Deep salvage (for-review/design/faction-quests.md, 2.5). After the drought has begun. At the weigh-house, Okafor-Reyes tells the player what the Guild has kept off its books: a sealed fire-service tank under the fire station in the Bones, about 40,000 L, clean: the town's one second source of water. It can be drawn only by the bucket until it has a pump, and the motor it needs sits crated in the county works depot, which Ansel Red's raider camp holds. Bring the motor to Tinsnip at Ridgeline. Ways: put Red down (a fight in the dead end: deed 'beat'); pay him 50 L; go in by the storm drain behind the depot at noon, when the camp sleeps; or betray it: tell the Pipe about the motor (100 L), sell the motor to Mother Ledger (120 L), or tell the Pipe about the tank itself (150 L, and three of the crew that found it hang). Marks: s4 (2 in hand, 3 the motor is at Ridgeline, 100 paid, 101 betrayed), s4.motor (1 the player has it), s4.how (1 fought, 2 paid, 3 the storm drain), red (2 paid and still there: read by the claim), took.red.out, tank (1 the Guild has the motor and can pump its tank; 2 the Pump has the tank). CALLS THAT ARE MINE: whoever holds the plate, it is Okafor-Reyes who gives this, because it was his to keep quiet; the motor is not seen carried; the Pump learning of the motor nine days later is not built.",
+ "key": "s4",
+ "name": "Deep salvage",
+ "faction": "scrappers",
+ "giver": "Okafor-Reyes, at the cab on the weighbridge in the Scrappers' yard",
+ "steps": [
+  [2, "Under the fire station in the Bones the Guild has a sealed tank of clean water, and no pump to draw it with. The motor it needs is in a crate in the county works depot on Lakeshore Drive, and Ansel Red's raiders are camped in front of the depot. Get the motor, and take it to Tinsnip at Ridgeline."],
+  [3, "The motor is at Ridgeline. Tell Okafor-Reyes at the weigh-house."],
+  [100, "The Guild can pump its tank."],
+  [101, "The Guild's motor went to somebody else."]
+ ],
+ "tally": [
+  {"words": "The pump motor, out of the works depot", "when": "s4.motor|s4>=3"},
+  {"words": "To Tinsnip, at Ridgeline", "when": "s4>=3"},
+  {"words": "Tell Okafor-Reyes", "when": "s4>=100"}
+ ],
+ "always": [
+  {"when": "took.red.out=1 !s4.motor s4=2", "does": "s4.motor=1 s4.how=1", "said": "Ansel Red is down by his own fire. His people watch you drag the crate out of the depot's door, and none of them puts a hand to it.", "log": "Put Ansel Red down, and took the pump motor out of the works depot."},
+  {"when": "took.red.out=2 !s4.motor s4=2", "does": "s4.motor=1 s4.how=1", "said": "Ansel Red is dead by his own fire. The camp is empty by the time you have the crate out of the depot's door.", "log": "Killed Ansel Red, and took the pump motor out of the works depot."}
+ ],
+ "places": {
+  "The Scrappers' Yard": {
+   "lines": {
+    "Guildmaster Okafor-Reyes": [
+     {
+      "id": "s4_offer", "opens": true, "when": "s3>=100 drought !s4 st.scrappers>=20",
+      "words": "Come round this side of the cab. Lower your voice. There is a thing the Guild has kept off its books for six years, and I am going to tell it to you because the price doubled this morning, and my people cannot drink a principle. Under the fire station in the Bones there is a tank. Sealed. Fire service. Forty thousand litres, clean.",
+      "answers": [
+       {"words": "Forty thousand litres. And nobody has drawn it?", "next": "s4_tank"},
+       {"words": "I do not want to know this."}
+      ]
+     },
+     {
+      "id": "s4_tank",
+      "words": "By the bucket, at night, a jug for a sick child. It wants a pump to be any more than that, and a pump wants a motor. There is one, crated, never run, in the county works depot. Ansel Red's camp is sitting on the depot's doorstep. Bring that motor to Tinsnip, and this town has a second well. The Pump will kill for that not to be true. Seventy litres.",
+      "answers": [
+       {"words": "I will bring the motor out.", "next": "s4_go", "does": "s4=2 skip=1", "log": "Took Okafor-Reyes's work: the pump motor out of the works depot, for the tank under the fire station."},
+       {"words": "I do not want to know this."}
+      ]
+     },
+     {"id": "s4_go", "words": "Red can be fought, and he can be paid, and at noon his whole camp sleeps and there is a storm drain behind the shed. Do not tell me which. And tell nobody what it is for. Three of my crew found that tank. If the Pump learns of it, those three hang first."},
+     {"id": "s4_waiting", "opens": true, "when": "s4=2", "words": "Every day that motor sits in its crate is a day my people queue at somebody else's window."},
+     {
+      "id": "s4_done", "opens": true, "when": "s4=3",
+      "words": "Tinsnip sent word down the Skip. One word. I have waited six years to hear it.",
+      "answers": [
+       {"words": "Seventy litres.", "next": "s4_paid", "does": "s4=100 water+70 st.scrappers+15 tank=1", "log": "The Guild has its motor. Seventy litres from Okafor-Reyes."}
+      ]
+     },
+     {"id": "s4_paid", "words": "Seventy, across the plate. In nine days there will be a pipe on that tank. When the Pump notices that Guild people have stopped queuing, it will ask why, and it will not ask politely. I would like you to still be standing with us on that day."}
+    ]
+   }
+  },
+  "The Bones": {
+   "lines": {
+    "Ansel Red": [
+     {
+      "id": "s4_red", "opens": true, "when": "s4=2 !s4.motor !took.red.out",
+      "words": "You've been looking at my shed. Don't say you haven't. There's a crate in there with a county stamp on it that I've been using for a table, and suddenly it's interesting. Everything's interesting in a dry month. What's it worth to you?",
+      "answers": [
+       {"words": "Fifty litres, and your people carry it to the road.", "needs": "water>=50", "next": "s4_red_paid", "does": "water-50 s4.motor=1 s4.how=2 red=2", "log": "Paid Ansel Red fifty litres for the crated motor."},
+       {"words": "It is worth you getting out of my way. (It will be a fight.)", "deed": "beat"},
+       {"words": "Nothing. I was looking at the shed."}
+      ]
+     },
+     {"id": "s4_red_paid", "words": "Fifty, for my table. Boys! The crate, to the road. I don't know what it turns and I don't want to. But if it's water, friend, remember who sold it to you cheap, when you're deciding who gets a cup."},
+     {"id": "s4_red_won", "opens": true, "when": "took.red.out=3", "words": "Back for more? The crate's still a table. Sit at it or go."}
+    ],
+    "Tinsnip": [
+     {
+      "id": "s4_here", "opens": true, "when": "s4=2 s4.motor",
+      "words": "That's a county crate. That's the county crate. Is it turning? Have you turned it by hand?",
+      "answers": [
+       {"words": "It turns. It is yours.", "next": "s4_took", "does": "s4=3 s4.motor=0", "log": "Brought the pump motor to Tinsnip at Ridgeline."},
+       {"words": "Not yet."}
+      ]
+     },
+     {"id": "s4_took", "words": "Under the winch, quick, before anybody on the Drive counts crates. Six years I've carried buckets up from that hatch. Go and tell the old man. Don't say the word. Just say I said yes."}
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Go in by the storm drain behind the depot, at noon, while the camp sleeps", "x": 344.0, "y": 277.4, "when": "s4=2 !s4.motor",
+     "does": "s4.motor=1 s4.how=3",
+     "said": "Noon. The heat lies on the Drive like a hand, and every raider in the camp is under a tarp with his mouth open. The storm drain comes up inside the shed's back wall. The crate is where the man said, with a tin plate and a knife on it. You take the plate off first. Then an hour of dragging, a hand's width at a time, with your tongue swelling in your mouth.",
+     "log": "Went in by the storm drain at noon and dragged the pump motor out of the works depot. Nobody woke."
+    }
+   ]
+  },
+  "The Pump": {
+   "lines": {
+    "The Pipe": [
+     {
+      "id": "s4_pipe", "opens": true, "when": "s4=2|s4=3 st.pump>=0",
+      "words": "Four one one seven has something to say that is not on the Boss's business. The Boss is listening anyway.",
+      "answers": [
+       {"words": "The Guild has a pump motor coming down from the Bones. Your clerks could meet it on the road.", "when": "s4=2", "next": "s4_pipe_motor", "does": "s4=101 s4.motor=0 water+100 st.pump+20 st.scrappers-30", "log": "Told the Pipe about the Guild's motor. A hundred litres."},
+       {"words": "There is a tank under the fire station in the Bones. Forty thousand litres, clean. The Guild has kept it six years.", "next": "s4_pipe_tank", "does": "s4=101 s4.motor=0 tank=2 water+150 st.pump+25 st.scrappers-100", "log": "Told the Pipe about the Guild's tank under the fire station. A hundred and fifty litres. Three of the crew that found it hang."},
+       {"words": "Nothing. I misspoke."}
+      ]
+     },
+     {"id": "s4_pipe_motor", "words": "A motor. The Boss asks what a salvage guild wants with a pump motor, and finds that it can answer its own question. Clerks and Wardens will be on the Skip road by dark. One hundred litres at the east window. The Boss is obliged, and uneasy."},
+     {"id": "s4_pipe_tank", "words": "The Boss has not been surprised in eleven years. Forty thousand. There is one well in this town. By morning there will be one well again. A hundred and fifty litres at the east window. Three names will be read from this pipe at dawn. Four one one seven's will not be one of them."}
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "s4_ledger", "opens": true, "when": "s4=2 s4.motor",
+      "words": "You are carrying something that is not written anywhere. I can always tell. People stand differently.",
+      "answers": [
+       {"words": "A pump motor, never run. A hundred and twenty litres, and you never ask what the Guild wanted it for.", "next": "s4_ledger_bought", "does": "s4=101 s4.motor=0 water+120 st.chainmen+15 st.scrappers-30", "log": "Sold the Guild's pump motor to Mother Ledger, for a hundred and twenty litres."},
+       {"words": "Nothing that concerns the book."}
+      ]
+     },
+     {"id": "s4_ledger_bought", "words": "A hundred and twenty. I will not ask what the Guild wanted it for. I will work it out, which is cheaper. A motor is only a motor until one knows what it was going to turn. Then it is a line in a book."}
+    ]
+   }
+  }
+ }
+}

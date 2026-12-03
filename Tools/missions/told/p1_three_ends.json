@@ -1,0 +1,29 @@
+{
+ "about": "Short measure: taken from Tolliver; a cap bought of Lottie; Tully paid; Castellan's slip paid and the trail reported cold. Then, set back, watched from under the trunk and named.",
+ "water": 80,
+ "steps": [
+  {"place": "The Pump"},
+  {"talk": "Meter Tolliver", "hears": "four fifths", "say": ["I will find who"]},
+  {"expect": "p1=2"},
+  {"place": "Rotgut Row"},
+  {"gone": "Tully"},
+  {"talk": "Big Lottie", "hears": "sealed litre", "say": ["Buy one"]},
+  {"expect": "p1.tully=1 water=75"},
+  {"here": "Tully"},
+  {"talk": "Tully", "hears": "I carry a tray", "say": ["Ten litres says"]},
+  {"expect": "p1.knows=1 water=65"},
+  {"place": "The Pump"},
+  {"talk": "Dov Castellan", "hears": "You know", "say": ["I will pay the slip"]},
+  {"expect": "p1.slip=1 water=35"},
+  {"talk": "Meter Tolliver", "hears": "board to chalk", "say": ["trail is cold"]},
+  {"expect": "p1=100 castellan=2 water=45 st.pump=5"},
+  {"here": "Dov Castellan"},
+  {"set": "p1=2 p1.knows=0 p1.slip=0 castellan=0 st.pump=0"},
+  {"place": "The Pump"},
+  {"door": "Wait in the dark"},
+  {"expect": "p1.knows=1 p1.saw=1"},
+  {"talk": "Meter Tolliver", "say": ["It is Dov Castellan"]},
+  {"expect": "p1=100 castellan=1 st.pump=10"},
+  {"gone": "Dov Castellan"}
+ ]
+}

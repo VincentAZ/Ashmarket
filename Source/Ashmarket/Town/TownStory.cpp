@@ -7,6 +7,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GutFighter.h"
 #include "GutGameInstance.h"
+#include "GutGameMode.h"
 #include "GutSound.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogTownStory, Log, All);
@@ -39,6 +40,13 @@ namespace TownStoryWords
 
 	/** "hand:took.finch": whoever was taken under that mark is taken off the player's hands */
 	const TCHAR* const Hand = TEXT("hand:");
+
+	/**
+	 *  "lead:f2.lund": whoever is being talked to comes away behind the player, wrists tied as somebody bought is led, and
+	 *  is the player's under that mark ("held.f2.lund") until handed over ("hand:f2.lund"). The mark itself is set, so that
+	 *  somebody who stands only while it is nought ("when": "!f2.lund") is not stood there again.
+	 */
+	const TCHAR* const Lead = TEXT("lead:");
 
 	/** "held.took.finch", asked of the marks: 1 while the player holds whoever was taken under that mark */
 	const TCHAR* const Held = TEXT("held.");
@@ -120,6 +128,24 @@ int32 ATownGameMode::GetMark(const FName& Key) const
 		return GameInstance->GetBagCount(FName(*Named.Mid(FCString::Strlen(TownStoryWords::Bag))));
 	}
 
+	// how many of the powers' pieces of work are ended, of them all ("done") or of one ("done.wardens")
+	if (Named == TEXT("done") || Named.StartsWith(TEXT("done.")))
+	{
+		const FName Power = Named.Len() > 5 ? FName(*Named.Mid(5)) : NAME_None;
+
+		int32 Ended = 0;
+
+		for (const FTownMission& Mission : StoryData ? StoryData->Missions : TArray<FTownMission>())
+		{
+			if (const int32* Stands = GameInstance->Story.Marks.Find(Mission.Key); Stands && *Stands >= TownStory::Ended && !Mission.Faction.IsNone() && (Power.IsNone() || Mission.Faction == Power))
+			{
+				++Ended;
+			}
+		}
+
+		return Ended;
+	}
+
 	if (const int32* Kept = GameInstance->Story.Marks.Find(Key))
 	{
 		return *Kept;
@@ -164,7 +190,8 @@ bool ATownGameMode::Holds(const FString& When, FString* OutLacking) const
 			else if (TownStoryWords::Split(One, { TEXT(">="), TEXT("<="), TEXT("!="), TEXT("="), TEXT(">"), TEXT("<") }, Key, Sign, Figure))
 			{
 				const int32 Stands = GetMark(FName(*Key));
-				const int32 Asked = FCString::Atoi(*Figure);
+				// (a figure may be another mark's: "day>=@w3.until")
+				const int32 Asked = Figure.StartsWith(TEXT("@")) ? GetMark(FName(*Figure.Mid(1))) : FCString::Atoi(*Figure);
 
 				bAny = Sign == TEXT(">=") ? Stands >= Asked : Sign == TEXT("<=") ? Stands <= Asked : Sign == TEXT("!=") ? Stands != Asked
 					: Sign == TEXT("=") ? Stands == Asked : Sign == TEXT(">") ? Stands > Asked : Stands < Asked;
@@ -261,9 +288,48 @@ FString ATownGameMode::Apply(const FString& Does)
 			continue;
 		}
 
+		if (Term.StartsWith(TownStoryWords::Lead))
+		{
+			// whoever stands in the place under that mark ("taken": "c2.cap1"), or failing that whoever is being talked to
+			const FName Under(*Term.Mid(FCString::Strlen(TownStoryWords::Lead)));
+			const int32 Marked = PlaceData ? PlaceData->People.IndexOfByPredicate([&Under](const FTownPerson& One) { return One.Taken == Under; }) : INDEX_NONE;
+
+			if (!LeadPerson((Marked != INDEX_NONE && People.IsValidIndex(Marked) && People[Marked]) ? Marked : TalkingTo, Under))
+			{
+				UE_LOG(LogTownStory, Warning, TEXT("Story: \"%s\": nobody is being talked to who can be led away"), *Term);
+			}
+
+			continue;
+		}
+
 		if (Term.StartsWith(TownStoryWords::Hand))
 		{
-			if (!HandOver(FName(*Term.Mid(FCString::Strlen(TownStoryWords::Hand)))))
+			FName Handed(*Term.Mid(FCString::Strlen(TownStoryWords::Hand)));
+
+			// "hand:*": whoever is first behind the player and theirs to hand over, whatever they were taken as
+			if (Handed == FName("*"))
+			{
+				Handed = NAME_None;
+
+				for (const FTownTow& One : Tow)
+				{
+					if (GameInstance->Stable.Fighters.IsValidIndex(One.Fighter) && GameInstance->Stable.Fighters[One.Fighter].bOwned)
+					{
+						FGutStableFighter& First = GameInstance->Stable.Fighters[One.Fighter];
+
+						// (somebody bought at the book has no mark of their own: given one for the handing)
+						if (First.TakenAs.IsNone())
+						{
+							First.TakenAs = FName("handed.over");
+						}
+
+						Handed = First.TakenAs;
+						break;
+					}
+				}
+			}
+
+			if (!HandOver(Handed))
 			{
 				UE_LOG(LogTownStory, Log, TEXT("Story: \"%s\": the player holds nobody taken under that mark"), *Term);
 			}
@@ -331,6 +397,25 @@ FString ATownGameMode::Apply(const FString& Does)
 
 		// a throw of a die: "=?4" is one to four
 		int32 By = Figure.StartsWith(TEXT("?")) ? FMath::RandRange(1, FMath::Max(1, FCString::Atoi(*Figure.Mid(1)))) : FCString::Atoi(*Figure);
+
+		// another mark's figure, and so many more or fewer: "w3.until=@day+3"
+		if (Figure.StartsWith(TEXT("@")))
+		{
+			FString Other = Figure.Mid(1);
+			FString More;
+			int32 Turn = 1;
+
+			if (Other.Split(TEXT("+"), &Other, &More))
+			{
+				Turn = 1;
+			}
+			else if (Other.Split(TEXT("-"), &Other, &More))
+			{
+				Turn = -1;
+			}
+
+			By = GetMark(FName(*Other)) + (Turn * FCString::Atoi(*More));
+		}
 
 		if (Figure.StartsWith(TEXT("?")) && Thrown.IsSet())
 		{
@@ -411,7 +496,132 @@ FString ATownGameMode::Apply(const FString& Does)
 	// who is in the place may have changed with them
 	RefreshPresent();
 
+	// and what is so now that was not before
+	if (const FString Came = ApplyAlways(); !Came.IsEmpty())
+	{
+		Told.Add(Came);
+	}
+
 	return FString::Join(Told, TEXT("  ·  "));
+}
+
+FString ATownGameMode::ApplyAlways()
+{
+	if (bInAlways || !StoryData || StoryData->Always.IsEmpty())
+	{
+		return FString();
+	}
+
+	TGuardValue<bool> Guard(bInAlways, true);
+
+	TArray<FString> Told;
+
+	// (one thing coming to be so may be another's time: asked round again, and not for ever)
+	for (int32 Round = 0; Round < 6; ++Round)
+	{
+		bool bAny = false;
+
+		for (const FTownRule& Rule : StoryData->Always)
+		{
+			if (Rule.Does.IsEmpty() || !Holds(Rule.When))
+			{
+				continue;
+			}
+
+			// copied: the list is the asset's own
+			const FString Does = Rule.Does;
+			const FString Came = Apply(Does);
+
+			WriteLog(Rule.Log);
+
+			if (!Rule.Said.IsEmpty())
+			{
+				Told.Add(Rule.Said);
+			}
+
+			if (!Came.IsEmpty())
+			{
+				Told.Add(Came);
+			}
+
+			UE_LOG(LogTownStory, Log, TEXT("Story: it is so now: %s (%s)"), *Rule.When, *Does);
+
+			bAny = true;
+		}
+
+		if (!bAny)
+		{
+			break;
+		}
+	}
+
+	return FString::Join(Told, TEXT("  ·  "));
+}
+
+bool ATownGameMode::LeadPerson(int32 Person, const FName& Mark)
+{
+	UGutGameInstance* GameInstance = GetGutGameInstance();
+	const AGutGameMode* Rules = GetCageRules();
+
+	if (!GameInstance || !PlaceData || !PlaceData->People.IsValidIndex(Person) || !People.IsValidIndex(Person) || !People[Person] || Mark.IsNone() || FindHeld(Mark) != INDEX_NONE)
+	{
+		return false;
+	}
+
+	const FTownPerson& Who = PlaceData->People[Person];
+
+	// Kept as somebody bought is kept, so that they follow from place to place and can be handed over, or sold: but
+	// nobody is made an owner by walking somebody somewhere, and their story is not told for it.
+	FGutStableState Stable = GetOwnerState();
+
+	FGutStableFighter Comes;
+	Comes.FighterName = FText::FromString(Who.Name);
+	Comes.TakenAs = Mark;
+	Comes.Body = Who.Body;
+	Comes.Strength = Who.Fights.IsValidIndex(0) ? Who.Fights[0] : 1;
+	Comes.Speed = Who.Fights.IsValidIndex(1) ? Who.Fights[1] : 1;
+	Comes.Nerve = Who.Fights.IsValidIndex(2) ? Who.Fights[2] : 1;
+	Comes.Cunning = Who.Fights.IsValidIndex(3) ? Who.Fights[3] : 1;
+	Comes.bOwned = true;
+	Comes.bInTow = true;
+	Comes.Price = Rules ? Rules->GetBlockPrice(Comes) : 18.0f;
+
+	Stable.bStarted = true;
+	Stable.Fighters.Add(Comes);
+
+	GameInstance->Stable = Stable;
+
+	SetMark(Mark, 1);
+
+	// the body that stood there is the body that follows
+	AGutFighter* Body = People[Person];
+
+	People[Person] = nullptr;
+	this->Led.RemoveAll([Person](const FTownLed& One) { return One.Person == Person; });
+
+	TakeInTow(Body, Stable.Fighters.Num() - 1, INDEX_NONE, {}, 0.4f);
+
+	UE_LOG(LogTownStory, Log, TEXT("Story: %s comes away behind the player (%s)"), *Who.Name, *Mark.ToString());
+
+	return true;
+}
+
+const FTownMissionLot* ATownGameMode::FindMissionLot(const FName& Mark) const
+{
+	if (Mark.IsNone() || !StoryData)
+	{
+		return nullptr;
+	}
+
+	for (const FTownMission& Mission : StoryData->Missions)
+	{
+		if (const FTownMissionLot* Lot = Mission.Lots.FindByPredicate([&Mark](const FTownMissionLot& One) { return One.Mark == Mark; }))
+		{
+			return Lot;
+		}
+	}
+
+	return nullptr;
 }
 
 void ATownGameMode::UpdateSoundsDue()
@@ -634,10 +844,32 @@ TArray<int32> ATownGameMode::GetShownAnswers(const FTownLine& Line) const
 
 	for (int32 i = 0; i < Line.Answers.Num(); ++i)
 	{
-		if (Holds(Line.Answers[i].When))
+		if (!Holds(Line.Answers[i].When))
 		{
-			Shown.Add(i);
+			continue;
 		}
+
+		// "Something else." is there only while they have something else to begin with
+		if (Line.Answers[i].bOther)
+		{
+			if (!PlaceData || !PlaceData->People.IsValidIndex(TalkingTo))
+			{
+				continue;
+			}
+
+			const TArray<FTownLine>& Lines = PlaceData->People[TalkingTo].Lines;
+			const int32 This = (&Line >= Lines.GetData() && &Line < Lines.GetData() + Lines.Num()) ? static_cast<int32>(&Line - Lines.GetData()) : INDEX_NONE;
+
+			TArray<int32> Passed = TalkPassed;
+			Passed.AddUnique(This);
+
+			if (This == INDEX_NONE || FindOpening(TalkingTo, Passed) == INDEX_NONE)
+			{
+				continue;
+			}
+		}
+
+		Shown.Add(i);
 	}
 
 	return Shown;
@@ -652,23 +884,53 @@ bool ATownGameMode::IsSwitch(const FTownLine& Line) const
 
 int32 ATownGameMode::GetOpeningLine(int32 Person) const
 {
+	const int32 Found = FindOpening(Person, TArray<int32>());
+
+	return Found == INDEX_NONE ? 0 : Found;
+}
+
+int32 ATownGameMode::FindOpening(int32 Person, const TArray<int32>& Passed) const
+{
 	if (!PlaceData || !PlaceData->People.IsValidIndex(Person))
 	{
-		return 0;
+		return INDEX_NONE;
 	}
 
 	const TArray<FTownLine>& Lines = PlaceData->People[Person].Lines;
 
-	// the last of the lines a talk can begin at whose time it is: what was added later is about what happened later
-	for (int32 i = Lines.Num() - 1; i >= 0; --i)
+	// What is about work in hand before what is not; and of each, the last whose time it is: what was added later is
+	// about what happened later.
+	const auto InHand = [this](const FTownLine& Line)
 	{
-		if (Lines[i].bOpens && Holds(Lines[i].When))
+		const int32 Stands = Line.Work.IsNone() ? 0 : GetMark(Line.Work);
+
+		return Stands > 0 && Stands < TownStory::Ended;
+	};
+
+	for (const bool bFirst : { true, false })
+	{
+		for (int32 i = Lines.Num() - 1; i >= 0; --i)
 		{
+			if (!Lines[i].bOpens || InHand(Lines[i]) != bFirst || Passed.Contains(i) || !Holds(Lines[i].When))
+			{
+				continue;
+			}
+
+			// A talk that has already begun somewhere goes on only to what is worth going on to: other work in hand, or
+			// something that can be answered. What somebody says in passing when they have nothing for the player ("Not
+			// tonight.") is not said after what they did have.
+			if (!bFirst && !Passed.IsEmpty() && !Lines[i].Answers.ContainsByPredicate([this](const FTownAnswer& Answer) { return !Answer.bOther && !Answer.Words.IsEmpty() && Holds(Answer.When); }))
+			{
+				continue;
+			}
+
 			return i;
 		}
 	}
 
-	return 0;
+	// And failing any of those, what they always say, if that is something to be answered (a lender's book, a stall):
+	// unless that is where the talk has been already. Somebody whose first line is only a greeting has nothing else.
+	return (Lines.IsEmpty() || Passed.Contains(0) || Lines[0].bOpens || Lines[0].Answers.IsEmpty()) ? INDEX_NONE : 0;
 }
 
 void ATownGameMode::DoTalkLine()

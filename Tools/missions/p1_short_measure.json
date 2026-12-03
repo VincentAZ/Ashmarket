@@ -1,0 +1,141 @@
+{
+ "about": "P1, Short measure (for-review/design/faction-quests.md, 2.3). Meter Tolliver, the Pump's head clerk, by the price board in the Pump's yard: sealed one-litre caps holding four fifths of a litre are turning up on Rotgut Row, and he wants who is filling them. It is Dov Castellan, who loads the grill carts' water at the clerks' door and is skimming to pay a 30 L slip at the Block. Ways: buy a cap from Big Lottie at The Sump (5 L), who had it off Tully's tray, and pay Tully (10 L) or beat it out of her (a fight in the dead end: deed 'beat'); or wait in the dark under the trunk at the clerks' door and watch the grill water go out. Then: name Castellan to Tolliver (Law Five: he hangs); pay his slip so the filling stops and report the trail cold (nobody hangs, the Pump thinks less of it); or take a share of the filling and name a porter who did nothing (5 L a day, until a clerk weighs one of the player's caps on the seventh day). Marks: p1 (2 in hand, 100 done), p1.tully (Lottie has said where the caps come from), p1.knows (it is known to be Castellan), p1.saw (seen with the player's own eyes), p1.slip (his slip paid), p1.cut (the player has a share: 1 while it pays, 2 found out), p1.since / p1.paid (the day it began, and the last day paid for), castellan (1 hanged, 2 stopped), porter (1 hanged in his place), took.tully.out. CALLS THAT ARE MINE: the chain is two people and not 'about 15 L up the chain'; nobody is seen hanging; 'Pump prices 5 per cent lower' and the short cap in the change on the Row are not built.",
+ "key": "p1",
+ "name": "Short measure",
+ "faction": "pump",
+ "giver": "Meter Tolliver, the Pump's head clerk, by the price board in the Pump's yard (west from the Gate Yard, along the foot of the dam)",
+ "steps": [
+  [2, "Sealed one-litre caps a fifth short are being sold on Rotgut Row. Meter Tolliver wants to know who fills them. The bars on the Row sell them: begin at The Sump. Or think about where a sealed cap comes from: forty a night go out of the clerks' door at the Pump's east end, for the grill carts. Then tell Tolliver."],
+  [100, "Tolliver has been told who was filling the short caps, or that the trail is cold."]
+ ],
+ "tally": [
+  {"words": "Find who fills the short caps", "when": "p1.knows"},
+  {"words": "Tell Meter Tolliver", "when": "p1>=100"}
+ ],
+ "always": [
+  {"when": "took.tully.out=1 !p1.knows p1=2", "does": "p1.knows=1 heat+1", "said": "Tully, through a split lip: Castellan. Dov Castellan, who loads the grill water at the Pump's east door.", "log": "Beat it out of Tully: the short caps are Dov Castellan's, who loads the grill carts' water at the Pump."},
+  {"when": "p1.cut=1 day>@p1.paid", "does": "water+5 p1.paid=@day", "said": "Your share of the short caps: five litres, left under the water cart."},
+  {"when": "p1.cut=1 day>=@p1.until", "does": "p1.cut=2 st.pump-20 heat+1", "said": "A clerk at the Pump put one of your caps on a scale this morning. Castellan is in the gatehouse, and he has said whose idea the porter was.", "log": "The Pump weighed one of the short caps. Castellan talked."}
+ ],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "Meter Tolliver": [
+     {
+      "id": "p1_offer", "opens": true, "when": "!p1 st.pump>=-19",
+      "words": "You are the one from the Gut, who walks about with water of your own. Good. I need somebody who is not a clerk. Sealed caps are being sold on Rotgut Row that hold four fifths of a litre. Our wax, our seal, four fifths. Somebody is opening them, pouring off a fifth, and sealing them again. I want to know who.",
+      "answers": [
+       {"words": "I will find who.", "next": "p1_how", "does": "p1=2", "log": "Took Meter Tolliver's work: find who is filling short caps."},
+       {"words": "What happens to whoever it is?", "next": "p1_law"},
+       {"words": "Not my trade."}
+      ]
+     },
+     {
+      "id": "p1_law",
+      "words": "Law Five. Whoever steals from the well hangs. It is on the dam, in letters a metre high, and I did not write it. I chalk a board. But I will give the name to the people who do.",
+      "answers": [
+       {"words": "I will find who.", "next": "p1_how", "does": "p1=2", "log": "Took Meter Tolliver's work: find who is filling short caps."},
+       {"words": "Not my trade."}
+      ]
+     },
+     {
+      "id": "p1_how",
+      "words": "Twenty-five litres, when I have a name. Begin on the Row: every bar there sells them. And somebody will tell you it is only a fifth. A fifth of every cap in this town is the difference between a dry month and a month we get through."
+     },
+     {
+      "id": "p1_report", "opens": true, "when": "p1=2",
+      "words": "Well? I have a board to chalk before the queue wakes up.",
+      "answers": [
+       {"words": "It is Dov Castellan, who loads the grill water at your east door.", "when": "p1.knows p1.cut!=1", "next": "p1_named", "does": "p1=100 castellan=1 water+25 st.pump+10 fear+1", "log": "Named Dov Castellan to Meter Tolliver. Law Five."},
+       {"words": "The trail is cold. But the short caps have stopped.", "when": "p1.slip", "next": "p1_cold", "does": "p1=100 castellan=2 water+10 st.pump+5", "log": "Told Meter Tolliver the trail was cold. Castellan's slip is paid, and the filling has stopped."},
+       {"words": "It is a porter. Sim Hale.", "when": "p1.cut=1", "next": "p1_porter", "does": "p1=100 porter=1 water+25 st.pump+10 trust-2", "log": "Named a porter, Sim Hale, who did nothing, to Meter Tolliver. The filling goes on, and a share of it is mine."},
+       {"words": "Not yet."}
+      ]
+     },
+     {
+      "id": "p1_named",
+      "words": "Castellan. Eleven years on that door. I have signed his count every night of them. Twenty-five litres. I will give the name upstairs, and upstairs will give it to the Captain, and you and I will not talk about this again."
+     },
+     {
+      "id": "p1_cold",
+      "words": "Cold. And yet they have stopped. I am a clerk. I notice when two things happen in the same week. Ten litres, for your time. I will write that the leak closed. I will not write why, because I do not know why. Do I."
+     },
+     {
+      "id": "p1_porter",
+      "words": "Hale. He carries for the west window. I would not have said he could count to five, let alone pour a fifth. Well. Twenty-five litres. A name is a name, and the Captain does not ask me how I came by it."
+     },
+     {
+      "id": "p1_after", "opens": true, "when": "p1>=100 p1.cut!=2",
+      "words": "The price is on the board. I do not set it. I chalk it."
+     },
+     {
+      "id": "p1_found", "opens": true, "when": "p1.cut=2",
+      "words": "Sim Hale hanged for four fifths of a litre that he never poured. I chalked the board that morning with my own hand. Do not come to this yard and ask me for work. Buy your water at the window like everybody else, and be glad I am only a clerk."
+     }
+    ],
+    "Dov Castellan": [
+     {
+      "id": "p1_caught", "opens": true, "when": "p1=2 p1.knows !p1.slip !p1.cut",
+      "words": "You know. I can see you know. Thirty litres. That's all it ever was. My wife signed a slip at the Block to bury her mother, and I've been paying it a fifth at a time out of other people's cups. I never took a whole litre off anybody. Not once.",
+      "answers": [
+       {"words": "I will pay the slip. Thirty litres. Then it stops, tonight.", "needs": "water>=30", "next": "p1_slip", "does": "water-30 p1.slip=1 trust+1", "log": "Paid Dov Castellan's thirty-litre slip, so that the short caps stop."},
+       {"words": "Cut me in, and Meter gets a porter's name instead of yours.", "next": "p1_cutin", "does": "p1.cut=1 p1.since=@day p1.paid=@day p1.until=@day+6", "log": "Took a share of Dov Castellan's short caps. Meter Tolliver is to be given a porter's name."},
+       {"words": "Meter Tolliver will have your name by morning."}
+      ]
+     },
+     {"id": "p1_slip", "words": "You'd... Thirty. God. All right. It stops. Every cap out of this door weighs a litre from tonight, I swear it on the well. I don't know what you want for it. I haven't got anything you'd want."},
+     {"id": "p1_cutin", "words": "A porter. Hale carries for the west window, and he's slow, nobody'd miss... Christ. All right. Five litres a day, left under the cart. And if a clerk ever puts one on a scale, I never saw you in my life."},
+     {"id": "p1_paid", "opens": true, "when": "p1.slip", "words": "A litre is a litre, out of this door. Weigh one. Go on. I'd like somebody to."},
+     {"id": "p1_partner", "opens": true, "when": "p1.cut=1", "words": "Under the cart. Same as yesterday. Don't stand here."}
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Wait in the dark under the trunk, and watch the grill water go out", "x": -135.6, "y": 3.2, "when": "p1=2 !p1.knows",
+     "does": "p1.knows=1 p1.saw=1",
+     "said": "An hour, on cold concrete. Then the clerks' door, and forty caps handed out and counted. When the slot shuts, the man at the cart breaks each seal with his thumbnail, tips a fifth into a jerrycan under the axle, and closes the wax again over a candle stub. He does it the way a man does a thing he hates. Dov Castellan.",
+     "log": "Watched the grill water go out of the Pump's east door: it is Dov Castellan who fills the short caps."
+    }
+   ]
+  },
+  "Rotgut Row": {
+   "lines": {
+    "Big Lottie": [
+     {
+      "id": "p1_caps", "opens": true, "when": "p1=2 !p1.tully !p1.knows",
+      "words": "A sealed litre? I've got sealed litres. Pump wax, Pump seal, six litres' worth of anything else in this town. You buying, or you just reading the wax?",
+      "answers": [
+       {"words": "Buy one, and weigh it in your hand. (5 L)", "needs": "water>=5", "next": "p1_light", "does": "water-5 p1.tully=1"},
+       {"words": "A cup, and what else you have.", "deed": "trade"},
+       {"words": "Reading."}
+      ]
+     },
+     {"id": "p1_light", "words": "Light, isn't it. Four parts in five. Whole Row knows. I buy them off Tully's tray, up by the east stalls, same as everybody, and I pour them short because I bought them short. You want to know who makes them light, ask Tully. I never have."}
+    ]
+   },
+   "people": [
+    {
+     "name": "Tully", "prompt": "Talk to the woman with the tray of caps", "body": "Try01", "cloth": [0.06, 0.05, 0.04],
+     "x": -43.3, "y": 310.4, "facing": 250, "stand": "stand_f",
+     "taken": "took.tully", "fights": [1, 1, 1, 1],
+     "when": "p1=2 p1.tully !took.tully",
+     "bumped": ["Mind the tray!", "They're counted, those.", "Watch it."],
+     "lines": [
+      {
+       "id": "p1_tray", "opens": true, "when": "!p1.knows !took.tully.out",
+       "words": "Caps. Sealed, one litre, Pump wax. Four for a bar that buys ten. I don't open them, I don't weigh them, I carry a tray.",
+       "answers": [
+        {"words": "These are a fifth short. Ten litres says who fills them.", "needs": "water>=10", "next": "p1_says", "does": "water-10 p1.knows=1", "log": "Paid Tully to say it: the short caps are Dov Castellan's, who loads the grill carts' water at the Pump."},
+        {"words": "Who fills them? I am not going to ask twice. (It will be a fight.)", "deed": "beat"},
+        {"words": "Nothing."}
+       ]
+      },
+      {"id": "p1_says", "words": "Castellan. Dov Castellan. Loads the grill water out the Pump's east door, forty a night. He's not a bad man. He's a man with a slip. Don't say it was Tully."},
+      {"id": "p1_said", "opens": true, "when": "p1.knows", "words": "I've said it. I'm not saying it twice with a tray in my hands."},
+      {"id": "p1_won", "opens": true, "when": "took.tully.out=3", "words": "You came at a woman with a tray and you lost. I'd keep that quiet, if I was you."}
+     ]
+    }
+   ]
+  }
+ }
+}

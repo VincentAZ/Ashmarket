@@ -1,0 +1,10 @@
+{
+ "place": "The Scrappers' Yard",
+ "marks": "s1=100 s2=100 skip=1",
+ "views": [
+  {"name": "people_yard_1_dellarosa", "from": [114.6, 178.6, 7.0], "at": [116.2, 181.4, 6.8], "fov": 50},
+  {"name": "people_yard_2_coyle", "from": [121.0, 187.6, 7.0], "at": [122.9, 189.6, 6.8], "fov": 50},
+  {"name": "people_yard_3_old_dace", "from": [133.6, 186.4, 7.0], "at": [136.2, 187.6, 6.8], "fov": 50},
+  {"name": "people_yard_4_the_yard", "from": [113.6, 176.6, 7.2], "at": [128.0, 196.0, 6.6], "fov": 76}
+ ]
+}

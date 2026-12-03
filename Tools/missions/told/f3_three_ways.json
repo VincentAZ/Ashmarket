@@ -1,0 +1,28 @@
+{
+ "about": "Over her shoulder: taken from Weir; the vault door (seen, on a throw of one); then, set back, Sorrel's price; then, set back, the runner robbed; and the lists handed over.",
+ "water": 60,
+ "marks": "f1=100 f2=100",
+ "steps": [
+  {"place": "Rotgut Row"},
+  {"talk": "Weir", "hears": "next week", "say": ["I will get you the lists"]},
+  {"expect": "f3=2"},
+  {"place": "Block Square"},
+  {"here": "The Block's runner"},
+  {"thrown": 1},
+  {"door": "vault door"},
+  {"expect": "f3.list=1 f3.how=1 f3.seen=2 st.chainmen=-5"},
+  {"gone": "The Block's runner"},
+  {"set": "f3.list=0 f3.how=0"},
+  {"place": "Inside the Velvet Tin"},
+  {"talk": "Sorrel", "hears": "isn't on the house's list", "say": ["next three sales", "Twenty-five litres"]},
+  {"expect": "f3.list=1 f3.how=2 water=35"},
+  {"set": "f3.list=0 f3.how=0"},
+  {"place": "Block Square"},
+  {"talk": "The Block's runner", "hears": "sign painter", "say": ["Give me the satchel"]},
+  {"outcome": 1},
+  {"place": "Rotgut Row"},
+  {"expect": "f3.list=1 f3.how=3 heat=2"},
+  {"talk": "Weir", "hears": "paper on you", "say": ["Every lot"]},
+  {"expect": "f3=100 water=55 bag.forged=1 st.freetags=15"}
+ ]
+}

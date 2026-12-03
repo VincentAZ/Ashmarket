@@ -1,0 +1,150 @@
+{
+ "about": "F3, Over her shoulder (for-review/design/faction-quests.md, 2.4). Weir wants the Block's lot lists for the next three sales, so that the cells know who is to be sold before they are on the truck line. Ways: in at the counting house's vault door while the collectors are at the Gut (one time in three somebody at the fence sees it: Chainmen -5); Sorrel at the Velvet Tin, whom the caller rehearses on, sells it for 25 L; the Block's runner, who carries a copy to the sign painter, can be robbed of it (a fight in the dead end: deed 'beat'; heat and the Chainmen's regard); somebody who has done Mother Ledger's work (C3) reads it off Margin's table; or Harrow will have Margin write a false one for Weir, for 30 L, and the cell walks into the long lot. Marks: f3 (2 in hand, 100 done), f3.list (1 the true lists, 2 Harrow's false ones), f3.how (1 the vault door, 2 Sorrel, 3 the runner, 4 Margin's table, 6 Harrow), f3.seen (seen coming out of the counting house), f3.false (the cell has false lists: read by the long lot), took.runner.out. CALLS THAT ARE MINE: Weir is still at the back of the bus and not in the tunnels; the vault door is open any night; the forged tag is the same thing as a found tag in the bag; three lots vanishing before their sales and the Block's prices rising a tenth are not built.",
+ "key": "f3",
+ "name": "Over her shoulder",
+ "faction": "freetags",
+ "giver": "Weir, at the back of the bus called Detention, at the north end of Rotgut Row",
+ "steps": [
+  [2, "Weir wants the Block's lot lists for the next three sales. They are written at the counting table and kept in the counting house, behind the Block (the lane at the north-east corner of the square). The Block's runner carries a copy across the square to the sign painter. The caller rehearses his sales on somebody at the Velvet Tin. Bring the lists to Weir at the bus."],
+  [100, "Weir has the lists for the next three sales."]
+ ],
+ "tally": [
+  {"words": "The lists for the next three sales", "when": "f3.list"},
+  {"words": "Back to Weir at the bus", "when": "f3>=100"}
+ ],
+ "always": [
+  {"when": "f3.seen=1", "does": "f3.seen=2 st.chainmen-5", "said": "Somebody at the Holding Yard's fence watched you come out of the vault door, and was slow to look away."},
+  {"when": "took.runner.out=1 !f3.list f3=2", "does": "f3.list=1 f3.how=3 heat+2 st.chainmen-5", "said": "The runner's satchel: three sales of names, in Margin's hand.", "log": "Took the Block's lot lists off its runner."},
+  {"when": "took.runner.out=2 !f3.list f3=2", "does": "f3.list=1 f3.how=3 heat+3 st.chainmen-10", "said": "The runner's satchel: three sales of names, in Margin's hand. He will not be carrying another.", "log": "Killed the Block's runner for its lot lists."}
+ ],
+ "places": {
+  "Rotgut Row": {
+   "lines": {
+    "Weir": [
+     {
+      "id": "f3_offer", "opens": true, "when": "f2>=100 !f3 st.freetags>=-19",
+      "words": "The Block chalks tonight's lots on its board for anybody to read. What it doesn't chalk is next week's. Margin writes up the next three sales at the counting table, and a runner carries a copy to the sign painter. If I know who's to be sold before they're on the truck line, I can get to some of them first. I need those lists.",
+      "answers": [
+       {"words": "I will get you the lists.", "next": "f3_how", "does": "f3=2", "log": "Took Weir's work: the Block's lot lists for the next three sales."},
+       {"words": "What do you pay?", "next": "f3_pay"},
+       {"words": "Not this one."}
+      ]
+     },
+     {
+      "id": "f3_pay",
+      "words": "Twenty litres. It's all the cell has. And a tag struck off a die the gate has never caught. It'll pass a Warden's lamp. It won't pass the register at the Pump office, so don't hold it up there.",
+      "answers": [
+       {"words": "I will get you the lists.", "next": "f3_how", "does": "f3=2", "log": "Took Weir's work: the Block's lot lists for the next three sales."},
+       {"words": "Not this one."}
+      ]
+     },
+     {
+      "id": "f3_how",
+      "words": "The counting house is behind the Block, with the vault door for a front door. On a fight night the collectors are all at the Gut. The runner crosses the square alone. And the caller says his sales out loud to somebody at the Tin before he ever says them at the Block. Don't tell me which you used. Just bring me paper."
+     },
+     {
+      "id": "f3_waiting", "opens": true, "when": "f3=2 !f3.list",
+      "words": "Three sales' worth of names. I can't get to people I don't know are coming."
+     },
+     {
+      "id": "f3_have", "opens": true, "when": "f3=2 f3.list",
+      "words": "You've got paper on you. I can see the shape of it.",
+      "answers": [
+       {"words": "The next three sales. Every lot.", "next": "f3_done", "does": "(f3.list=2)f3.false=1 f3=100 water+20 bag.forged+1 st.freetags+15", "log": "Gave Weir the Block's lot lists for the next three sales."},
+       {"words": "Not yet."}
+      ]
+     },
+     {
+      "id": "f3_done",
+      "words": "Margin's hand. I'd know those sevens anywhere. Twenty litres, and the tag. Three of these names won't be standing on the Block when their night comes, and nobody will know why. Go home the long way."
+     }
+    ]
+   }
+  },
+  "Block Square": {
+   "people": [
+    {
+     "name": "The Block's runner", "prompt": "Talk to the boy with the Block's satchel", "body": "Runner", "cloth": [0.05, 0.05, 0.045],
+     "x": 3.4, "y": 134.2, "facing": 20, "stand": "stand", "of": "chainmen",
+     "taken": "took.runner", "fights": [0, 2, 0, 1],
+     "when": "f3=2 !f3.list !took.runner",
+     "bumped": ["Hey!", "I'm on the book's business.", "Don't touch the bag."],
+     "lines": [
+      {
+       "id": "f3_runner", "opens": true, "when": "!took.runner.out",
+       "words": "Can't stop. It's the sign painter's copy, and Margin counts how long I take. What?",
+       "answers": [
+        {"words": "Give me the satchel. (It will be a fight.)", "deed": "beat"},
+        {"words": "Ten litres for one look inside it.", "next": "f3_runner_no"},
+        {"words": "Nothing. Run along."}
+       ]
+      },
+      {"id": "f3_runner_no", "words": "Ten litres? She'd sell me for less than that if I let you. No."},
+      {"id": "f3_runner_won", "opens": true, "when": "took.runner.out=3", "words": "I told Harrow what you look like. All of it. I'm fast, and you're not."}
+     ]
+    }
+   ],
+   "lines": {
+    "Margin": [
+     {
+      "id": "f3_table", "opens": true, "when": "f3=2 !f3.list c3>=100",
+      "words": "You are on the book's work now, so I suppose you may stand on this side of the table. Mind the ink. Those are the next three sales, and they are not for reading.",
+      "answers": [
+       {"words": "Read them over her shoulder, and keep every name.", "next": "f3_read", "does": "f3.list=1 f3.how=4", "log": "Read the next three sales off Margin's table, standing where Mother Ledger's people stand."},
+       {"words": "I came about today's lots.", "next": "table"}
+      ]
+     },
+     {"id": "f3_read", "words": "You are standing in my light. Was there something, or are you only counting with me?"}
+    ],
+    "Harrow": [
+     {
+      "id": "f3_sell", "opens": true, "when": "f3=2 !f3.list c1>=100",
+      "words": "You've the look of somebody carrying a question that belongs to somebody else.",
+      "answers": [
+       {"words": "Weir wants the Block's lot lists. What is that worth to you?", "next": "f3_false", "does": "water+30 st.chainmen+10 f3.list=2 f3.how=6", "log": "Told Harrow that Weir wants the lot lists, and took a false set from him to give her, for thirty litres."},
+       {"words": "Nothing. I was thinking."}
+      ]
+     },
+     {
+      "id": "f3_false",
+      "words": "A great deal, if she gets the right wrong ones. Margin'll write you three sales that aren't going to happen where they say. Thirty litres, and you hand them over like you bled for them. Then I know where her people will be standing, and when."
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Go round to the counting house's vault door", "x": 30.2, "y": 165.4, "when": "f3=2 !f3.list",
+     "does": "f3.roll=?3 (f3.roll=1)f3.seen=1 f3.list=1 f3.how=1",
+     "said": "The collectors are at the Gut, and the vault door stands on its latch, because nobody would. A lamp, a counting table, and the next three sales pinned under a lead weight. You copy every name onto the back of a fight bill and put the weight back where it was.",
+     "log": "Copied the next three sales from the counting house."
+    }
+   ]
+  },
+  "Inside the Velvet Tin": {
+   "lines": {
+    "Sorrel": [
+     {
+      "id": "f3_ask", "opens": true, "when": "f3=2 !f3.list",
+      "words": "You want something that isn't on the house's list. People who want that stand the way you're standing.",
+      "answers": [
+       {"words": "The lots for the next three sales. Strand says them to you first.", "next": "f3_price"},
+       {"words": "It can wait.", "next": "hello"}
+      ]
+     },
+     {
+      "id": "f3_price",
+      "words": "He does. Every sixth night, word for word, and I'm a tailor: I remember what I'm told once. Twenty-five litres. It goes on my page, not in my pocket, so don't think I'm getting rich on you.",
+      "answers": [
+       {"words": "Twenty-five litres.", "needs": "water>=25", "next": "f3_told", "does": "water-25 f3.list=1 f3.how=2", "log": "Bought the next three sales from Sorrel at the Velvet Tin, who has them from the caller's own mouth."},
+       {"words": "Too much.", "next": "hello"}
+      ]
+     },
+     {
+      "id": "f3_told",
+      "words": "Write, then. I'll go slowly. Forty-one names. The reserves too, since you're paying. And if Corazon asks, you came for a hem."
+     }
+    ]
+   }
+  }
+ }
+}

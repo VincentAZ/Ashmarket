@@ -1,0 +1,50 @@
+{
+ "about": "The one night, with both pieces of work taken: the lights cut and the trucks opened. It is the Free Tags' night, and Mother Ledger's is lost.",
+ "water": 10,
+ "marks": "c3=100 f1=100 f2=100 f3=100 drought=1 st.chainmen=25 st.freetags=25 c4=2 f4=2 pick=1",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "door": "Wait here for the night"
+  },
+  {
+   "expect": "night=1"
+  },
+  {
+   "here": "A woman from the cell"
+  },
+  {
+   "here": "A collector at the truck line"
+  },
+  {
+   "thrown": 3
+  },
+  {
+   "door": "Cut the feed"
+  },
+  {
+   "expect": "f4.dark=1"
+  },
+  {
+   "door": "Take the sale table's water"
+  },
+  {
+   "door": "Open the holding trucks"
+  },
+  {
+   "expect": "f4=100 longlot=2 c4=101 st.freetags=40 st.chainmen=15 water=130 tunnelmap=1"
+  },
+  {
+   "gone": "A woman from the cell"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "Twelve",
+   "say": [
+    "They came out of the dark"
+   ]
+  }
+ ]
+}
