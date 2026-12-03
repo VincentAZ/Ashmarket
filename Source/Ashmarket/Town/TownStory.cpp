@@ -32,6 +32,9 @@ namespace TownStoryWords
 	 */
 	const TCHAR* const Dark = TEXT("dark:");
 
+	/** In what is done: the story ends, this way ("end:walk"): see FTownEnding */
+	const TCHAR* const End = TEXT("end:");
+
 	/** In what is done: so much of the player's own hurt is mended ("mend:30") */
 	const TCHAR* const Mend = TEXT("mend:");
 
@@ -106,6 +109,20 @@ int32 ATownGameMode::GetMark(const FName& Key) const
 	if (Named == TEXT("day"))
 	{
 		return GameInstance->Stable.Day;
+	}
+
+	// what is owed to Ham Rask, and the two parts of it he deals in
+	if (Named == TEXT("bill") || Named == TEXT("bill.half") || Named == TEXT("bill.fifth"))
+	{
+		const float Owed = FMath::Max(GameInstance->Ladder.Debt, 0.0f);
+
+		return FMath::CeilToInt((Named == TEXT("bill") ? Owed : Named == TEXT("bill.half") ? Owed * 0.5f : Owed * 0.2f) - 0.01f);
+	}
+
+	// what a litre buys, in hundredths of an ordinary day's: 200 in the drought
+	if (Named == TEXT("price"))
+	{
+		return FMath::RoundToInt(GameInstance->GetPumpPrice() * 100.0f);
 	}
 
 	if (Named == TEXT("owns"))
@@ -337,6 +354,13 @@ FString ATownGameMode::Apply(const FString& Does)
 			continue;
 		}
 
+		if (Term.StartsWith(TownStoryWords::End))
+		{
+			// asked for here, and begun once whatever was being said is put away
+			EndingAsked = FName(*Term.Mid(FCString::Strlen(TownStoryWords::End)));
+			continue;
+		}
+
 		if (Term.StartsWith(TownStoryWords::Dark))
 		{
 			// asked for here, and begun by whoever applied this once they know what is to be written on it
@@ -445,6 +469,24 @@ FString ATownGameMode::Apply(const FString& Does)
 			if (!FMath::IsNearlyZero(Change))
 			{
 				Told.Add(Change > 0.0f ? FString::Printf(TEXT("%.0f L paid to you: you hold %.0f"), Change, FMath::Max(*Held, 0.0f)) : FString::Printf(TEXT("%.0f L paid: you hold %.0f"), -Change, FMath::Max(*Held, 0.0f)));
+			}
+
+			continue;
+		}
+
+		// what is owed to Ham Rask: paid down, or added to
+		if (Key == TEXT("bill"))
+		{
+			float& Owed = GameInstance->Ladder.Debt;
+			const float Was = Owed;
+
+			Owed = FMath::Max(0.0f, Sign == TEXT("=") ? static_cast<float>(By) : Sign == TEXT("+") ? Owed + By : Owed - By);
+
+			GameInstance->LadderAtRungStart.Debt = Owed;
+
+			if (!FMath::IsNearlyEqual(Was, Owed))
+			{
+				Told.Add(Owed > 0.0f ? FString::Printf(TEXT("You owe Ham Rask %.0f L"), Owed) : FString(TEXT("You owe Ham Rask nothing")));
 			}
 
 			continue;
@@ -967,5 +1009,76 @@ void ATownGameMode::DoTalkLine()
 	if (UGutGameInstance* GameInstance = GetGutGameInstance())
 	{
 		GameInstance->SaveRun();
+	}
+}
+
+void ATownGameMode::BeginEnding(const FName& Key)
+{
+	const FTownEnding* Ending = StoryData ? StoryData->Endings.FindByPredicate([&Key](const FTownEnding& One) { return One.Key == Key; }) : nullptr;
+
+	if (!Ending)
+	{
+		UE_LOG(LogTownStory, Warning, TEXT("Story: there is no ending \"%s\" to tell"), *Key.ToString());
+		return;
+	}
+
+	EndingCards.Reset();
+
+	for (const FTownEndingCard& Card : Ending->Cards)
+	{
+		if (Holds(Card.When))
+		{
+			EndingCards.Add(Card.Words);
+		}
+	}
+
+	EndingCards.Add(FString::Printf(TEXT("THE END\n\n%s"), *Ending->Title));
+
+	EndingCard = 0;
+	EndingTurned = GetWorld()->GetTimeSeconds();
+
+	SetMark(FName("ended"), 1);
+	SetMark(FName(*(FString(TEXT("ended.")) + Key.ToString())), 1);
+
+	// nobody walks about while it is told
+	if (APlayerController* Eyes = GetWorld()->GetFirstPlayerController())
+	{
+		Eyes->SetIgnoreMoveInput(true);
+	}
+
+	UE_LOG(LogTownStory, Log, TEXT("Story: the ending \"%s\" (%s), in %d cards"), *Key.ToString(), *Ending->Title, EndingCards.Num());
+
+	for (const FString& Card : EndingCards)
+	{
+		UE_LOG(LogTownStory, Log, TEXT("Story: ending card: %s"), *Card.Replace(TEXT("\n"), TEXT(" / ")));
+	}
+}
+
+float ATownGameMode::GetEndingCardTime() const
+{
+	return GetWorld() ? GetWorld()->GetTimeSeconds() - EndingTurned : 0.0f;
+}
+
+void ATownGameMode::NextEndingCard()
+{
+	if (!IsEnding())
+	{
+		return;
+	}
+
+	++EndingCard;
+	EndingTurned = GetWorld()->GetTimeSeconds();
+
+	if (!IsEnding())
+	{
+		EndingCards.Reset();
+		EndingCard = INDEX_NONE;
+
+		if (APlayerController* Eyes = GetWorld()->GetFirstPlayerController())
+		{
+			Eyes->SetIgnoreMoveInput(false);
+		}
+
+		ShowNotice(TEXT("That is how it ended. There is no way back from it: but this game is kept, and the town stands as it stood."));
 	}
 }

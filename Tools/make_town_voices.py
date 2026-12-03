@@ -103,7 +103,8 @@ def lines_of(listed):
         speaker = "{}/{}{}".format(place, person["name"], "" if nth == 1 else "#{}".format(nth))
 
         for index, line in enumerate(person["lines"]):
-            if "{" in line["words"]:
+            # (a line with no words only sends the talk on to another)
+            if not line["words"].strip() or "{" in line["words"]:
                 continue
 
             name = "{}{}_{}".format(slug(person["name"]), "" if nth == 1 else str(nth), slug(str(line.get("id", index))))

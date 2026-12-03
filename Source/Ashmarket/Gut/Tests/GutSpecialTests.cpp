@@ -341,4 +341,236 @@ bool FGutSpecialTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+/**
+ *  Ashmarket.Gut.StoryCard    a card the town's story has posted (Ham's bill): it is the next fight whatever the ladder
+ *                             says, alone against three by name, none of them armed; won, it pays the special card's
+ *                             purse, the ladder is where it was and the town is told; with the window's water taken, the
+ *                             player goes down, is left breathing and is paid, and the town is told that
+ */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGutStoryCardTest, "Ashmarket.Gut.StoryCard", GutTests::Flags)
+
+bool FGutStoryCardTest::RunTest(const FString& Parameters)
+{
+	using namespace GutTests;
+	using namespace GutSpecialTests;
+
+	if (!OpenCage(this, true))
+	{
+		return false;
+	}
+
+	TArray<FStep> Steps;
+
+	// on the ladder at the start of a rank, where the pit boss has no special card, with the story's card posted
+	Steps.Add({ 0.3f, [](const FFight& Fight)
+	{
+		UGutGameInstance* GameInstance = Fight.GameMode->GetGameInstance<UGutGameInstance>();
+
+		// (the single fight is got out of the way: the cage is loaded afresh only when a fight is over)
+		StopEveryBrain(Fight);
+
+		Fight.GameMode->SkipRack();
+		Fight.GameMode->StartFight();
+
+		Fight.Enemy->Kill(Fight.Player, FVector(1.0f, 0.0f, 0.0f));
+
+		GameInstance->bLadderStarted = true;
+		GameInstance->Ladder = FGutLadderState();
+		GameInstance->Ladder.Rank = 1;
+		GameInstance->Ladder.Rung = 0;
+		GameInstance->Ladder.Water = 50.0f;
+		GameInstance->LadderAtRungStart = GameInstance->Ladder;
+		GameInstance->bSandbox = false;
+
+		GameInstance->Story.Marks.Add(FName("dr4.card"), 1);
+		GameInstance->Story.Marks.Remove(FName("dr4.out"));
+	} });
+
+	Steps.Add({ 2.5f, [](const FFight& Fight) { Fight.GameMode->RequestRestart(); } });
+
+	RunThenWaitForNextFight(this, Steps);
+
+	TSharedRef<float> Purse = MakeShared<float>(0.0f);
+
+	Steps.Add({ 0.3f, [this, Purse](const FFight& Fight)
+	{
+		AGutGameMode* GameMode = Fight.GameMode;
+
+		if (!TestTrue(TEXT("On the ladder, and the fight is the story's card"), GameMode->IsOnLadder() && GameMode->IsStoryFight()))
+		{
+			return;
+		}
+
+		TestEqual(TEXT("It is one against three"), GameMode->GetSpecialOffer(), EGutSpecialCard::OneAgainstThree);
+		TestTrue(TEXT("It is a line on the card"), GameMode->GetCardItems().Contains(FGutCardItem{ EGutCardItemType::Special, 0 }));
+
+		GameMode->SetSpecialAccepted(false);
+
+		TestTrue(TEXT("And is not the player's to hand back"), GameMode->IsSpecialAccepted());
+		TestTrue(TEXT("Nobody's colours are offered with it"), GameMode->GetSponsorOffer() == nullptr);
+		TestFalse(TEXT("The window has not paid for it to be lost"), GameMode->IsThrowingFight());
+
+		*Purse = GameMode->GetRung()->Purse;
+	} });
+
+	Steps.Add({ 0.3f, [this](const FFight& Fight) { Screenshot(TEXT("57_card_story")); } });
+
+	Steps.Add({ 0.3f, [this, Purse](const FFight& Fight)
+	{
+		AGutGameMode* GameMode = Fight.GameMode;
+		UGutGameInstance* GameInstance = GameMode->GetGameInstance<UGutGameInstance>();
+
+		if (!GameMode->IsStoryFight())
+		{
+			return;
+		}
+
+		GameMode->ConfirmCard();
+
+		const TArray<TObjectPtr<AGutFighter>>& Extras = GameMode->GetExtraFighters();
+
+		if (!TestEqual(TEXT("The other two are brought in when the card is left"), Extras.Num(), 2))
+		{
+			return;
+		}
+
+		TestEqual(TEXT("The first is the cook"), Fight.Enemy->GetDisplayName().ToString(), FString(TEXT("Edda Calder")));
+		TestEqual(TEXT("The second is the clerk"), Extras[0]->GetDisplayName().ToString(), FString(TEXT("Dipper")));
+		TestEqual(TEXT("The third is the carter"), Extras[1]->GetDisplayName().ToString(), FString(TEXT("Joss Ridley")));
+
+		StopEveryBrain(Fight);
+
+		GameMode->ConfirmChoice();
+		GameMode->ConfirmBet();
+		GameMode->StartFight();
+
+		TestTrue(TEXT("None of the three has anything in the hands"), !Fight.Enemy->GetWeapon() && !Extras[0]->GetWeapon() && !Extras[1]->GetWeapon());
+
+		Fight.Enemy->Kill(Fight.Player, FVector(1.0f, 0.0f, 0.0f));
+		Extras[0]->Kill(Fight.Player, FVector(1.0f, 0.0f, 0.0f));
+
+		TestFalse(TEXT("It is not settled while one of them stands"), GameMode->GetSettlement().bSettled);
+
+		Extras[1]->Kill(Fight.Player, FVector(1.0f, 0.0f, 0.0f));
+
+		const FGutSettlement& Settlement = GameMode->GetSettlement();
+
+		TestTrue(TEXT("It is settled as a win when all three are down"), Settlement.bSettled && Settlement.bPlayerWon && Settlement.bStory);
+		TestEqual(TEXT("At the special card's purse"), Settlement.Purse, FMath::RoundToFloat(*Purse * GameMode->GetSpecialPurseScale(EGutSpecialCard::OneAgainstThree)), 0.01f);
+		TestEqual(TEXT("The ladder is where it was"), GameMode->GetLadderState().Rung, 0);
+		TestEqual(TEXT("The town is told the card was won"), GameInstance->Story.Marks.FindRef(FName("dr4.out")), 1);
+		TestFalse(TEXT("And the card is no longer posted"), GameInstance->GetStoryCard().bPosted);
+
+		// posted again, with the window's water taken to go down
+		GameInstance->Story.Marks.Add(FName("dr4.card"), 2);
+		GameInstance->Story.Marks.Remove(FName("dr4.out"));
+	} });
+
+	Steps.Add({ 2.5f, [](const FFight& Fight) { Fight.GameMode->RequestRestart(); } });
+
+	RunThenWaitForNextFight(this, Steps);
+
+	TSharedRef<float> Before = MakeShared<float>(0.0f);
+
+	Steps.Add({ 0.3f, [this, Before](const FFight& Fight)
+	{
+		AGutGameMode* GameMode = Fight.GameMode;
+
+		if (!TestTrue(TEXT("The card is the next fight again"), GameMode->IsOnLadder() && GameMode->IsStoryFight()))
+		{
+			return;
+		}
+
+		TestTrue(TEXT("And the window has paid for it to be lost"), GameMode->IsThrowingFight());
+
+		GameMode->ConfirmCard();
+
+		StopEveryBrain(Fight);
+
+		GameMode->ConfirmChoice();
+		GameMode->ConfirmBet();
+		GameMode->StartFight();
+
+		*Before = GameMode->GetLadderState().Water;
+
+		// one touch from beaten
+		Fight.Player->SetHealth(1.0f);
+
+		PlaceFaceToFace(Fight);
+
+		TestTrue(TEXT("The cook swings"), Fight.Enemy->TryLightAttack());
+	} });
+
+	Steps.Add({ 1.2f, [this, Before](const FFight& Fight)
+	{
+		AGutGameMode* GameMode = Fight.GameMode;
+		UGutGameInstance* GameInstance = GameMode->GetGameInstance<UGutGameInstance>();
+		const FGutSettlement& Settlement = GameMode->GetSettlement();
+
+		TestEqual(TEXT("A player that goes down has lost"), GameMode->GetPhase(), EGutFightPhase::PlayerLost);
+		TestTrue(TEXT("But is alive, as arranged"), Fight.Player->IsAlive());
+		TestTrue(TEXT("It was thrown"), Settlement.bSettled && Settlement.bThrown && Settlement.bStory && !Settlement.bPlayerWon);
+		TestEqual(TEXT("The window pays its forty"), GameMode->GetLadderState().Water, *Before + 40.0f, 0.01f);
+		TestEqual(TEXT("The ladder is where it was"), GameMode->GetLadderState().Rung, 0);
+		TestEqual(TEXT("The town is told the three walked"), GameInstance->Story.Marks.FindRef(FName("dr4.out")), 3);
+
+		for (AGutFighter* Extra : GameMode->GetExtraFighters())
+		{
+			TestFalse(TEXT("And nobody is still fighting"), Extra->IsCombatEnabled());
+		}
+
+		// and the other card the story posts: the question of the book, put to the Gut
+		GameInstance->Story.Marks.Remove(FName("dr4.card"));
+		GameInstance->Story.Marks.Remove(FName("dr4.out"));
+		GameInstance->Story.Marks.Add(FName("take.card"), 1);
+		GameInstance->Story.Marks.Remove(FName("take.out"));
+	} });
+
+	Steps.Add({ 2.5f, [](const FFight& Fight) { Fight.GameMode->RequestRestart(); } });
+
+	RunThenWaitForNextFight(this, Steps);
+
+	Steps.Add({ 0.3f, [this](const FFight& Fight)
+	{
+		AGutGameMode* GameMode = Fight.GameMode;
+		UGutGameInstance* GameInstance = GameMode->GetGameInstance<UGutGameInstance>();
+
+		if (!TestTrue(TEXT("The question of the book is the next fight"), GameMode->IsOnLadder() && GameMode->IsStoryFight() && GameMode->GetStoryCard().bSingle))
+		{
+			return;
+		}
+
+		TestEqual(TEXT("It is one against one"), GameMode->GetSpecialOffer(), EGutSpecialCard::None);
+		TestEqual(TEXT("For no purse"), GameMode->GetRung()->Purse, 0.0f);
+
+		GameMode->ConfirmCard();
+
+		TestEqual(TEXT("Nobody else is brought in"), GameMode->GetExtraFighters().Num(), 0);
+
+		StopEveryBrain(Fight);
+
+		GameMode->ConfirmChoice();
+		GameMode->ConfirmBet();
+		GameMode->StartFight();
+
+		Fight.Enemy->Kill(Fight.Player, FVector(1.0f, 0.0f, 0.0f));
+
+		TestTrue(TEXT("It is settled as a win"), GameMode->GetSettlement().bSettled && GameMode->GetSettlement().bPlayerWon && GameMode->GetSettlement().bStory);
+		TestEqual(TEXT("The ladder is where it was"), GameMode->GetLadderState().Rung, 0);
+		TestEqual(TEXT("The town is told the book's champion is dead"), GameInstance->Story.Marks.FindRef(FName("take.out")), 1);
+
+		// back to single fights with nothing behind them, and no card posted
+		GameInstance->Story.Marks.Remove(FName("take.card"));
+		GameInstance->Story.Marks.Remove(FName("take.out"));
+		GameInstance->Ladder = FGutLadderState();
+		GameInstance->bLadderStarted = false;
+
+		GameMode->EnterSandbox();
+	} });
+
+	ADD_LATENT_AUTOMATION_COMMAND(FScriptCommand(this, MoveTemp(Steps)));
+
+	return true;
+}
+
 #endif // WITH_DEV_AUTOMATION_TESTS

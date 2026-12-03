@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "GutTypes.h"
+#include "GutLadderData.h"
 #include "GutStableTypes.h"
 #include "GutWindowTypes.h"
 #include "GutGameMode.generated.h"
@@ -95,6 +96,9 @@ struct FGutSettlement
 {
 	/** If true a ladder fight has been settled and the rest of this is meaningful */
 	bool bSettled = false;
+
+	/** If true it was a card the town's story posted, and the ladder is where it was */
+	bool bStory = false;
 
 	bool bPlayerWon = false;
 
@@ -618,6 +622,29 @@ protected:
 	EGutSpecialCard SpecialCard = EGutSpecialCard::None;
 	bool bSpecialAccepted = false;
 
+	/**
+	 *  True if the fight in the cage is a card the town's story posted (FGutStoryCard) and not the ladder's own: the player
+	 *  alone against three who have never fought. The ladder does not move for it, and the town is told how it went.
+	 */
+	bool bStoryFight = false;
+
+	FGutStoryCard StoryCard;
+
+	/** The three of a story's card, each made as somebody off the bottom of the ladder: the first is the fight's rung */
+	UPROPERTY(Transient)
+	TArray<FGutLadderRung> StoryThree;
+
+	/** The story's card as the ladder's rung: the first of the three, at this fight's purse */
+	UPROPERTY(Transient)
+	FGutLadderRung StoryRung;
+
+	/** What somebody who has never fought has of the health of the bottom of the ladder: the first of a story's three */
+	UPROPERTY(EditDefaultsOnly, Category="Gut|Special", meta=(ClampMin="0.05", ClampMax="1.0"))
+	float StoryFirstHealthScale = 0.3f;
+
+	/** Sets the cage for the story's card, if one is posted: at the card, before anything reads the rung */
+	void BeginStoryCard();
+
 	/** True once the dogs have been let into a fight between people: they are on nobody's side */
 	bool bDogsLoose = false;
 
@@ -784,6 +811,11 @@ public:
 	void SetSpecialAccepted(bool bAccepted);
 
 	bool IsSpecialAccepted() const { return bSpecialAccepted; }
+
+	/** True if the fight is a card the town's story posted: see bStoryFight */
+	bool IsStoryFight() const { return bStoryFight; }
+
+	const FGutStoryCard& GetStoryCard() const { return StoryCard; }
 
 	/** What kind of fight is in the cage */
 	EGutSpecialCard GetSpecialCard() const { return SpecialCard; }

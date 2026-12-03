@@ -1,0 +1,20 @@
+{
+ "place": "The Pump",
+ "marks": "drought=1 act3=1 p5=100 boss=1 sell=2 sell.to=1",
+ "views": [
+  {
+   "name": "act3_pump_1_the_surety",
+   "from": [
+    -148.6,
+    24.0,
+    2.9
+   ],
+   "at": [
+    -144.6,
+    19.4,
+    2.7
+   ],
+   "fov": 55
+  }
+ ]
+}

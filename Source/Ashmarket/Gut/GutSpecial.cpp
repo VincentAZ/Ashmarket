@@ -13,8 +13,83 @@
 #include "GutLadderData.h"
 #include "GutOpponentController.h"
 
+void AGutGameMode::BeginStoryCard()
+{
+	UGutGameInstance* GameInstance = GetGutGameInstance();
+
+	bStoryFight = false;
+
+	if (!GameInstance || !IsOnLadder())
+	{
+		return;
+	}
+
+	const FGutStoryCard Posted = GameInstance->GetStoryCard();
+	const FGutLadderRung* Own = GetRung();
+
+	TArray<const UGutLadderData*> Ranks;
+	GetRanks(Ranks);
+
+	if (!Posted.bPosted || (!Posted.bSingle && Posted.Names.Num() < 3) || !Own || Ranks.IsEmpty() || Ranks[0]->Rungs.IsEmpty() || Ranks.Last()->Rungs.IsEmpty())
+	{
+		return;
+	}
+
+	StoryCard = Posted;
+	StoryThree.Reset();
+
+	// one who has fought: whoever stands at the top of the ladder, as they are, for no purse
+	if (Posted.bSingle)
+	{
+		StoryRung = Ranks.Last()->Rungs.Last();
+		StoryRung.Billing = FText::FromString(FString::Printf(TEXT("Stands for %s's book, under Law 4. To the death."), *Posted.Whose));
+		StoryRung.Purse = 0.0f;
+		StoryRung.bSparesPlayer = false;
+		StoryRung.Dogs = 0;
+
+		bStoryFight = true;
+		bSpecialAccepted = false;
+
+		UE_LOG(LogGut, Log, TEXT("Story card: %s's, the player against %s, to the death"), *Posted.Whose, *StoryRung.OpponentName.ToString());
+
+		return;
+	}
+
+	// each of the three is somebody off the bottom of the ladder, with nothing in the hands and nothing on
+	for (int32 i = 0; i < 3; ++i)
+	{
+		FGutLadderRung One = Ranks[0]->Rungs[i % Ranks[0]->Rungs.Num()];
+
+		One.OpponentName = FText::FromString(Posted.Names[i]);
+		One.Billing = FText::GetEmpty();
+		One.Weapon = nullptr;
+		One.Armor.Reset();
+		One.bSparesPlayer = false;
+		One.Dogs = 0;
+
+		StoryThree.Add(One);
+	}
+
+	// the fight's rung is the first of them, at the purse of the fight the ladder would have had
+	StoryRung = StoryThree[0];
+	StoryRung.Health *= StoryFirstHealthScale;
+	StoryRung.Purse = Own->Purse;
+
+	bStoryFight = true;
+	bSpecialAccepted = true;
+
+	UE_LOG(LogGut, Log, TEXT("Story card: %s's, the player alone against %s, %s and %s%s"), *Posted.Whose, *Posted.Names[0], *Posted.Names[1], *Posted.Names[2],
+		Posted.bGoDown ? TEXT(". The window has paid the player to go down") : TEXT(""));
+}
+
 EGutSpecialCard AGutGameMode::GetSpecialOffer() const
 {
+	// a card the town's story posted is one against three, whatever the ladder would have offered
+	if (bStoryFight)
+	{
+		return StoryCard.bSingle ? EGutSpecialCard::None : EGutSpecialCard::OneAgainstThree;
+	}
+
 	const FGutLadderRung* Rung = GetRung();
 	const UGutLadderData* Rank = GetLadder();
 
@@ -48,6 +123,13 @@ EGutSpecialCard AGutGameMode::GetSpecialOffer() const
 
 void AGutGameMode::SetSpecialAccepted(bool bAccepted)
 {
+	// the story's card is not the player's to hand back at the rail
+	if (bStoryFight)
+	{
+		bSpecialAccepted = !StoryCard.bSingle;
+		return;
+	}
+
 	if (Phase == EGutFightPhase::Card)
 	{
 		bSpecialAccepted = bAccepted && GetSpecialOffer() != EGutSpecialCard::None;
@@ -217,8 +299,16 @@ void AGutGameMode::BeginSpecial(EGutSpecialCard Card, const FGutLadderRung* Othe
 		{
 			const float Way = ExtraFighters.Num() == 0 ? 1.0f : -1.0f;
 
-			if (AGutFighter* Extra = SpawnExtra(1, EnemyFighter->GetActorLocation() + (Beside * Way) + Back, Others, FText::FromString(Name)))
+			// on a card the town's story posted, the other two are its own, by name
+			const FGutLadderRung* Named = (bStoryFight && StoryThree.IsValidIndex(ExtraFighters.Num() + 1)) ? &StoryThree[ExtraFighters.Num() + 1] : nullptr;
+
+			if (AGutFighter* Extra = SpawnExtra(1, EnemyFighter->GetActorLocation() + (Beside * Way) + Back, Named ? Named : Others, Named ? Named->OpponentName : FText::FromString(Name)))
 			{
+				if (Named)
+				{
+					Extra->SetCollared(true);
+				}
+
 				Extra->SetMaxHealth(Extra->GetMaxHealth() * ThreeExtraHealthScale);
 				Extra->SetHealth(Extra->GetMaxHealth());
 

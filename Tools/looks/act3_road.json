@@ -1,0 +1,20 @@
+{
+ "place": "The Flats",
+ "marks": "drought=1 act3=1 gate.out=1 sell=4 sell.drums=20 st.freetags=20 st.chainmen=-80",
+ "views": [
+  {
+   "name": "act3_road_1_the_collector",
+   "from": [
+    1.6,
+    -34.6,
+    2.9
+   ],
+   "at": [
+    -0.8,
+    -40.0,
+    2.7
+   ],
+   "fov": 55
+  }
+ ]
+}

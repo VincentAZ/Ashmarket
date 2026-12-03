@@ -1,0 +1,42 @@
+{
+ "about": "Walk away: with nothing owed, written out of the day book at the gate; the ending is told, and tells what was left.",
+ "water": 50,
+ "marks": "brandt=1 dr1.how=2 drought=1 dr1=100 dr4=100",
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "set": "bill=0"
+  },
+  {
+   "talk": "The day-book Warden",
+   "hears": "Day book",
+   "say": [
+    "Strike me out",
+    "Write it"
+   ]
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "expect": "x1=100 ended=1 ended.walk=1"
+  },
+  {
+   "ending": "walk",
+   "shows": [
+    "Nobody watched you go",
+    "Maren Brandt stood at the foot of the gantry",
+    "an empty drum",
+    "Walked away",
+    "turned to a clean page"
+   ],
+   "hides": [
+    "THE YARD",
+    "did not leave with you",
+    "Nobody wrote it down"
+   ]
+  }
+ ]
+}

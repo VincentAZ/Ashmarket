@@ -176,6 +176,40 @@ struct FTownRule
 	FString Log;
 };
 
+/** One card of an ending: shown if its time holds when the ending is told */
+USTRUCT(BlueprintType)
+struct FTownEndingCard
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString When;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString Words;
+};
+
+/**
+ *  One of the ways the story ends (faction quests, 4: burn the book, take it, sell it, walk away): told as cards on a dark
+ *  screen, one at a time, each turned by the player. Which cards are told is what the player did: each has its time, read
+ *  against the story's marks as the ending begins. Begun by "end:<key>" in what something does.
+ */
+USTRUCT(BlueprintType)
+struct FTownEnding
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FName Key;
+
+	/** Under THE END on its last card: "Walked away" */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	FString Title;
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	TArray<FTownEndingCard> Cards;
+};
+
 USTRUCT(BlueprintType)
 struct FTownMission
 {
@@ -230,6 +264,10 @@ public:
 	/** What is so whenever its time comes: see FTownRule */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
 	TArray<FTownRule> Always;
+
+	/** The ways the story ends: see FTownEnding */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Story")
+	TArray<FTownEnding> Endings;
 };
 
 /** A mission's mark at and over this is a mission ended */

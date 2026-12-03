@@ -385,6 +385,81 @@
   },
   "The Bones/Dita Vance": {
    "same_as": "Under the Dam/Dita Vance"
+  },
+  "Main Street/Hester Quill": {
+   "same_as": "Crowd/A woman"
+  },
+  "Main Street/Abel Morrow": {
+   "same_as": "Crowd/A man"
+  },
+  "Main Street/Nessa Holt": {
+   "same_as": "Main Street/A woman with no litre"
+  },
+  "Pool Street/Dunstan Fry": {
+   "same_as": "Rotgut Row/A drifter"
+  },
+  "Pool Street/Marta Okoye": {
+   "same_as": "Rotgut Row/Tully"
+  },
+  "Pool Street/Lew Garrity": {
+   "same_as": "Main Street/A cart hand"
+  },
+  "The Pump/Sunny Achebe": {
+   "same_as": "Crowd/Another man"
+  },
+  "The Pump/Ottoline Reyes": {
+   "same_as": "Crowd/Another woman"
+  },
+  "The Pump/Piers Halloran": {
+   "same_as": "The Last Call/A drifter"
+  },
+  "Block Square/Cora Banks": {
+   "same_as": "Main Street/Somebody#2"
+  },
+  "Block Square/Jem Sadler": {
+   "same_as": "Pool Street/Yard hand"
+  },
+  "Block Square/Wynne Tolland": {
+   "same_as": "Main Street/Somebody"
+  },
+  "The Flats/The Meridian driver": {
+   "design": "American English with a flat Midwestern sound. A long-haul tanker driver of about fifty, a company man from a bigger, richer town, a long way from home and not afraid. A steady, dry, unhurried bass-baritone, businesslike, faintly amused. A natural, unpolished speaking voice."
+  },
+  "The Flats/A raider with a tally stick": {
+   "same_as": "The Flats/A raider"
+  },
+  "Main Street/The day-book Warden": {
+   "design": "American English, plain working speech. A gate guard of about sixty who has kept the same book for thirty years. A slow, dry, gravelly voice, bored and exact, not unkind. A natural, unpolished speaking voice."
+  },
+  "Block Square/Garrick Thole": {
+   "design": "American English, plain working speech. A prosperous labour contractor of about fifty-five, heavy and comfortable. A thick, slow, satisfied baritone, friendly the way a man is who has never been refused, with contempt just under it. A natural, unpolished speaking voice."
+  },
+  "Rotgut Row/Dita Vance": {
+   "same_as": "Under the Dam/Dita Vance"
+  },
+  "Block Square/Mother Ledger#2": {
+   "same_as": "Block Square/Mother Ledger"
+  },
+  "Block Square/A collector at the stair": {
+   "same_as": "Main Street/A collector"
+  },
+  "Block Square/A collector in the yard": {
+   "same_as": "The Bones/A man at the edge of the lot"
+  },
+  "Block Square/A collector at the counting-house door": {
+   "same_as": "The Bones/A man at the edge of the lot"
+  },
+  "The Pump/A collector with the book": {
+   "same_as": "Main Street/A collector"
+  },
+  "The Flats/A woman from the cell": {
+   "same_as": "Block Square/A woman from the cell"
+  },
+  "The Flats/One of Harrow's collectors": {
+   "same_as": "The Bones/A man at the edge of the lot"
+  },
+  "The Flats/A raider on the road": {
+   "same_as": "The Flats/A raider#2"
   }
  },
  "format_about": "Uncompressed, 44.1 kHz: each line is a WAV. 'mp3_44100_128' is what any plan allows, and makes MP3s.",

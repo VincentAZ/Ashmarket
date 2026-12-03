@@ -1,0 +1,138 @@
+{
+ "about": "Act 3's fourth ending, Walk away (for-review/design/faction-quests.md, 4.4, X1: The gate). It can be chosen on any day. A Warden keeps the day book in the gate tunnel on Main Street: everybody in, everybody out, and what they owed when they went. Asked to strike the player out, he reads Ham Rask's bill under Law 2 if there is one: it is paid; or the shift is paid not to read it (30 L); or it is left on the book, and is collected from somebody else. Or the player goes without being read at all, down the road from outside the wall. Then the ending 'walk' is told (Tools/town_endings.json): one card for each thing the player's choices left behind, in the order of a walk from the Gut to the gate. Marks: x1 (100 gone), x1.bill (1 paid at the gate, 2 the shift was paid, 3 left on the book, 4 never read), x1.road (asked once on the road), ended, ended.walk. CALLS THAT ARE MINE: the reading fee is a flat 30 L and not 20 L and 10 more for every 100 owed; Heat 5 sealing the gate is the mark gate.sealed, which only the first drought morning sets; who the bill falls on is told from what the player owns and not from Sable, who is not in the town's story yet; under a tarp on a Scrapper cart is not built.",
+ "key": "x1",
+ "name": "The gate",
+ "faction": "",
+ "giver": "Nobody. The Warden with the day book, in the gate tunnel on Main Street, any day",
+ "steps": [
+  [
+   100,
+   "You went out of the gate, and did not come back."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "Main Street": {
+   "people": [
+    {
+     "name": "The day-book Warden",
+     "prompt": "Talk to the Warden with the day book",
+     "body": "Daybook",
+     "cloth": [
+      0.05,
+      0.05,
+      0.045
+     ],
+     "x": 2.05,
+     "y": -13.6,
+     "facing": 270,
+     "stand": "stand",
+     "bumped": [
+      "Mind the book.",
+      "Tunnel's wide enough.",
+      "Easy."
+     ],
+     "lines": [
+      {
+       "id": "x1_book",
+       "opens": true,
+       "when": "!gate.sealed",
+       "words": "Day book. Everybody in, everybody out, and what they owed when they went. You want something written?",
+       "answers": [
+        {
+         "words": "Strike me out. I am leaving Ashmarket, and I am not coming back.",
+         "next": "x1_route"
+        },
+        {
+         "words": "Nothing."
+        }
+       ]
+      },
+      {
+       "id": "x1_sealed",
+       "opens": true,
+       "when": "gate.sealed",
+       "words": "Gate's sealed. Somebody touched the supply. Nobody out, nobody in, not by this book. Don't ask me how long."
+      },
+      {
+       "id": "x1_route",
+       "words": "",
+       "answers": [
+        {
+         "words": "",
+         "when": "bill",
+         "next": "x1_bill"
+        },
+        {
+         "words": "",
+         "next": "x1_clear"
+        }
+       ]
+      },
+      {
+       "id": "x1_clear",
+       "words": "Out for good. Then I write your number, the day, and one word. There's nothing against you on this page. Once it's written the wicket shuts behind you, and this town is whatever you left it. Say it again and I write it.",
+       "answers": [
+        {
+         "words": "Write it.",
+         "does": "x1=100 end:walk",
+         "log": "Went out of the gate of Ashmarket, and did not come back."
+        },
+        {
+         "words": "Not yet."
+        }
+       ]
+      },
+      {
+       "id": "x1_bill",
+       "words": "Hold on. There's a bill against your number. Ham Rask, at the Gut. Law 2: I read it out at the gate, and it stands. So. You clear it here. Or there's what the shift calls a reading fee, thirty litres, and I've a cough when I get to your line. Or you walk through with it on the book, and then it's somebody else's. It always is somebody's.",
+       "answers": [
+        {
+         "words": "I will clear it. All of it.",
+         "needs": "water>=@bill",
+         "does": "water-@bill bill=0 x1.bill=1 x1=100 end:walk",
+         "log": "Paid Ham Rask's bill at the gate, and went out of Ashmarket for good."
+        },
+        {
+         "words": "Thirty litres. Cough.",
+         "needs": "water>=30",
+         "does": "water-30 x1.bill=2 x1=100 end:walk",
+         "log": "Paid the gate shift thirty litres not to read Ham Rask's bill, and went out of Ashmarket for good."
+        },
+        {
+         "words": "Leave it on the book.",
+         "does": "x1.bill=3 x1=100 end:walk",
+         "log": "Went out of the gate of Ashmarket with Ham Rask's bill unpaid."
+        },
+        {
+         "words": "Not yet."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "The Flats": {
+   "doors": [
+    {
+     "prompt": "Take the road east, for good",
+     "x": 1.6,
+     "y": -98.6,
+     "when": "!x1.road sell!=4",
+     "does": "x1.road=1",
+     "said": "The road goes into the Narrows, and two hundred and ten miles after that there is Meridian. Nobody at the gate has written you out. Whatever you owe in there, you would still owe. Take the road again, and you are gone."
+    },
+    {
+     "prompt": "Go. Do not come back",
+     "x": 1.6,
+     "y": -98.6,
+     "when": "x1.road sell!=4",
+     "does": "(bill)x1.bill=4 x1=100 end:walk",
+     "said": "You do not look round.",
+     "log": "Walked east from under the wall of Ashmarket, written out of nobody's book."
+    }
+   ]
+  }
+ }
+}

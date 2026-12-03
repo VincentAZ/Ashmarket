@@ -129,7 +129,10 @@ TOWN = {"Rook": ("Walter", "Isaiah"), "Wynn": ("Celeste", "Etta"), "Mash": ("Tuy
         "Tolliver": ("Grace", "Vivian"), "Clerk": ("Asha", "Vivian"), "Pipe": ("Vivian", "Grace"), "Castellan": ("Jorge", "Mateo"),
         "Stitch": ("Sunita", "Lani"), "Quay": ("Omari", "Walter"), "Marsh": ("Vivian", "Asha"), "Teague": ("Cameron", "Bo"), "Joss": ("Tuya", "Etta"),
         # the Free Tags' four for the wall drain
-        "Lund": ("Aera", "Celeste"), "Marlowe": ("Kelvin", "Omari"), "Vance": ("Zuri", "Ada"), "Brody": ("Bo", "Cameron"),
+        "Lund": ("Aera", "Celeste"), "Marlowe": ("Kelvin", "Omari"), "Vance": ("Zuri", "Ada"), "Brody": ("Bo", "Cameron"), "Daybook": ("Walter", "Mikel"), "Thole": ("Bruce", "Victor"),
+        # the people of the Last Call's side jobs
+        "Job01": ("Mateo", "Kelvin"), "Job02": ("Jelena", "Etta"), "Job03": ("Mikel", "Omari"), "Job04": ("Aera", "Grace"), "Job05": ("Cameron", "Aoi"),
+        "Job06": ("Sunita", "Zuri"), "Job07": ("Dominic", "Trey"), "Job08": ("Celeste", "Ada"), "Job09": ("Isaiah", "Walter"),
         # the Scrappers: a crew boss, a collared crew's minder, one of the collared, a raider chief
         "Tinsnip": ("Jelena", "Tuya"), "Minder": ("Dominic", "Bo"), "Abara": ("Asha", "Zuri"), "AnselRed": ("Mikel", "Trey"),
         # out on the Flats: who speaks for the drifters, and who sells people at the Drive-In
@@ -166,6 +169,17 @@ GROOMING["Dellarosa"] = {"Hair": GROOMS + "Hair/WI_Hair_S_RecedeMessy", "Beard":
 GROOMING["Stoat"] = {"Hair": GROOMS + "Hair/WI_Hair_M_FauxMohawk"}
 GROOMING["Runner"] = {"Hair": GROOMS + "Hair/WI_Hair_S_BuzzCut"}
 GROOMING["Tolliver"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Updo"}
+GROOMING["Daybook"] = {"Hair": GROOMS + "Hair/WI_Hair_S_HairLoss", "Beard": GROOMS + "Beards/WI_Beard_S_Full"}
+GROOMING["Thole"] = {"Hair": GROOMS + "Hair/WI_Hair_S_SideSweptFringe", "Beard": GROOMS + "Beards/WI_Beard_S_Stubble"}
+GROOMING["Job01"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Messy", "Beard": GROOMS + "Beards/WI_Beard_S_Stubble"}
+GROOMING["Job02"] = {"Hair": GROOMS + "Hair/WI_Hair_S_PulledBack"}
+GROOMING["Job03"] = {"Hair": GROOMS + "Hair/WI_Hair_S_RecedeMessy", "Beard": GROOMS + "Beards/WI_Beard_M_Stubble"}
+GROOMING["Job04"] = {"Hair": GROOMS + "Hair/WI_Hair_S_LowPonytail"}
+GROOMING["Job05"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Casual"}
+GROOMING["Job06"] = {"Hair": GROOMS + "Hair/WI_Hair_S_UpdoBuns"}
+GROOMING["Job07"] = {"Hair": GROOMS + "Hair/WI_Hair_S_BrushCut", "Beard": GROOMS + "Beards/WI_Beard_S_Uneven"}
+GROOMING["Job08"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Updo"}
+GROOMING["Job09"] = {"Hair": GROOMS + "Hair/WI_Hair_S_CurlyFade", "Beard": GROOMS + "Beards/WI_Beard_S_Full"}
 GROOMING["Clerk"] = {"Hair": GROOMS + "Hair/WI_Hair_S_LowPonytail"}
 GROOMING["Stitch"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Pixie"}
 GROOMING["Quay"] = {"Hair": GROOMS + "Hair/WI_Hair_S_RecedeMessy", "Beard": GROOMS + "Beards/WI_Beard_S_Full"}
@@ -314,6 +328,17 @@ DRESSED = {
     "Marlowe": (None, [TEE, SHORTS]),                          # Osei Marlowe, two days off Hush
     "Vance": (None, [HOODIE, JEANS_ANKLE, FLATS]),             # Dita Vance
     "Brody": (None, [TEE_3Q, JEANS, BOOTS]),                   # Cal Brody
+    "Daybook": (None, [VEST, TEE_3Q, CARGO, BOOTS]),           # the Warden with the day book, in the gate tunnel (Act 3, the gate)
+    "Thole": (None, [SWEATER, JEANS_CUFFED, CHELSEA]),         # Garrick Thole, who buys crews at the Block (Act 3, take it)
+    "Job01": (None, [TEE_PUSH, CARGO, BOOTS]),                 # a lookout at the Drive-In
+    "Job02": (None, [HOODIE, CARGO, BOOTS]),                   # a raider by the road signs
+    "Job03": (None, [TEE_LONG, JEANS, BOOTS]),                 # a carter with collar blanks
+    "Job04": (None, [SWEATER, JEANS_ANKLE, FLATS]),            # a debtor in the open lot
+    "Job05": (None, [HOODIE, JEANS_SLIM, HIGHTOPS]),           # a man with a bolt of cloth
+    "Job06": (None, [TEE_CUFF, LEGGINGS, BOOTS]),              # a stim seller
+    "Job07": (None, [TEE, CARGO, BOOTS]),                      # a fighter with a cut collar
+    "Job08": (None, [TEE_LONG, JEANS_SLIM, FLATS]),            # a kiosk hand
+    "Job09": (None, [TEE_3Q, CARGO, BOOTS]),                   # one of Thole's crew
     "Tinsnip": (None, [SCAVENGER]),                            # Tinsnip, a Guild crew boss
     "Minder": (None, [VEST, TEE, CARGO, BOOTS]),               # who minds Thole's collared crew
     "Abara": (None, [TEE, SHORTS]),                            # Juno Abara, one of the five

@@ -1,0 +1,20 @@
+{
+ "place": "Block Square",
+ "marks": "drought=1 act3=1 cell=1 burn.open=1 burn=4 burn.in=1 burn.draw=2",
+ "views": [
+  {
+   "name": "act3_night_3_mother_ledger",
+   "from": [
+    27.0,
+    163.4,
+    6.2
+   ],
+   "at": [
+    30.0,
+    165.4,
+    6.0
+   ],
+   "fov": 50
+  }
+ ]
+}

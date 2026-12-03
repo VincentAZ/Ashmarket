@@ -1,0 +1,34 @@
+{
+ "place": "Block Square",
+ "marks": "drought=1 act3=1 seat=1 st.chainmen=30 take=2",
+ "views": [
+  {
+   "name": "act3_square_1_thole",
+   "from": [
+    20.6,
+    147.0,
+    6.2
+   ],
+   "at": [
+    24.4,
+    149.2,
+    6.0
+   ],
+   "fov": 50
+  },
+  {
+   "name": "act3_square_2_the_table",
+   "from": [
+    21.0,
+    153.0,
+    6.4
+   ],
+   "at": [
+    27.75,
+    157.0,
+    5.9
+   ],
+   "fov": 60
+  }
+ ]
+}

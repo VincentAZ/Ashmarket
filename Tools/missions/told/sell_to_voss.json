@@ -1,0 +1,57 @@
+{
+ "about": "Sell it, to Captain Voss: a killing staged at the truck bed; the collector at the counting-house door stands until he is put down, which the test does by word of the outcome; the handover.",
+ "water": 40,
+ "marks": "drought=1 dr1=100 dr4=100 w5=100 badge=1 act3=1",
+ "steps": [
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "Half the town on one book",
+   "say": [
+    "Send them"
+   ]
+  },
+  {
+   "expect": "sell=2 sell.to=2"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "gone": "A collector at the counting-house door"
+  },
+  {
+   "door": "Stage a killing by the truck bed"
+  },
+  {
+   "expect": "sell.kill=1 water=20"
+  },
+  {
+   "here": "A collector at the counting-house door"
+  },
+  {
+   "set": "took.cdoor.out=1"
+  },
+  {
+   "expect": "sell=3 sell.book=1"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "Smaller than I thought",
+   "say": [
+    "On the table"
+   ]
+  },
+  {
+   "wait": 8.5
+  },
+  {
+   "expect": "sell=4 sell.drums=15"
+  }
+ ]
+}

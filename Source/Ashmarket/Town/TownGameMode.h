@@ -440,6 +440,14 @@ protected:
 
 	/** A dark asked for by what was just done (seconds), until it is begun; and the dark that is on: when it began, how long it is, what it says */
 	float DarkAsked = 0.0f;
+
+	/** An ending asked for by what was just done ("end:walk"): begun by whoever applied it, once the talk is put away */
+	FName EndingAsked;
+
+	/** The cards of an ending being told, in order, and which of them is up: see BeginEnding */
+	TArray<FString> EndingCards;
+	int32 EndingCard = INDEX_NONE;
+	float EndingTurned = 0.0f;
 	float DarkBegan = -1000.0f;
 	float DarkLasts = 0.0f;
 	bool bDarkHolds = false;
@@ -1052,7 +1060,10 @@ protected:
 	void UpdateBeats(float DeltaTime);
 
 	/** What a stall has for sale, as lines of the same panel a counter has */
+public:
 	TArray<FTownShopLine> GetStallLines() const;
+
+protected:
 
 	bool BuyAtStall(int32 Line);
 
@@ -1224,6 +1235,9 @@ public:
 
 	const FTownAuction& GetAuction() const { return Auction; }
 
+	/** What a counter asks for something whose ordinary price is this: divided by what a litre buys today (the drought) */
+	float GetCounterPrice(float Ordinary) const;
+
 	/** Puts up the lot a piece of work has on the Block under this mark, now, whatever the sale's own order. False if it is not on today's book. */
 	bool PutUpMarked(const FName& Mark);
 
@@ -1299,6 +1313,27 @@ public:
 	static FString GetGoodName(const FName& Good);
 
 	const UTownStoryData* GetStory() const { return StoryData; }
+
+	/**
+	 *  Tells one of the story's endings (FTownEnding): the screen goes dark and its cards are shown one at a time, those
+	 *  whose time holds, each turned by the player. After the last the town is as it stood: there is no title to go back
+	 *  to, and the game is kept as it was.
+	 */
+	void BeginEnding(const FName& Key);
+
+	bool IsEnding() const { return EndingCards.IsValidIndex(EndingCard); }
+
+	const FString& GetEndingWords() const { static const FString None; return IsEnding() ? EndingCards[EndingCard] : None; }
+
+	/** Which card is up, from one, and how many there are */
+	int32 GetEndingCardNumber() const { return EndingCard + 1; }
+	int32 GetEndingCardCount() const { return EndingCards.Num(); }
+
+	/** How long the card that is up has been up */
+	float GetEndingCardTime() const;
+
+	/** Turns to the next card, or away from the last */
+	void NextEndingCard();
 
 	/** How the player stands with one of the town's powers, in a word or two */
 	static FString GetStandingWord(int32 Standing);

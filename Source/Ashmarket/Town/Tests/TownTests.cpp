@@ -101,6 +101,13 @@ bool FTownStreetTest::RunTest(const FString& Parameters)
 		{
 			const AGutFighter* Person = Town->GetPeople()[i];
 
+			// somebody a piece of work brings here is here only while it is in hand (the drought's debtors, at their doors)
+			if (!Town->Holds(Place->People[i].When))
+			{
+				TestNull(*FString::Printf(TEXT("%s is not there, whose time it is not"), *Place->People[i].Name), Person);
+				continue;
+			}
+
 			TestNotNull(*FString::Printf(TEXT("%s is there"), *Place->People[i].Name), Person);
 
 			if (Person)

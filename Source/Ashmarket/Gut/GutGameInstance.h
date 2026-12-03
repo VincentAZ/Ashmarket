@@ -319,6 +319,19 @@ public:
 	UPROPERTY()
 	FGutNeeds Needs;
 
+	/** A card the town's story has posted at the Gut and that has not been fought: see FGutStoryCard */
+	FGutStoryCard GetStoryCard() const;
+
+	/** The story's card has been fought: 1 the player won it, 3 the player went down for the window */
+	void SettleStoryCard(const FGutStoryCard& Card, int32 Out);
+
+	/**
+	 *  What a litre buys, against an ordinary day (numbers pass, "The Pump price"): 1 before the drought, 2 for its twelve
+	 *  days, then a tenth less each day down to 1.3, or to 1 if the town has water besides the Pump's (the Meridian road
+	 *  open, or the Guild's tank with its pump). Counter prices and what people fetch are divided by it.
+	 */
+	float GetPumpPrice() const;
+
 	/**
 	 *  Who at the Block was bid for and went to somebody else: the lines of the day's book, who each went to, and the day
 	 *  and the book they were of. Of no account on any other day. Kept apart from the stable, which somebody who has only

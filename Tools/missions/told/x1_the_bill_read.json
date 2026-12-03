@@ -1,0 +1,33 @@
+{
+ "about": "Walk away: Ham Rask's bill is read at the gate under Law 2, and is left on the book for somebody else.",
+ "water": 10,
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "set": "bill=80"
+  },
+  {
+   "talk": "The day-book Warden",
+   "hears": "Day book",
+   "say": [
+    "Strike me out",
+    "Leave it on the book"
+   ]
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "expect": "x1=100 x1.bill=3 bill=80 water=10"
+  },
+  {
+   "ending": "walk",
+   "shows": [
+    "did not leave with you",
+    "The next person sold to the Gut"
+   ]
+  }
+ ]
+}

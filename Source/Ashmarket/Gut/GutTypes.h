@@ -820,3 +820,34 @@ struct FGutFinisherDef
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Finisher|Animation", meta = (ClampMin = 0, Units = "cm"))
 	float PairApart = 0.0f;
 };
+
+/**
+ *  A card the town's story has posted at the Gut (the drought's fourth piece of work, Ham's bill): the next fight in at
+ *  the fighters' door is this one, whatever the ladder says, and the ladder does not move for it. The player is alone
+ *  against three who have never fought. Read out of the story's marks: see UGutGameInstance::GetStoryCard.
+ */
+struct FGutStoryCard
+{
+	bool bPosted = false;
+
+	/** If true the window has paid the player to go down: the three leave it breathing */
+	bool bGoDown = false;
+
+	/**
+	 *  If true it is not three who have never fought but one who has: whoever stands at the top of the ladder, one against
+	 *  one, to the death, for no purse (Act 3, "Take it": the question of the book put to the Gut under Law 4)
+	 */
+	bool bSingle = false;
+
+	/** What the window pays for going down */
+	float GoDownPay = 0.0f;
+
+	/** Whose card it is, as the card says it */
+	FString Whose;
+
+	/** The three */
+	TArray<FString> Names;
+
+	/** The story's mark for it: "<mark>.card" posts it, "<mark>.out" is how it went */
+	FString Mark;
+};

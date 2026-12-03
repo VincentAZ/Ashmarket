@@ -305,6 +305,12 @@ const FGutLadderRung* AGutGameMode::GetRung() const
 		return nullptr;
 	}
 
+	// a card the town's story posted is fought in place of the ladder's own
+	if (bStoryFight)
+	{
+		return &StoryRung;
+	}
+
 	const int32 Rung = GetLadderState().Rung;
 
 	// once a fight is settled the state has moved on, but this fight is still the one it was
@@ -696,6 +702,9 @@ void AGutGameMode::BeginCard()
 
 	UE_LOG(LogGut, Log, TEXT("Ladder: %s fight %d of %d, %.0f L in hand"), *GetLadder()->RankName.ToString(), GameInstance->Ladder.Rung + 1, GetLadder()->Rungs.Num(), GameInstance->Ladder.Water);
 
+	// a card the town's story has posted is the next thing fought, whatever the ladder says
+	BeginStoryCard();
+
 	SetPhase(EGutFightPhase::Card);
 }
 
@@ -740,7 +749,7 @@ void AGutGameMode::ConfirmCard()
 	const bool bCollars = GetLadderState().Rank == 0;
 
 	PlayerFighter->SetCollared(bCollars);
-	EnemyFighter->SetCollared(bCollars);
+	EnemyFighter->SetCollared(bCollars || (bStoryFight && !StoryCard.bSingle));
 
 	const FGutLadderState& State = GetLadderState();
 	const FGutSponsor* Sponsor = bSponsorAccepted ? GetSponsorOffer() : nullptr;
@@ -834,7 +843,7 @@ void AGutGameMode::ConfirmCard()
 	}
 
 	// the pit boss's special card, if the player took it: the others are brought in now, before the rack and the window
-	if (bSpecialAccepted && GetSpecialOffer() != EGutSpecialCard::None)
+	if ((bSpecialAccepted || bStoryFight) && GetSpecialOffer() != EGutSpecialCard::None)
 	{
 		TArray<const UGutLadderData*> Ranks;
 		GetRanks(Ranks);
@@ -1175,7 +1184,8 @@ const FGutSponsor* AGutGameMode::GetSponsorOffer() const
 {
 	const UGutLadderData* Rank = GetLadder();
 
-	if (!IsOnLadder() || !Rank || Rank->Sponsors.IsEmpty())
+	// nobody else's colours on a card the town's story posted
+	if (!IsOnLadder() || !Rank || Rank->Sponsors.IsEmpty() || bStoryFight)
 	{
 		return nullptr;
 	}
@@ -1466,6 +1476,12 @@ void AGutGameMode::ConfirmBet()
 
 bool AGutGameMode::IsThrowingFight() const
 {
+	// on the story's card it is the window that paid
+	if (bStoryFight)
+	{
+		return StoryCard.bGoDown;
+	}
+
 	const FGutSponsor* Sponsor = bSponsorAccepted ? GetSponsorOffer() : nullptr;
 
 	return Sponsor && Sponsor->Demand == EGutSponsorDemand::ThrowFight;
@@ -1485,7 +1501,11 @@ void AGutGameMode::SettleLadderFight(bool bPlayerWon, bool bSpared, bool bThrown
 
 	// whoever was in the other corner is dead for the window and the pit boss's bills too, or has one more to show the book.
 	// Read now: the fight is still this one.
-	if (const int32 Against = GetLadderOpponent(State.Rung); bPlayerWon)
+	// (not for a card the town's story posted: the three on it are nobody the ladder knows)
+	if (bStoryFight)
+	{
+	}
+	else if (const int32 Against = GetLadderOpponent(State.Rung); bPlayerWon)
 	{
 		RecordCageFight(-1, Against, true);
 	}
@@ -1495,6 +1515,7 @@ void AGutGameMode::SettleLadderFight(bool bPlayerWon, bool bSpared, bool bThrown
 	}
 
 	Settlement = FGutSettlement();
+	Settlement.bStory = bStoryFight;
 	Settlement.bPlayerWon = bPlayerWon;
 	Settlement.bSpared = bSpared;
 	Settlement.bThrown = bThrown;
@@ -1551,6 +1572,11 @@ void AGutGameMode::SettleLadderFight(bool bPlayerWon, bool bSpared, bool bThrown
 			Settlement.SponsorPay = Sponsor->Pay;
 		}
 
+		if (bStoryFight)
+		{
+			Settlement.SponsorPay = StoryCard.GoDownPay;
+		}
+
 		Settlement.NameLost = FMath::Min(State.Name, Rank->NameForWin * 2);
 	}
 
@@ -1602,7 +1628,15 @@ void AGutGameMode::SettleLadderFight(bool bPlayerWon, bool bSpared, bool bThrown
 		}
 	}
 
-	if (bPlayerWon)
+	if (bStoryFight)
+	{
+		// the ladder is where it was, and the town hears how its card went
+		if (bPlayerWon || bThrown)
+		{
+			GameInstance->SettleStoryCard(StoryCard, bPlayerWon ? 1 : 3);
+		}
+	}
+	else if (bPlayerWon)
 	{
 		++State.Rung;
 
@@ -1663,6 +1697,15 @@ void AGutGameMode::OnPlayerStaggered(AGutFighter* Fighter)
 
 	PlayerFighter->SetCombatEnabled(false);
 	EnemyFighter->SetCombatEnabled(false);
+
+	// and whoever else is in the cage on a special card stops with them
+	for (AGutFighter* Extra : ExtraFighters)
+	{
+		if (Extra)
+		{
+			Extra->SetCombatEnabled(false);
+		}
+	}
 
 	// the beaten one sways a moment longer and goes down onto its knees, and stays there. The one who would not kill it
 	// lets its hands drop and stands over it; the one who was paid not to shows the crowd it won all the same.
@@ -1991,6 +2034,14 @@ void AGutGameMode::ApplyChoices()
 	}
 
 	EnemyFighter->EquipWeapon(EnemyWeapon);
+
+	// the three on a card the town's story posted have never held anything
+	if (bStoryFight && !StoryCard.bSingle)
+	{
+		EnemyFighter->EquipWeapon(nullptr);
+
+		EnemyWeapon = nullptr;
+	}
 
 	if (Rack)
 	{

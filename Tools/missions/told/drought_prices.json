@@ -1,0 +1,51 @@
+{
+ "about": "The drought: a litre buys twice what it did, so a counter asks half; and whoever bought the line a drum on its first morning is asked a twentieth less.",
+ "water": 120,
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "expect": "price=100"
+  },
+  {
+   "asks": "Doc Stitch",
+   "for": "Splint",
+   "litres": 6
+  },
+  {
+   "set": "drought=1"
+  },
+  {
+   "expect": "price=200 dr1=2"
+  },
+  {
+   "asks": "Doc Stitch",
+   "for": "Splint",
+   "litres": 3
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "Double",
+   "say": [
+    "Sell me a drum"
+   ]
+  },
+  {
+   "asks": "Doc Stitch",
+   "for": "Splint",
+   "litres": 3
+  },
+  {
+   "set": "meridian=1 dr3.to=1"
+  },
+  {
+   "expect": "price=150"
+  },
+  {
+   "asks": "Doc Stitch",
+   "for": "Splint",
+   "litres": 4
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "about": "Burn it, by somebody the Free Tags trust but who has no cell and has prepared nothing the town needs: the ending tells a town that does not survive.",
+ "water": 20,
+ "marks": "drought=1 dr1=100 dr4=100 s5=100 act3=1 st.freetags=55 f4=100 burn.open=1 burn=5 ledger=3 trust=30",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "gone": "Mother Ledger"
+  },
+  {
+   "door": "Go and stand at the gate"
+  },
+  {
+   "wait": 3.5
+  },
+  {
+   "expect": "burn=100 burn.stood=3 burn.pts<3"
+  },
+  {
+   "ending": "burn",
+   "shows": [
+    "on the floor beside it",
+    "Nobody stood in its door",
+    "whoever got there first",
+    "ASHMARKET DID NOT SURVIVE",
+    "airliner"
+   ],
+   "hides": [
+    "ASHMARKET SURVIVED",
+    "THE SCRAPPERS"
+   ]
+  }
+ ]
+}

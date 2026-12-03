@@ -1,0 +1,135 @@
+{
+ "about": "Burn it: asked by Dita Vance; her night learned from Rue; one door of three prepared; into the yard; the two who are still there put down, which the test does by word of the outcome; the book burned and Mother Ledger left; the pump house stood at; and the ending told, with the town surviving.",
+ "water": 120,
+ "marks": "drought=1 dr1=100 dr4=100 f5=100 cell=1 act3=1 meridian=1 trust=52",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "expect": "burn.open=1"
+  },
+  {
+   "talk": "Dita Vance",
+   "hears": "There's one book",
+   "say": [
+    "I will find out"
+   ]
+  },
+  {
+   "expect": "burn=1"
+  },
+  {
+   "place": "Inside the Velvet Tin"
+  },
+  {
+   "talk": "Rue",
+   "hears": "the old woman",
+   "say": [
+    "Where does she sleep"
+   ],
+   "off": [
+    110,
+    0
+   ]
+  },
+  {
+   "expect": "burn.knows=1 water=99"
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "Dita Vance",
+   "hears": "You know",
+   "say": [
+    "The room over the counting house"
+   ]
+  },
+  {
+   "expect": "burn=2"
+  },
+  {
+   "talk": "Dita Vance",
+   "hears": "Three doors",
+   "say": [
+    "In: your people dig",
+    "That is what there is"
+   ]
+  },
+  {
+   "expect": "burn=3 burn.in=1 burn.n=1 water=69"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "here": "Mother Ledger"
+  },
+  {
+   "door": "Go into the Block's yard, by night"
+  },
+  {
+   "wait": 7.5
+  },
+  {
+   "expect": "burn=4"
+  },
+  {
+   "gone": "A collector at the stair"
+  },
+  {
+   "here": "A collector in the yard"
+  },
+  {
+   "set": "took.byard.out=1"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "I heard you on the plate",
+   "say": [
+    "Show me my line"
+   ],
+   "when": "burn=4"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "I heard you on the plate",
+   "say": [
+    "Hold the lamp to it",
+    "Stay here"
+   ],
+   "when": "burn=4"
+  },
+  {
+   "wait": 9.5
+  },
+  {
+   "expect": "burn=5 ledger=5 burn.read=1"
+  },
+  {
+   "door": "Go and stand at the pump house"
+  },
+  {
+   "wait": 3.5
+  },
+  {
+   "expect": "burn=100 burn.stood=1 burn.pts>=3"
+  },
+  {
+   "ending": "burn",
+   "shows": [
+    "It was very dry",
+    "You stood in its door",
+    "Your cell was",
+    "ASHMARKET SURVIVED",
+    "recites debts from memory",
+    "the Pipe read no price"
+   ],
+   "hides": [
+    "DID NOT SURVIVE",
+    "The pages of what was owed"
+   ]
+  }
+ ]
+}

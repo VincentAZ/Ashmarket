@@ -1,0 +1,491 @@
+{
+ "about": "Act 3's third ending, Sell it (for-review/design/faction-quests.md, 4.3). Selling the book puts debt and water, or debt and force, in one hand. L1, a price. THE PUMP, for somebody who has been to the meeting (P5) and not sold the well's log: the Pipe offers 2,000 L in twenty drums, a cart, a gate pass and silence. CAPTAIN VOSS, for somebody with the badge (W5) while she is still Captain: 1,500 L, fifteen drums, and the gate held open one night. L2, lifting the book. With the Pump: the Pipe calls the Chainmen's drought water loan and shuts the Block's standpipe; on the third dry day Mother Ledger sends the book to the Pump's window as surety, under a collector, and it is taken from him there: he is fought (deed 'beat'), or sent away by somebody who holds the Boss's chair, or paid. With Voss: the Wardens come to the Block 'for a killing inside the walls' and take the book as evidence; the player supplies the killing, staged (20 L) or real, and puts down the collector at the counting-house door while it is carried out. L3, the handover, the point of no return: to the Pipe, whole, or with up to three pages torn out first (Meter Tolliver counts: a drum less for each); or to Voss, who does not count. L4, the road out, outside the wall with a cart of drums: whoever the player has wronged most is across the road first (a Free Tags cell, or Harrow's collectors), and then raiders; each is fought, or bought off with drums. Then the road east, and the ending 'sell' is told. Marks: sell (2 a price is agreed, 3 the book is in hand, 4 handed over and on the road, 100 gone), sell.to (1 the Pump, 2 Voss), sell.day (the day the book comes to the Pump), sell.kill (1 staged, 2 real), sell.pages (torn out), sell.drums (on the cart), sell.c1 / sell.c2 (the two on the road are dealt with), took.surety.out, took.cdoor.out, took.chase.out, took.roadraider.out. CALLS THAT ARE MINE: the two buyers are not played against each other for a quarter more; lifting it alone, or walking out with it from a seat, is not built; the pages are nobody's by name; the drums are not water in the purse, since the story ends with them; the cart is not seen.",
+ "key": "sell",
+ "name": "Sell it",
+ "faction": "",
+ "giver": "The Pipe, at the Pump, if you have been to the meeting; or Captain Voss, at the Velvet Tin, if you hold her badge",
+ "steps": [
+  [
+   2,
+   "A price is agreed for the book. It has to be got out of Mother Ledger's hands."
+  ],
+  [
+   3,
+   "The book is in your hands. Whoever is buying it is waiting. Once it is handed over there is no way back."
+  ],
+  [
+   4,
+   "The book is sold. The drums are on a cart outside the wall, and the road east is the only road you have."
+  ],
+  [
+   100,
+   "You sold the book, and took the road."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Lift the book",
+   "when": "sell>=3"
+  },
+  {
+   "words": "Hand it over",
+   "when": "sell>=4"
+  },
+  {
+   "words": "Get the cart down the road outside the wall",
+   "when": "sell>=100"
+  }
+ ],
+ "always": [
+  {
+   "when": "sell=2 sell.to=1 took.surety.out=1|took.surety.out=2 !sell.book",
+   "does": "sell=3 sell.book=1",
+   "said": "The collector is down on the Pump's concrete. The book is heavier than it looks. It is under your arm.",
+   "log": "Took the book from Mother Ledger's collector at the Pump's window."
+  },
+  {
+   "when": "sell=2 sell.to=1 took.surety.out=3",
+   "does": "took.surety.out=0 took.surety=0",
+   "said": "You come round against the queue rail. The collector is still at the window, and the book is still under his hand."
+  },
+  {
+   "when": "sell=2 sell.to=2 took.cdoor.out=1|took.cdoor.out=2 !sell.book",
+   "does": "sell=3 sell.book=1",
+   "said": "The collector at the door is down. Behind you two Wardens come out of the counting house with something wrapped in a coat, and do not look at you. A third puts it into your hands at the mouth of Tin Lane. Evidence.",
+   "log": "Held the counting-house door while the Wardens carried the book out as evidence, and was handed it."
+  },
+  {
+   "when": "sell=2 sell.to=2 took.cdoor.out=3",
+   "does": "took.cdoor.out=0 took.cdoor=0",
+   "said": "You come round on the cobbles. The collector is back at the door. The Wardens are still waiting at the mouth of Tin Lane for you to do your part."
+  },
+  {
+   "when": "sell=4 took.chase.out=1|took.chase.out=2 !sell.c1",
+   "does": "sell.c1=1",
+   "said": "The road is open as far as the tanker block."
+  },
+  {
+   "when": "sell=4 took.chase.out=3 !sell.c1",
+   "does": "sell.c1=1 sell.drums-6",
+   "said": "When you get up, six drums are gone off the back of the cart, and so are they."
+  },
+  {
+   "when": "sell=4 took.roadraider.out=1|took.roadraider.out=2 !sell.c2",
+   "does": "sell.c2=1",
+   "said": "The buggy backs off the road. Nobody else on the Outwash wants to find out."
+  },
+  {
+   "when": "sell=4 took.roadraider.out=3 !sell.c2",
+   "does": "sell.c2=1 sell.drums-6",
+   "said": "When you get up, six drums are gone off the back of the cart, and the buggy is a dust trail."
+  }
+ ],
+ "places": {
+  "The Pump": {
+   "people": [
+    {
+     "name": "A collector with the book",
+     "prompt": "Talk to the collector at the window",
+     "body": "Try04",
+     "cloth": [
+      0.05,
+      0.04,
+      0.03
+     ],
+     "x": -144.6,
+     "y": 19.4,
+     "facing": 0,
+     "stand": "crossed",
+     "taken": "took.surety",
+     "fights": [
+      3,
+      2,
+      3,
+      2
+     ],
+     "when": "sell=2 sell.to=1 day>=@sell.day !sell.book !took.surety",
+     "bumped": [
+      "Back off.",
+      "Not today.",
+      "Hands."
+     ],
+     "lines": [
+      {
+       "id": "sell_surety",
+       "opens": true,
+       "words": "Step back from it. This is surety for the Block's water. It goes in the Pump's strongbox when the head clerk has counted the pages, and it comes out when the loan's square. Nobody touches it between. That's from her mouth.",
+       "answers": [
+        {
+         "words": "The Boss's chair is mine. I will carry it in.",
+         "when": "boss=1",
+         "next": "sell_surety_chair",
+         "does": "sell=3 sell.book=1",
+         "log": "Took the book from Mother Ledger's collector at the Pump's window, on the Boss's word."
+        },
+        {
+         "words": "Sixty litres, and you never saw who took it.",
+         "needs": "water>=60",
+         "next": "sell_surety_paid",
+         "does": "water-60 sell=3 sell.book=1",
+         "log": "Paid Mother Ledger's collector sixty litres to let go of the book at the Pump's window."
+        },
+        {
+         "words": "It will be a fight.",
+         "deed": "beat"
+        },
+        {
+         "words": "Later."
+        }
+       ]
+      },
+      {
+       "id": "sell_surety_chair",
+       "words": "The chair. Nobody told me the chair had somebody in it. ... Then it's the Pump's to carry and not mine. Take it. I'll tell her it went in. It did go in."
+      },
+      {
+       "id": "sell_surety_paid",
+       "words": "Sixty. For thirty-one years of her. I'll be over the wall by dark, then. Don't open it in the wind."
+      }
+     ]
+    }
+   ],
+   "lines": {
+    "The Pipe": [
+     {
+      "id": "sell_offer",
+      "opens": true,
+      "when": "act3 p5>=100 boss!=3 st.pump>-20 !sell !take !ended",
+      "words": "Four one one seven. The Boss has read Mother Ledger's card. A book that holds half the town holds half the Pump's customers. The Boss will buy it. Two thousand litres, in twenty sealed drums. A cart. A gate pass. And nothing said, ever, of the upper gallery. The Boss does not ask how it is to be got. The Boss observes that the Block drinks on a loan, and that a loan can be called.",
+      "answers": [
+       {
+        "words": "Call the loan. I will be at the window when the book comes.",
+        "next": "sell_called",
+        "does": "sell=2 sell.to=1 sell.day=@day+3 st.chainmen-20",
+        "log": "Agreed to sell Mother Ledger's book to the Pump for two thousand litres. The Pipe has called the Block's water loan."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "sell_called",
+      "words": "The loan is called. The Block's standpipe is shut from this hour. On the third dry day Mother Ledger will send the book to the sale window as surety, because there is nothing else she has that the Pump would count. Be at the window. Bring it round to this tube. Whole."
+     },
+     {
+      "id": "sell_dry",
+      "opens": true,
+      "when": "sell=2 sell.to=1 day<@sell.day",
+      "words": "The Block is dry. It is not yet the third day. The Boss can wait. So can four one one seven."
+     },
+     {
+      "id": "sell_come",
+      "opens": true,
+      "when": "sell=2 sell.to=1 day>=@sell.day",
+      "words": "The book is at the sale window, under a collector's hand. It is not yet at this tube."
+     },
+     {
+      "id": "sell_hand",
+      "opens": true,
+      "when": "sell=3 sell.to=1",
+      "words": "Four one one seven has it. Put it in the hatch under the tube. The head clerk will count the pages against the last folio number. The Boss pays for a whole book. Once it is in the hatch it is the Pump's, and the cart is at the wicket, and four one one seven is advised not to be inside the wall by morning.",
+      "answers": [
+       {
+        "words": "First I am tearing out a page.",
+        "when": "sell.pages<3",
+        "next": "sell_hand",
+        "does": "sell.pages+1 trust+1",
+        "log": "Tore a page out of the book before the Pump got it."
+       },
+       {
+        "words": "In the hatch. All of it that is left.",
+        "does": "sell=4 sell.drums=20 (sell.pages>=1)sell.drums-1 (sell.pages>=2)sell.drums-1 (sell.pages>=3)sell.drums-1 gate.out=1 st.chainmen-100 st.freetags-40 dark:7",
+        "log": "Sold Mother Ledger's book to the Pump. The drums are on a cart at the wicket."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "sell_gone",
+      "opens": true,
+      "when": "sell=4 sell.to=1",
+      "words": "The book is the Pump's. The cart is at the wicket. This tube has nothing further to say to four one one seven."
+     }
+    ]
+   }
+  },
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "sell_voss",
+      "opens": true,
+      "when": "act3 badge rook!=3 !sell !take !ended",
+      "words": "You've read her card. Half the town on one book. I have the gate and forty rifles, and I'm paid when somebody remembers. Put that book in my hand and I never wait on anybody's pay again. Fifteen hundred litres. Fifteen drums. And the gate stands open for you for one night, no day book. Here's how. My people come to the Block for a killing inside the walls, and they take the book as evidence. All I need from you is the killing. It needn't be real. And somebody will have to stand in the counting-house door while it's carried out.",
+      "answers": [
+       {
+        "words": "Send them. I will see to the killing, and the door.",
+        "next": "sell_voss_yes",
+        "does": "sell=2 sell.to=2 st.chainmen-20",
+        "log": "Agreed to sell Mother Ledger's book to Captain Voss for fifteen hundred litres."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "sell_voss_yes",
+      "words": "They'll be at the mouth of Tin Lane from dusk, with their lamps down. Give them a body by the truck bed, or something that looks like one from thirty feet. Then the door. Then bring it here. I don't count pages. I never learned her short hand, and I'll have somebody who has."
+     },
+     {
+      "id": "sell_voss_wait",
+      "opens": true,
+      "when": "sell=2 sell.to=2",
+      "words": "My people are at the mouth of Tin Lane. They're waiting on a killing. So am I."
+     },
+     {
+      "id": "sell_voss_hand",
+      "opens": true,
+      "when": "sell=3 sell.to=2",
+      "words": "That's it. Smaller than I thought. Put it on the table. Once it's on my table it's the Wardens', and every fine in this town has a slip, and every slip has a collar at the end of it. Your drums are on a cart at the wicket. One night. Then the gate is shut to you like anybody.",
+      "answers": [
+       {
+        "words": "On the table.",
+        "does": "sell=4 sell.drums=15 gate.out=1 st.chainmen-100 st.freetags-60 dark:7",
+        "log": "Sold Mother Ledger's book to Captain Voss. The drums are on a cart at the wicket."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "sell_voss_gone",
+      "opens": true,
+      "when": "sell=4 sell.to=2",
+      "words": "One night, I said. It's getting light."
+     }
+    ]
+   }
+  },
+  "Block Square": {
+   "people": [
+    {
+     "name": "A collector at the counting-house door",
+     "prompt": "Talk to the collector at the door",
+     "body": "Folk05",
+     "cloth": [
+      0.05,
+      0.04,
+      0.03
+     ],
+     "x": 29.6,
+     "y": 164.4,
+     "facing": 270,
+     "stand": "crossed",
+     "taken": "took.cdoor",
+     "fights": [
+      3,
+      2,
+      3,
+      2
+     ],
+     "when": "sell=2 sell.to=2 sell.kill !sell.book !took.cdoor",
+     "bumped": [
+      "Back.",
+      "Not through here.",
+      "Get off."
+     ],
+     "lines": [
+      {
+       "id": "sell_cdoor",
+       "opens": true,
+       "words": "There's Wardens in the Square with their lamps down and somebody bleeding at the truck bed, and you're walking at this door. No. Whatever this is, it doesn't go through me.",
+       "answers": [
+        {
+         "words": "It goes through you.",
+         "deed": "beat"
+        },
+        {
+         "words": "Not yet."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Stage a killing by the truck bed: a bladder of pig's blood, and one of the lots to lie still (20 L)",
+     "x": 27.6,
+     "y": 149.8,
+     "when": "sell=2 sell.to=2 !sell.kill water>=20",
+     "does": "water-20 sell.kill=1",
+     "said": "Lot 4 goes down very well. There is a great deal of blood, none of it anybody's. Somebody screams, which was not paid for. From the mouth of Tin Lane the Wardens start across the Square for a killing inside the walls, and the collectors run to the truck bed. One of them stays at the counting-house door.",
+     "log": "Staged a killing at the Block's truck bed, for the Wardens to come to."
+    },
+    {
+     "prompt": "Kill a collector by the truck bed. Really",
+     "x": 22.6,
+     "y": 146.6,
+     "when": "sell=2 sell.to=2 !sell.kill",
+     "does": "sell.kill=2 heat+2 trust-3 dark:5",
+     "said": "It is quick, and it is in front of everybody. From the mouth of Tin Lane the Wardens start across the Square for a killing inside the walls. This one they will not have to pretend about. One collector stays at the counting-house door.",
+     "log": "Killed a collector at the Block's truck bed, for the Wardens to come to."
+    }
+   ]
+  },
+  "The Flats": {
+   "people": [
+    {
+     "name": "A woman from the cell",
+     "prompt": "Talk to the woman across the road",
+     "body": "Try02",
+     "cloth": [
+      0.04,
+      0.04,
+      0.04
+     ],
+     "x": -0.8,
+     "y": -40.0,
+     "facing": 0,
+     "stand": "stand_f",
+     "taken": "took.chase",
+     "fights": [
+      2,
+      3,
+      3,
+      2
+     ],
+     "no_tag": true,
+     "when": "sell=4 !sell.c1 !took.chase st.freetags<@st.chainmen",
+     "lines": [
+      {
+       "id": "sell_chase_cell",
+       "opens": true,
+       "words": "Every name we ever got out is in that book, and you sold it to people who can read. There are nine of us at the tanker block who'd like a word. I came ahead to save you the walk. Leave the cart.",
+       "answers": [
+        {
+         "words": "Four drums, off the back. Give them to whoever you can still reach.",
+         "next": "sell_chase_cell_paid",
+         "does": "sell.drums-4 sell.c1=1"
+        },
+        {
+         "words": "Get off the road.",
+         "deed": "beat"
+        }
+       ]
+      },
+      {
+       "id": "sell_chase_cell_paid",
+       "words": "Four hundred litres. That's thirteen tags. I'll take them. It doesn't make us square. Nothing you could put on that cart would. Go on, then."
+      }
+     ]
+    },
+    {
+     "name": "One of Harrow's collectors",
+     "prompt": "Talk to the collector across the road",
+     "body": "Try04",
+     "cloth": [
+      0.05,
+      0.04,
+      0.03
+     ],
+     "x": -0.8,
+     "y": -40.0,
+     "facing": 0,
+     "stand": "crossed",
+     "taken": "took.chase",
+     "fights": [
+      3,
+      2,
+      3,
+      2
+     ],
+     "when": "sell=4 !sell.c1 !took.chase st.freetags>=@st.chainmen",
+     "lines": [
+      {
+       "id": "sell_chase_harrow",
+       "opens": true,
+       "words": "Harrow says thirty years, and he never lost one that was written down, and now he's lost the book. He says he can't have the book back. So he'll have the price of it. Step away from the cart.",
+       "answers": [
+        {
+         "words": "Four drums, off the back. Tell him that is what he gets.",
+         "next": "sell_chase_harrow_paid",
+         "does": "sell.drums-4 sell.c1=1"
+        },
+        {
+         "words": "Get off the road.",
+         "deed": "beat"
+        }
+       ]
+      },
+      {
+       "id": "sell_chase_harrow_paid",
+       "words": "Four drums. He'll say it's not enough. He'd say that of all of them. I'll tell him you were already gone."
+      }
+     ]
+    },
+    {
+     "name": "A raider on the road",
+     "prompt": "Talk to the raider in the road",
+     "body": "Try08",
+     "cloth": [
+      0.09,
+      0.04,
+      0.03
+     ],
+     "x": 1.6,
+     "y": -62.0,
+     "facing": 0,
+     "stand": "hips",
+     "taken": "took.roadraider",
+     "fights": [
+      3,
+      3,
+      2,
+      2
+     ],
+     "no_tag": true,
+     "when": "sell=4 sell.c1 !sell.c2 !took.roadraider",
+     "lines": [
+      {
+       "id": "sell_raider",
+       "opens": true,
+       "words": "That's the slowest, loudest, richest thing that's ever come out of that gate, and it's being pulled by one person. We heard it from the Drive-In. Three drums and you're a friend of the road. More than three and we're greedy. Less and we're hurt.",
+       "answers": [
+        {
+         "words": "Three drums.",
+         "next": "sell_raider_paid",
+         "does": "sell.drums-3 sell.c2=1"
+        },
+        {
+         "words": "Nothing. Move.",
+         "deed": "beat"
+        }
+       ]
+      },
+      {
+       "id": "sell_raider_paid",
+       "words": "Friend of the road. East's clear as far as the Stuck Mile. After that it's somebody else's road, and they'll have heard you too."
+      }
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Drive on, east, with what is left on the cart",
+     "x": -1.6,
+     "y": -98.6,
+     "when": "sell=4 sell.c1 sell.c2",
+     "does": "sell=100 end:sell",
+     "said": "The cart goes into the Narrows. Behind you the dam is a line, and then it is not there.",
+     "log": "Took the road east out of Ashmarket with a cart of drums."
+    }
+   ]
+  }
+ }
+}

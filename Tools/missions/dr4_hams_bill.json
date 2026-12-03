@@ -1,0 +1,177 @@
+{
+ "about": "The drought's fourth piece of work, Ham's bill (for-review/design/faction-quests.md, 3, D4; its mark is 'dr4'). The day after the first drought morning Ham Rask calls what the player owes him. Chalk, at the Gut's window on Pool Street, has his terms: half the bill inside five days, or one fight, a special card, the player alone against three, at two and a half times the purse. The three are drought defaulters sent in under Law 2, a cook, a clerk and a carter, none of whom has fought: Edda Calder, Dipper and Joss Ridley. With nothing owed the offer is the same card, for fifty litres more. Take the card (mark dr4.card=1: the next fight in at the fighters' door is that one, whatever the ladder says, and the ladder does not move for it). Or take it and take the window's forty litres to go down (dr4.card=2: the three leave the player breathing, and under Law 4 walk out with their slips struck). Or buy the three slips, 45 L. Or pay half. Or refuse, and the bill grows a fifth. The cage sets dr4.out when the fight is over: 1 won, 3 went down for the window. Marks: dr4 2 called, 100 over; dr4.how 1 fought, 2 paid half, 3 bought the slips, 4 refused or let it run out, 5 went down; dr4.until the last day; bill, bill.half and bill.fifth are READ from what is owed, and bill may be changed.",
+ "key": "dr4",
+ "name": "Ham's bill",
+ "faction": "",
+ "giver": "Chalk, at the Gut's window on Pool Street, for Ham Rask",
+ "steps": [
+  [
+   2,
+   "Ham Rask has called what you owe him. Chalk has his terms, at the Gut's window on Pool Street: half of it inside five days, or one fight."
+  ],
+  [
+   100,
+   "Ham Rask's bill has been answered."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Hear Ham Rask's terms from Chalk",
+   "when": "dr4.heard|dr4>=100"
+  },
+  {
+   "words": "Pay, fight, or refuse",
+   "when": "dr4>=100"
+  }
+ ],
+ "always": [
+  {
+   "when": "drought dr1>=100 day>@drought.day !dr4",
+   "does": "dr4=2 dr4.until=@day+5",
+   "said": "Ham Rask has called the bill. Chalk has his terms, at the Gut's window on Pool Street.",
+   "log": "Ham Rask called the bill, the day after the drought began."
+  },
+  {
+   "when": "dr4=2 dr4.out=1",
+   "does": "dr4=100 dr4.how=1 dr4.card=0 dr4.out=0 fear+2 trust-2 (dr4.paid)water+50",
+   "said": "Edda Calder, who cooked. Dipper, who clerked. Joss Ridley, who drove a cart. Their slips are struck in the Block's book tonight, with your number written beside them.",
+   "log": "Fought Ham Rask's card, alone against three who had never fought. Edda Calder, Dipper and Joss Ridley are dead."
+  },
+  {
+   "when": "dr4=2 dr4.out=3",
+   "does": "dr4=100 dr4.how=5 dr4.card=0 dr4.out=0 trust+3 dr4.walked=1",
+   "said": "You went down, and they left you breathing. Under Law 4 the three of them walked out of the Gut with their slips struck. Ham Rask watched them go from the rail, and then he looked at you.",
+   "log": "Went down for the window on Ham Rask's card. Edda Calder, Dipper and Joss Ridley walked out with their debts cleared."
+  },
+  {
+   "when": "dr4=2 !dr4.card day>@dr4.until",
+   "does": "dr4=100 dr4.how=4 bill+@bill.fifth",
+   "said": "Five days, and Ham Rask has had no answer. The bill is a fifth more than it was. The card went up without you: the Kennel Master had the three of them down inside a minute.",
+   "log": "Let Ham Rask's five days run out. The bill grew a fifth, and the three went in against somebody else."
+  }
+ ],
+ "places": {
+  "Pool Street": {
+   "lines": {
+    "Chalk": [
+     {
+      "id": "dr4_terms",
+      "opens": true,
+      "when": "dr4=2 !dr4.card bill",
+      "words": "Ham's calling it. Not asking. He says half of what you owe him, inside five days, or one fight. His card, not the ladder's: you, alone, against three. Two and a half times the purse. Before you ask: a cook, a clerk and a carter. Edda Calder, Dipper, Joss Ridley. Drought slips, sent in under Law 2. None of them has ever hit anybody.",
+      "does": "dr4.heard=1",
+      "answers": [
+       {
+        "words": "Half the bill. Count it.",
+        "needs": "water>=@bill.half",
+        "next": "dr4_half",
+        "does": "water-@bill.half bill-@bill.half dr4=100 dr4.how=2",
+        "log": "Paid Ham Rask half the bill when he called it."
+       },
+       {
+        "words": "Post the card.",
+        "next": "dr4_posted",
+        "does": "dr4.card=1",
+        "log": "Took Ham Rask's card: alone against three drought defaulters."
+       },
+       {
+        "words": "Their three slips. I will buy them. (45 L)",
+        "needs": "water>=45",
+        "next": "dr4_slips",
+        "does": "water-45 dr4=100 dr4.how=3 trust+2",
+        "log": "Bought the slips of Edda Calder, Dipper and Joss Ridley, 45 L, before Ham Rask's card was posted."
+       },
+       {
+        "words": "Tell him no.",
+        "next": "dr4_no",
+        "does": "dr4=100 dr4.how=4 bill+@bill.fifth",
+        "log": "Refused Ham Rask's card. The bill grew a fifth."
+       },
+       {
+        "words": "I will think about it."
+       }
+      ]
+     },
+     {
+      "id": "dr4_terms_paid",
+      "opens": true,
+      "when": "dr4=2 !dr4.card !bill",
+      "words": "You're square with Ham, and he knows it, and he hates it. So it's an offer, not a call. His card: you, alone, against three. Two and a half times the purse, and fifty on top from his own hand, and he owes you one. A cook, a clerk and a carter. Edda Calder, Dipper, Joss Ridley. Drought slips, sent in under Law 2. None of them has ever hit anybody.",
+      "does": "dr4.heard=1",
+      "answers": [
+       {
+        "words": "Post the card.",
+        "next": "dr4_posted",
+        "does": "dr4.card=1 dr4.paid=1",
+        "log": "Took Ham Rask's card: alone against three drought defaulters."
+       },
+       {
+        "words": "Their three slips. I will buy them. (45 L)",
+        "needs": "water>=45",
+        "next": "dr4_slips",
+        "does": "water-45 dr4=100 dr4.how=3 trust+2",
+        "log": "Bought the slips of Edda Calder, Dipper and Joss Ridley, 45 L, before Ham Rask's card was posted."
+       },
+       {
+        "words": "Tell him no.",
+        "next": "dr4_no_paid",
+        "does": "dr4=100 dr4.how=4",
+        "log": "Refused Ham Rask's card."
+       },
+       {
+        "words": "I will think about it."
+       }
+      ]
+     },
+     {
+      "id": "dr4_half",
+      "words": "Half. Counted. He'll say it should have been all of it, and then he'll drink to you anyway. The three still go in, you know that. Just not against you."
+     },
+     {
+      "id": "dr4_posted",
+      "words": "It's on the slate. In at the fighters' door when you're ready, and it's the next thing you fight. And listen. The window has a line on this one that I did not write. Ask me about it before you go in, or don't."
+     },
+     {
+      "id": "dr4_slips",
+      "words": "Forty-five litres for three people you've never met. I'll strike them. They go home tonight, and they'll never know who. Ham will have three others by the end of the week. There's sixty slips a day now. You can't buy the drought."
+     },
+     {
+      "id": "dr4_no",
+      "words": "I'll tell him. He'll put a fifth on what you owe, for the disrespect, and he'll put the Kennel Master in your place, and those three will be dead by the second bell all the same. But not by you. I suppose that's something."
+     },
+     {
+      "id": "dr4_no_paid",
+      "words": "I'll tell him. He'll put the Kennel Master in, and those three will be dead by the second bell all the same. But not by you. I suppose that's something."
+     },
+     {
+      "id": "dr4_window",
+      "opens": true,
+      "when": "dr4=2 dr4.card=1",
+      "words": "Card's posted. You against the three. Now the line I did not write. Somebody has put forty litres on the window for you to go down. If you do, they leave you breathing. And under Law 4, whoever's standing at the bell walks out with the slip struck. All three of them. I don't know whose water it is. I've a guess.",
+      "answers": [
+       {
+        "words": "I will take the forty, and go down.",
+        "next": "dr4_down",
+        "does": "dr4.card=2",
+        "log": "Took forty litres from the window to go down on Ham Rask's card."
+       },
+       {
+        "words": "No. I fight it straight."
+       }
+      ]
+     },
+     {
+      "id": "dr4_down",
+      "words": "Then go down like you mean it, and stay down. The forty is yours at the bell. The crowd will know what it saw, and so will Ham. You'll lose some of your name for it. Those three will keep theirs."
+     },
+     {
+      "id": "dr4_ready",
+      "opens": true,
+      "when": "dr4=2 dr4.card=2",
+      "words": "It's all written. In at the fighters' door. Go down, and stay down."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -118,6 +118,7 @@
 
  "things_about": "'block' is what of a thing stops a walker, where that is not all of it (a shop is walked up to under its awnings). 'light' is what a thing burns with: the light is put where the model itself glows. A street lamp with 'lamp' burns; without, it is one of the old town's, and dead: the old line is down, and what light there is here comes off somebody's generator or out of a drum.",
  "things": [
+  {"model": "main_lantern", "x": 2.35, "y": -12.5, "yaw": 200, "light": {"candela": 1500, "reach": 8, "colour": "lantern", "off": 0.2, "size": 0.1, "shadows": true, "note": "the day-book Warden's lantern, in the gate tunnel"}},
   {"model": "main_shopfront", "x": -9.76, "y": 96.16, "yaw": 0, "hollow": true, "block": {"x": [-12.4, -8.0], "y": [90.86, 101.46]},
    "note": "Hide & Plate: two containers, the lower cut into three bays. Armor rack in the south bay, the counter in the middle, the curtain to the north"},
   {"model": "wooden_crate_02", "x": -9.45, "y": 96.16, "yaw": 0, "note": "what Needle stands on behind the counter, which is chest high"},

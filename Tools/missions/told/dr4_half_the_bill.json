@@ -1,0 +1,29 @@
+{
+ "about": "Ham's bill: called the day after the drought's first morning; half of it paid at the window.",
+ "water": 120,
+ "marks": "drought=1 dr1=100",
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "expect": "dr4=2"
+  },
+  {
+   "set": "bill=90"
+  },
+  {
+   "expect": "bill=90 bill.half=45 bill.fifth=18"
+  },
+  {
+   "talk": "Chalk",
+   "hears": "Ham's calling it",
+   "say": [
+    "Half the bill"
+   ]
+  },
+  {
+   "expect": "dr4=100 dr4.how=2 bill=45 water=75"
+  }
+ ]
+}

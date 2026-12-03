@@ -32,7 +32,8 @@
  *        {"talk": "Harrow", "hears": "three slips", "say": ["I will close them"]},      "when": "c1" picks among namesakes; "off": [x, y] cm
  *        {"expect": "c1=2 water>=10"},  {"here": "Weir"},  {"gone": "Weir"},
  *        {"door": "Dig under"},  {"told": "fourteen litres"},
- *        {"set": "day=3"},  {"thrown": 1},
+ *        {"set": "day=3"},  {"thrown": 1},  {"asks": "Doc Stitch", "for": "Splint", "litres": 3},
+ *        {"ending": "walk", "shows": ["Walked away"], "hides": ["THE YARD"]},
  *        {"outcome": 1},                      the fight just begun ends so (1 down, 2 dead, 3 the player down): then a "place"
  *        {"put_up": "calloway"}, {"bid": 3}, {"hammer": true},
  *        {"wait": 9},                         so many seconds of the game's time (a dark screen with words on it)
@@ -518,6 +519,86 @@ bool FTownToldTest::RunTest(const FString& Parameters)
 			if (Step->HasField(TEXT("thrown")))
 			{
 				Town->Thrown = static_cast<int32>(Step->GetNumberField(TEXT("thrown")));
+			}
+
+			// an ending is being told: which, what is on its cards and what is not; and its cards are turned to the last
+			if (Step->HasField(TEXT("ending")))
+			{
+				const FString Key = Step->GetStringField(TEXT("ending"));
+
+				if (!Town->IsEnding() || Town->GetMark(FName(*(FString(TEXT("ended.")) + Key))) == 0)
+				{
+					AddError(FString::Printf(TEXT("%s: the ending \"%s\" is not being told"), *Where, *Key));
+				}
+				else
+				{
+					FString All;
+					int32 Cards = 0;
+
+					while (Town->IsEnding() && Cards < 200)
+					{
+						All += Town->GetEndingWords() + TEXT("\n");
+						++Cards;
+
+						Town->NextEndingCard();
+					}
+
+					const TArray<TSharedPtr<FJsonValue>>* Wanted = nullptr;
+
+					if (Step->TryGetArrayField(TEXT("shows"), Wanted))
+					{
+						for (const TSharedPtr<FJsonValue>& One : *Wanted)
+						{
+							if (!All.Contains(One->AsString()))
+							{
+								AddError(FString::Printf(TEXT("%s: the ending \"%s\" has no card with \"%s\" on it. Its %d cards: %s"), *Where, *Key, *One->AsString(), Cards, *All.Replace(TEXT("\n"), TEXT(" / "))));
+							}
+						}
+					}
+
+					if (Step->TryGetArrayField(TEXT("hides"), Wanted))
+					{
+						for (const TSharedPtr<FJsonValue>& One : *Wanted)
+						{
+							if (All.Contains(One->AsString()))
+							{
+								AddError(FString::Printf(TEXT("%s: the ending \"%s\" has a card with \"%s\" on it, and should not"), *Where, *Key, *One->AsString()));
+							}
+						}
+					}
+				}
+			}
+
+			// what somebody's counter asks today for one thing on it
+			if (Step->HasField(TEXT("asks")))
+			{
+				const FString Keeper = Step->GetStringField(TEXT("asks"));
+				const FString Thing = Step->GetStringField(TEXT("for"));
+				const float Litres = static_cast<float>(Step->GetNumberField(TEXT("litres")));
+				const int32 Who = Find(Keeper, FString());
+
+				if (Who == INDEX_NONE)
+				{
+					AddError(FString::Printf(TEXT("%s: there is no %s here to ask a price of"), *Where, *Keeper));
+				}
+				else
+				{
+					Town->OpenStall(Who);
+
+					const TArray<FTownShopLine> Lines = Town->GetStallLines();
+					const FTownShopLine* Line = Lines.FindByPredicate([&Thing](const FTownShopLine& One) { return One.Name.Contains(Thing); });
+
+					if (!Line)
+					{
+						AddError(FString::Printf(TEXT("%s: %s has no %s on the counter"), *Where, *Keeper, *Thing));
+					}
+					else if (!FMath::IsNearlyEqual(Line->Price, Litres, 0.01f))
+					{
+						AddError(FString::Printf(TEXT("%s: %s asks %.1f L for %s, and %.1f L was expected"), *Where, *Keeper, Line->Price, *Thing, Litres));
+					}
+
+					Town->CloseShop();
+				}
 			}
 
 			for (const TCHAR* Asked : { TEXT("here"), TEXT("gone") })

@@ -53,6 +53,51 @@ void ATownHUD::DrawHUD()
 		return;
 	}
 
+	// An ending: the screen dark, and one card of it, until the player turns it. Over everything, but not over the menu.
+	if (Town->IsEnding() && !Town->IsStopped())
+	{
+		DrawRect(FLinearColor(0.0f, 0.0f, 0.0f, 1.0f), 0.0f, 0.0f, Canvas->SizeX, Canvas->SizeY);
+
+		const float Shown = FMath::Clamp(Town->GetEndingCardTime() / 0.8f, 0.0f, 1.0f);
+
+		TArray<FString> Lines;
+		TArray<FString> Parts;
+
+		Town->GetEndingWords().ParseIntoArray(Parts, TEXT("\n"), false);
+
+		for (const FString& Part : Parts)
+		{
+			if (Part.IsEmpty())
+			{
+				Lines.Add(FString());
+			}
+			else
+			{
+				Lines.Append(WrapLabel(Part, 24, FMath::Min((Canvas->SizeX / UIScale) * 0.62f, 1100.0f)));
+			}
+		}
+
+		float Y = (Canvas->SizeY * 0.47f) - (Lines.Num() * 19.0f * UIScale);
+
+		for (const FString& Line : Lines)
+		{
+			if (!Line.IsEmpty())
+			{
+				DrawLabelAtScreen(Line, Canvas->SizeX * 0.5f, Y, 24, FLinearColor(0.86f, 0.80f, 0.70f, Shown), true);
+			}
+
+			Y += 38.0f * UIScale;
+		}
+
+		if (Town->GetEndingCardTime() > 1.5f)
+		{
+			DrawLabelAtScreen(FString::Printf(TEXT("%d of %d   \u00B7   [E] on"), Town->GetEndingCardNumber(), Town->GetEndingCardCount()), Canvas->SizeX * 0.5f, Canvas->SizeY * 0.9f, 16,
+				FLinearColor(0.5f, 0.47f, 0.42f, 0.9f), true);
+		}
+
+		return;
+	}
+
 	// What nobody is shown: the screen dark, and on it the player's own few words for what went on. Over everything else.
 	// (not over the menu the game is stopped with: stopped, the dark does not lift, and the menu has to be seen to be left)
 	if (const float Dark = Town->IsStopped() ? 0.0f : Town->GetDark(); Dark > 0.0f)

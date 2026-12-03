@@ -920,7 +920,10 @@ void AGutHUD::DrawCard(const AGutGameMode* GameMode, float CenterX)
 		{
 			const EGutSpecialCard Offer = GameMode->GetSpecialOffer();
 
-			Line = Offer == EGutSpecialCard::Animal
+			Line = GameMode->IsStoryFight()
+				? FString::Printf(TEXT("%s's card: you alone against %s, %s and %s, who have never fought  \u00B7  %.0f L"), *GameMode->GetStoryCard().Whose,
+					*GameMode->GetStoryCard().Names[0], *GameMode->GetStoryCard().Names[1], *GameMode->GetStoryCard().Names[2], FMath::RoundToFloat(Rung->Purse * GameMode->GetSpecialPurseScale(Offer)))
+				: Offer == EGutSpecialCard::Animal
 				? FString::Printf(TEXT("The pit boss's card: the dogs, %d of them, in place of %s  \u00B7  %.0f L"),
 					GameMode->GetDogsOnCard(), *Rung->OpponentName.ToString(), FMath::RoundToFloat(Rung->Purse * GameMode->GetSpecialPurseScale(Offer)))
 				: Offer == EGutSpecialCard::OneAgainstThree
@@ -2096,7 +2099,9 @@ TArray<FString> AGutHUD::GetSettlementLines(const AGutGameMode* GameMode)
 
 	if (Settlement.bThrown)
 	{
-		Lines.Add(FString::Printf(TEXT("%.0f L for going down. It cost you %d Name, and the fight is still to be won."), Settlement.SponsorPay, Settlement.NameLost));
+		Lines.Add(Settlement.bStory
+			? FString::Printf(TEXT("%.0f L for going down. It cost you %d Name. The three of them walk out."), Settlement.SponsorPay, Settlement.NameLost)
+			: FString::Printf(TEXT("%.0f L for going down. It cost you %d Name, and the fight is still to be won."), Settlement.SponsorPay, Settlement.NameLost));
 	}
 
 	if (Settlement.SponsorOwed > 0.0f)

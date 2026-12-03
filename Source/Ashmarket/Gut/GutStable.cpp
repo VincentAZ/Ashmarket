@@ -481,7 +481,11 @@ bool AGutGameMode::TrainFighter(int32 FighterIndex, EGutTraining What)
 
 float AGutGameMode::GetBlockPrice(const FGutStableFighter& Who) const
 {
-	return FMath::RoundToFloat(BlockBasePrice + (BlockPricePerSkill * Who.GetTaught()) + (Who.Weapon ? BlockPricePerSkill : 0.0f));
+	// in the drought the Block is full and a litre buys more: somebody fetches fewer of them (numbers pass, "divided by P")
+	const UGutGameInstance* GameInstance = GetGutGameInstance();
+	const float Litre = GameInstance ? FMath::Max(GameInstance->GetPumpPrice(), 0.1f) : 1.0f;
+
+	return FMath::RoundToFloat((BlockBasePrice + (BlockPricePerSkill * Who.GetTaught()) + (Who.Weapon ? BlockPricePerSkill : 0.0f)) / Litre);
 }
 
 float AGutGameMode::GetHirePay(const FGutStableFighter& Who) const

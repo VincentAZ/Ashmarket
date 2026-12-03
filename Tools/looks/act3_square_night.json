@@ -1,0 +1,34 @@
+{
+ "place": "Block Square",
+ "marks": "drought=1 act3=1 cell=1 burn.open=1 burn=4",
+ "views": [
+  {
+   "name": "act3_night_1_the_yard",
+   "from": [
+    22.6,
+    157.6,
+    6.3
+   ],
+   "at": [
+    29.6,
+    164.0,
+    6.0
+   ],
+   "fov": 60
+  },
+  {
+   "name": "act3_night_2_the_stair",
+   "from": [
+    26.6,
+    161.6,
+    6.2
+   ],
+   "at": [
+    29.8,
+    164.6,
+    6.0
+   ],
+   "fov": 55
+  }
+ ]
+}

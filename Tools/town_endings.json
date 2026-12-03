@@ -1,0 +1,461 @@
+{
+ "about": "The ways the story ends (FTownEnding, for-review/design/faction-quests.md, 4): each is cards on a dark screen, turned one at a time by the player, and which are told is what the player did. A card is told if its 'when' holds as the ending begins. Begun by 'end:<key>' in what something does. Read by Tools/town_lists.py with the story.",
+ "endings": [
+  {
+   "key": "walk",
+   "title": "Walked away",
+   "cards": [
+    {
+     "when": "x1.bill!=4",
+     "words": "You went out by the wicket with what you could carry. The Warden wrote your number, the day, and one word. Nobody watched you go. Ashmarket does not look at backs."
+    },
+    {
+     "when": "x1.bill=4",
+     "words": "You went east along the road with what you could carry. Nobody wrote it down. As far as the day book knows, you are still in there somewhere."
+    },
+    {
+     "when": "",
+     "words": "Ashmarket carried on. Every price, every slip and every quarrel stayed exactly where it stood on your last day.\n\nThis is what you left, in the order of a walk from the Gut to the gate."
+    },
+    {
+     "when": "x1.bill>=3 owns",
+     "words": "THE GUT\n\nHam Rask's bill did not leave with you. Under Law 2 it fell on what you owned. The best fighter in your yard is on the card for a fight you were meant to have."
+    },
+    {
+     "when": "x1.bill>=3 !owns",
+     "words": "THE GUT\n\nHam Rask's bill did not leave with you. The next person sold to the Gut was billed forty litres, and what you owed on top. Nobody has told them whose it was."
+    },
+    {
+     "when": "x1.bill=1",
+     "words": "THE GUT\n\nHam Rask got his water from the gate sergeant in a sealed drum, counted it twice, and said you were the only investment that ever paid out and then walked. He sounded proud. He was not."
+    },
+    {
+     "when": "dr4.how=1",
+     "words": "Three slips are struck in the Block's book: Edda Calder, Dipper, Joss Ridley. Your number is written beside them."
+    },
+    {
+     "when": "dr4.how=5",
+     "words": "Edda Calder has a grill cart on the food row now. She still sets a plate aside at the end of the night, for somebody who went down in the Gut so that she could walk out of it."
+    },
+    {
+     "when": "owns",
+     "words": "THE YARD\n\nThe people you owned are still in the yard off Pool Street, waiting for someone to come back. In a week the yard hand will ask the Block what to do with them. The Block always knows what to do."
+    },
+    {
+     "when": "slip.f=3|slip.k=3|slip.a=3",
+     "words": "POOL STREET\n\nThe debtors you brought in for Harrow are where the book put them: a lot card, a kitchen, the cage."
+    },
+    {
+     "when": "slip.f=2|slip.k=2|slip.a=2",
+     "words": "POOL STREET\n\nSomebody whose slip you covered is still at their pitch. They still owe you. They ask the gate sometimes whether you have come back."
+    },
+    {
+     "when": "c2>=100",
+     "words": "THE BLOCK\n\nFour people off the salt went up on the truck bed under the floodlights, one lot at a time. The Block did not write down where they had been going."
+    },
+    {
+     "when": "longlot=1",
+     "words": "THE BLOCK\n\nThe long lot was held: forty lots in one evening. There is a body on the gantry at the gate that was put there for it. Weir's bus has nobody at the back of it."
+    },
+    {
+     "when": "longlot=2",
+     "words": "THE BLOCK\n\nTwelve of the forty are on forged tags now, at work in the container rows with their heads down. The other twenty-eight were sold the week after, at a better price."
+    },
+    {
+     "when": "dr2>=100 dr2.kept",
+     "words": "THE CONTAINER ROWS\n\nOn default day you covered some slips. Those doors still have the same people behind them."
+    },
+    {
+     "when": "dr2>=100 dr2.harrow",
+     "words": "THE CONTAINER ROWS\n\nOn default day you walked some people to Harrow. Their doors have other people behind them now."
+    },
+    {
+     "when": "dr2>=100 dr2.weir",
+     "words": "UNDER THE DAM\n\nThe people you sent down the hatch on default day got as far as the boat house. Some went on. Nobody writes that down, which is the point of it."
+    },
+    {
+     "when": "f2>=100 f2!=101",
+     "words": "UNDER THE DAM\n\nThe four you walked out by the wall drain are a story the room under the dam tells to whoever is hidden in it next."
+    },
+    {
+     "when": "brandt=1",
+     "words": "THE GATE YARD\n\nMaren Brandt stood at the foot of the gantry for the three days. Then she took him down herself. Nobody stopped her."
+    },
+    {
+     "when": "brandt=2",
+     "words": "THE GATE YARD\n\nIlya Brandt is not on the gantry. Sergeant Rook's book says he is dead. Sergeant Rook does not believe his book."
+    },
+    {
+     "when": "wardens.paid=1",
+     "words": "THE GATE YARD\n\nThe Wardens are paid by the Pump. The toll board has a new line on it, in a clerk's hand."
+    },
+    {
+     "when": "wardens.paid=2",
+     "words": "THE GATE YARD\n\nThe Wardens are paid by the book. A row of containers by the gate stands empty, and nobody asks where its people went."
+    },
+    {
+     "when": "castellan=1",
+     "words": "THE PUMP\n\nDov Castellan's place in the fillers' line has somebody else in it. The caps are full measure. For now."
+    },
+    {
+     "when": "porter=1",
+     "words": "THE PUMP\n\nA porter hanged for short caps he never filled. Dov Castellan still has his place in the line. The caps are still short."
+    },
+    {
+     "when": "dr1.how=1",
+     "words": "THE PUMP\n\nThe morning after you left, the line at the Pump was as long as it had been. The rope was up again. Some of them remembered who held it the first time."
+    },
+    {
+     "when": "dr1.how=2",
+     "words": "THE PUMP\n\nThe morning after you left, the line at the Pump was as long as it had been. Somebody had stood an empty drum at the end of it, the right way up, in case."
+    },
+    {
+     "when": "dr1.how=4",
+     "words": "THE PUMP\n\nThe standpipe has a new chain on it and a Warden beside it. People in the line still look at it."
+    },
+    {
+     "when": "tank=1",
+     "words": "THE BONES\n\nA pump is running at the tank under the fire station. You can hear it from the Zigzag, if you know to listen."
+    },
+    {
+     "when": "tank=2",
+     "words": "THE PUMP\n\nThere is a crate in the Pump's yard with a motor in it that has never been unpacked. The tank under the fire station is dry."
+    },
+    {
+     "when": "guildmaster=2",
+     "words": "THE SCRAPPERS' YARD\n\nWick Dellarosa has the plate. There are collars in the Guild's yard now, on the crews that work the deep lots."
+    },
+    {
+     "when": "s3>=100 guildmaster!=2",
+     "words": "THE SCRAPPERS' YARD\n\nOkafor-Reyes kept the plate. There is still not one collar in the Guild's yard."
+    },
+    {
+     "when": "meridian",
+     "words": "THE FLATS\n\nA tanker comes in along the Pylon Track most weeks now. The price board at the Pump has a second figure chalked under the first."
+    },
+    {
+     "when": "drought !dr1 done<3",
+     "words": "The last thing you saw of Ashmarket was the price board, doubled, and the Block's floodlights coming on."
+    },
+    {
+     "when": "",
+     "words": "At the counting table Mother Ledger turned to a clean page.\n\nThe Pipe read the morning price as the gate closed."
+    }
+   ]
+  },
+  {
+   "key": "take",
+   "title": "Took the book",
+   "cards": [
+    {
+     "when": "take.how=1",
+     "words": "Three hands of five, under the floodlights. She capped her pen, closed the book, and slid it across the table.\n\nYou are the creditor of half of Ashmarket."
+    },
+    {
+     "when": "take.how=2",
+     "words": "Law 4 answered it, on the floor of the Gut, in front of everybody who could get in. Nobody raised a hand. Nobody needed to.\n\nYou are the creditor of half of Ashmarket."
+    },
+    {
+     "when": "ledger=1",
+     "words": "MOTHER LEDGER\n\nShe keeps the book, in her hand, at your table. The figures are exact. She was there before you, and she has decided, without saying so, that she will be there after."
+    },
+    {
+     "when": "ledger=2",
+     "words": "MOTHER LEDGER\n\nShe went out by the wicket with a tag and thirty litres, and did not look at the Block as she passed it. Margin reads most of her short hand. The pages nobody can read are the oldest ones."
+    },
+    {
+     "when": "ledger=4",
+     "words": "MOTHER LEDGER\n\nShe stood on the truck bed under the lights, untagged, and the caller could not find his voice. The crowd went quiet. Somebody bought her for the opening price. It is the bleakest line in the book, and it is in your hand."
+    },
+    {
+     "when": "take.defaults=1",
+     "words": "THE BLOCK\n\nYou called every slip. The Block is full for a year: forty lots an evening, every third evening. The collar trade goes on under a harder hand than hers."
+    },
+    {
+     "when": "take.defaults=2",
+     "words": "THE BLOCK\n\nYou stretched the drought's slips. Fewer go up on the truck bed, and they go up later. The collar trade goes on. People say the new hand is kinder. They say it quietly."
+    },
+    {
+     "when": "take.defaults=3",
+     "words": "THE CONTAINER ROWS\n\nYou struck everything under twenty litres. About four hundred people woke up owing nothing, and did not believe it until the collectors walked past their doors."
+    },
+    {
+     "when": "harrow.broken",
+     "words": "HARROW\n\nHe had it in writing that no line would ever be struck. He read the four hundred names, folded the paper, and came looking for you. He is still looking. He is very patient."
+    },
+    {
+     "when": "take.promise.harrow !harrow.broken",
+     "words": "HARROW\n\nNo line has been struck. Harrow walks them to the truck bed as he always did, and nods to you across the Square. He keeps the paper in his coat."
+    },
+    {
+     "when": "take.promise.rask",
+     "words": "THE GUT\n\nThe Gut pays no cut to the book. Ham Rask has the promise framed over the betting window. He calls you his investment, and now means it the other way round."
+    },
+    {
+     "when": "!take.promise.rask",
+     "words": "THE GUT\n\nThe Gut pays the book double what it paid her. Ham Rask pays it on the day, to the litre, and tells the story of the forty litres to anyone who will listen."
+    },
+    {
+     "when": "take.page=1",
+     "words": "Your own page is struck. The litre in the Kiln is gone from the book, and so is everything after it. Nobody but Margin knows it was ever there."
+    },
+    {
+     "when": "take.page=2",
+     "words": "Your own page still stands, with the litre in the Kiln at the top of it. You owe it to yourself now. Ham Rask laughs every time he thinks of it."
+    },
+    {
+     "when": "wardens.paid=2|badge",
+     "words": "THE WARDENS\n\nThey are paid from the book. Whoever is Captain takes your water and waits for a better offer."
+    },
+    {
+     "when": "!wardens.paid !badge",
+     "words": "THE WARDENS\n\nThey are not paid from the book, and they have noticed who is. The gate is polite to you. That is all it is."
+    },
+    {
+     "when": "",
+     "words": "THE PUMP\n\nUnchanged, and the only power in Ashmarket you do not own. The morning after the count the Pipe announced you as holder of the book, and then read a price a twentieth higher, to remind you."
+    },
+    {
+     "when": "take.defaults=3",
+     "words": "THE FREE TAGS\n\nWith the small debts struck they have stopped. For a while. There is still a room under the dam, and somebody is still in it."
+    },
+    {
+     "when": "take.defaults!=3 cell|st.freetags>=20",
+     "words": "THE FREE TAGS\n\nThey remember which side of the book you used to be on. They have not decided what you are now. Nor have you."
+    },
+    {
+     "when": "take.defaults!=3 !cell st.freetags<20",
+     "words": "THE FREE TAGS\n\nYou hold their names as well as everybody else's. The room under the dam is empty the week after the count. Nobody tells you where it has gone."
+    },
+    {
+     "when": "c5.line=1",
+     "words": "THE SCRAPPERS\n\nThe Guild's line was closed by your hand before the book was yours. Ridgeline has a Chainmen crew boss in it, and he answers to you."
+    },
+    {
+     "when": "c5.line!=1",
+     "words": "THE SCRAPPERS\n\nThe Guild's line in the book is yours to squeeze or to leave alone. They have sent a cart of good steel to the Square, with no note."
+    },
+    {
+     "when": "",
+     "words": "THE VELVET TIN\n\nThe house debt is yours to call or strike. Madam Corazon has asked for nothing. She has set a table for you, at the back, that nobody else is shown to."
+    },
+    {
+     "when": "",
+     "words": "THE LAST CALL\n\nYour table is by the cockpit door. The jobs on the board are posted by the book now, in Margin's hand, and the clipped cards have stopped."
+    },
+    {
+     "when": "",
+     "words": "Every evening the floodlights come on over the Square, and somebody under them looks up at your seat to see what kind of evening it will be.\n\nYou decide. Every evening."
+    }
+   ]
+  },
+  {
+   "key": "sell",
+   "title": "Sold the book",
+   "cards": [
+    {
+     "when": "sell.to=1",
+     "words": "You put the book in the hatch under the tube. Meter Tolliver counted the pages against the last folio number, twice, and wrote the figure down, and did not look up.\n\nDebt and water are in one hand now."
+    },
+    {
+     "when": "sell.to=2",
+     "words": "You put the book on Captain Voss's table at the back of the Velvet Tin. She did not open it. She put her hand flat on the cover, the way you would on a dog.\n\nDebt and force are in one hand now."
+    },
+    {
+     "when": "sell.pages>=1 sell.to=1",
+     "words": "Some pages were not in it. The people on them do not know. They owe nothing, to nobody, and will go on paying a collector who has no book to check against until one day they stop, and nothing happens."
+    },
+    {
+     "when": "sell.drums>=18",
+     "words": "THE ROAD\n\nThe cart came through the Narrows with nearly every drum still on it. You are the richest thing on the Flats, and the slowest. You will need to be somewhere by dark."
+    },
+    {
+     "when": "sell.drums>=10 sell.drums<18",
+     "words": "THE ROAD\n\nThe cart came through the Narrows lighter than it left the wicket. The drums you dropped are being drunk tonight by the people you dropped them for. They are not grateful. They are not thirsty either."
+    },
+    {
+     "when": "sell.drums<10",
+     "words": "THE ROAD\n\nLess than half the drums came through the Narrows. The rest are on the Outwash, with people round them. You sold a town for what one cart could carry, and could not carry it."
+    },
+    {
+     "when": "sell.to=1",
+     "words": "THE PUMP\n\nIt rules outright. One book for water and for debt, kept by the clerks, in the Boss's name. The Pipe reads debts now, as well as prices, and nobody can ask any more what is behind the gallery door."
+    },
+    {
+     "when": "sell.to=2",
+     "words": "THE WARDENS\n\nThey rule. Every Law has a fine, every fine has a slip, every slip has a collar at the end of it. Voss went up the Pump's stair the same week, to find out who she was dealing with. She has not said what she found."
+    },
+    {
+     "when": "sell.to=1",
+     "words": "THE CHAINMEN\n\nAbsorbed. The collectors are meter readers. A debt is worked off at the Pump's wheel, with no sale and no end date. The truck bed was hauled to the Pump's yard for its steel, and the Square is dark."
+    },
+    {
+     "when": "sell.to=2",
+     "words": "THE CHAINMEN\n\nThey work for the gate. The Block sells whoever the Wardens sentence, and it is busier than it has ever been."
+    },
+    {
+     "when": "sell.to=1",
+     "words": "THE WARDENS\n\nOn a wage, with no cut of anything. Half of them have left. The other half stand where the clerks tell them."
+    },
+    {
+     "when": "sell.to=2",
+     "words": "THE PUMP\n\nIt pays the Wardens for protection, and passes the cost on. The price board has a third line on it."
+    },
+    {
+     "when": "sell.to=1",
+     "words": "THE FREE TAGS\n\nThe Pump flooded the galleries under the dam on a Tuesday, without a word read out. Whoever was not out by then has not been found."
+    },
+    {
+     "when": "sell.to=2",
+     "words": "THE FREE TAGS\n\nThey grow fast, because the gallows give people reasons. So do the hangings."
+    },
+    {
+     "when": "sell.to=1",
+     "words": "THE SCRAPPERS\n\nThey buy water at a fixed, posted price, as they always wanted. The Pump found the tank under the fire station within the month. It has never been pumped."
+    },
+    {
+     "when": "sell.to=2",
+     "words": "THE SCRAPPERS\n\nThey have closed the Bones and armed Ridgeline. Nothing comes down the Skip but scrap, and it comes down counted."
+    },
+    {
+     "when": "sell.to=1",
+     "words": "THE GUT\n\nLaw 4 has been struck from the wall. The cage clears no debts. Ham Rask pays whoever holds the book, and tells the story of the forty litres to anyone who will listen."
+    },
+    {
+     "when": "sell.to=2",
+     "words": "THE GUT\n\nSentences are served there now. The crowd has thinned. Ham Rask pays whoever holds the book, and tells the story of the forty litres to anyone who will listen."
+    },
+    {
+     "when": "",
+     "words": "MOTHER LEDGER\n\nThey kept her. Only she and Margin can read her short hand, and Margin cannot read all of it. She sits at a clerk's desk with the book open in front of her, and reads it aloud, for whoever owns it this year."
+    },
+    {
+     "when": "",
+     "words": "Behind you the Pipe read the morning price.\n\nYou were too far down the road to hear what it was."
+    }
+   ]
+  },
+  {
+   "key": "burn",
+   "title": "Burned the book",
+   "cards": [
+    {
+     "when": "!take.burned ledger!=3",
+     "words": "It took better than you would have thought. It was very dry.\n\nOne book. No copy. Thirty-one years. By the second bell there was nothing in the counting house that anybody owed anybody."
+    },
+    {
+     "when": "!take.burned ledger=3",
+     "words": "It took better than you would have thought. It was very dry.\n\nOne book. No copy. Thirty-one years. And the woman who kept it, on the floor beside it, who had not run and had not shouted."
+    },
+    {
+     "when": "take.burned",
+     "words": "You took the book by the count, with the seats watching, and then you held the lamp to it on her own table.\n\nNobody at the Block had a face for that. Harrow was the first to move."
+    },
+    {
+     "when": "burn.tore",
+     "words": "Not all of it burned. The pages of what was owed to you came out first, and the cell saw you fold them into your coat. They cut collars for nine years. They know what a creditor looks like."
+    },
+    {
+     "when": "",
+     "words": "By dawn the whole of Ashmarket knew.\n\nThis is what it did."
+    },
+    {
+     "when": "burn.stood=1",
+     "words": "THE PUMP HOUSE\n\nYou stood in its door. They came with bars and drums and nine years of thirst, and they looked at you, and somebody at the back said that the water was the one thing nobody had ever owed. The door is unbroken."
+    },
+    {
+     "when": "burn.stood!=1 wardens.paid",
+     "words": "THE PUMP HOUSE\n\nYou were not there. Wardens were: somebody had paid them that month, and they stood in the door because standing in doors is what they are paid for. It is unbroken."
+    },
+    {
+     "when": "burn.stood!=1 !wardens.paid",
+     "words": "THE PUMP HOUSE\n\nNobody stood in its door. The crowd went in for the water it had been owed all its life, and came out with the valves. The clerks opened the upper gallery and asked for help. Nobody was listening."
+    },
+    {
+     "when": "burn.stood=2",
+     "words": "THE TRUCK LINE\n\nYou stood there with the cell. The trucks were opened one at a time, by people who had done it before, with a list. Everybody on them walked off on their own feet, and most of them knew where to."
+    },
+    {
+     "when": "burn.stood!=2 cell",
+     "words": "THE TRUCK LINE\n\nYou were not there. Your cell was: three people who knew which bolts to cut and in what order. Everybody on the trucks walked off on their own feet."
+    },
+    {
+     "when": "burn.stood!=2 !cell",
+     "words": "THE TRUCK LINE\n\nNobody with a plan was at the trucks. They were opened by whoever got there first, with whatever was in their hands. Some of the people in them were trampled by the people who had come to free them."
+    },
+    {
+     "when": "burn.stood=3",
+     "words": "THE GATE\n\nYou stood under the gantry. The gate stayed shut to the people who wanted to burn it, and open to the people who wanted to leave. Some left. It was the first time in eleven years the day book wrote nobody down."
+    },
+    {
+     "when": "tank=1|meridian",
+     "words": "WATER\n\nThere was water besides the Pump's. People who could not get near the standpipes drank anyway, and a crowd that has drunk is a different crowd."
+    },
+    {
+     "when": "tank!=1 !meridian",
+     "words": "WATER\n\nThere was no water in Ashmarket but the Pump's. Everybody knew it. That is why they all went to the same place, at the same time."
+    },
+    {
+     "when": "wardens.paid|badge",
+     "words": "THE WARDENS\n\nThey still answered to somebody. They held the wall and the gate, shot nobody, and waited to be told what they were for now."
+    },
+    {
+     "when": "!wardens.paid !badge",
+     "words": "THE WARDENS\n\nThey answered to nobody: nobody had paid them in a month. By noon half of them were in the crowd, and the other half were selling the gate's steel."
+    },
+    {
+     "when": "trust>=50|burn.h5",
+     "words": "Somebody the crowd trusted got up on the truck bed and spoke. Not for long. It was enough that it was somebody."
+    },
+    {
+     "when": "trust<50 !burn.h5",
+     "words": "Nobody the crowd trusted got up to speak. Several people got up. Nobody could hear them."
+    },
+    {
+     "when": "burn.pts>=3",
+     "words": "ASHMARKET SURVIVED.\n\nSmaller. Fewer people, no collars, and water sold only for water in hand. The first season was hardest on exactly the people the book used to own. They stayed anyway. It was theirs."
+    },
+    {
+     "when": "burn.pts<3",
+     "words": "ASHMARKET DID NOT SURVIVE.\n\nThe pump house was broken or left. Within a season the town had emptied along the Flats road, a family at a time.\n\nThe last thing standing is the fuselage of an airliner, on the floor of a dry reservoir."
+    },
+    {
+     "when": "burn.pts>=3",
+     "words": "THE CHAINMEN\n\nFinished as a trade: no book, no proof. The collectors hire out as guards. Harrow tried to write the book again from memory, and got as far as forty names."
+    },
+    {
+     "when": "burn.pts>=3",
+     "words": "THE SCRAPPERS\n\nThey did best. Every free hand needed work, and the Guild had it."
+    },
+    {
+     "when": "burn.pts>=3 tank=1",
+     "words": "With the motor on the tank under the fire station, Ridgeline is the second town."
+    },
+    {
+     "when": "burn.pts>=3",
+     "words": "THE FREE TAGS\n\nNothing left to break. Some cells dissolved. Some became the container rows' council. One has started lending."
+    },
+    {
+     "when": "burn.pts>=3",
+     "words": "THE GUT\n\nHam Rask's bills are ash. He opened the next night anyway, with volunteers, and took water at the door. Nobody is sent in for a debt. There are no debts."
+    },
+    {
+     "when": "ledger=5",
+     "words": "MOTHER LEDGER\n\nShe sits in the empty counting house and recites debts from memory to anyone who passes. Within a week nobody stopped. She is polite about it."
+    },
+    {
+     "when": "ledger=6",
+     "words": "MOTHER LEDGER\n\nShe went out by the tunnel with a hand on her elbow. She is in the room under the dam, where people the book was hunting used to hide. She has asked for paper. Nobody has given her any."
+    },
+    {
+     "when": "take.burned",
+     "words": "MOTHER LEDGER\n\nShe watched it burn from the end of the table with her pen capped. Then she said the first name in it aloud, and the sum, and the date. She has not stopped."
+    },
+    {
+     "when": "",
+     "words": "On the morning after the fire, for the first time anybody could remember, the Pipe read no price."
+    }
+   ]
+  }
+ ]
+}

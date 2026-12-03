@@ -1,0 +1,71 @@
+{
+ "about": "Take it: Ham Rask's hand through Chalk, with the bill paid first; the question put to the Gut under Law 4, and what the town does when the cage sends word.",
+ "water": 120,
+ "marks": "drought=1 dr1=100 dr4=100 c5=100 seat=1 st.chainmen=30 act3=1 take=2",
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "set": "bill=50"
+  },
+  {
+   "talk": "Chalk",
+   "hears": "His hand goes up for whoever is winning",
+   "say": [
+    "Here is what I owe him"
+   ]
+  },
+  {
+   "expect": "take.rask=1 take.n=1 bill=0 water=78"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "You have come to call it",
+   "say": [
+    "Law 4"
+   ]
+  },
+  {
+   "expect": "take.card=1"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "The question is with the Gut"
+  },
+  {
+   "set": "take.out=1"
+  },
+  {
+   "expect": "take=3 take.how=2 take.card=0"
+  },
+  {
+   "talk": "Margin",
+   "hears": "Three things want deciding",
+   "say": [
+    "Read them",
+    "On the Block",
+    "Stretch them",
+    "Strike it"
+   ]
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "ending": "take",
+   "shows": [
+    "Law 4 answered it",
+    "the caller could not find his voice",
+    "no cut to the book",
+    "Your own page is struck"
+   ],
+   "hides": [
+    "Three hands of five"
+   ]
+  }
+ ]
+}

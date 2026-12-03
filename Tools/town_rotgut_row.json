@@ -65,6 +65,7 @@
 
  "things_about": "'z' is the height a thing stands at where that is not the furrow's floor: the lips are at 10.2. A model made facing Blender -Y faces east at yaw 0 and west at yaw 180; its long way then lies north and south.",
  "things": [
+  {"model": "main_lantern", "x": -44.3, "y": 330.5, "yaw": 120, "light": {"candela": 1500, "reach": 8, "colour": "lantern", "off": 0.2, "size": 0.1, "shadows": true, "note": "a lantern by the still shed's corner"}},
   {"model": "row_tail", "x": -45.0, "y": 280.4, "yaw": 0, "scale": 2.0, "note": "the Last Call's tail and fin, at the furrow's south end: the rest of the wreck is beyond it and is not built. Twice the size it was made: at its own size it was a light aircraft's (his note of 25 November: 'is that a super small plane?'); at this the body is four metres through and the fin twelve high, an airliner's"},
   {"model": "main_lamp_mast", "x": -38.4, "y": 284.6, "z": 10.2, "yaw": 270, "light": {"kind": "spot", "candela": 9000, "reach": 26, "cone": 75, "colour": "lamp", "shadows": true, "off": 0.15, "size": 0.12, "note": "a work lamp on the east bank, on the tail: so that the wreck is seen for what it is"}},
   {"model": "main_lamp_mast", "x": -51.8, "y": 285.4, "z": 10.2, "yaw": 90, "light": {"kind": "spot", "candela": 9000, "reach": 26, "cone": 75, "colour": "lamp", "shadows": true, "off": 0.15, "size": 0.12, "note": "and one on the west bank, on its other side"}},

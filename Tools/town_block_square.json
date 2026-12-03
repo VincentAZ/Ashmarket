@@ -1027,6 +1027,7 @@
   },
   {
    "name": "Mother Ledger",
+   "when": "burn!=4 burn!=5 ledger!=2 ledger!=3 ledger!=4 ledger!=5 ledger!=6",
    "prompt": "Talk to Mother Ledger",
    "body": "Lani",
    "cloth": [

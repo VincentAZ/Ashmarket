@@ -1,0 +1,43 @@
+{
+ "about": "Ham's bill: the card taken, the window's forty taken, and what the town says when the cage sends word of how it went; with nothing owed the offer is the same card.",
+ "water": 20,
+ "marks": "drought=1 dr1=100",
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "set": "bill=0"
+  },
+  {
+   "talk": "Chalk",
+   "hears": "You're square with Ham",
+   "say": [
+    "Post the card"
+   ]
+  },
+  {
+   "expect": "dr4.card=1 dr4.paid=1 dr4=2"
+  },
+  {
+   "talk": "Chalk",
+   "hears": "the line I did not write",
+   "say": [
+    "I will take the forty"
+   ]
+  },
+  {
+   "expect": "dr4.card=2"
+  },
+  {
+   "talk": "Chalk",
+   "hears": "Go down, and stay down"
+  },
+  {
+   "set": "dr4.out=3"
+  },
+  {
+   "expect": "dr4=100 dr4.how=5 dr4.card=0 dr4.walked=1 trust=43"
+  }
+ ]
+}

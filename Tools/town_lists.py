@@ -33,6 +33,7 @@ import re
 
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 STORY = os.path.join(TOOLS, "town_story.json")
+ENDINGS = os.path.join(TOOLS, "town_endings.json")
 BUMPS = os.path.join(TOOLS, "town_bumps.json")
 
 
@@ -123,6 +124,11 @@ def story():
     """The town's powers, where its marks begin, and every piece of work there is."""
     told = json.load(open(STORY)) if os.path.exists(STORY) else {}
     told["missions"] = missions()
+
+    # and the ways it ends
+    if os.path.exists(ENDINGS):
+        told["endings"] = json.load(open(ENDINGS)).get("endings", [])
+
     return told
 
 

@@ -144,6 +144,67 @@ void UGutGameInstance::ResetLadder(float StartingWater)
 	}
 }
 
+FGutStoryCard UGutGameInstance::GetStoryCard() const
+{
+	FGutStoryCard Card;
+
+	// Ham Rask's card, of the drought: "dr4.card" is 1 posted, 2 posted and the window's water taken to go down
+	const int32 Posted = Story.Marks.FindRef(FName("dr4.card"));
+
+	if (Posted > 0 && Story.Marks.FindRef(FName("dr4.out")) == 0)
+	{
+		Card.bPosted = true;
+		Card.bGoDown = Posted == 2;
+		Card.GoDownPay = 40.0f;
+		Card.Whose = TEXT("Ham Rask");
+		Card.Names = { TEXT("Edda Calder"), TEXT("Dipper"), TEXT("Joss Ridley") };
+		Card.Mark = TEXT("dr4");
+	}
+	// Mother Ledger's champion, when the question of the book is put to the Gut under Law 4: "take.card"
+	else if (Story.Marks.FindRef(FName("take.card")) > 0 && Story.Marks.FindRef(FName("take.out")) == 0)
+	{
+		Card.bPosted = true;
+		Card.bSingle = true;
+		Card.Whose = TEXT("Mother Ledger");
+		Card.Mark = TEXT("take");
+	}
+
+	return Card;
+}
+
+void UGutGameInstance::SettleStoryCard(const FGutStoryCard& Card, int32 Out)
+{
+	if (!Card.Mark.IsEmpty())
+	{
+		// the town reads this when the player is next in it, and tells what came of it
+		Story.Marks.Add(FName(*(Card.Mark + TEXT(".out"))), Out);
+	}
+}
+
+float UGutGameInstance::GetPumpPrice() const
+{
+	if (Story.Marks.FindRef(FName("drought")) == 0)
+	{
+		return 1.0f;
+	}
+
+	// a drought begun by hand has no day of its own, and is at its first
+	const int32 Began = Story.Marks.FindRef(FName("drought.day"));
+	const int32 Since = Began > 0 ? FMath::Max(0, Stable.Day - Began) : 0;
+
+	const bool bOtherWater = Story.Marks.FindRef(FName("meridian")) != 0 || Story.Marks.FindRef(FName("tank")) != 0;
+
+	float Price = Since < 12 ? 2.0f : FMath::Max(bOtherWater ? 1.0f : 1.3f, 2.0f - (0.1f * (Since - 11)));
+
+	// a tanker sold at the Guild's scale brings it down at once
+	if (Story.Marks.FindRef(FName("dr3.to")) == 1)
+	{
+		Price = FMath::Min(Price, 1.5f);
+	}
+
+	return Price;
+}
+
 int32 UGutGameInstance::GetBagCount(FName Good) const
 {
 	const FGutBagItem* Item = Bag.FindByPredicate([Good](const FGutBagItem& One) { return One.Good == Good; });

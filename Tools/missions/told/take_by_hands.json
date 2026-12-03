@@ -1,0 +1,93 @@
+{
+ "about": "Take it: Act 3 opens by itself; the page is shown; Harrow's hand for a promise and Thole's for water; the count by hands; the first entries; and the ending told, with the broken promise in it. (The seat pays its 8 L as the place opens.)",
+ "water": 260,
+ "marks": "drought=1 dr1=100 dr4=100 c5=100 seat=1 st.chainmen=30",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "expect": "act3=1"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "This is your page"
+  },
+  {
+   "expect": "take=2"
+  },
+  {
+   "here": "Garrick Thole"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "You have come to call it",
+   "say": [
+    "I call the count"
+   ]
+  },
+  {
+   "expect": "take=2"
+  },
+  {
+   "talk": "Harrow",
+   "hears": "no line in that book is ever struck",
+   "say": [
+    "Written, and signed"
+   ]
+  },
+  {
+   "talk": "Garrick Thole",
+   "hears": "What do you keep",
+   "say": [
+    "Two hundred litres"
+   ]
+  },
+  {
+   "expect": "take.n=2 water=68"
+  },
+  {
+   "gone": "Garrick Thole"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "You have come to call it",
+   "say": [
+    "I call the count"
+   ]
+  },
+  {
+   "expect": "take=3 take.how=1"
+  },
+  {
+   "talk": "Margin",
+   "hears": "Three things want deciding",
+   "say": [
+    "Read them",
+    "She stays",
+    "Strike everything under twenty",
+    "Leave it standing"
+   ]
+  },
+  {
+   "wait": 0.6
+  },
+  {
+   "expect": "take=100 ledger=1 take.defaults=3 harrow.broken=1 take.page=2"
+  },
+  {
+   "ending": "take",
+   "shows": [
+    "Three hands of five",
+    "She keeps the book",
+    "four hundred people woke up owing nothing",
+    "came looking for you",
+    "Took the book"
+   ],
+   "hides": [
+    "Law 4 answered it",
+    "Your own page is struck"
+   ]
+  }
+ ]
+}

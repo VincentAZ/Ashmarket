@@ -1,0 +1,108 @@
+{
+ "about": "Sell it, to the Pump: the loan called; on the third day the book taken from the collector at the window on the Boss's word; a page torn out; the handover; the two on the road bought off with drums; and the ending told.",
+ "water": 40,
+ "marks": "drought=1 dr1=100 dr4=100 p5=100 boss=1 act3=1 st.chainmen=10 st.freetags=20",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "The Boss will buy it",
+   "say": [
+    "Call the loan"
+   ]
+  },
+  {
+   "expect": "sell=2 sell.to=1"
+  },
+  {
+   "gone": "A collector with the book"
+  },
+  {
+   "set": "sell.day=0"
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "here": "A collector with the book"
+  },
+  {
+   "talk": "A collector with the book",
+   "hears": "This is surety",
+   "say": [
+    "The Boss's chair is mine"
+   ]
+  },
+  {
+   "expect": "sell=3 sell.book=1"
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "Put it in the hatch",
+   "say": [
+    "First I am tearing out a page",
+    "In the hatch"
+   ]
+  },
+  {
+   "wait": 8.5
+  },
+  {
+   "expect": "sell=4 sell.drums=19 sell.pages=1 gate.out=1"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "here": "One of Harrow's collectors"
+  },
+  {
+   "gone": "A woman from the cell"
+  },
+  {
+   "talk": "One of Harrow's collectors",
+   "hears": "he never lost one",
+   "say": [
+    "Four drums"
+   ]
+  },
+  {
+   "expect": "sell.c1=1 sell.drums=15"
+  },
+  {
+   "talk": "A raider on the road",
+   "hears": "slowest, loudest, richest",
+   "say": [
+    "Three drums"
+   ]
+  },
+  {
+   "expect": "sell.c2=1 sell.drums=12"
+  },
+  {
+   "door": "Drive on, east"
+  },
+  {
+   "wait": 3.5
+  },
+  {
+   "expect": "sell=100"
+  },
+  {
+   "ending": "sell",
+   "shows": [
+    "put the book in the hatch",
+    "Some pages were not in it",
+    "lighter than it left the wicket",
+    "It rules outright",
+    "Sold the book"
+   ],
+   "hides": [
+    "Voss's table",
+    "nearly every drum"
+   ]
+  }
+ ]
+}

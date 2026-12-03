@@ -434,6 +434,16 @@ void ATownGameMode::Tick(float DeltaTime)
 	UpdateBumps(DeltaTime);
 	UpdateDark();
 
+	// an ending that was asked for begins once whatever was being said has been put away and the dark has lifted
+	if (!EndingAsked.IsNone() && !IsEnding() && !IsTalking() && !bShopping && GetDark() <= 0.0f)
+	{
+		const FName Asked = EndingAsked;
+
+		EndingAsked = NAME_None;
+
+		BeginEnding(Asked);
+	}
+
 	// For seeing the game as it is played, from a start as it is started, with nobody at the keys: -GutFace=Yard_hand
 	// stands the player -GutFaceFrom=500 cm in front of that person, looking at them, once the place is shown;
 	// -GutShotAt=0.2,1,3,8 saves a picture at each of those seconds after that (Saved/Shots/<place>_<n>.png), and
@@ -1963,6 +1973,17 @@ void ATownGameMode::FindReach(const AGutFighter* Walker)
 
 void ATownGameMode::Interact()
 {
+	// an ending is being told: the key turns its card, once the card has been up long enough to be seen
+	if (IsEnding())
+	{
+		if (!bStoppedMenu && GetEndingCardTime() > 1.2f)
+		{
+			NextEndingCard();
+		}
+
+		return;
+	}
+
 	// (nothing is done in the dark: nothing that could be done is shown. Nor under the map: a talk begun there was never
 	// seen, and the map could not then be put away.)
 	if (!bSettled || bStoppedMenu || !PlaceData || GetDark() > 0.0f || bMapUp)
@@ -6552,16 +6573,19 @@ TArray<FTownShopLine> ATownGameMode::GetStallLines() const
 		Line.Name = Good->Name;
 		Line.Detail = Good->Detail;
 		Line.About = Good->About;
-		Line.Price = Good->Price;
-		Line.PriceText = TownConstants::Litres(Good->Price);
+		// what the counter asks today: less of a litre that buys more
+		const float Asked = GetCounterPrice(Good->Price);
+
+		Line.Price = Asked;
+		Line.PriceText = TownConstants::Litres(Asked);
 
 		if (!Held)
 		{
 			Line.Why = TEXT("no water");
 		}
-		else if (*Held < Good->Price)
+		else if (*Held < Asked)
 		{
-			Line.Why = FString::Printf(TEXT("%s short"), *TownConstants::Litres(Good->Price - *Held));
+			Line.Why = FString::Printf(TEXT("%s short"), *TownConstants::Litres(Asked - *Held));
 		}
 		else
 		{
@@ -6687,24 +6711,26 @@ bool ATownGameMode::BuyAtStall(int32 Line)
 		return false;
 	}
 
-	if (*Held < Good.Price)
+	const float Asked = GetCounterPrice(Good.Price);
+
+	if (*Held < Asked)
 	{
-		ShopSaid = FString::Printf(TEXT("%s is %s and you hold %s. Nothing here goes on a slate."), Good.Name, *TownConstants::Litres(Good.Price), *TownConstants::Litres(*Held));
+		ShopSaid = FString::Printf(TEXT("%s is %s and you hold %s. Nothing here goes on a slate."), Good.Name, *TownConstants::Litres(Asked), *TownConstants::Litres(*Held));
 		return false;
 	}
 
-	*Held -= Good.Price;
+	*Held -= Asked;
 
 	// a fighter's water is also kept as it stood before its next fight, which is what is written down
 	if (Held == &GameInstance->Ladder.Water)
 	{
-		GameInstance->LadderAtRungStart.Water -= Good.Price;
+		GameInstance->LadderAtRungStart.Water -= Asked;
 	}
 
 	GameInstance->AddToBag(FName(Good.Id), 1);
 	GameInstance->SaveRun();
 
-	ShopSaid = FString::Printf(TEXT("Bought: %s, %s. It is in your bag, with %d of them now."), *FString(Good.Name).ToLower(), *TownConstants::Litres(Good.Price), GameInstance->GetBagCount(FName(Good.Id)));
+	ShopSaid = FString::Printf(TEXT("Bought: %s, %s. It is in your bag, with %d of them now."), *FString(Good.Name).ToLower(), *TownConstants::Litres(Asked), GameInstance->GetBagCount(FName(Good.Id)));
 
 	if (UGutSoundSubsystem* Sounds = UGutSoundSubsystem::Get(this))
 	{
@@ -9287,4 +9313,28 @@ TArray<FString> ATownGameMode::GetStoppedLines() const
 	return { TEXT("Go on"), TEXT("Your bag"), TEXT("The map"), FString::Printf(TEXT("Sound: %s"), Loud[FMath::Clamp(GameInstance ? GameInstance->Loudness : 3, 0, 3)]),
 		FString::Printf(TEXT("What people say: %s"), Said[FMath::Clamp(GameInstance ? GameInstance->Speech : 0, 0, 2)]),
 		FString::Printf(TEXT("Your games: this is game %d of %d"), (GameInstance ? GameInstance->Game : 0) + 1, UGutGameInstance::GameCount), TEXT("Leave the game") };
+}
+
+float ATownGameMode::GetCounterPrice(float Ordinary) const
+{
+	const UGutGameInstance* GameInstance = GetGameInstance<UGutGameInstance>();
+
+	if (!GameInstance || Ordinary <= 0.0f)
+	{
+		return Ordinary;
+	}
+
+	float Scale = 1.0f / FMath::Max(GameInstance->GetPumpPrice(), 0.1f);
+
+	// the line at the Pump knows the player's face: for the rest of the drought the counters ask a twentieth less of
+	// whoever stood with it on its first morning, and a twentieth more of whoever stood against it (D1, "The queue")
+	if (GetMark(FName("drought")) != 0)
+	{
+		const int32 Stood = GetMark(FName("dr1.how"));
+
+		Scale *= (Stood == 2 || Stood == 4) ? 0.95f : (Stood == 1 || Stood == 3) ? 1.05f : 1.0f;
+	}
+
+	// an ordinary day's price is as it is written, to the part of a litre
+	return FMath::IsNearlyEqual(Scale, 1.0f) ? Ordinary : FMath::Max(0.5f, FMath::RoundToFloat(Ordinary * Scale * 2.0f) * 0.5f);
 }

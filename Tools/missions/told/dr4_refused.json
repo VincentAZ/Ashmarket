@@ -1,0 +1,23 @@
+{
+ "about": "Ham's bill: refused, and it grows a fifth; and the three slips bought by somebody else who is asked.",
+ "water": 60,
+ "marks": "drought=1 dr1=100",
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "set": "bill=100"
+  },
+  {
+   "talk": "Chalk",
+   "hears": "Ham's calling it",
+   "say": [
+    "Tell him no"
+   ]
+  },
+  {
+   "expect": "dr4=100 dr4.how=4 bill=120"
+  }
+ ]
+}

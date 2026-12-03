@@ -1,0 +1,38 @@
+{
+ "about": "Walk away: down the road from outside the wall, asked twice, with the bill never read.",
+ "water": 10,
+ "marks": "gate.out=1",
+ "steps": [
+  {
+   "place": "The Flats"
+  },
+  {
+   "set": "bill=40"
+  },
+  {
+   "door": "Take the road east, for good"
+  },
+  {
+   "expect": "x1.road=1 x1=0"
+  },
+  {
+   "door": "Go. Do not come back"
+  },
+  {
+   "wait": 3.5
+  },
+  {
+   "expect": "x1=100 x1.bill=4"
+  },
+  {
+   "ending": "walk",
+   "shows": [
+    "Nobody wrote it down",
+    "did not leave with you"
+   ],
+   "hides": [
+    "Nobody watched you go"
+   ]
+  }
+ ]
+}

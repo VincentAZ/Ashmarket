@@ -75,6 +75,43 @@
   "to_be_looked_at": [],
   "voice_id": "8scGu9oi4rTMTTbbvPQj"
  },
+ "Block Square/Garrick Thole": {
+  "chosen": "2026-12-03",
+  "description": "American English, plain working speech. A prosperous labour contractor of about fifty-five, heavy and comfortable. A thick, slow, satisfied baritone, friendly the way a man is who has never been refused, with contempt just under it. A natural, unpolished speaking voice.",
+  "first_said": "So it's you she's been showing the page to. Garrick Thole. I buy forty people a season off that truck bed and I sell back thirty, and my seat votes for whoever keeps that easy. She keeps it easy. What do you keep? Two hundred. That's a season's margin, for raising one hand once. Then it's raised. I'd have done it for one-fifty. You'll learn. Crews in the Bones. Under collars.",
+  "generated_voice_id": "Qgq4pGOVjTC4kuoAw6lJ",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.006,
+   "air": -15.628,
+   "background": 4.215,
+   "body": 0.277,
+   "coloration": 4.614,
+   "low": 0.277,
+   "nisqa": 4.893,
+   "note": 119.265,
+   "read_back": 0.965,
+   "roll": 7062.891,
+   "utmos": 4.395
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.014,
+   "air": -14.161,
+   "background": 4.208,
+   "body": 0.337,
+   "coloration": 4.621,
+   "low": 0.337,
+   "nisqa": 4.965,
+   "note": 103.826,
+   "read_back": 0.957,
+   "roll": 10411.304,
+   "utmos": 4.502
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "Qgq4pGOVjTC4kuoAw6lJ"
+ },
  "Block Square/Harrow": {
   "chosen": "2026-11-30",
   "description": "American English. A debt collector in his fifties who has never needed to raise his voice. A low, dry, level, unhurried man's voice, exact about figures, faintly bored, with a threat he does not bother to state. Quiet, talking to one person. A natural, unpolished speaking voice.",
@@ -1197,6 +1234,43 @@
   "to_be_looked_at": [],
   "voice_id": "KoMMq2l7Dcj32KOAR6E8"
  },
+ "Main Street/The day-book Warden": {
+  "chosen": "2026-12-03",
+  "description": "American English, plain working speech. A gate guard of about sixty who has kept the same book for thirty years. A slow, dry, gravelly voice, bored and exact, not unkind. A natural, unpolished speaking voice.",
+  "first_said": "Day book. Everybody in, everybody out, and what they owed when they went. You want something written? Gate's sealed. Somebody touched the supply. Nobody out, nobody in, not by this book. Don't ask me how long.  Out for good. Then I write your number, the day, and one word. There's nothing against you on this page.",
+  "generated_voice_id": "ehWkfvrzt18GR1gtf1FG",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.002,
+   "air": -20.906,
+   "background": 4.205,
+   "body": 0.284,
+   "coloration": 4.602,
+   "low": 0.284,
+   "nisqa": 4.819,
+   "note": 117.895,
+   "read_back": 0.973,
+   "roll": 4112.842,
+   "utmos": 4.436
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.006,
+   "air": -16.957,
+   "background": 4.186,
+   "body": 0.386,
+   "coloration": 4.43,
+   "low": 0.386,
+   "nisqa": 4.596,
+   "note": 97.434,
+   "read_back": 0.973,
+   "roll": 7105.957,
+   "utmos": 4.368
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "ehWkfvrzt18GR1gtf1FG"
+ },
  "Main Street/Thread": {
   "chosen": "2026-11-30",
   "description": "American English. A woman in her late thirties who sews at a machine in a workshop. Softer and warmer than her twin sister: low, slow, a little amused, a little inviting, talking without looking up from her work. A slight huskiness. Quiet and easy. A natural, unpolished speaking voice.",
@@ -2234,6 +2308,43 @@
   "route": "designed",
   "to_be_looked_at": [],
   "voice_id": "CudgZtN4vWRTbbRpTiJ5"
+ },
+ "The Flats/The Meridian driver": {
+  "chosen": "2026-12-03",
+  "description": "American English with a flat Midwestern sound. A long-haul tanker driver of about fifty, a company man from a bigger, richer town, a long way from home and not afraid. A steady, dry, unhurried bass-baritone, businesslike, faintly amused. A natural, unpolished speaking voice.",
+  "first_said": "Two hundred and ten miles of salt, and I get stopped in sight of the wall. Ezra Pym, out of Meridian. Four thousand litres, bought and paid for by your Guild. Those people on my running boards say there's a toll, and the man with the notched stick says it's forty. Road's open.",
+  "generated_voice_id": "zXBmmQIxq0sapTV6rJ2Z",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.005,
+   "air": -19.224,
+   "background": 4.205,
+   "body": 0.173,
+   "coloration": 4.622,
+   "low": 0.173,
+   "nisqa": 4.984,
+   "note": 119.956,
+   "read_back": 0.96,
+   "roll": 5695.532,
+   "utmos": 4.391
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.003,
+   "air": -19.439,
+   "background": 4.221,
+   "body": 0.207,
+   "coloration": 4.62,
+   "low": 0.207,
+   "nisqa": 4.972,
+   "note": 98.567,
+   "read_back": 0.929,
+   "roll": 5028.003,
+   "utmos": 4.478
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "zXBmmQIxq0sapTV6rJ2Z"
  },
  "The Last Call/A Warden corporal": {
   "chosen": "2026-11-30",

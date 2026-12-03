@@ -643,6 +643,27 @@ def story():
 
     data.set_editor_property("always", rules)
 
+    # the ways it ends (FTownEnding): cards, each with its time
+    endings = []
+
+    for entry in told.get("endings", []):
+        ending = unreal.TownEnding()
+        ending.set_editor_property("key", unreal.Name(entry["key"]))
+        ending.set_editor_property("title", entry["title"])
+
+        cards = []
+
+        for shown in entry.get("cards", []):
+            card = unreal.TownEndingCard()
+            card.set_editor_property("when", shown.get("when", ""))
+            card.set_editor_property("words", shown["words"])
+            cards.append(card)
+
+        ending.set_editor_property("cards", cards)
+        endings.append(ending)
+
+    data.set_editor_property("endings", endings)
+
     log("the story: {} powers, {} pieces of work".format(len(factions), len(missions)))
 
 
