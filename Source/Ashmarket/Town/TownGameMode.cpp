@@ -256,6 +256,11 @@ namespace TownConstants
 	const float FoodEases = 4.0f;
 	const float CareEases = 8.0f;
 
+	/** What a day gone by is to the player's own body: so much drier, so much emptier, and so much of a hurt mended */
+	const float DayThirst = 12.5f;
+	const float DayHunger = 17.5f;
+	const float DayMends = 25.0f;
+
 	/** A price in words: tenths of a litre are said as tenths */
 	FString Litres(float Water)
 	{
@@ -364,7 +369,7 @@ void ATownGameMode::InitGame(const FString& MapName, const FString& Options, FSt
 		// a day gone by is a day's thirst and a day's hunger, and a day's mending
 		if (bDayNew && bNeedsClock)
 		{
-			GameInstance->Needs.Add(12.5f, 17.5f, -25.0f);
+			GameInstance->Needs.Add(TownConstants::DayThirst, TownConstants::DayHunger, -TownConstants::DayMends);
 		}
 
 		GameInstance->DaySeen = GameInstance->GetDay();
@@ -2937,9 +2942,23 @@ void ATownGameMode::Do(ETownDeed Deed, const FTownDoor* Door)
 		if (GameInstance->Stable.Fighters.IsEmpty())
 		{
 			GameInstance->PassDayAlone();
+
+			// A night is a day's thirst and a day's hunger and a day's mending, as a day gone by is to anybody: taken here,
+			// night by night, and not once at the next place however many nights were slept. (So a night is not free: it
+			// is what has to be drunk and eaten in the morning.)
+			if (bNeedsClock)
+			{
+				GameInstance->Needs.Add(TownConstants::DayThirst, TownConstants::DayHunger, -TownConstants::DayMends);
+			}
+
+			GameInstance->DaySeen = GameInstance->GetDay();
 			GameInstance->SaveRun();
 
-			ShowNotice(FString::Printf(TEXT("You sleep. It is day %d."), GameInstance->GetDay()));
+			const int32 Dry = FGutNeeds::GetLevel(GameInstance->Needs.Thirst);
+			const int32 Empty = FGutNeeds::GetLevel(GameInstance->Needs.Hunger);
+
+			ShowNotice(FString::Printf(TEXT("You sleep. It is day %d.%s"), GameInstance->GetDay(), (Dry == 0 && Empty == 0) ? TEXT("")
+				: *FString::Printf(TEXT(" You wake %s and %s."), FGutNeeds::ThirstWord(GameInstance->Needs.Thirst), FGutNeeds::HungerWord(GameInstance->Needs.Hunger))));
 
 			NoticeUntil = GetWorld()->GetTimeSeconds() + TownConstants::GivenTime;
 

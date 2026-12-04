@@ -4903,6 +4903,88 @@ bool FTownBeatThroughBookRoomTest::RunTest(const FString& Parameters)
 }
 
 /**
+ *  Ashmarket.Town.Sleep          somebody who keeps nobody sleeps in the cells by the fighters' door on Pool Street, and
+ *                                it is tomorrow: a night is a day, a day's thirst and a day's hunger, and a day's mending
+ *                                of whatever hurt they carry, night by night. (Until 4 December nobody without a yard
+ *                                had a tomorrow at all.)
+ */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownSleepTest, "Ashmarket.Town.Sleep", GutTests::Flags)
+
+bool FTownSleepTest::RunTest(const FString& Parameters)
+{
+	using namespace TownTests;
+	using namespace StoryTests;
+
+	if (!AutomationOpenMap(TEXT("/Game/Town/Lvl_PoolStreet"), true))
+	{
+		AddError(TEXT("Could not open Pool Street's level"));
+		return false;
+	}
+
+	TArray<FScript::FStep> Steps;
+
+	Steps.Add({ 0.8f, [this]()
+	{
+		ATownGameMode* Town = GetTown();
+		UGutGameInstance* Run = GetRun();
+		const UTownPlaceData* Place = Town->GetPlace();
+
+		const FTownStoryState StoryWas = Run->Story;
+		const FGutStableState StableWas = Run->Stable;
+		const FGutNeeds NeedsWas = Run->Needs;
+		const int32 SeenWas = Run->DaySeen;
+		const bool bClockWas = Town->bNeedsClock;
+
+		Run->Story = FTownStoryState();
+		Run->Stable = FGutStableState();
+		Run->Needs = FGutNeeds();
+		Run->Needs.Add(0.0f, 0.0f, 60.0f);
+
+		Town->bNeedsClock = true;
+
+		const int32 Door = Place->Doors.IndexOfByPredicate([](const FTownDoor& One) { return One.Deed == ETownDeed::Rest; });
+
+		if (TestTrue(TEXT("There is somewhere on Pool Street to sleep"), Door != INDEX_NONE))
+		{
+			const int32 DayWas = Run->GetDay();
+
+			StandOn(FVector2D(Place->Doors[Door].Place.X - 60.0f, Place->Doors[Door].Place.Y), 0.0f);
+
+			Town->Tick(0.0f);
+
+			if (TestEqual(TEXT("It is in reach of somebody who keeps nobody"), Town->GetDoorInReach(), Door))
+			{
+				Town->Interact();
+
+				TestEqual(TEXT("A night is a day"), Run->GetDay(), DayWas + 1);
+				TestTrue(*FString::Printf(TEXT("And a day's thirst (%.1f) and hunger (%.1f)"), Run->Needs.Thirst, Run->Needs.Hunger),
+					FMath::IsNearlyEqual(Run->Needs.Thirst, 12.5f, 1.0f) && FMath::IsNearlyEqual(Run->Needs.Hunger, 17.5f, 1.0f));
+				TestTrue(*FString::Printf(TEXT("And a day's mending (a hurt of 60 is %.1f)"), Run->Needs.Hurt), FMath::IsNearlyEqual(Run->Needs.Hurt, 35.0f, 1.0f));
+				TestTrue(*FString::Printf(TEXT("The player is told (%s)"), *Town->GetNotice()), Town->GetNotice().Contains(TEXT("You sleep")));
+
+				// and the next night is another
+				Town->Tick(0.0f);
+				Town->Interact();
+
+				TestEqual(TEXT("Two nights are two days"), Run->GetDay(), DayWas + 2);
+				TestTrue(*FString::Printf(TEXT("And two days' thirst (%.1f)"), Run->Needs.Thirst), FMath::IsNearlyEqual(Run->Needs.Thirst, 25.0f, 1.5f));
+			}
+		}
+
+		Town->bNeedsClock = bClockWas;
+
+		Run->Story = StoryWas;
+		Run->Stable = StableWas;
+		Run->Needs = NeedsWas;
+		Run->DaySeen = SeenWas;
+	}, []() { return IsStreetReady(); } });
+
+	ADD_LATENT_AUTOMATION_COMMAND(FScript(this, MoveTemp(Steps)));
+
+	return true;
+}
+
+/**
  *  Ashmarket.Town.SellAtBlock  somebody the player owns and has behind them is sold at the clerk's table on Block Square:
  *                              the answer is there only while somebody is in tow to sell, the table lists them with what
  *                              the Block gives, and sold they are gone from behind the player and out of the stable.

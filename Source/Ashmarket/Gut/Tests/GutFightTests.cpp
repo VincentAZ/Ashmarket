@@ -10,6 +10,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GutDroppedWeapon.h"
 #include "GutDummyController.h"
+#include "GutHazard.h"
 #include "GutOpponentController.h"
 #include "GutPlayerCharacter.h"
 #include "GutWeaponData.h"
@@ -990,9 +991,25 @@ bool FGutOpponentTest::RunTest(const FString& Parameters)
 		TestEqual(TEXT("An opponent with no stamina retreats"), GetBrain(Fight)->GetBrainState(), EGutOpponentState::Retreat);
 	} });
 
-	Steps.Add({ 1.0f, [this, Notes, GetFacing](const FFight& Fight)
+	Steps.Add({ 1.0f, [this, Notes, GetFacing, GetBrain](const FFight& Fight)
 	{
 		UE_LOG(LogGut, Display, TEXT("Retreat: the gap went from %.0f to %.0f cm"), Notes->Gap, Fight.Enemy->GetGapTo(Fight.Player));
+
+		// (once in twenty-four whole runs, on 4 December, the gap opened 33 cm and not 217, with the same blows before it
+		// as in runs that passed: this says where the opponent stood and what it was doing, for the next time)
+		UE_LOG(LogGut, Display, TEXT("Retreat: the opponent is %s and %s at %s moving %s with stamina %.0f; the player is %s at %s"),
+			*UEnum::GetDisplayValueAsText(GetBrain(Fight)->GetBrainState()).ToString(), *UEnum::GetDisplayValueAsText(Fight.Enemy->GetFighterState()).ToString(),
+			*Fight.Enemy->GetActorLocation().ToCompactString(), *Fight.Enemy->GetVelocity().ToCompactString(), Fight.Enemy->GetStamina(),
+			*UEnum::GetDisplayValueAsText(Fight.Player->GetFighterState()).ToString(), *Fight.Player->GetActorLocation().ToCompactString());
+
+		// (and every part of the cage that can hurt: one that is live, or about to be, is a wall to somebody backing off)
+		for (TActorIterator<AGutHazard> It(Fight.Enemy->GetWorld()); It; ++It)
+		{
+			FVector Away;
+
+			UE_LOG(LogGut, Display, TEXT("Retreat: %s is %s, %.0f cm from the opponent"), *It->GetName(), *UEnum::GetDisplayValueAsText(It->GetHazardState()).ToString(),
+				It->GetDangerDistance(Fight.Enemy->GetActorLocation(), Away));
+		}
 
 		TestTrue(TEXT("Retreating opens the distance"), Fight.Enemy->GetGapTo(Fight.Player) > Notes->Gap + 100.0f);
 		TestTrue(TEXT("It backs off without turning its back"), GetFacing(Fight) > 0.9f);
