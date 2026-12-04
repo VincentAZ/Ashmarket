@@ -524,6 +524,9 @@ bool FGutStoryCardTest::RunTest(const FString& Parameters)
 		GameInstance->Story.Marks.Remove(FName("dr4.out"));
 		GameInstance->Story.Marks.Add(FName("take.card"), 1);
 		GameInstance->Story.Marks.Remove(FName("take.out"));
+
+		// with Sable a rival, who works for the book: it is she who is named to stand for it
+		GameInstance->Story.Marks.Add(FName("sab.side"), 2);
 	} });
 
 	Steps.Add({ 2.5f, [](const FFight& Fight) { Fight.GameMode->RequestRestart(); } });
@@ -542,6 +545,7 @@ bool FGutStoryCardTest::RunTest(const FString& Parameters)
 
 		TestEqual(TEXT("It is one against one"), GameMode->GetSpecialOffer(), EGutSpecialCard::None);
 		TestEqual(TEXT("For no purse"), GameMode->GetRung()->Purse, 0.0f);
+		TestEqual(TEXT("A rival Sable stands for the book"), GameMode->GetRung()->OpponentName.ToString(), FString(TEXT("Sable")));
 
 		GameMode->ConfirmCard();
 
@@ -562,6 +566,7 @@ bool FGutStoryCardTest::RunTest(const FString& Parameters)
 		// back to single fights with nothing behind them, and no card posted
 		GameInstance->Story.Marks.Remove(FName("take.card"));
 		GameInstance->Story.Marks.Remove(FName("take.out"));
+		GameInstance->Story.Marks.Remove(FName("sab.side"));
 		GameInstance->Ladder = FGutLadderState();
 		GameInstance->bLadderStarted = false;
 

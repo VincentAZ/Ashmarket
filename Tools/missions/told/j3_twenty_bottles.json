@@ -1,0 +1,48 @@
+{
+ "about": "Empties: the card pulled, a crate filled in the Bones, and all twenty sold to Big Lottie.",
+ "water": 10,
+ "marks": "",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The scavenging cards",
+    "EMPTIES"
+   ]
+  },
+  {
+   "expect": "j3=2 water=9"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "thrown": 2
+  },
+  {
+   "door": "Fill a crate with unbroken bottles"
+  },
+  {
+   "wait": 5.5
+  },
+  {
+   "expect": "j3=3 j3.roll=2"
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "Big Lottie",
+   "say": [
+    "Twenty bottles"
+   ]
+  },
+  {
+   "expect": "j3=100 water=29"
+  }
+ ]
+}

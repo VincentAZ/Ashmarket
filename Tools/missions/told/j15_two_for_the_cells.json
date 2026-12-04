@@ -1,0 +1,46 @@
+{
+ "about": "New meat: two bought at the Drive-In, at what Crane asks of somebody he is afraid of, and paid for at Chalk's window.",
+ "water": 60,
+ "marks": "gate.out=1 d1=100 fear=6",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The bounty cards",
+    "NEW MEAT"
+   ]
+  },
+  {
+   "expect": "j15=2 water=59"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "talk": "Crane",
+   "hears": "People, by the head",
+   "say": [
+    "Two, for thirty"
+   ]
+  },
+  {
+   "expect": "held.c2.cap3 held.c2.cap4 tow=2 water=29"
+  },
+  {
+   "place": "Pool Street"
+  },
+  {
+   "talk": "Chalk",
+   "say": [
+    "Two, for the cells"
+   ]
+  },
+  {
+   "expect": "j15=100 water=69 tow=0 st.freetags=-10"
+  }
+ ]
+}

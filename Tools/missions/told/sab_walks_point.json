@@ -1,0 +1,24 @@
+{
+ "about": "An ally Sable walks point in Dead weight: the cut is clear before anybody comes to it.",
+ "water": 30,
+ "marks": "hatch=1 sable.test=2 sab.side=1 f2=2",
+ "steps": [
+  {
+   "place": "Under the Dam"
+  },
+  {
+   "talk": "Sable",
+   "hears": "I'll go ahead of you",
+   "say": [
+    "Walk point"
+   ]
+  },
+  {
+   "expect": "f2.point=1 f2.clear=1"
+  },
+  {
+   "talk": "Sable",
+   "hears": "You shouldn't either"
+  }
+ ]
+}

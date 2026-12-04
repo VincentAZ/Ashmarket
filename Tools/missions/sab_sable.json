@@ -1,5 +1,5 @@
 {
- "about": "Sable in the town (for-review/design/characters-and-vendor-quests.md, 'Sable'; faction quests, decisions 5 and 6). The cage knows only whether Sable is dead or would not finish the player (the mark 'sable', read from the cage's roll of the dead: 1 dead, 2 alive). IF SABLE IS ALIVE she stands outside the fighters' door on Pool Street, tagged, barred from the cage, billed sixty litres by Ham Rask for the kill the crowd did not get, and surety for the player's bill. What is said to her there, in three answers, is the bond the design sets in the cell: two of three and she is an ally, who goes under the dam to the Free Tags and stands by the Stump Bus; fewer, and she is a rival, who works the sixty off as a collector beside Harrow at the Block. With the town's trust at 50 an ally tells the one thing she has not said: she was on the crew that took the player in the Kiln, and found the tracks. A rival says it as a promise. IF SABLE IS DEAD her partner, Nell Dace, a winch hand at Ridgeline in the Bones, has thirty litres saved for a tag and nobody to hang it on, and asks anybody off the Gut's ladder what became of her: told the truth, she gives the thirty litres to somebody the town trusts (45), and to anybody else her face is one to remember; lied to, she keeps the water and waits. Marks: sab (2 Sable has been met, or Nell Dace has asked), sab.bond (0 to 3), sab.side (1 ally, 2 rival), sab.told (the secret is out), sab.dace (1 told the truth and given the water, -1 told the truth and an enemy, 2 lied to, 3 avoided). CALLS THAT ARE MINE: the bond is three answers in the street and not three choices in the cell, which the cage does not have; a bet against oneself is not counted; Sable is 'she', as her body in the cage is; her partner is Old Dace's daughter, since the Guild already has a Dace; an ally does not yet walk point in Dead weight, and a rival is not yet the collector sent after the player; nothing follows Nell Dace's enmity.",
+ "about": "Sable in the town (for-review/design/characters-and-vendor-quests.md, 'Sable'; faction quests, decisions 5 and 6). The cage knows only whether Sable is dead or would not finish the player (the mark 'sable', read from the cage's roll of the dead: 1 dead, 2 alive). IF SABLE IS ALIVE she stands outside the fighters' door on Pool Street, tagged, barred from the cage, billed sixty litres by Ham Rask for the kill the crowd did not get, and surety for the player's bill. What is said to her there, in three answers, is the bond the design sets in the cell: two of three and she is an ally, who goes under the dam to the Free Tags and stands by the Stump Bus; fewer, and she is a rival, who works the sixty off as a collector beside Harrow at the Block. With the town's trust at 50 an ally tells the one thing she has not said: she was on the crew that took the player in the Kiln, and found the tracks. A rival says it as a promise. IF SABLE IS DEAD her partner, Nell Dace, a winch hand at Ridgeline in the Bones, has thirty litres saved for a tag and nobody to hang it on, and asks anybody off the Gut's ladder what became of her: told the truth, she gives the thirty litres to somebody the town trusts (45), and to anybody else her face is one to remember; lied to, she keeps the water and waits. Marks: sab (2 Sable has been met, or Nell Dace has asked), sab.bond (0 to 3), sab.side (1 ally, 2 rival), sab.told (the secret is out), sab.dace (1 told the truth and given the water, -1 told the truth and an enemy, 2 lied to, 3 avoided). CALLS THAT ARE MINE: the bond is three answers in the street and not three choices in the cell, which the cage does not have; a bet against oneself is not counted; Sable is 'she', as her body in the cage is; her partner is Old Dace's daughter, since the Guild already has a Dace; nothing follows Nell Dace's enmity. SINCE BUILD 25: an ally walks point in Dead weight (f2.point=1: the cut is clear), a rival is on Harrow's crew outside the wall in Four off the salt and sees a warning given (sab.saw), and once the secret is out an ally can be collared (her tag cut; 'lead:sab.who') and sold to Harrow for 45 L (sab.side=3), or let go at the Block (sab.side=4: gone). The sale and the letting-go are two ways beside Harrow at the Block, there only while she is on the rope: he has too much else to say first for it to be a line of his.",
  "key": "sab",
  "name": "Sable",
  "faction": "",
@@ -136,15 +136,33 @@
      ],
      "lines": [
       {
+       "id": "sab_point",
+       "opens": true,
+       "when": "f2=2 !f2.point",
+       "words": "It's tonight. Weir said. Four, and one of them can't walk. I'll go ahead of you: forty yards, no lamp. There's a place in the cut under the Zigzag where a collector stands to watch that drain. I know it. I stood in it. If I stop, you stop.",
+       "answers": [
+        {
+         "words": "Walk point.",
+         "next": "sab_point_yes",
+         "does": "f2.point=1 f2.clear=1",
+         "log": "Sable walked point out of the drain. Nobody was standing in the cut when we came to it."
+        },
+        {
+         "words": "Stay here. If it goes wrong, somebody has to tell Weir.",
+         "does": "f2.point=2"
+        }
+       ]
+      },
+      {
        "id": "sab_under",
        "opens": true,
-       "when": "!sab.told trust<50",
+       "when": "!sab.told trust<50 f2!=2|f2.point",
        "words": "I heard you on the ladder. You still favour the left. ... They don't ask down here what I was. You shouldn't either. Not yet. Ask me when this town thinks better of you than it does."
       },
       {
        "id": "sab_secret",
        "opens": true,
-       "when": "!sab.told trust>=50",
+       "when": "!sab.told trust>=50 f2!=2|f2.point",
        "words": "Sit. I'm going to say a thing once. I tracked for the crew that took you in the Kiln. It was me that found your trail: a heel that drags, on the left. I led them to you. Then my boss came up short on a count and sold me the same week, into the same cell. That's what the water was for. I'm telling you because you would have found out, and I'd rather it came from me.",
        "answers": [
         {
@@ -174,10 +192,30 @@
       {
        "id": "sab_after",
        "opens": true,
-       "when": "sab.told",
-       "words": "Drink half. Keep half. I'll be here."
+       "when": "sab.told f2!=2|f2.point",
+       "words": "Drink half. Keep half. I'll be here.",
+       "answers": [
+        {
+         "words": "Hold out your wrists. Your tag comes off first. (Law 3: untagged, she is anybody's.)",
+         "next": "sab_collared",
+         "does": "lead:sab.who sab.caught=1",
+         "log": "Cut Sable's tag off her and tied her wrists, under the dam."
+        },
+        {
+         "words": "Stay well."
+        }
+       ]
+      },
+      {
+       "id": "sab_point_yes",
+       "words": "Then give me to a count of two hundred, and come. Don't thank me. I don't take pay for this, and that's not kindness: it's the only work I've had that I didn't have to wash off."
+      },
+      {
+       "id": "sab_collared",
+       "words": "... So that's what even was. I wondered. Left wrist over right: it chafes less, I've tied enough of them. I'll walk. I won't make you drag me past the people down here. They'd stop you, and then it would be them on the line."
       }
-     ]
+     ],
+     "taken": "sab.who"
     }
    ]
   },
@@ -196,7 +234,7 @@
      "y": 155.2,
      "facing": 110,
      "stand": "crossed",
-     "when": "sab.side=2",
+     "when": "sab.side=2 c2!=2",
      "bumped": [
       "Careful.",
       "Mind.",
@@ -218,6 +256,26 @@
        "words": "You've heard it. It doesn't change the sum. Walk on."
       }
      ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Hand Sable to Harrow, with no tag on her (45 L)",
+     "x": 21.2,
+     "y": 153.4,
+     "when": "held.sab.who",
+     "does": "hand:sab.who water+45 sab.side=3 st.freetags-40 st.chainmen+5 fear+3 trust-5 dark:3",
+     "said": "Harrow looks at her neck before he looks at her face. \"That's Rask's stray. The one that wouldn't finish. She had a tag: I saw it struck. She hasn't now. Then I never saw one, and she's a catch like any other.\" Forty-five litres, counted into your hand. She is put on the line with the rest. She does not look at you. She is looking at the ground the way she looked at it in the cage, to see where it is soft.",
+     "log": "Sold Sable at the Block for forty-five litres, with her tag cut off her."
+    },
+    {
+     "prompt": "Cut Sable loose, here, in front of Harrow",
+     "x": 19.0,
+     "y": 152.0,
+     "when": "held.sab.who",
+     "does": "hand:sab.who sab.side=4 trust-1 dark:2",
+     "said": "You cut the cord. Harrow watches it fall, and says nothing, and writes nothing. Sable rubs her left wrist, and looks at you once, for as long as it takes to be sure of a face. Then she walks south, toward the gate, and is not seen in Ashmarket again.",
+     "log": "Walked Sable to the Block on a rope, and let her go there. She did not stay in Ashmarket."
     }
    ]
   },
@@ -299,6 +357,44 @@
      ]
     }
    ]
+  },
+  "The Flats": {
+   "people": [
+    {
+     "name": "Sable",
+     "prompt": "Talk to Sable",
+     "body": "Sable2",
+     "cloth": [
+      0.05,
+      0.04,
+      0.03
+     ],
+     "x": -9.0,
+     "y": -26.8,
+     "facing": 25,
+     "stand": "crossed",
+     "when": "sab.side=2 c2=2",
+     "bumped": [
+      "Careful.",
+      "Mind.",
+      "Not here."
+     ],
+     "lines": [
+      {
+       "id": "sab_road",
+       "opens": true,
+       "words": "Harrow sent two. You take the fire. I'm on the road, in case any of them run for the gate. Don't look at me like that. It's four litres a walk, and I've fifty-two to go. If you do it soft, I'll see it. I see everything out here. It's what I was for."
+      }
+     ]
+    }
+   ]
   }
- }
+ },
+ "always": [
+  {
+   "when": "c2.warned sab.side=2 !sab.saw",
+   "does": "sab.saw=1 st.chainmen-5",
+   "said": "Sable was on the road when you spoke to Keziah. She did not come over. Harrow will have heard what was said by the time you are back inside the wall."
+  }
+ ]
 }

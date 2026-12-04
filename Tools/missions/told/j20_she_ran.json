@@ -1,0 +1,29 @@
+{
+ "about": "Stand surety: the net-mender runs, and the slip is worth nothing.",
+ "water": 10,
+ "marks": "j20=2",
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "thrown": 3
+  },
+  {
+   "talk": "A net-mender",
+   "hears": "Six litres",
+   "say": [
+    "Six litres. Give me the slip"
+   ]
+  },
+  {
+   "expect": "j20=3 j20.roll=3 water=4"
+  },
+  {
+   "set": "j20.due=0"
+  },
+  {
+   "expect": "j20=100 water=4"
+  }
+ ]
+}

@@ -1,128 +1,485 @@
 {
- "about": "C2, Four off the salt (for-review/design/faction-quests.md, 2.1). Harrow, at the Block: a drifter convoy has broken down outside the wall, and he wants four untagged adults fit for sale on the bed of the Chainmen's truck, which waits under the dam with Mace, his driver. Out by the wicket. Ways: go for the drifters at their fire west of the road, one at a time (the taking that there has always been: a fight in the dead end, and whoever is beaten walks behind on a rope); wait until their fire burns down and take the four who sleep furthest out, with a hand over each mouth, and nobody sees who came; tell the woman who speaks for them, Keziah, that the Block gives tags on credit, and they climb onto the truck themselves; warn her, so that the convoy is gone, and take four of the raiders who were stalking it instead; or buy four at the Drive-In, the raider camp in the south-east corner, at 24 L a head, which costs more than the work pays. Each is handed up at the truck ('hand:*': whoever is first on the rope); at four, Harrow pays at the Block. Marks: c2 (2 in hand, 3 four are on the truck, 100 paid), gate.out, c2.got (how many are on the truck), c2.soft (taken unseen, or all raiders: the Free Tags hold it less against the player), c2.quiet, c2.warned, c2.lied, c2.bought. CALLS THAT ARE MINE: nobody rides out, and no other collectors come; a rival Sable is not one of them; the four are not given names, trades and a line on the truck bed, and none of them comes back later; whoever is on the rope is handed up, the player's own people included.",
+ "about": "C2, Four off the salt (for-review/design/faction-quests.md, 2.1). Harrow, at the Block: a drifter convoy has broken down outside the wall, and he wants four untagged adults fit for sale on the bed of the Chainmen's truck, which waits under the dam with Mace, his driver. Out by the wicket. Ways: go for the drifters at their fire west of the road, one at a time (the taking that there has always been: a fight in the dead end, and whoever is beaten walks behind on a rope); wait until their fire burns down and take the four who sleep furthest out, with a hand over each mouth, and nobody sees who came; tell the woman who speaks for them, Keziah, that the Block gives tags on credit, and they climb onto the truck themselves; warn her, so that the convoy is gone, and take four of the raiders who were stalking it instead; or buy four at the Drive-In, the raider camp in the south-east corner, at 24 L a head, which costs more than the work pays. Each is handed up at the truck ('hand:*': whoever is first on the rope); at four, Harrow pays at the Block. Marks: c2 (2 in hand, 3 four are on the truck, 100 paid), gate.out, c2.got (how many are on the truck), c2.soft (taken unseen, or all raiders: the Free Tags hold it less against the player), c2.quiet, c2.warned, c2.lied, c2.bought. CALLS THAT ARE MINE: nobody rides out, and no other collectors come; the four are not given names, trades and a line on the truck bed, and none of them comes back later; whoever is on the rope is handed up, the player's own people included.",
  "key": "c2",
  "name": "Four off the salt",
  "faction": "chainmen",
  "giver": "Harrow, the Chainmen's collector, by Mother Ledger's table on Block Square",
  "steps": [
-  [2, "Harrow wants four people with no tags, fit to stand on a block. A drifter convoy has broken down outside the wall. Go out by the wicket in the outer gate (the Warden there has been told). The Chainmen's truck is under the dam, west of the gate: Mace, the driver, takes whoever you bring. The drifters' fire is south-west, off the road. There is a camp in the south-east corner that sells people by the head."],
-  [3, "Four are on the truck. Harrow pays at the Block."],
-  [100, "Four people off the salt went to the Block, and Harrow paid."]
+  [
+   2,
+   "Harrow wants four people with no tags, fit to stand on a block. A drifter convoy has broken down outside the wall. Go out by the wicket in the outer gate (the Warden there has been told). The Chainmen's truck is under the dam, west of the gate: Mace, the driver, takes whoever you bring. The drifters' fire is south-west, off the road. There is a camp in the south-east corner that sells people by the head."
+  ],
+  [
+   3,
+   "Four are on the truck. Harrow pays at the Block."
+  ],
+  [
+   100,
+   "Four people off the salt went to the Block, and Harrow paid."
+  ]
  ],
  "tally": [
-  {"words": "On the Chainmen's truck", "count": "c2.got", "of": 4},
-  {"words": "Back to Harrow at the Block", "when": "c2>=100"}
+  {
+   "words": "On the Chainmen's truck",
+   "count": "c2.got",
+   "of": 4
+  },
+  {
+   "words": "Back to Harrow at the Block",
+   "when": "c2>=100"
+  }
  ],
  "places": {
   "Block Square": {
    "lines": {
     "Harrow": [
      {
-      "id": "c2_offer", "opens": true, "when": "c1>=100 c1.caught!=1 !c2 st.chainmen>=-19",
+      "id": "c2_offer",
+      "opens": true,
+      "when": "c1>=100 c1.caught!=1 !c2 st.chainmen>=-19",
       "words": "You closed three slips. Here's the other half of the trade. A drifter convoy's broken down on the Outwash, the far side of the wall. Nobody out there has a tag, and Law Three says a neck with no tag belongs to whoever puts a collar on it. I want four, on their feet, fit to stand on a block. My truck's under the dam.",
       "answers": [
-       {"words": "Four. I will bring them.", "next": "c2_how", "does": "c2=2 gate.out=1", "log": "Took Harrow's work: four people with no tags, off the Outwash, onto the Chainmen's truck."},
-       {"words": "What does it pay?", "next": "c2_pay"},
-       {"words": "No."}
+       {
+        "words": "Four. I will bring them.",
+        "next": "c2_how",
+        "does": "c2=2 gate.out=1",
+        "log": "Took Harrow's work: four people with no tags, off the Outwash, onto the Chainmen's truck."
+       },
+       {
+        "words": "What does it pay?",
+        "next": "c2_pay"
+       },
+       {
+        "words": "No."
+       }
       ]
      },
      {
       "id": "c2_pay",
       "words": "Your share of four sales, after the book's fifth and the truck. About thirty-five litres. It's not the money. It's that I'll know you can do it.",
       "answers": [
-       {"words": "Four. I will bring them.", "next": "c2_how", "does": "c2=2 gate.out=1", "log": "Took Harrow's work: four people with no tags, off the Outwash, onto the Chainmen's truck."},
-       {"words": "No."}
+       {
+        "words": "Four. I will bring them.",
+        "next": "c2_how",
+        "does": "c2=2 gate.out=1",
+        "log": "Took Harrow's work: four people with no tags, off the Outwash, onto the Chainmen's truck."
+       },
+       {
+        "words": "No."
+       }
       ]
      },
-     {"id": "c2_how", "words": "Out by the wicket. The Warden's been told. Mace has the truck, west of the gate, under the wall. Blunt, if it comes to hitting. A dead one's worth nothing and a broken one's worth half. I don't care which four. I care that it's four."},
-     {"id": "c2_waiting", "opens": true, "when": "c2=2", "words": "The truck's still out. I count what's on it when it comes in."},
      {
-      "id": "c2_in", "opens": true, "when": "c2=3",
+      "id": "c2_how",
+      "words": "Out by the wicket. The Warden's been told. Mace has the truck, west of the gate, under the wall. Blunt, if it comes to hitting. A dead one's worth nothing and a broken one's worth half. I don't care which four. I care that it's four."
+     },
+     {
+      "id": "c2_waiting",
+      "opens": true,
+      "when": "c2=2",
+      "words": "The truck's still out. I count what's on it when it comes in."
+     },
+     {
+      "id": "c2_in",
+      "opens": true,
+      "when": "c2=3",
       "words": "Truck's in. Four on the bed, and all four standing. Mace says you didn't waste his night.",
       "answers": [
-       {"words": "Thirty-five litres.", "next": "c2_done", "does": "c2=100 water+35 st.chainmen+10 (c2.soft)st.freetags-5 (!c2.soft)st.freetags-10 (c2.lied)trust-2", "log": "Four off the salt are on the Block's book. Thirty-five litres from Harrow."}
+       {
+        "words": "Thirty-five litres.",
+        "next": "c2_done",
+        "does": "c2=100 water+35 st.chainmen+10 (c2.soft)st.freetags-5 (!c2.soft)st.freetags-10 (c2.lied)trust-2",
+        "log": "Four off the salt are on the Block's book. Thirty-five litres from Harrow."
+       }
       ]
      },
-     {"id": "c2_done", "words": "Thirty-five. They go up at the next sale. You'll see them again, some of them. That's the thing nobody tells you about this work. It's a small town."}
+     {
+      "id": "c2_done",
+      "words": "Thirty-five. They go up at the next sale. You'll see them again, some of them. That's the thing nobody tells you about this work. It's a small town."
+     }
     ]
    }
   },
   "The Flats": {
    "people": [
     {
-     "name": "Mace", "prompt": "Talk to the driver at the Chainmen's truck", "body": "Minder", "cloth": [0.05, 0.04, 0.03],
-     "x": -6.4, "y": -25.4, "facing": 160, "stand": "crossed", "of": "chainmen",
-     "taken": "took.mace", "fights": [3, 2, 2, 2], "when": "!took.mace",
-     "bumped": ["Mind the tail.", "Don't.", "You're in my light."],
+     "name": "Mace",
+     "prompt": "Talk to the driver at the Chainmen's truck",
+     "body": "Minder",
+     "cloth": [
+      0.05,
+      0.04,
+      0.03
+     ],
+     "x": -6.4,
+     "y": -25.4,
+     "facing": 160,
+     "stand": "crossed",
+     "of": "chainmen",
+     "taken": "took.mace",
+     "fights": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "when": "!took.mace",
+     "bumped": [
+      "Mind the tail.",
+      "Don't.",
+      "You're in my light."
+     ],
      "lines": [
-      {"id": "truck", "words": "Harrow's truck. If you've got nothing for the bed, don't stand at the tail. It makes the ones on it nervous."},
       {
-       "id": "c2_truck", "opens": true, "when": "c2=2",
+       "id": "truck",
+       "words": "Harrow's truck. If you've got nothing for the bed, don't stand at the tail. It makes the ones on it nervous."
+      },
+      {
+       "id": "c2_truck",
+       "opens": true,
+       "when": "c2=2",
        "words": "Harrow said four. No tags, on their feet. That fire west of the road's a convoy with its bonnet up. Or there's the Drive-In, under the screen, if you'd sooner pay than sweat. I don't get down off this truck. I count.",
        "answers": [
-        {"words": "One for the bed.", "when": "tow", "next": "c2_up", "does": "hand:* c2.got+1"},
-        {"words": "That is four.", "when": "c2.got>=4", "next": "c2_full", "does": "c2=3", "log": "Four are on the Chainmen's truck."},
-        {"words": "Not yet."}
+        {
+         "words": "One for the bed.",
+         "when": "tow",
+         "next": "c2_up",
+         "does": "hand:* c2.got+1"
+        },
+        {
+         "words": "That is four.",
+         "when": "c2.got>=4",
+         "next": "c2_full",
+         "does": "c2=3",
+         "log": "Four are on the Chainmen's truck."
+        },
+        {
+         "words": "Not yet."
+        }
        ]
       },
-      {"id": "c2_up", "words": "Up. Sit. Don't talk to the others."},
-      {"id": "c2_full", "words": "Four. That's the count. I'll have them at the Holding Yard before the watch changes. Harrow pays at the Block, not here."},
-      {"id": "c2_gone", "opens": true, "when": "c2=3", "words": "Counted and done. See Harrow."}
+      {
+       "id": "c2_up",
+       "words": "Up. Sit. Don't talk to the others."
+      },
+      {
+       "id": "c2_full",
+       "words": "Four. That's the count. I'll have them at the Holding Yard before the watch changes. Harrow pays at the Block, not here."
+      },
+      {
+       "id": "c2_gone",
+       "opens": true,
+       "when": "c2=3",
+       "words": "Counted and done. See Harrow."
+      }
      ]
     },
     {
-     "name": "Keziah", "prompt": "Talk to the woman at the drifters' fire", "body": "Keziah", "cloth": [0.07, 0.05, 0.04],
-     "x": -20.2, "y": -73.6, "facing": 60, "stand": "stand_f",
+     "name": "Keziah",
+     "prompt": "Talk to the woman at the drifters' fire",
+     "body": "Keziah",
+     "cloth": [
+      0.07,
+      0.05,
+      0.04
+     ],
+     "x": -20.2,
+     "y": -73.6,
+     "facing": 60,
+     "stand": "stand_f",
      "when": "c2=2 !c2.warned !c2.lied !c2.quiet",
-     "bumped": ["Careful, child.", "Mind the pot.", "We've little enough room."],
+     "bumped": [
+      "Careful, child.",
+      "Mind the pot.",
+      "We've little enough room."
+     ],
      "lines": [
       {
-       "id": "c2_fire", "opens": true,
+       "id": "c2_fire",
+       "opens": true,
        "words": "You've come out of that gate, so you're one of theirs, or you want something. We lost the van's water pump four days back. There's nine of us, and two can't walk far. I'm Keziah. I talk for them. Is there water in that town for people like us, or only a price?",
        "answers": [
-        {"words": "The Block gives tags on credit. Thirty litres, paid off in work. That truck under the dam will carry four of you in tonight.", "next": "c2_lie", "does": "c2.lied=1 c2.got+4", "log": "Told the drifters the Block gives tags on credit. Four of them climbed onto the Chainmen's truck themselves."},
-        {"words": "That truck under the dam is collectors, and they have been sent for four of you. Go. Now, while the fire is still lit.", "next": "c2_warn", "does": "c2.warned=1 c2.soft=1 st.freetags+5", "log": "Warned the drifters that collectors had been sent for them."},
-        {"words": "Only a price."}
+        {
+         "words": "The Block gives tags on credit. Thirty litres, paid off in work. That truck under the dam will carry four of you in tonight.",
+         "next": "c2_lie",
+         "does": "c2.lied=1 c2.got+4",
+         "log": "Told the drifters the Block gives tags on credit. Four of them climbed onto the Chainmen's truck themselves."
+        },
+        {
+         "words": "That truck under the dam is collectors, and they have been sent for four of you. Go. Now, while the fire is still lit.",
+         "next": "c2_warn",
+         "does": "c2.warned=1 c2.soft=1 st.freetags+5",
+         "log": "Warned the drifters that collectors had been sent for them."
+        },
+        {
+         "words": "Only a price."
+        }
        ]
       },
-      {"id": "c2_lie", "words": "Credit. Tags, on credit. You hear that? Tobias, Lucía, take the two boys and go with this one. Work's work. We've worked for worse than water. God keep you for telling us."},
-      {"id": "c2_warn", "words": "Collectors. I thought that was a truck with a cage on it. Up! All of you, up, leave the van. We go by the rocks. I won't forget a face that said that to me. There's four more out there in the dark who've been watching us for two nights, and they're not ours."}
+      {
+       "id": "c2_lie",
+       "words": "Credit. Tags, on credit. You hear that? Tobias, Lucía, take the two boys and go with this one. Work's work. We've worked for worse than water. God keep you for telling us."
+      },
+      {
+       "id": "c2_warn",
+       "words": "Collectors. I thought that was a truck with a cage on it. Up! All of you, up, leave the van. We go by the rocks. I won't forget a face that said that to me. There's four more out there in the dark who've been watching us for two nights, and they're not ours."
+      }
      ]
     },
-    {"name": "A drifter", "body": "Folk01", "cloth": [0.06, 0.05, 0.04], "x": -22.8, "y": -76.8, "facing": 30, "stand": "stand", "no_tag": true, "when": "c2=2 !c2.warned !c2.lied"},
-    {"name": "A drifter", "body": "Folk09", "cloth": [0.05, 0.05, 0.045], "x": -19.0, "y": -77.2, "facing": 340, "stand": "stand", "no_tag": true, "when": "c2=2 !c2.warned !c2.lied"},
-    {"name": "A drifter", "body": "Folk02", "cloth": [0.05, 0.045, 0.04], "x": -26.4, "y": -73.0, "facing": 100, "stand": "stand_f", "no_tag": true, "when": "c2=2 !c2.warned !c2.lied"},
-    {"name": "A drifter", "body": "Folk10", "cloth": [0.045, 0.045, 0.05], "x": -17.4, "y": -71.2, "facing": 220, "stand": "stand_f", "no_tag": true, "when": "c2=2 !c2.warned !c2.lied"},
-
-    {"name": "A raider", "body": "Meat07", "cloth": [0.09, 0.04, 0.03], "x": -28.6, "y": -47.6, "facing": 200, "stand": "crossed", "no_tag": true, "when": "c2=2"},
-    {"name": "A raider", "body": "Try08", "cloth": [0.09, 0.04, 0.03], "x": -33.0, "y": -41.6, "facing": 170, "stand": "stand_f", "no_tag": true, "when": "c2=2"},
-    {"name": "A raider", "body": "Meat09", "cloth": [0.08, 0.04, 0.03], "x": 16.4, "y": -55.0, "facing": 250, "stand": "stand_f", "no_tag": true, "when": "c2=2"},
-    {"name": "A raider", "body": "Meat12", "cloth": [0.08, 0.04, 0.03], "x": 21.0, "y": -50.4, "facing": 230, "stand": "stand_f", "no_tag": true, "when": "c2=2"},
-
     {
-     "name": "Crane", "prompt": "Talk to the man at the Drive-In's fire", "body": "Crane", "cloth": [0.06, 0.05, 0.03],
-     "x": 29.6, "y": -90.6, "facing": 320, "stand": "hips",
-     "bumped": ["Easy.", "Look with your eyes.", "You break it, you bought it."],
+     "name": "A drifter",
+     "body": "Folk01",
+     "cloth": [
+      0.06,
+      0.05,
+      0.04
+     ],
+     "x": -22.8,
+     "y": -76.8,
+     "facing": 30,
+     "stand": "stand",
+     "no_tag": true,
+     "when": "c2=2 !c2.warned !c2.lied"
+    },
+    {
+     "name": "A drifter",
+     "body": "Folk09",
+     "cloth": [
+      0.05,
+      0.05,
+      0.045
+     ],
+     "x": -19.0,
+     "y": -77.2,
+     "facing": 340,
+     "stand": "stand",
+     "no_tag": true,
+     "when": "c2=2 !c2.warned !c2.lied"
+    },
+    {
+     "name": "A drifter",
+     "body": "Folk02",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -26.4,
+     "y": -73.0,
+     "facing": 100,
+     "stand": "stand_f",
+     "no_tag": true,
+     "when": "c2=2 !c2.warned !c2.lied"
+    },
+    {
+     "name": "A drifter",
+     "body": "Folk10",
+     "cloth": [
+      0.045,
+      0.045,
+      0.05
+     ],
+     "x": -17.4,
+     "y": -71.2,
+     "facing": 220,
+     "stand": "stand_f",
+     "no_tag": true,
+     "when": "c2=2 !c2.warned !c2.lied"
+    },
+    {
+     "name": "A raider",
+     "body": "Meat07",
+     "cloth": [
+      0.09,
+      0.04,
+      0.03
+     ],
+     "x": -28.6,
+     "y": -47.6,
+     "facing": 200,
+     "stand": "crossed",
+     "no_tag": true,
+     "when": "c2=2"
+    },
+    {
+     "name": "A raider",
+     "body": "Try08",
+     "cloth": [
+      0.09,
+      0.04,
+      0.03
+     ],
+     "x": -33.0,
+     "y": -41.6,
+     "facing": 170,
+     "stand": "stand_f",
+     "no_tag": true,
+     "when": "c2=2"
+    },
+    {
+     "name": "A raider",
+     "body": "Meat09",
+     "cloth": [
+      0.08,
+      0.04,
+      0.03
+     ],
+     "x": 16.4,
+     "y": -55.0,
+     "facing": 250,
+     "stand": "stand_f",
+     "no_tag": true,
+     "when": "c2=2"
+    },
+    {
+     "name": "A raider",
+     "body": "Meat12",
+     "cloth": [
+      0.08,
+      0.04,
+      0.03
+     ],
+     "x": 21.0,
+     "y": -50.4,
+     "facing": 230,
+     "stand": "stand_f",
+     "no_tag": true,
+     "when": "c2=2"
+    },
+    {
+     "name": "Crane",
+     "prompt": "Talk to the man at the Drive-In's fire",
+     "body": "Crane",
+     "cloth": [
+      0.06,
+      0.05,
+      0.03
+     ],
+     "x": 29.6,
+     "y": -90.6,
+     "facing": 320,
+     "stand": "hips",
+     "bumped": [
+      "Easy.",
+      "Look with your eyes.",
+      "You break it, you bought it."
+     ],
      "lines": [
       {
-       "id": "drive_in", "opens": true,
+       "id": "drive_in",
+       "opens": true,
        "words": "Drive-In. People, by the head. Twenty-four litres each, fit to stand. I don't ask where you're walking them, and you don't ask where I found them. No tags on any of mine, so nobody's going to come and say you can't.",
        "answers": [
-        {"words": "Four. Ninety-six litres.", "when": "c2=2 !c2.cap1", "needs": "water>=96", "next": "c2_bought", "does": "water-96 lead:c2.cap1 lead:c2.cap2 lead:c2.cap3 lead:c2.cap4 c2.bought=1 c2.soft=1", "log": "Bought four people at the Drive-In, for ninety-six litres."},
-        {"words": "Not buying."}
+        {
+         "words": "Four. Ninety-six litres.",
+         "when": "c2=2 !c2.cap1",
+         "needs": "water>=96",
+         "next": "c2_bought",
+         "does": "water-96 lead:c2.cap1 lead:c2.cap2 lead:c2.cap3 lead:c2.cap4 c2.bought=1 c2.soft=1",
+         "log": "Bought four people at the Drive-In, for ninety-six litres."
+        },
+        {
+         "words": "Two. Forty-eight litres.",
+         "when": "j15=2 !c2.cap3 !c2.cap4",
+         "needs": "water>=48",
+         "next": "j15_bought",
+         "does": "water-48 lead:c2.cap3 lead:c2.cap4",
+         "log": "Bought two people at the Drive-In, for Ham Rask's card."
+        },
+        {
+         "words": "Two, for thirty. You know who is asking.",
+         "when": "j15=2 !c2.cap3 !c2.cap4 fear>=6",
+         "needs": "water>=30",
+         "next": "j15_bought",
+         "does": "water-30 lead:c2.cap3 lead:c2.cap4",
+         "log": "Had two people of the Drive-In for thirty litres, for Ham Rask's card."
+        },
+        {
+         "words": "Not buying."
+        }
        ]
       },
-      {"id": "c2_bought", "words": "Ninety-six. They're roped already, saves you the trouble. Walk them slow. The tall one bolts if you let the rope go slack. Pleasure."}
+      {
+       "id": "c2_bought",
+       "words": "Ninety-six. They're roped already, saves you the trouble. Walk them slow. The tall one bolts if you let the rope go slack. Pleasure."
+      },
+      {
+       "id": "j15_bought",
+       "words": "Two. For Rask's cold room, is it? I don't ask. They'll walk. The quiet one is stronger than he looks: tell the caller, and he'll get a better card out of him."
+      }
      ]
     },
-    {"name": "A captive", "body": "Mix05", "cloth": [0.05, 0.045, 0.04], "collared": true, "x": 22.2, "y": -92.6, "facing": 20, "stand": "stand", "taken": "c2.cap1", "when": "!c2.cap1"},
-    {"name": "A captive", "body": "Mix09", "cloth": [0.05, 0.045, 0.04], "collared": true, "x": 23.6, "y": -92.2, "facing": 350, "stand": "stand_f", "taken": "c2.cap2", "when": "!c2.cap2"},
-    {"name": "A captive", "body": "Mix06", "cloth": [0.05, 0.045, 0.04], "collared": true, "x": 24.9, "y": -92.8, "facing": 330, "stand": "stand", "taken": "c2.cap3", "when": "!c2.cap3"},
-    {"name": "A captive", "body": "Aera", "cloth": [0.05, 0.045, 0.04], "collared": true, "x": 21.2, "y": -91.2, "facing": 40, "stand": "stand_f", "taken": "c2.cap4", "when": "!c2.cap4"}
+    {
+     "name": "A captive",
+     "body": "Mix05",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "collared": true,
+     "x": 22.2,
+     "y": -92.6,
+     "facing": 20,
+     "stand": "stand",
+     "taken": "c2.cap1",
+     "when": "!c2.cap1"
+    },
+    {
+     "name": "A captive",
+     "body": "Mix09",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "collared": true,
+     "x": 23.6,
+     "y": -92.2,
+     "facing": 350,
+     "stand": "stand_f",
+     "taken": "c2.cap2",
+     "when": "!c2.cap2"
+    },
+    {
+     "name": "A captive",
+     "body": "Mix06",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "collared": true,
+     "x": 24.9,
+     "y": -92.8,
+     "facing": 330,
+     "stand": "stand",
+     "taken": "c2.cap3",
+     "when": "!c2.cap3"
+    },
+    {
+     "name": "A captive",
+     "body": "Aera",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "collared": true,
+     "x": 21.2,
+     "y": -91.2,
+     "facing": 40,
+     "stand": "stand_f",
+     "taken": "c2.cap4",
+     "when": "!c2.cap4"
+    }
    ],
    "doors": [
     {
-     "prompt": "Wait until the drifters' fire burns down, and take the four who sleep furthest out", "x": -30.6, "y": -81.6, "when": "c2=2 !c2.warned !c2.lied !c2.quiet",
+     "prompt": "Wait until the drifters' fire burns down, and take the four who sleep furthest out",
+     "x": -30.6,
+     "y": -81.6,
+     "when": "c2=2 !c2.warned !c2.lied !c2.quiet",
      "does": "lead:took.the_flats_a_drifter_1 lead:took.the_flats_a_drifter_2 lead:took.the_flats_a_drifter_3 lead:took.the_flats_a_drifter_4 c2.quiet=1 c2.soft=1",
      "said": "You lie in the salt until the fire is embers. Four of them sleep under the far tarp, away from the others, because they are the ones who keep watch and they have kept it for four nights. A hand over a mouth, a knee in a back, a rope. Four times. Nobody at the fire wakes. In the morning the others will count, and not know who came.",
      "log": "Took four of the drifters in their sleep, from under the far tarp, and nobody saw who came."

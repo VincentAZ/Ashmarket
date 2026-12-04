@@ -1,5 +1,5 @@
 {
- "about": "The Last Call's job board (for-review/design/faction-quests.md, 6: side jobs). Dolores pins the cards and takes a litre for each one pulled. The board is talked to as a thing that is read (a person who is 'unseen'): its answers are the cards. A card pulled sets that job's mark to 2; what each job is, is in its own list (j1_copper_run.json and the rest). Jobs that pay at the board are handed in here. Marks: each job's own. The bounty cards are 'the better tier' that Dolores gives for her tabs (d1): until that is done, their clips are empty. A bounty posted against the player (the mark 'bounty') is a card on it. CALLS THAT ARE MINE: fifteen of the design's twenty cards are built (four more with the Kiln, 3 December), the ones that can be done in the places there are: empties, somebody else's tanker, new meat and skilled hands are not built. A repeatable card comes back three days after it is paid.",
+ "about": "The Last Call's job board (for-review/design/faction-quests.md, 6: side jobs). Dolores pins the cards and takes a litre for each one pulled. The board is talked to as a thing that is read (a person who is 'unseen'): its answers are the cards. A card pulled sets that job's mark to 2; what each job is, is in its own list (j1_copper_run.json and the rest). Jobs that pay at the board are handed in here. Marks: each job's own. The bounty cards are 'the better tier' that Dolores gives for her tabs (d1): until that is done, their clips are empty. A bounty posted against the player (the mark 'bounty') is a card on it. CALLS THAT ARE MINE: nineteen of the design's twenty cards are built (four with the Kiln and four more on 3 December; J8, somebody else's tanker, is the one that is not), the ones that can be done in the places there are: empties, somebody else's tanker, new meat and skilled hands are not built. A repeatable card comes back three days after it is paid.",
  "key": "jobs",
  "name": "The jobs board",
  "faction": "",
@@ -113,6 +113,13 @@
          "log": "Pulled a card at the Last Call: Filter sand."
         },
         {
+         "words": "EMPTIES. Twenty unbroken bottles for the bars on Rotgut Row. A litre a bottle, at The Sump. (1 L)",
+         "when": "!j3",
+         "needs": "water>=1",
+         "does": "water-1 j3=2",
+         "log": "Pulled a card at the Last Call: Empties."
+        },
+        {
          "words": "Back.",
          "next": "board"
         }
@@ -163,6 +170,20 @@
          "needs": "water>=1",
          "does": "water-1 j11=2 gate.out=1",
          "log": "Pulled a card at the Last Call: Three days' rope."
+        },
+        {
+         "words": "NEW MEAT. Ham Rask wants two untagged adults fit for the cage, alive and walking. 20 L each. See Chalk. (1 L)",
+         "when": "!j15 c2!=2",
+         "needs": "water>=1",
+         "does": "water-1 j15=2 gate.out=1",
+         "log": "Pulled a card at the Last Call: New meat."
+        },
+        {
+         "words": "SKILLED HANDS. Garrick Thole wants one untagged mechanic off the Flats, unhurt. 30 L, through Harrow. Half for him hurt. (1 L)",
+         "when": "!j16",
+         "needs": "water>=1",
+         "does": "water-1 j16=2 gate.out=1",
+         "log": "Pulled a card at the Last Call: Skilled hands."
         },
         {
          "words": "Back.",
@@ -218,6 +239,13 @@
          "needs": "water>=1",
          "does": "water-1 j18=2",
          "log": "Pulled a card at the Last Call: Eight short."
+        },
+        {
+         "words": "STAND SURETY. A tag-holder two days from default, over six litres. Cover it, and hold the slip. (1 L)",
+         "when": "!j20",
+         "needs": "water>=1",
+         "does": "water-1 j20=2",
+         "log": "Pulled a card at the Last Call: Stand surety."
         },
         {
          "words": "Back.",
@@ -302,6 +330,22 @@
   {
    "when": "j11=100 day>=@j11.back",
    "does": "j11=0 j11.who=0"
+  },
+  {
+   "when": "j3=100 day>=@j3.back",
+   "does": "j3=0 j3.roll=0"
+  },
+  {
+   "when": "j15=100 day>=@j15.back",
+   "does": "j15=0 c2.cap3=0 c2.cap4=0"
+  },
+  {
+   "when": "j16=100 day>=@j16.back",
+   "does": "j16=0 j16.who=0 j16.who.out=0"
+  },
+  {
+   "when": "j20=100 day>=@j20.back",
+   "does": "j20=0 j20.roll=0 j20.due=0"
   }
  ]
 }

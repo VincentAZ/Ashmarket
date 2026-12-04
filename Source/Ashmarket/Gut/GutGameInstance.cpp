@@ -184,6 +184,12 @@ FGutStoryCard UGutGameInstance::GetStoryCard() const
 		Card.bSingle = true;
 		Card.Whose = TEXT("Mother Ledger");
 		Card.Mark = TEXT("take");
+
+		// a rival Sable works for the book, and it is she who is named to stand for it ("sab.side" 2)
+		if (Story.Marks.FindRef(FName("sab.side")) == 2)
+		{
+			Card.Names = { TEXT("Sable") };
+		}
 	}
 
 	return Card;

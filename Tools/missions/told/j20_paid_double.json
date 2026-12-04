@@ -1,0 +1,46 @@
+{
+ "about": "Stand surety: six litres for a net-mender's slip, and twelve back when it falls due.",
+ "water": 10,
+ "marks": "",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The clipped corners",
+    "STAND SURETY"
+   ]
+  },
+  {
+   "expect": "j20=2 water=9"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "thrown": 1
+  },
+  {
+   "talk": "A net-mender",
+   "hears": "Six litres",
+   "say": [
+    "Six litres. Give me the slip"
+   ]
+  },
+  {
+   "expect": "j20=3 j20.roll=1 water=3 trust=41"
+  },
+  {
+   "set": "j20.due=0"
+  },
+  {
+   "expect": "j20=100 water=15"
+  },
+  {
+   "gone": "A net-mender"
+  }
+ ]
+}

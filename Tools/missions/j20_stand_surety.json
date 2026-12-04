@@ -1,0 +1,84 @@
+{
+ "about": "Side job J20, Stand surety (comes back). A tag-holder is two days from default over six litres: a net-mender on Main Street, by the fire drum under the lamp. Cover it and hold the slip. One time in three she pays back double; one in three she pays the six; one in three she runs. It is known four days on. Marks: j20 (2 pulled, 3 the slip is held, 100 over), j20.roll, j20.due, j20.back. CALLS THAT ARE MINE: it is known in four days and not 'within the month'; the slip is not a thing in the bag.",
+ "key": "j20",
+ "name": "Stand surety",
+ "faction": "",
+ "giver": "The jobs board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Stand surety: a net-mender on Main Street is two days from default over six litres. She is by the fire drum on the east side, north of the tea stall."
+  ],
+  [
+   3,
+   "You hold a slip for six litres. In four days you will know what it was worth."
+  ],
+  [
+   100,
+   "Stand surety: over."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "Main Street": {
+   "people": [
+    {
+     "name": "A net-mender",
+     "prompt": "Talk to the woman by the fire drum",
+     "body": "Folk14",
+     "cloth": [
+      0.06,
+      0.055,
+      0.05
+     ],
+     "x": 3.5,
+     "y": 103.4,
+     "facing": 115,
+     "stand": "clasp",
+     "when": "j20=2",
+     "lines": [
+      {
+       "id": "j20_ask",
+       "opens": true,
+       "words": "You've come off the board. I didn't think anybody would. Six litres. That's all it is. I mend nets, and there's been no lake for nets since before I was born, so I mend sacking. Two days and it's the Block for six litres. I'd pay it back. Everybody says that. I would.",
+       "answers": [
+        {
+         "words": "Six litres. Give me the slip.",
+         "needs": "water>=6",
+         "next": "j20_held",
+         "does": "water-6 j20=3 j20.roll=?3 j20.due=@day+4 trust+1",
+         "log": "Stood surety for a net-mender on Main Street: six litres, and her slip in my hand."
+        },
+        {
+         "words": "I cannot.",
+         "does": "j20=100 j20.back=@day+3"
+        }
+       ]
+      },
+      {
+       "id": "j20_held",
+       "words": "... It's my name on that. It's the only thing with my name on it that isn't in her book. Four days. I'll find you."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "always": [
+  {
+   "when": "j20=3 day>=@j20.due j20.roll=1",
+   "does": "water+12 j20=100 j20.back=@day+3 trust+1",
+   "said": "The net-mender finds you. Twelve litres, counted twice, in a sacking purse she has sewn for it. She has work: the Guild wants cargo nets. She does not stay to be thanked."
+  },
+  {
+   "when": "j20=3 day>=@j20.due j20.roll=2",
+   "does": "water+6 j20=100 j20.back=@day+3",
+   "said": "The net-mender finds you. Six litres, to the day. She takes the slip back, and tears it in four, and puts the pieces in the fire drum one at a time."
+  },
+  {
+   "when": "j20=3 day>=@j20.due j20.roll=3",
+   "does": "j20=100 j20.back=@day+3",
+   "said": "The net-mender is not by the fire drum, and nobody on the street has seen her since the day you paid. You hold a slip for six litres against a name."
+  }
+ ]
+}

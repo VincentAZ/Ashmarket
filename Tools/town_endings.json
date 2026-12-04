@@ -58,6 +58,14 @@
      "words": "SABLE\n\nSable, who would not finish you, was still standing outside the fighters' door, working out what she thought of you. You never asked."
     },
     {
+     "when": "sab.side=3",
+     "words": "SABLE\n\nYou cut the tag off Sable and sold her at the Block for forty-five litres. She is on a bill at the Gut again, on the third rung, under a name the caller gave her. She fights with her left side turned away. Nobody has told her who puts water on her."
+    },
+    {
+     "when": "sab.side=5",
+     "words": "SABLE\n\nMother Ledger named Sable to stand for the book, and you killed her for it in the Gut, under Law 4, with the whole town on the rail. She fought with her left side turned away. Fifty-two litres of what she owed were still on the page."
+    },
+    {
      "when": "dr4.how=1",
      "words": "Three slips are struck in the Block's book: Edda Calder, Dipper, Joss Ridley. Your number is written beside them."
     },
@@ -340,6 +348,14 @@
      "words": "SABLE\n\nSable is a line in your book now: sixty litres, to Ham Rask, for a kill the crowd did not get. It is in your hand to strike. You have not decided."
     },
     {
+     "when": "sab.side=3",
+     "words": "SABLE\n\nYou cut the tag off Sable and sold her at the Block for forty-five litres. She is on a bill at the Gut again, on the third rung, under a name the caller gave her. She fights with her left side turned away. Nobody has told her who puts water on her."
+    },
+    {
+     "when": "sab.side=5",
+     "words": "SABLE\n\nMother Ledger named Sable to stand for the book, and you killed her for it in the Gut, under Law 4, with the whole town on the rail. She fought with her left side turned away. Fifty-two litres of what she owed were still on the page."
+    },
+    {
      "when": "take.page=1",
      "words": "Your own page is struck. The litre in the Kiln is gone from the book, and so is everything after it. Nobody but Margin knows it was ever there."
     },
@@ -586,6 +602,14 @@
      "words": "SABLE\n\nSable was at the gate when you went out rich. She said nothing, and did not move aside."
     },
     {
+     "when": "sab.side=3",
+     "words": "SABLE\n\nYou cut the tag off Sable and sold her at the Block for forty-five litres. She is on a bill at the Gut again, on the third rung, under a name the caller gave her. She fights with her left side turned away. Nobody has told her who puts water on her."
+    },
+    {
+     "when": "sab.side=5",
+     "words": "SABLE\n\nMother Ledger named Sable to stand for the book, and you killed her for it in the Gut, under Law 4, with the whole town on the rail. She fought with her left side turned away. Fifty-two litres of what she owed were still on the page."
+    },
+    {
      "when": "",
      "words": "MOTHER LEDGER\n\nThey kept her. Only she and Margin can read her short hand, and Margin cannot read all of it. She sits at a clerk's desk with the book open in front of her, and reads it aloud, for whoever owns it this year."
     },
@@ -814,6 +838,14 @@
     {
      "when": "sable=2 !sab.side",
      "words": "SABLE\n\nThe sixty litres Sable signed for burned with everything else. She owes nobody, for the first time since the cell. So do you."
+    },
+    {
+     "when": "sab.side=3",
+     "words": "SABLE\n\nYou cut the tag off Sable and sold her at the Block for forty-five litres. She is on a bill at the Gut again, on the third rung, under a name the caller gave her. She fights with her left side turned away. Nobody has told her who puts water on her."
+    },
+    {
+     "when": "sab.side=5",
+     "words": "SABLE\n\nMother Ledger named Sable to stand for the book, and you killed her for it in the Gut, under Law 4, with the whole town on the rail. She fought with her left side turned away. Fifty-two litres of what she owed were still on the page."
     },
     {
      "when": "ledger=5",

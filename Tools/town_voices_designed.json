@@ -777,6 +777,43 @@
   "to_be_looked_at": [],
   "voice_id": "zKT0AqvyCTLNNoAJOoh6"
  },
+ "Main Street/A net-mender": {
+  "chosen": "2026-12-04",
+  "description": "American English, plain working speech. A woman of about fifty who mends nets and sacking for a living and is frightened of a debt. A low, careful, proud voice that is trying not to plead, and nearly manages it. A natural, unpolished speaking voice.",
+  "first_said": "You've come off the board. I didn't think anybody would. Six litres. That's all it is. I mend nets, and there's been no lake for nets since before I was born, so I mend sacking. Two days and it's the Block for six litres. I'd pay it back. Everybody says that. I would. ... It's my name on that. It's the only thing with my name on it that isn't in her book. Four days.",
+  "generated_voice_id": "0qUYqe4C8fYtRRY3BF5K",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.004,
+   "air": -14.747,
+   "background": 4.212,
+   "body": 0.495,
+   "coloration": 4.522,
+   "low": 0.45,
+   "nisqa": 4.77,
+   "note": 193.746,
+   "read_back": 1.0,
+   "roll": 6761.426,
+   "utmos": 4.413
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.007,
+   "air": -14.586,
+   "background": 4.179,
+   "body": 0.348,
+   "coloration": 4.497,
+   "low": 0.348,
+   "nisqa": 4.755,
+   "note": 164.814,
+   "read_back": 1.0,
+   "roll": 7332.056,
+   "utmos": 4.476
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "0qUYqe4C8fYtRRY3BF5K"
+ },
  "Main Street/A woman with no litre": {
   "chosen": "2026-11-30",
   "description": "American English. A woman in her late twenties who has no money for a toll. Quick, anxious, a little high, trying to sound reasonable and not quite managing it, talking too fast. A little breathy, frightened underneath. A natural, unpolished speaking voice.",
@@ -2530,6 +2567,43 @@
   "route": "designed",
   "to_be_looked_at": [],
   "voice_id": "XwUWbQOjNZ3pFbaM1OcE"
+ },
+ "The Flats/A mechanic": {
+  "chosen": "2026-12-04",
+  "description": "American English, plain working speech. A man of about forty-five who has kept old engines running all his life. A tired, slow, practical voice, a little hoarse from dust, talking half to himself, with the plain trust of somebody who has not been lied to much. A natural, unpolished speaking voice.",
+  "first_said": "It's the lift pump. It's always the lift pump. They'll give me four litres to get it to the wall, and then they'll shut the wicket on me. ... You're not Pump. What do you want with me? Eight a day? For hands? ... I'll get my roll. You'd not lie to a man about a bed. Steady. Watch where you're going. There's room to go round.",
+  "generated_voice_id": "Z52LEzk2KrsGlPvhlC0g",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.001,
+   "air": -23.016,
+   "background": 4.209,
+   "body": 0.249,
+   "coloration": 4.26,
+   "low": 0.249,
+   "nisqa": 4.179,
+   "note": 141.014,
+   "read_back": 1.0,
+   "roll": 4005.176,
+   "utmos": 4.348
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.003,
+   "air": -21.197,
+   "background": 4.199,
+   "body": 0.391,
+   "coloration": 4.523,
+   "low": 0.391,
+   "nisqa": 4.726,
+   "note": 113.879,
+   "read_back": 1.0,
+   "roll": 4091.309,
+   "utmos": 4.414
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "Z52LEzk2KrsGlPvhlC0g"
  },
  "The Flats/A raider": {
   "chosen": "2026-12-03",

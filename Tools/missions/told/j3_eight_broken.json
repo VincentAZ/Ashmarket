@@ -1,0 +1,34 @@
+{
+ "about": "Empties: eight of the twenty are glass by the time they reach The Sump.",
+ "water": 10,
+ "marks": "j3=2",
+ "steps": [
+  {
+   "place": "The Bones"
+  },
+  {
+   "thrown": 1
+  },
+  {
+   "door": "Fill a crate with unbroken bottles"
+  },
+  {
+   "wait": 5.5
+  },
+  {
+   "expect": "j3=3 j3.roll=1"
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "Big Lottie",
+   "say": [
+    "Twenty bottles"
+   ]
+  },
+  {
+   "expect": "j3=100 water=22"
+  }
+ ]
+}

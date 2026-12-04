@@ -1,0 +1,50 @@
+{
+ "about": "Skilled hands: the mechanic comes on a lie, unhurt, and Harrow pays thirty.",
+ "water": 10,
+ "marks": "gate.out=1 d1=100",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The bounty cards",
+    "SKILLED HANDS"
+   ]
+  },
+  {
+   "expect": "j16=2"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "here": "A mechanic"
+  },
+  {
+   "talk": "A mechanic",
+   "hears": "the lift pump",
+   "say": [
+    "There is paid work in the Bones"
+   ]
+  },
+  {
+   "expect": "held.j16.who tow=1 trust=39"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Harrow",
+   "hears": "Thole's mechanic",
+   "say": [
+    "Thirty"
+   ]
+  },
+  {
+   "expect": "j16=100 water=39 tow=0 st.chainmen=3"
+  }
+ ]
+}

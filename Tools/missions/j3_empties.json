@@ -1,0 +1,59 @@
+{
+ "about": "Side job J3, Empties (comes back). Twenty unbroken bottles for the bars on Rotgut Row, out of the drift in the open lot in the Bones; a litre a bottle from Big Lottie. One time in three somebody puts a shoulder into the player on the Row and eight of them are glass. Marks: j3 (2 pulled, 3 a crate is filled, 100 paid), j3.roll, j3.back. CALLS THAT ARE MINE: the bottles break by a throw, and not by a blow taken on the way, since nobody strikes the player in the street.",
+ "key": "j3",
+ "name": "Empties",
+ "faction": "",
+ "giver": "The jobs board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Empties: twenty unbroken bottles for the bars on Rotgut Row. There is a drift of them in the open lot at the far end of the Bones. Big Lottie, at The Sump, pays a litre a bottle."
+  ],
+  [
+   3,
+   "You have a crate of bottles. Big Lottie, at The Sump on Rotgut Row, pays a litre for each that is whole."
+  ],
+  [
+   100,
+   "Empties: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Bones": {
+   "doors": [
+    {
+     "prompt": "Fill a crate with unbroken bottles",
+     "x": 376.4,
+     "y": 258.2,
+     "when": "j3=2",
+     "does": "j3=3 j3.roll=?3 dark:4",
+     "said": "The lake left them in a long drift against the lot's back wall: brown, green, clear, most of them broken at the neck. An hour on your knees finds twenty that are not. They ring against one another all the way down the Skip.",
+     "log": "Filled a crate with twenty unbroken bottles, in the Bones."
+    }
+   ]
+  },
+  "Rotgut Row": {
+   "lines": {
+    "Big Lottie": [
+     {
+      "id": "j3_whole",
+      "ask": "Twenty bottles, for the Row.",
+      "when": "j3=3 j3.roll!=1",
+      "words": "Twenty. Hold one up. ... No chips at the lip, I'll say that. A litre each, and I'll have them full and sold before you've spent it. Twenty.",
+      "does": "water+20 j3=100 j3.back=@day+3",
+      "log": "Sold Big Lottie twenty bottles: 20 L."
+     },
+     {
+      "id": "j3_broken",
+      "ask": "Twenty bottles, for the Row.",
+      "when": "j3=3 j3.roll=1",
+      "words": "Twenty, you said. I count twelve, and a crate of glass. Somebody put a shoulder into you under the wing, didn't they? They do that. They sell the cullet to Fen. Twelve litres, and count yourself lucky I don't charge for the sweeping.",
+      "does": "water+12 j3=100 j3.back=@day+3",
+      "log": "Sold Big Lottie the twelve bottles that were still whole: 12 L."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,127 @@
+{
+ "about": "Side job J16, Skilled hands (comes back). Garrick Thole wants one untagged mechanic from the Flats, unhurt: 30 L, through Harrow at the Block; a hurt one pays half. A drifter mechanic is at the Pump's stopped tanker, outside the wall. He comes unhurt on a lie (work in the Bones, on a winch crew: 'lead:j16.who'), or is beaten (deed 'beat') and walks in hurt. Marks: j16 (2 pulled, 3 he was beaten and is brought in hurt, 100 paid), j16.who, j16.hurt, j16.back. CALLS THAT ARE MINE: Harrow takes him for Thole, who is not always in the square; a beaten man is not seen on the rope: he is told.",
+ "key": "j16",
+ "name": "Skilled hands",
+ "faction": "",
+ "giver": "The jobs board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Skilled hands: Garrick Thole wants one untagged mechanic from the Flats, unhurt. There is a drifter at the Pump's stopped tanker, outside the wall, who keeps engines going. Harrow, at the Block, pays 30 L for him whole, and half for him hurt."
+  ],
+  [
+   3,
+   "You have a mechanic, hurt. Harrow, at the Block, pays half for him."
+  ],
+  [
+   100,
+   "Skilled hands: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Flats": {
+   "people": [
+    {
+     "name": "A mechanic",
+     "prompt": "Talk to the man under the tanker's bonnet",
+     "body": "Folk06",
+     "cloth": [
+      0.05,
+      0.05,
+      0.045
+     ],
+     "x": 4.8,
+     "y": -79.8,
+     "facing": 245,
+     "stand": "hips",
+     "no_tag": true,
+     "taken": "j16.who",
+     "fights": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "when": "j16=2",
+     "lines": [
+      {
+       "id": "j16_found",
+       "opens": true,
+       "words": "It's the lift pump. It's always the lift pump. They'll give me four litres to get it to the wall, and then they'll shut the wicket on me. ... You're not Pump. What do you want with me?",
+       "answers": [
+        {
+         "words": "There is paid work in the Bones. A winch crew, a bed, eight litres a day. Come and see it.",
+         "next": "j16_lied",
+         "does": "lead:j16.who trust-1",
+         "log": "Told a mechanic on the Flats there was paid work in the Bones, and walked him in at the wicket."
+        },
+        {
+         "words": "Wrists. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Nothing. Mind the lift pump."
+        }
+       ]
+      },
+      {
+       "id": "j16_lied",
+       "words": "Eight a day? For hands? ... I'll get my roll. You'd not lie to a man about a bed."
+      }
+     ]
+    }
+   ]
+  },
+  "Block Square": {
+   "lines": {
+    "Harrow": [
+     {
+      "id": "j16_whole",
+      "opens": true,
+      "when": "j16=2 held.j16.who",
+      "words": "Thole's mechanic. Hands: show me. ... Not a mark on him. He doesn't know yet, does he? He's looking for the winch. Thirty litres. Thole pays thirty-eight, and I keep my fifth for knowing where to stand.",
+      "answers": [
+       {
+        "words": "Thirty.",
+        "does": "hand:j16.who water+30 st.chainmen+3 st.freetags-5 j16=100 j16.back=@day+3",
+        "log": "Brought Harrow a mechanic off the Flats for Garrick Thole, unhurt: 30 L."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "j16_hurt",
+      "opens": true,
+      "when": "j16=3",
+      "words": "That's the mechanic? He's holding that hand like it's somebody else's. Thole wanted hands, and you've brought me one and a half. Fifteen. And he goes to Doc Stitch on your account before he goes on the truck.",
+      "answers": [
+       {
+        "words": "Fifteen.",
+        "does": "water+15 st.chainmen+1 st.freetags-5 j16=100 j16.hurt=0 j16.back=@day+3",
+        "log": "Brought Harrow a mechanic off the Flats for Garrick Thole, hurt: 15 L."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "always": [
+  {
+   "when": "j16=2 j16.who.out=1|j16.who.out=2",
+   "does": "j16=3 j16.hurt=1",
+   "said": "He is down, and when he gets up it is with one hand held in the other. He walks in front of you because there is nothing else he can do."
+  },
+  {
+   "when": "j16=2 j16.who.out=3",
+   "does": "j16.who.out=0 j16.who=0",
+   "said": "You come round under the tanker with a wrench lying by your head. He has not used it. He has gone back to the lift pump."
+  }
+ ]
+}

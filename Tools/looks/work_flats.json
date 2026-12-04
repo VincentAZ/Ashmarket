@@ -1,0 +1,34 @@
+{
+ "place": "The Flats",
+ "marks": "gate.out=1 sable.test=2 sab.side=2 c2=2 j16=2",
+ "views": [
+  {
+   "name": "work_flats_sable_on_the_road",
+   "from": [
+    -7.6,
+    -23.9,
+    2.9
+   ],
+   "at": [
+    -9.0,
+    -26.8,
+    2.65
+   ],
+   "fov": 50
+  },
+  {
+   "name": "work_flats_the_mechanic",
+   "from": [
+    1.9,
+    -81.2,
+    2.9
+   ],
+   "at": [
+    4.8,
+    -79.8,
+    2.65
+   ],
+   "fov": 50
+  }
+ ]
+}

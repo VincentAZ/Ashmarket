@@ -1,0 +1,32 @@
+{
+ "about": "Take it, put to the Gut, with Sable a rival: Mother Ledger names her; the cage's word that it was won leaves her dead of it, and gone from the square.",
+ "water": 40,
+ "marks": "drought=1 dr1=100 act3=1 c5=100 seat=1 st.chainmen=30 take=2 sable.test=2 sab.side=2",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "here": "Sable"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "You have come to call it",
+   "say": [
+    "Law 4. I put it to the Gut"
+   ]
+  },
+  {
+   "expect": "take.card=1"
+  },
+  {
+   "set": "take.out=1"
+  },
+  {
+   "expect": "take=3 take.how=2 sab.side=5"
+  },
+  {
+   "gone": "Sable"
+  }
+ ]
+}

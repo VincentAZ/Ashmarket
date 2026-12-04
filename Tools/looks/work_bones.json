@@ -1,0 +1,20 @@
+{
+ "place": "The Bones",
+ "marks": "j3=2",
+ "views": [
+  {
+   "name": "work_bones_the_bottles",
+   "from": [
+    373.0,
+    261.0,
+    7.7
+   ],
+   "at": [
+    376.4,
+    258.2,
+    6.4
+   ],
+   "fov": 65
+  }
+ ]
+}

@@ -1,0 +1,34 @@
+{
+ "about": "Side job J15, New meat (comes back). Ham Rask wants two untagged adults fit for the cage, alive and walking: 20 L each, paid at Chalk's window. The Drive-In, outside the wall, sells people by the head: Crane asks 48 L for two, or 30 L of somebody he is afraid of (Fear 6). Two of his four are taken (c2.cap3, c2.cap4), and there are two more when the card comes back. Marks: j15 (2 pulled, 100 paid), j15.back. CALLS THAT ARE MINE: at Crane's ordinary price the work loses eight litres, as buying does in Four off the salt, and nobody can be taken off the Flats for it by force; the card is not on the board while Four off the salt is in hand, since both draw on the same four.",
+ "key": "j15",
+ "name": "New meat",
+ "faction": "",
+ "giver": "The jobs board at the Last Call",
+ "steps": [
+  [
+   2,
+   "New meat: Ham Rask wants two untagged adults fit for the cage, alive and walking. The Drive-In, in the south-east corner outside the wall, sells people by the head. Chalk, at the Gut's window, pays 20 L each."
+  ],
+  [
+   100,
+   "New meat: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "Pool Street": {
+   "lines": {
+    "Chalk": [
+     {
+      "id": "j15_paid",
+      "ask": "Two, for the cells. Ham's card.",
+      "when": "j15=2 held.c2.cap3 held.c2.cap4",
+      "words": "Two. Walking. Turn round, both of you. ... He'll take them. Twenty each. They go in the cold room tonight and on the card inside the week, at Meat. Don't tell me their names: I have to chalk something else anyway.",
+      "does": "hand:c2.cap3 hand:c2.cap4 water+40 st.freetags-10 fear+1 j15=100 j15.back=@day+3",
+      "log": "Brought Ham Rask two people off the Flats for the cage: 40 L."
+     }
+    ]
+   }
+  }
+ }
+}

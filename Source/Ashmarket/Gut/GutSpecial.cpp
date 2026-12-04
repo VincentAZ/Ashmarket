@@ -42,6 +42,33 @@ void AGutGameMode::BeginStoryCard()
 	if (Posted.bSingle)
 	{
 		StoryRung = Ranks.Last()->Rungs.Last();
+
+		// Somebody named to stand for it: their own body and name, with what the top of the ladder fights in and how hard.
+		// (The one of that name on the ladder; failing that the one who would not finish the player, who is Sable.)
+		if (!Posted.Names.IsEmpty())
+		{
+			const FGutLadderRung* Named = nullptr;
+
+			for (const UGutLadderData* Rank : Ranks)
+			{
+				for (const FGutLadderRung& Rung : Rank->Rungs)
+				{
+					if (Rung.OpponentName.ToString() == Posted.Names[0] || (!Named && Rung.bSparesPlayer))
+					{
+						Named = &Rung;
+					}
+				}
+			}
+
+			if (Named)
+			{
+				StoryRung.Body = Named->Body;
+				StoryRung.BodyTint = Named->BodyTint;
+			}
+
+			StoryRung.OpponentName = FText::FromString(Posted.Names[0]);
+		}
+
 		StoryRung.Billing = FText::FromString(FString::Printf(TEXT("Stands for %s's book, under Law 4. To the death."), *Posted.Whose));
 		StoryRung.Purse = 0.0f;
 		StoryRung.bSparesPlayer = false;

@@ -1,0 +1,20 @@
+{
+ "place": "Main Street",
+ "marks": "j20=2",
+ "views": [
+  {
+   "name": "work_main_the_net_mender",
+   "from": [
+    5.0,
+    105.4,
+    4.7
+   ],
+   "at": [
+    3.5,
+    103.4,
+    4.45
+   ],
+   "fov": 55
+  }
+ ]
+}

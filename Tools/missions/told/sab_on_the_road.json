@@ -1,0 +1,29 @@
+{
+ "about": "A rival Sable is on the road outside the wall in Four off the salt, and sees a warning given.",
+ "water": 30,
+ "marks": "gate.out=1 sable.test=2 sab.side=2 c2=2",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "gone": "Sable"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "here": "Sable"
+  },
+  {
+   "talk": "Sable",
+   "hears": "Harrow sent two"
+  },
+  {
+   "set": "c2.warned=1"
+  },
+  {
+   "expect": "sab.saw=1 st.chainmen=-5"
+  }
+ ]
+}

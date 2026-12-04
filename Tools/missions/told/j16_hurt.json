@@ -1,0 +1,32 @@
+{
+ "about": "Skilled hands: the mechanic beaten, brought in hurt, and Harrow pays half.",
+ "water": 10,
+ "marks": "gate.out=1 d1=100 j16=2",
+ "steps": [
+  {
+   "place": "The Flats"
+  },
+  {
+   "set": "j16.who=1 j16.who.out=1"
+  },
+  {
+   "expect": "j16=3 j16.hurt=1"
+  },
+  {
+   "gone": "A mechanic"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Harrow",
+   "hears": "one and a half",
+   "say": [
+    "Fifteen"
+   ]
+  },
+  {
+   "expect": "j16=100 water=25"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "about": "Act 3 opens, and its second ending, Take it (for-review/design/faction-quests.md, 4 and 4.2). ACT 3 OPENS when the drought has begun and any power has made its offer (the fifth piece of any arc is ended, taken or refused): Mother Ledger posts that the book now holds a line on more than half the town. TAKE IT is for somebody with a seat at the Block (C5) and the Chainmen at +20. T1, your own line: she shows the player their page and names the five seats: herself, Harrow, Ham Rask, Garrick Thole, and the fifth, which is the player's. T2, three of five: two more hands are wanted. Ham Rask's, through Chalk at the Gut's window: for a written promise that the Gut pays no cut to the book, and the bill paid first. Harrow's, at the Block: for a written promise that no line is ever struck. Garrick Thole's, who stands by the truck bed while this is in hand: 200 L, or collared crews in the Bones (Dellarosa has the plate, or the player's claim is leased to him). T3, the count, called at her table: by hands, with two of the three; or by the cage, under Law 4: she names her champion, the next fight in at the fighters' door is that one, to the death, and no hands are needed (mark take.card; the cage sets take.out=1 when it is won). T4, first entries, read out by Margin: what becomes of Mother Ledger (kept as bookkeeper, put through the gate with a tag and 30 L, or put on the Block); the drought's defaults (called, stretched, or everything under 20 L struck: which breaks a promise to Harrow); the player's own page (struck, or left standing). Or the book is burned there, in front of the seats. Then the ending 'take' is told. Marks: act3 (1), take (2 the seats are named, 3 the book is the player's, 100 written), take.rask / take.harrow / take.thole (1 that hand is the player's), take.n (how many), take.promise.rask / take.promise.harrow (a promise in writing), take.how (1 by hands, 2 by the cage), take.card (the cage's card is posted), take.out (the cage: 1 won), ledger (1 kept as bookkeeper, 2 through the gate, 4 on the Block), take.defaults (1 called, 2 stretched, 3 struck), harrow.broken (the promise to him was broken), take.page (1 struck, 2 left). CALLS THAT ARE MINE: the Champion's stake does not open this, since it is not built; the knife in the book room is not built; her champion is whoever holds the top of the ladder, and is not a rival Sable, the Collector or Harrow by turn; the count is called when the player says, not on an auction evening; nothing the first entries do to the town is built beyond what the ending tells.",
+ "about": "Act 3 opens, and its second ending, Take it (for-review/design/faction-quests.md, 4 and 4.2). ACT 3 OPENS when the drought has begun and any power has made its offer (the fifth piece of any arc is ended, taken or refused): Mother Ledger posts that the book now holds a line on more than half the town. TAKE IT is for somebody with a seat at the Block (C5) and the Chainmen at +20. T1, your own line: she shows the player their page and names the five seats: herself, Harrow, Ham Rask, Garrick Thole, and the fifth, which is the player's. T2, three of five: two more hands are wanted. Ham Rask's, through Chalk at the Gut's window: for a written promise that the Gut pays no cut to the book, and the bill paid first. Harrow's, at the Block: for a written promise that no line is ever struck. Garrick Thole's, who stands by the truck bed while this is in hand: 200 L, or collared crews in the Bones (Dellarosa has the plate, or the player's claim is leased to him). T3, the count, called at her table: by hands, with two of the three; or by the cage, under Law 4: she names her champion, the next fight in at the fighters' door is that one, to the death, and no hands are needed (mark take.card; the cage sets take.out=1 when it is won). T4, first entries, read out by Margin: what becomes of Mother Ledger (kept as bookkeeper, put through the gate with a tag and 30 L, or put on the Block); the drought's defaults (called, stretched, or everything under 20 L struck: which breaks a promise to Harrow); the player's own page (struck, or left standing). Or the book is burned there, in front of the seats. Then the ending 'take' is told. Marks: act3 (1), take (2 the seats are named, 3 the book is the player's, 100 written), take.rask / take.harrow / take.thole (1 that hand is the player's), take.n (how many), take.promise.rask / take.promise.harrow (a promise in writing), take.how (1 by hands, 2 by the cage), take.card (the cage's card is posted), take.out (the cage: 1 won), ledger (1 kept as bookkeeper, 2 through the gate, 4 on the Block), take.defaults (1 called, 2 stretched, 3 struck), harrow.broken (the promise to him was broken), take.page (1 struck, 2 left). CALLS THAT ARE MINE: the Champion's stake does not open this, since it is not built; the knife in the book room is not built; her champion is whoever holds the top of the ladder, and is not a rival Sable, the Collector or Harrow by turn; the count is called when the player says, not on an auction evening; nothing the first entries do to the town is built beyond what the ending tells. SINCE BUILD 25: with Sable a rival (sab.side=2) it is she who is named to stand for the book, in her own body, with what the top of the ladder fights in; won, she is dead of it (sab.side=5).",
  "key": "take",
  "name": "Take it",
  "faction": "chainmen",
@@ -49,7 +49,7 @@
   },
   {
    "when": "take=2 take.card take.out=1",
-   "does": "take=3 take.how=2 take.card=0 take.out=0 fear+3",
+   "does": "take=3 take.how=2 take.card=0 take.out=0 fear+3 (sab.side=2)sab.side=5",
    "said": "Her champion is dead on the floor of the Gut, and under Law 4 that is an answer. On Block Square Mother Ledger has capped her pen. The collectors are standing back from the table.",
    "log": "Put the question of the book to the Gut under Law 4, and killed Mother Ledger's champion."
   }
@@ -149,7 +149,7 @@
        },
        {
         "words": "Law 4. I put it to the Gut.",
-        "next": "take_cage",
+        "next": "take_cage_pick",
         "does": "take.card=1",
         "log": "Put the question of the book to the Gut, under Law 4."
        },
@@ -167,8 +167,27 @@
       "words": "Harrow. Mr Rask's man. Mr Thole. Raise them or do not. ... Three. And mine against, which I record. That is the count. I have kept this book for thirty-one years, and it has never once been wrong. See that it is not wrong tomorrow. Margin will read you what wants deciding. I will cap my pen."
      },
      {
+      "id": "take_cage_pick",
+      "words": "",
+      "answers": [
+       {
+        "words": "",
+        "when": "sab.side=2",
+        "next": "take_cage_sable"
+       },
+       {
+        "words": "",
+        "next": "take_cage"
+       }
+      ]
+     },
+     {
       "id": "take_cage",
       "words": "Then it is the Gut's question, and I name whoever stands at the top of Mr Rask's ladder to answer for the book. In at the fighters' door. To the death: Law 4 does not know another way to count. If you are carried out, I will strike your page myself, which is more than most get."
+     },
+     {
+      "id": "take_cage_sable",
+      "words": "Then it is the Gut's question, and I name who stands for the book. I name Sable. She owes me fifty-two litres, and she would not finish you once: I should like to see whether that was mercy or arithmetic. In at the fighters' door. To the death. I do not watch."
      },
      {
       "id": "take_waiting",
