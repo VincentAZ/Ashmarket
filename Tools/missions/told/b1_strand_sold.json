@@ -1,0 +1,19 @@
+{
+ "about": "Lot cards in hand when Caller Strand is sold from his own flatbed: the work is ended and cleared away (it comes round with the next night, and there is nobody to offer it), and the three by the fence are gone. (Until 4 December it stood on the WORK page for good.)",
+ "water": 20,
+ "marks": "b1=2 b1.n=1 b1.wren=1 b1.pay=5 strand=-1 b2=100",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "expect": "b1=0 b1.n=0 b1.wren=0"
+  },
+  {
+   "gone": "Caller Strand"
+  },
+  {
+   "gone": "Wren"
+  }
+ ]
+}

@@ -26,6 +26,11 @@
    "when": "b1=100 day>=@b1.back",
    "does": "b1=0 b1.n=0 b1.pay=0 b1.wren=0 b1.splint=0 b1.lark=0 b1.down=0 b1.roll=0 b1.docked=0",
    "note": "The next sale night: three more by the fence, and nothing written. (A game kept from before 4 December has no b1.back: its cards come round at once, and are to be written again.)"
+  },
+  {
+   "when": "b1=2 strand<0",
+   "does": "b1=100",
+   "said": "Caller Strand is not on the flatbed any more. Nobody wants cards written tonight."
   }
  ],
  "places": {

@@ -958,6 +958,13 @@ protected:
 	UPROPERTY(Transient)
 	TObjectPtr<const UAnimSequenceBase> StrikeClip;
 
+	/** The blow in hand was thrown with no wind left (late and weak): for -GutBlowLog */
+	bool bThrownTired = false;
+
+	/** For -GutBlowLog: the nearest the blow in hand came over the whole of its swing, and when, against when it was due */
+	float StrikeNearestOfAll = UE_BIG_NUMBER;
+	float StrikeNearestAt = 0.0f;
+
 	FVector StrikeWay = FVector::ForwardVector;
 	float StrikeGoal = 0.0f;
 	float StrikeShift = 0.0f;

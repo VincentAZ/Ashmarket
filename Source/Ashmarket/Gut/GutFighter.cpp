@@ -3406,7 +3406,12 @@ void AGutFighter::SetJogging(bool bNewJogging)
 bool AGutFighter::StartAttack(const FGutAttackDef& Attack, EGutAttackType Type)
 {
 	// without the stamina for it the blow still comes, late and weak. The screen shows why, as it does for a dodge refused.
-	const bool bTired = !CheckStamina(Attack.StaminaCost);
+	// (-GutAllTired: every blow is thrown as if with no wind left, for measuring what is seen of a tired blow)
+	static const bool bAllTired = FParse::Param(FCommandLine::Get(), TEXT("GutAllTired"));
+
+	const bool bTired = bAllTired || !CheckStamina(Attack.StaminaCost);
+
+	bThrownTired = bTired;
 
 	SpendStamina(Attack.StaminaCost);
 
@@ -3486,9 +3491,14 @@ bool AGutFighter::StartAttack(const FGutAttackDef& Attack, EGutAttackType Type)
 		MakeSound(VoiceSound(TEXT("effort")), Type == EGutAttackType::Heavy ? 1.0f : 0.6f);
 	}
 
-	// what is seen: the attack's own clip, or, swung at an animal, the one of this weapon's light attacks that goes in low,
-	// so that nobody swings at head height over a dog's back
-	const FGutAttackDef* Seen = &Attack;
+	// what is seen: the attack as it is thrown this time (the way of it that was chosen above), or, swung at an animal, the
+	// one of this weapon's light attacks that goes in low, so that nobody swings at head height over a dog's back.
+	// (Until 4 December this was the attack as it was given: the way chosen was never the way shown.)
+	// (-GutBlowAsGiven: as it was, for measuring one against the other)
+	static const bool bAsGiven = FParse::Param(FCommandLine::Get(), TEXT("GutBlowAsGiven"));
+
+	const FGutAttackDef* Seen = bAsGiven ? &Attack : &CurrentAttack;
+	const float SeenWindup = bAsGiven ? Attack.Windup : CurrentAttack.Windup;
 
 	if (const UGutWeaponData* Armament = GetArmament(); Armament && Type == EGutAttackType::Light && Opponent.IsValid() && Opponent->IsBeast()
 		&& Armament->LightAttacks.IsValidIndex(Armament->LowLightAttack) && Armament->LightAttacks[Armament->LowLightAttack].Animation)
@@ -3524,14 +3534,17 @@ bool AGutFighter::StartAttack(const FGutAttackDef& Attack, EGutAttackType Type)
 		LungeDistance = FMath::Clamp(Room, 0.0f, LungeDistance);
 	}
 
-	ApplyPush(LungeDirection, LungeDistance, Attack.Windup);
+	// (stepped into over the windup this blow has: a tired one's is longer, a woman's shorter)
+	ApplyPush(LungeDirection, LungeDistance, SeenWindup);
 
-	// played so that its blow lands as the windup ends
+	// played so that its blow lands as the windup ends: the windup of this blow as it is thrown, which is longer for
+	// somebody with no wind left and shorter for a woman. (Until 4 December it was played to the windup as given, so a
+	// tired blow was seen to arrive before it landed.)
 	if (Seen->Animation)
 	{
 		const float AnimWindup = FMath::Max(Seen->AnimImpactTime - Seen->AnimStartTime, 0.01f);
 
-		PlaySlotAnimation(Seen->Animation, AnimWindup / FMath::Max(Attack.Windup, 0.01f), Seen->AnimStartTime);
+		PlaySlotAnimation(Seen->Animation, AnimWindup / FMath::Max(SeenWindup, 0.01f), Seen->AnimStartTime);
 	}
 
 	// and what the step leaves it short by, the body that is seen makes up: see UpdateStrikeShift
@@ -3539,6 +3552,8 @@ bool AGutFighter::StartAttack(const FGutAttackDef& Attack, EGutAttackType Type)
 	StrikeGoal = 0.0f;
 	bStrikeMeasured = false;
 	StrikeNearest = UE_BIG_NUMBER;
+	StrikeNearestOfAll = UE_BIG_NUMBER;
+	StrikeNearestAt = 0.0f;
 
 	BP_OnAttackStarted(Attack, Type);
 
@@ -6520,7 +6535,10 @@ void AGutFighter::MeasureStrike()
 
 	const bool bDue = State == EGutFighterState::Active || (State == EGutFighterState::Windup && StateTime >= CurrentAttack.Windup - 0.07f) || (State == EGutFighterState::Recovery && StateTime <= 0.1f);
 
-	if (bBlowLog && bDue && Opponent.IsValid())
+	// (measured over the whole of the swing: when it came nearest says whether what is seen lands when the rules say)
+	const bool bSwung = State == EGutFighterState::Windup || State == EGutFighterState::Active || State == EGutFighterState::Recovery;
+
+	if (bBlowLog && bSwung && Opponent.IsValid())
 	{
 		const AGutFighter* Target = Opponent.Get();
 
@@ -6569,10 +6587,18 @@ void AGutFighter::MeasureStrike()
 			}
 		}
 
-		if (Gap < StrikeNearest)
+		if (bDue && Gap < StrikeNearest)
 		{
 			StrikeNearest = Gap;
 			StrikeNearestPart = Part;
+		}
+
+		if (Gap < StrikeNearestOfAll)
+		{
+			StrikeNearestOfAll = Gap;
+
+			// (seconds before the blow is due, or after)
+			StrikeNearestAt = State == EGutFighterState::Windup ? StateTime - CurrentAttack.Windup : (State == EGutFighterState::Active ? 0.0f : StateTime + 0.01f);
 		}
 	}
 
@@ -6580,12 +6606,15 @@ void AGutFighter::MeasureStrike()
 	{
 		static const TCHAR* Came[] = { TEXT("landed"), TEXT("was blocked"), TEXT("broke the guard"), TEXT("was dodged") };
 
-		UE_LOG(LogGut, Log, TEXT("Blow: %s %s with %s %s: came within %.0f cm of the skin at %s, carried %.0f, fighters %.0f cm apart, arm's reach %.0f"),
+		UE_LOG(LogGut, Log, TEXT("Blow: %s %s with %s %s: came within %.0f cm of the skin at %s, carried %.0f, fighters %.0f cm apart, arm's reach %.0f; thrown as %s, windup %.2f s%s%s; nearest of the whole swing %.0f cm, %.2f s %s it was due"),
 			*GetDisplayName().ToString(), *CurrentAttack.Label.ToString(), GetArmament() ? *GetArmament()->GetName() : TEXT("bare hands"),
 			SwingHitFighters.Contains(Opponent.Get()) ? Came[FMath::Clamp(static_cast<int32>(LastStrikeResult), 0, 3)] : TEXT("missed"),
-			StrikeNearest, *StrikeNearestPart.ToString(), StrikeGoal, FVector::Dist2D(GetActorLocation(), Opponent->GetActorLocation()), GetArmReach());
+			StrikeNearest, *StrikeNearestPart.ToString(), StrikeGoal, FVector::Dist2D(GetActorLocation(), Opponent->GetActorLocation()), GetArmReach(),
+			*GetNameSafe(StrikeClip), CurrentAttack.Windup, bWoman ? TEXT(", a woman's") : TEXT(""), bThrownTired ? TEXT(", tired") : TEXT(""),
+			StrikeNearestOfAll, FMath::Abs(StrikeNearestAt), StrikeNearestAt < 0.0f ? TEXT("before") : TEXT("after"));
 
 		StrikeNearest = UE_BIG_NUMBER;
+		StrikeNearestOfAll = UE_BIG_NUMBER;
 	}
 
 	if (bStrikeMeasured || State != EGutFighterState::Active)
