@@ -490,8 +490,39 @@ public:
 	 */
 	static int32 CountTownMarks(const FTownStoryState& Of) { return Of.Marks.Num() - (Of.Marks.Contains(FName("days.alone")) ? 1 : 0); }
 
+	/**
+	 *  A yard that was nobody's becomes the player's: a first lot bought, somebody taken, somebody led. The town hands
+	 *  somebody with no yard the state they would begin one with (ATownGameMode::GetOwnerState), and its day is the day
+	 *  they have lived to, days alone and all: so once it is theirs those days are in the yard's count, and are not
+	 *  counted a second time. (In build 28 they were: the day leapt on by as many nights as had been slept.)
+	 */
+	void AdoptYard(const FGutStableState& Yard)
+	{
+		const bool bWasNobodys = !Stable.bStarted;
+
+		Stable = Yard;
+
+		if (bWasNobodys)
+		{
+			Story.Marks.Remove(FName("days.alone"));
+		}
+	}
+
 	/** A day goes by for somebody who keeps nobody in a yard: a fight of their own, or a night's sleep */
-	void PassDayAlone() { Story.Marks.FindOrAdd(FName("days.alone"))++; }
+	void PassDayAlone()
+	{
+		// (a yard that has been begun and stands empty takes the day into its own count, so that its book of hands for
+		// hire and the Block's book turn over with it; nothing is due, since nobody is fed)
+		if (Stable.bStarted)
+		{
+			++Stable.Day;
+			Stable.BoughtToday.Reset();
+		}
+		else
+		{
+			Story.Marks.FindOrAdd(FName("days.alone"))++;
+		}
+	}
 
 	/** The build that wrote the game in hand (0: before build 23, or a new game), and whether that is later than this one */
 	int32 GameBuild = 0;

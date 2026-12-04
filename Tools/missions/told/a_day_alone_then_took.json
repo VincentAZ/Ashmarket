@@ -1,0 +1,37 @@
+{
+ "about": "The clock, for somebody with no yard who then takes somebody: two nights are slept in the cells, and the first person taken (somebody with no tag, on Main Street: gone for, and beaten down) does not turn the day back or count those nights twice. (Build 28 counted them twice.) A first lot bought at the Block goes through the same step; a test has too little water at the Block to buy with, since tests run with three purses.",
+ "water": 40,
+ "marks": "",
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "expect": "days.alone=2 day=3 owns=0"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Somebody",
+   "say": [
+    "Take hold"
+   ]
+  },
+  {
+   "outcome": 1
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "expect": "owns=1 tow=1 day=3 days.alone=0"
+  }
+ ]
+}

@@ -4465,7 +4465,7 @@ void ATownGameMode::SettleTaking()
 		Stable.bStarted = true;
 		Stable.Fighters.Add(Taken);
 
-		GameInstance->Stable = Stable;
+		GameInstance->AdoptYard(Stable);
 
 		const FString Came = Apply(TEXT("st.freetags-4 st.chainmen+2"));
 
@@ -6563,7 +6563,7 @@ bool ATownGameMode::TakeAtBook(int32 Line, float Price)
 		Stable.Fighters[Fighter].Lot = Lots.IsValidIndex(Line) ? Lots[Line] : 0;
 	}
 
-	GameInstance->Stable = Stable;
+	GameInstance->AdoptYard(Stable);
 	GameInstance->SaveRun();
 
 	const int32 Lot = Lots[Line];

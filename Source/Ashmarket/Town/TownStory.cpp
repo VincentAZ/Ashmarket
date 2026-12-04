@@ -654,7 +654,7 @@ bool ATownGameMode::LeadPerson(int32 Person, const FName& Mark)
 	Stable.bStarted = true;
 	Stable.Fighters.Add(Comes);
 
-	GameInstance->Stable = Stable;
+	GameInstance->AdoptYard(Stable);
 
 	SetMark(Mark, 1);
 

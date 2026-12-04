@@ -548,6 +548,7 @@ bool FGutStoryCardTest::RunTest(const FString& Parameters)
 
 		// a fight of the player's own takes the day, for somebody who keeps nobody in a yard
 		const int32 DaysAlone = GameInstance->Story.Marks.FindRef(FName("days.alone"));
+		const int32 YardDay = GameInstance->Stable.Day;
 		const int32 DayBefore = GameInstance->GetDay();
 		const bool bKeepsNobody = GameInstance->Stable.Fighters.IsEmpty();
 		TestEqual(TEXT("A rival Sable stands for the book"), GameMode->GetRung()->OpponentName.ToString(), FString(TEXT("Sable")));
@@ -570,6 +571,7 @@ bool FGutStoryCardTest::RunTest(const FString& Parameters)
 		TestEqual(TEXT("And for somebody who keeps nobody, the fight took the day"), GameInstance->GetDay(), DayBefore + (bKeepsNobody ? 1 : 0));
 
 		GameInstance->Story.Marks.Add(FName("days.alone"), DaysAlone);
+		GameInstance->Stable.Day = YardDay;
 
 		// back to single fights with nothing behind them, and no card posted
 		GameInstance->Story.Marks.Remove(FName("take.card"));

@@ -1,5 +1,5 @@
 {
- "about": "Tomorrow comes for somebody who keeps nobody: a night in the cells is a day, and what waits on days comes. Dolores's second quest begins two days after her first is settled: it is not begun on the first day, and after two nights in the cells the old man is at her bar. (Until 4 December a day passed only through a yard, and for somebody without one it never began.) And the bed the Free Tags give at the boat house is another place to sleep.",
+ "about": "Tomorrow comes for somebody who keeps nobody: a night in the cells is a day, and what waits on days comes. Dolores's second quest begins two days after her first is settled: it is not begun on the first day, and after two nights in the cells the old man is at her bar. (Until 4 December a day passed only through a yard, and for somebody without one it never began.) And the bed the Free Tags give at the boat house is another place to sleep. And the nights slept are not counted a second time when the first person is led, bought or taken: the day is the same day.",
  "water": 20,
  "marks": "d1=100",
  "steps": [
@@ -47,6 +47,25 @@
   },
   {
    "expect": "days.alone=3"
+  },
+  {
+   "expect": "day=4"
+  },
+  {
+   "set": "j10=2 d1=100"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "talk": "A debtor in the open lot",
+   "hears": "Nineteen litres",
+   "say": [
+    "Harrow wants you alive"
+   ]
+  },
+  {
+   "expect": "held.j10.who tow=1 day=4 days.alone=0"
   }
  ]
 }
