@@ -170,7 +170,7 @@
      "words": "THE FLATS\n\nA tanker comes in along the Pylon Track most weeks now. The price board at the Pump has a second figure chalked under the first."
     },
     {
-     "when": "drought !dr1 done<3",
+     "when": "drought dr1<100 done<3",
      "words": "The last thing you saw of Ashmarket was the price board, doubled, and the Block's floodlights coming on."
     },
     {

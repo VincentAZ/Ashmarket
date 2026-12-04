@@ -6,10 +6,6 @@
  "giver": "Sergeant Rook, at the tally desk in the Gate Yard",
  "steps": [
   [
-   1,
-   "Sergeant Rook wants a reader on the foot lane until the bell. Tell him you will stand it, at the tally desk in the Gate Yard."
-  ],
-  [
    2,
    "Stand at the head of the foot lane, east of the barrier in the Gate Yard. Read each tag as they come up the tunnel and take a litre a head. When the last is through, take the count to Rook."
   ],

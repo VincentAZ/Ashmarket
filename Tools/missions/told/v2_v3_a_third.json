@@ -1,5 +1,5 @@
 {
- "about": "Three nights: Fennel paid for, Clover and Dram hidden, Sorrel let go; and then the debt paid for a third of the house.",
+ "about": "Three nights: Fennel paid for, Clover and Dram hidden, Sorrel let go. Madam Corazon says what she says after them (which could not be heard until 4 December: the whole debt was called in the same breath). The day after, the debt is called, and is paid for a third of the house.",
  "water": 500,
  "marks": "v1=100",
  "steps": [
@@ -37,7 +37,23 @@
    ]
   },
   {
-   "expect": "v2=100 v2.lost=1 v3=2"
+   "expect": "v2=100 v2.lost=1 v3=0 v2.done=1"
+  },
+  {
+   "talk": "Madam Corazon",
+   "hears": "Tomorrow she calls the whole of it"
+  },
+  {
+   "place": "Pool Street"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "expect": "v3=2"
   },
   {
    "talk": "Madam Corazon",

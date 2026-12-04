@@ -26,6 +26,11 @@
    "when": "v1=100 corazon>=0 !v2",
    "does": "v2=2",
    "said": "A collector has been seen in Tin Lane with a list. The first name on it is due tonight."
+  },
+  {
+   "when": "v2=100 !v2.done",
+   "does": "v2.done=@day",
+   "note": "The day the third night was settled: the whole of the debt is called the day after (v3_the_deed.json), as Madam Corazon says it will be. Until 4 December it was called in the same breath, and what she says after the three nights could never be heard."
   }
  ],
  "places": {

@@ -6,10 +6,6 @@
  "giver": "Meter Tolliver, by the price board at the Pump, in the drought, after Half price",
  "steps": [
   [
-   2,
-   "The licensed tap: Meter Tolliver will license one private seller to run Tap 5 in the drought. A hundred and fifty litres. Or less, if she was pleased with you."
-  ],
-  [
    100,
    "The licensed tap: settled."
   ]

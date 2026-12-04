@@ -17,7 +17,7 @@
  "tally": [],
  "always": [
   {
-   "when": "v2=100 corazon>=0 !v3",
+   "when": "v2=100 corazon>=0 !v3 v2.done day>@v2.done",
    "does": "v3=2",
    "said": "The collector's paper is nailed to the gate of the Velvet Tin's court. THE WHOLE, OR THE HOUSE."
   },

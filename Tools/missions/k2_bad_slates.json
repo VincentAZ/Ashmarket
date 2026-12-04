@@ -6,10 +6,6 @@
  "giver": "Doc Stitch, at the truck in the Pump's yard, three days after the freezer is running",
  "steps": [
   [
-   2,
-   "Bad slates: Doc Stitch has fourteen unpaid slates worth 160 L, and needs 80 L by the next sale. Mother Ledger has offered exactly 80 L for the lot."
-  ],
-  [
    100,
    "Bad slates: done."
   ]

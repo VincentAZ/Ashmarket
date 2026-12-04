@@ -97,7 +97,7 @@
       "answers": [
        {
         "words": "I will carry it, and stand close.",
-        "does": "water+50 st.pump+20 st.freetags-10 trust-4 truck=-1 k3=100",
+        "does": "water+50 st.pump+20 st.freetags-10 trust-4 truck=-1 truck.gone=@day+1 k3=100",
         "log": "Carried the Pump's offer to Doc Stitch, and pressed it. The jar is in the pump house. Medicine is three times the price."
        },
        {

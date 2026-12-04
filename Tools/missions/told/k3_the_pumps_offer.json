@@ -1,0 +1,55 @@
+{
+ "about": "The second tub, the Pump's way: the Pipe's offer is carried to Doc Stitch and pressed. She is at her truck for the rest of that day, will not serve, and says what was done to her; the morning after, she and the truck are gone from the Pump's yard. (Until 4 December she was gone at once, and what she says of it could never be heard.)",
+ "water": 40,
+ "marks": "drought=1 k1=100 k2=100 k3=2",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "thing_here": "pump_doc_truck"
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "The Boss is aware of the surgeon's jar",
+   "say": [
+    "I will carry it"
+   ]
+  },
+  {
+   "expect": "truck=-1 k3=100 water=90"
+  },
+  {
+   "here": "Doc Stitch"
+  },
+  {
+   "talk": "Doc Stitch",
+   "hears": "stood on my foot"
+  },
+  {
+   "asks": "Doc Stitch",
+   "shut": true
+  },
+  {
+   "thing_here": "pump_doc_truck"
+  },
+  {
+   "place": "Pool Street"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "expect": "day>=@truck.gone"
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "gone": "Doc Stitch"
+  },
+  {
+   "thing_gone": "pump_doc_truck"
+  }
+ ]
+}
