@@ -6,13 +6,15 @@
  "giver": "Weir, at the back of the bus called Detention, at the north end of Rotgut Row",
  "steps": [
   [2, "Weir wants the Block's lot lists for the next three sales. They are written at the counting table and kept in the counting house, behind the Block (the lane at the north-east corner of the square). The Block's runner carries a copy across the square to the sign painter. The caller rehearses his sales on somebody at the Velvet Tin. Bring the lists to Weir at the bus."],
-  [100, "Weir has the lists for the next three sales."]
+  [100, "Weir has the lists for the next three sales."],
+  [101, "Weir is gone from the bus. The Block's lists are nobody's work now."]
  ],
  "tally": [
   {"words": "The lists for the next three sales", "when": "f3.list"},
-  {"words": "Back to Weir at the bus", "when": "f3>=100"}
+  {"words": "Back to Weir at the bus", "when": "f3=100"}
  ],
  "always": [
+  {"when": "f3=2 weir.sold|weir.gone", "does": "f3=101", "said": "Weir is gone from the bus on Rotgut Row. The Block's lists are nobody's work now."},
   {"when": "f3.seen=1", "does": "f3.seen=2 st.chainmen-5", "said": "Somebody at the Holding Yard's fence watched you come out of the vault door, and was slow to look away."},
   {"when": "took.runner.out=1 !f3.list f3=2", "does": "f3.list=1 f3.how=3 heat+2 st.chainmen-5", "said": "The runner's satchel: three sales of names, in Margin's hand.", "log": "Took the Block's lot lists off its runner."},
   {"when": "took.runner.out=2 !f3.list f3=2", "does": "f3.list=1 f3.how=3 heat+3 st.chainmen-10", "said": "The runner's satchel: three sales of names, in Margin's hand. He will not be carrying another.", "log": "Killed the Block's runner for its lot lists."}

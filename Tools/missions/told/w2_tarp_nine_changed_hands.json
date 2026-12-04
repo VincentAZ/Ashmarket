@@ -1,0 +1,26 @@
+{
+ "about": "The cut: Tarp Nine changed hands before Fen was asked for its twelve. There is no cut to bring from there, and the count can be called on the other two. (Until 4 December nobody could be asked, the count was never called, and the rest of the Wardens' work never came.)",
+ "water": 20,
+ "marks": "w1=100 w2=2 fen.gone=1 w2.sump=1 w2.det=1 w2.cut=24",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "expect": "w2.fen=1"
+  },
+  {
+   "here": "A new keeper"
+  },
+  {
+   "gone": "Fen"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Sergeant Rook",
+   "hears": "Count"
+  }
+ ]
+}

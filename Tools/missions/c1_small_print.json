@@ -75,7 +75,7 @@
          "words": "Somebody is taking a lot off your truck line. I can tell you who, and where.",
          "when": "f1=2 !held.pell",
          "next": "f1_sold",
-         "does": "water+25 st.chainmen+10 st.freetags-30 f1=9",
+         "does": "water+25 st.chainmen+10 st.freetags-30 f1=109",
          "log": "Sold Weir's name and the bus on Rotgut Row to Harrow, for 25 L."
         },
         {
@@ -187,7 +187,7 @@
          "words": "Somebody is taking a lot off your truck line. I can tell you who, and where.",
          "when": "f1=2 !held.pell",
          "next": "f1_sold",
-         "does": "water+25 st.chainmen+10 st.freetags-30 f1=9",
+         "does": "water+25 st.chainmen+10 st.freetags-30 f1=109",
          "log": "Sold Weir's name and the bus on Rotgut Row to Harrow, for 25 L."
         },
         {
@@ -251,7 +251,7 @@
          "words": "Somebody is taking a lot off your truck line. I can tell you who, and where.",
          "when": "f1=2 !held.pell",
          "next": "f1_sold",
-         "does": "water+25 st.chainmen+10 st.freetags-30 f1=9",
+         "does": "water+25 st.chainmen+10 st.freetags-30 f1=109",
          "log": "Sold Weir's name and the bus on Rotgut Row to Harrow, for 25 L."
         },
         {

@@ -1,5 +1,5 @@
 {
- "about": "The Last Call's job board (for-review/design/faction-quests.md, 6: side jobs). Dolores pins the cards and takes a litre for each one pulled. The board is talked to as a thing that is read (a person who is 'unseen'): its answers are the cards. A card pulled sets that job's mark to 2; what each job is, is in its own list (j1_copper_run.json and the rest). Jobs that pay at the board are handed in here. Marks: each job's own. The bounty cards are 'the better tier' that Dolores gives for her tabs (d1): until that is done, their clips are empty. A bounty posted against the player (the mark 'bounty') is a card on it. CALLS THAT ARE MINE: all twenty of the design's cards are built (the last, J8, on 4 December), the ones that can be done in the places there are: empties, somebody else's tanker, new meat and skilled hands are not built. A repeatable card comes back three days after it is paid.",
+ "about": "The Last Call's job board (for-review/design/faction-quests.md, 6: side jobs). Dolores pins the cards and takes a litre for each one pulled. The board is talked to as a thing that is read (a person who is 'unseen'): its answers are the cards. A card pulled sets that job's mark to 2; what each job is, is in its own list (j1_copper_run.json and the rest). Jobs that pay at the board are handed in here. Marks: each job's own. The bounty cards are 'the better tier' that Dolores gives for her tabs (d1): until that is done, their clips are empty. A bounty posted against the player (the mark 'bounty') is a card on it. CALLS THAT ARE MINE: all twenty of the design's cards are built (the last, J8, on 4 December), the ones that can be done in the places there are: empties, somebody else's tanker, new meat and skilled hands are not built. A repeatable card comes back three days after it is paid. SINCE 4 DECEMBER the New meat card puts Crane's two back when it is pulled (unless they are behind the player): somebody who had bought them for Four off the salt found nobody to buy, and the card stood open for good. It is not on the board to somebody who holds one of the two and not the other.",
  "key": "jobs",
  "name": "The jobs board",
  "faction": "",
@@ -173,9 +173,9 @@
         },
         {
          "words": "NEW MEAT. Ham Rask wants two untagged adults fit for the cage, alive and walking. 20 L each. See Chalk. (1 L)",
-         "when": "!j15 c2!=2",
+         "when": "!j15 c2!=2 held.c2.cap3|!held.c2.cap4 held.c2.cap4|!held.c2.cap3",
          "needs": "water>=1",
-         "does": "water-1 j15=2 gate.out=1",
+         "does": "water-1 j15=2 gate.out=1 (!held.c2.cap3)c2.cap3=0 (!held.c2.cap4)c2.cap4=0",
          "log": "Pulled a card at the Last Call: New meat."
         },
         {

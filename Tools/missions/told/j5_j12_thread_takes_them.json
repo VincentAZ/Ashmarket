@@ -1,0 +1,28 @@
+{
+ "about": "With Needle given to Captain Voss, Thread takes the road signs and the bolt of cloth across the counter. (Until 4 December nobody did, and both jobs stood open for good.)",
+ "water": 20,
+ "marks": "h3=100 needle=2 plate=-1 j5=3 j12=3",
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "gone": "Needle"
+  },
+  {
+   "here": "Thread"
+  },
+  {
+   "door": "Hand the road signs across the counter to Thread"
+  },
+  {
+   "expect": "j5=100 water=40"
+  },
+  {
+   "door": "Hand the bolt of cloth across the counter to Thread"
+  },
+  {
+   "expect": "j12=100 water=52"
+  }
+ ]
+}

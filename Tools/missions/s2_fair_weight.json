@@ -33,7 +33,7 @@
       "id": "s2_waiting", "opens": true, "when": "s2=2 !s2.how",
       "words": "One in five. I counted them out through the gate this morning. Four for us and one for a man with a lamp.",
       "answers": [
-       {"words": "There is a hatch on Rotgut Row, and a drain under the dam. Give me a crew and three carts, tonight.", "when": "f1>=100|st.freetags>=10 !drain.barred", "next": "s2_drain", "does": "s2.roll=?3 s2.how=4 dark:7", "log": "Three of the Guild's loads went into town by the wall drain, at the change of the wall watch, and paid nobody anything."},
+       {"words": "There is a hatch on Rotgut Row, and a drain under the dam. Give me a crew and three carts, tonight.", "when": "f1=100|st.freetags>=10 !drain.barred", "next": "s2_drain", "does": "s2.roll=?3 s2.how=4 dark:7", "log": "Three of the Guild's loads went into town by the wall drain, at the change of the wall watch, and paid nobody anything."},
        {"words": "Not yet."}
       ]
      },

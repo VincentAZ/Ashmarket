@@ -1,0 +1,16 @@
+{
+ "about": "Skilled hands: the mechanic was led away and then given to somebody else. The card is nobody's work, and no mechanic is on the Flats until it is pulled again. (Until 4 December it stood on the WORK page for good.)",
+ "water": 20,
+ "marks": "gate.out=1 j16=2 j16.who=1",
+ "steps": [
+  {
+   "place": "The Flats"
+  },
+  {
+   "expect": "j16=0 j16.who=0"
+  },
+  {
+   "gone": "A mechanic"
+  }
+ ]
+}

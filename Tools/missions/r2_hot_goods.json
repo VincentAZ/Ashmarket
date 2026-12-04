@@ -16,6 +16,10 @@
   [
    100,
    "Hot goods: done."
+  ],
+  [
+   101,
+   "Hot goods: Fen lost his pitch at Tarp Nine, and the crate went with him."
   ]
  ],
  "tally": [],
@@ -28,6 +32,11 @@
    "when": "r2.at day>=@r2.at !r2 !fen.gone",
    "does": "r2=2",
    "said": "There are Wardens on Rotgut Row, turning out one pitch at a time from the south end. They are at pitch four."
+  },
+  {
+   "when": "r2=2 fen.gone",
+   "does": "r2=101",
+   "said": "Fen has lost the pitch at Tarp Nine. Whatever was under his tarp went with him: the crate is nobody's work now."
   }
  ],
  "places": {

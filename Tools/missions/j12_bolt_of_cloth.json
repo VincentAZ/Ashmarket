@@ -92,7 +92,19 @@
       "log": "Brought Needle her cloth: 12 L."
      }
     ]
-   }
+   },
+   "doors": [
+    {
+     "prompt": "Hand the bolt of cloth across the counter to Thread",
+     "x": -8.4,
+     "y": 97.0,
+     "when": "j12=3 needle=2",
+     "does": "(held.j12.thief)hand:j12.thief water+12 j12=100",
+     "said": "Thread feels the edge of the bolt for damp and counts out twelve. If there is a man behind you she looks at him once, and shakes her head, and he walks.",
+     "log": "Brought Thread the stall's cloth: 12 L.",
+     "note": "At the counter, where Needle stood: beside Thread it could not be reached (somebody in reach is talked to before a way is taken)."
+    }
+   ]
   }
  }
 }

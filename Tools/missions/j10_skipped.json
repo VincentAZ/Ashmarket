@@ -15,6 +15,13 @@
   ]
  ],
  "tally": [],
+ "always": [
+  {
+   "when": "j10=2 j10.who !held.j10.who",
+   "does": "j10=0 j10.who=0",
+   "said": "Whoever you were bringing in for the card is not behind you any more. The card is nobody's work now: it is back on the Last Call's board."
+  }
+ ],
  "places": {
   "The Bones": {
    "people": [

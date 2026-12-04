@@ -15,6 +15,18 @@
   ]
  ],
  "tally": [],
+ "always": [
+  {
+   "when": "j15=2 c2.cap3 !held.c2.cap3",
+   "does": "j15=0 c2.cap3=0",
+   "said": "One of the two you had for Ham Rask's card is not behind you any more. The card is nobody's work now: it is back on the Last Call's board."
+  },
+  {
+   "when": "j15=2 c2.cap4 !held.c2.cap4",
+   "does": "j15=0 c2.cap4=0",
+   "said": "One of the two you had for Ham Rask's card is not behind you any more. The card is nobody's work now: it is back on the Last Call's board."
+  }
+ ],
  "places": {
   "Pool Street": {
    "lines": {

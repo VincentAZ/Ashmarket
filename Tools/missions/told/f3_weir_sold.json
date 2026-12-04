@@ -1,0 +1,16 @@
+{
+ "about": "The lists: Weir was sold while they were in hand. The work is ended, and said to be. (Until 4 December it stood on the WORK page for good.)",
+ "water": 20,
+ "marks": "f1=100 f2=100 f3=2 f3.list=1 weir.sold=1",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "expect": "f3=101 done.freetags=3"
+  },
+  {
+   "gone": "Weir"
+  }
+ ]
+}

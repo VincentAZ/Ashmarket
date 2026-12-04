@@ -1,0 +1,50 @@
+{
+ "about": "The Meridian tanker: the fight with the raider at the block is lost, and the forty can still be paid. (Until 4 December he said 'It is still forty' and nothing could be answered: the tanker stood there for good.)",
+ "water": 60,
+ "marks": "drought=1 dr1=100 dr2=100 drain.open=1 dr3=2 gate.out=1",
+ "steps": [
+  {
+   "place": "The Flats"
+  },
+  {
+   "can_fight": "A raider with a tally stick",
+   "under": "took.tally"
+  },
+  {
+   "talk": "A raider with a tally stick",
+   "hears": "A notch",
+   "say": [
+    "No notch today"
+   ]
+  },
+  {
+   "outcome": 3
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "expect": "took.tally.out=3 dr3=2"
+  },
+  {
+   "talk": "A raider with a tally stick",
+   "hears": "still forty",
+   "say": [
+    "Forty litres"
+   ]
+  },
+  {
+   "expect": "dr3.clear=1 water=20"
+  },
+  {
+   "talk": "The Meridian driver",
+   "hears": "Road's open",
+   "say": [
+    "To the Tailwater"
+   ]
+  },
+  {
+   "expect": "dr3=100 dr3.to=5 meridian=1"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "about": "A tag for a stranger, lost at the Block: Weir is told, the work is ended (108) and off the WORK page, and he has nothing for you. When the Free Tags think well of you again (+10) he offers 'Dead weight' in other words. (Until 4 December being outbid left the work open for good and shut the rest of the Free Tags' arc.)",
+ "water": 20,
+ "marks": "f1=2 pell.sold=1",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "Weir",
+   "hears": "yours was not the hand that was up",
+   "say": [
+    "I was outbid"
+   ]
+  },
+  {
+   "expect": "f1=108 st.freetags=-5 done.freetags=1"
+  },
+  {
+   "talk": "Weir",
+   "hears": "I have nothing for you"
+  },
+  {
+   "set": "st.freetags+15"
+  },
+  {
+   "talk": "Weir",
+   "hears": "You didn't bring Pell",
+   "say": [
+    "I will walk them out"
+   ]
+  },
+  {
+   "expect": "f2=2 hatch=1"
+  }
+ ]
+}

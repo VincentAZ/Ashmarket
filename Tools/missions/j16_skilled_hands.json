@@ -122,6 +122,11 @@
    "when": "j16=2 j16.who.out=3",
    "does": "j16.who.out=0 j16.who=0",
    "said": "You come round under the tanker with a wrench lying by your head. He has not used it. He has gone back to the lift pump."
+  },
+  {
+   "when": "j16=2 j16.who !held.j16.who !j16.who.out",
+   "does": "j16=0 j16.who=0",
+   "said": "The mechanic is not behind you any more. Thole's card is nobody's work now: it is back on the Last Call's board."
   }
  ]
 }

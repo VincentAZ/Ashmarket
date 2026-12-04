@@ -31,6 +31,11 @@
    "does": "drought=1 drought.day=@day drought.ends=@day+12",
    "said": "THE DROUGHT, three days before the clerks had said. This morning the Pipe read a price twice what it read yesterday, and read it once. THE WELL IS RESTING. THE PRICE IS UP. A tanker did not come home, and four thousand litres of the town's water went somewhere else. Every debt in the book is still written in litres.",
    "log": "The drought began, three days early. A tanker did not come home."
+  },
+  {
+   "when": "j8=2 !j8.clear drought",
+   "does": "j8=0",
+   "said": "The Pump's tanker is gone from the Flats road: in a drought the Pump sends a crew for every one. The card about it is nobody's work now."
   }
  ],
  "places": {

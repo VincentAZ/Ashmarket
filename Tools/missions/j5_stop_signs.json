@@ -96,7 +96,19 @@
       "log": "Sold Needle ten road signs: 20 L."
      }
     ]
-   }
+   },
+   "doors": [
+    {
+     "prompt": "Hand the road signs across the counter to Thread",
+     "x": -8.4,
+     "y": 95.4,
+     "when": "j5=3 needle=2",
+     "does": "water+20 j5=100 j5.back=@day+3",
+     "said": "Thread counts the signs in twos and the water out in fives, and does not look up. Twenty litres. It was her sister who had something to say about trucks.",
+     "log": "Sold Thread ten road signs: 20 L.",
+     "note": "At the counter, where Needle stood: beside Thread it could not be reached (somebody in reach is talked to before a way is taken)."
+    }
+   ]
   }
  },
  "always": [

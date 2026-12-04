@@ -1,0 +1,33 @@
+{
+ "about": "Somebody else's tanker: the card is pulled and not done, and the drought begins. The tanker and its driver are gone, and the card is nobody's work. (Until 4 December it stood on the WORK page for good.)",
+ "water": 60,
+ "marks": "gate.out=1",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The raiding cards",
+    "SOMEBODY ELSE'S TANKER"
+   ]
+  },
+  {
+   "expect": "j8=2"
+  },
+  {
+   "set": "drought=1"
+  },
+  {
+   "expect": "j8=0"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "gone": "A Pump driver"
+  }
+ ]
+}

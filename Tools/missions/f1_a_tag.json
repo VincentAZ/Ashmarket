@@ -1,5 +1,5 @@
 {
- "about": "F1, A tag for a stranger (for-review/design/faction-quests.md, 2.4), as far as what is built can carry it. Weir, of the Free Tags, at the bus called Detention on Rotgut Row, wants the medic Pell bought off the Block and walked to the bus. Pell is the last lot of the day's sale while this is in hand (ATownGameMode::GetBookOffers puts the name and the mark 'pell' on that lot): the player bids for Pell at Margin's table like anybody else, and if somebody else's hand is up when the hammer falls, 'pell.sold' is set and the work is lost. Bought, Pell is in tow ('held.pell') and is handed to Weir, or kept. Sold out to Harrow at the Block (an answer of Harrow's, in c1_small_print.json), Weir is gone from the Row. NOT BUILT of the design: cutting Pell off the truck line the night before, jumping the collectors, the tag bought at the Pump office, the tunnel door (Weir speaks of it as something still to be earned), Pell setting up beside the bus afterwards. 26 November.",
+ "about": "F1, A tag for a stranger (for-review/design/faction-quests.md, 2.4), as far as what is built can carry it. Weir, of the Free Tags, at the bus called Detention on Rotgut Row, wants the medic Pell bought off the Block and walked to the bus. Pell is the last lot of the day's sale while this is in hand (ATownGameMode::GetBookOffers puts the name and the mark 'pell' on that lot): the player bids for Pell at Margin's table like anybody else, and if somebody else's hand is up when the hammer falls, 'pell.sold' is set and the work is lost. Bought, Pell is in tow ('held.pell') and is handed to Weir, or kept. Sold out to Harrow at the Block (an answer of Harrow's, in c1_small_print.json), Weir is gone from the Row. NOT BUILT of the design: cutting Pell off the truck line the night before, jumping the collectors, the tag bought at the Pump office, the tunnel door (Weir speaks of it as something still to be earned), Pell setting up beside the bus afterwards. 26 November. SINCE 4 DECEMBER its bad ends are 107 (Pell kept), 108 (Pell lost at the Block) and 109 (Weir sold to Harrow): they were 7, 8 and 9, which left the work on the WORK page for good and shut the rest of the Free Tags' arc, since 'Dead weight' asks f1>=100. Weir is cold to somebody at 107 or 108 until the Free Tags think well of them again (st.freetags>=10), and then offers 'Dead weight'.",
  "key": "f1",
  "name": "A tag for a stranger",
  "faction": "freetags",
@@ -14,26 +14,58 @@
    "Pell has a tag, and Weir knows your face."
   ],
   [
-   9,
+   109,
    "You sold Weir's name and the bus to Harrow."
   ],
   [
-   8,
+   108,
    "Pell went to somebody else's hand at the Block."
   ],
   [
-   7,
+   107,
    "You kept Pell for your own yard."
   ]
  ],
  "tally": [
   {
    "words": "Buy Pell: the last lot at the Block",
-   "when": "held.pell|f1>=100"
+   "when": "held.pell|f1=100"
   },
   {
    "words": "Walk Pell to Weir, at the bus on Rotgut Row",
-   "when": "f1>=100"
+   "when": "f1=100"
+  }
+ ],
+ "lots": [
+  {
+   "when": "f1=2",
+   "mark": "pell",
+   "name": "Jonah Pell",
+   "name_woman": "Joan Pell",
+   "billing": "A medic. Set bones at the Pump's works until the works had no more use for a medic.",
+   "strength": 1,
+   "speed": 1,
+   "nerve": 2,
+   "cunning": 3,
+   "price": 48
+  }
+ ],
+ "always": [
+  {
+   "when": "f1=7",
+   "does": "f1=107",
+   "old": true,
+   "note": "A game kept from before 4 December, when the three bad ends of this were 7, 8 and 9: under a hundred, so the work stood open for good."
+  },
+  {
+   "when": "f1=8",
+   "does": "f1=108",
+   "old": true
+  },
+  {
+   "when": "f1=9",
+   "does": "f1=109",
+   "old": true
   }
  ],
  "places": {
@@ -53,7 +85,7 @@
      "facing": 200,
      "stand": "crossed",
      "of": "freetags",
-     "when": "f1!=9 !weir.sold !weir.gone",
+     "when": "f1!=109 !weir.sold !weir.gone",
      "bumped": [
       "Mind.",
       "Walk round.",
@@ -121,7 +153,7 @@
         {
          "words": "Pell is worth more to me in my yard.",
          "next": "f1_kept",
-         "does": "f1=7 st.freetags-15",
+         "does": "f1=107 st.freetags-15",
          "log": "Kept the medic Pell for my own yard. Weir will remember it."
         },
         {
@@ -145,7 +177,7 @@
        "answers": [
         {
          "words": "I was outbid.",
-         "does": "f1=8 st.freetags-5",
+         "does": "f1=108 st.freetags-5",
          "log": "Pell went to somebody else at the Block. Weir knows I was sent and did not come back with anybody."
         }
        ]
@@ -153,13 +185,13 @@
       {
        "id": "f1_after",
        "opens": true,
-       "when": "f1>=100",
+       "when": "f1=100",
        "words": "Not tonight. When there is another, there will be a card with a clipped corner on the Last Call's board."
       },
       {
        "id": "f1_cold",
        "opens": true,
-       "when": "f1=7|f1=8",
+       "when": "f1=107|f1=108",
        "words": "I have nothing for you."
       }
      ],
@@ -180,19 +212,5 @@
     }
    ]
   }
- },
- "lots": [
-  {
-   "when": "f1=2",
-   "mark": "pell",
-   "name": "Jonah Pell",
-   "name_woman": "Joan Pell",
-   "billing": "A medic. Set bones at the Pump's works until the works had no more use for a medic.",
-   "strength": 1,
-   "speed": 1,
-   "nerve": 2,
-   "cunning": 3,
-   "price": 48
-  }
- ]
+ }
 }

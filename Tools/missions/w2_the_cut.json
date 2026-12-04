@@ -14,6 +14,13 @@
    "The Row's cut was taken to Rook."
   ]
  ],
+ "always": [
+  {
+   "when": "w2=2 fen.gone !w2.fen",
+   "does": "w2.fen=1",
+   "said": "Tarp Nine has changed hands since the post last counted the Row. Its new keeper owes the Wardens nothing yet: there is no cut to bring from there this week."
+  }
+ ],
  "places": {
   "Main Street": {
    "lines": {

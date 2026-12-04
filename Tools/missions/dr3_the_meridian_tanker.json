@@ -175,7 +175,23 @@
        "id": "dr3_won",
        "opens": true,
        "when": "took.tally.out=3",
-       "words": "That's a notch for you, as well. It's still forty."
+       "words": "That's a notch for you, as well. It's still forty.",
+       "answers": [
+        {
+         "words": "Forty litres. Get off the truck.",
+         "needs": "water>=40",
+         "next": "dr3_paid",
+         "does": "water-40 dr3.clear=1",
+         "log": "Paid the raiders' toll of forty litres on Meridian's tanker."
+        },
+        {
+         "words": "Then I will take the notch back. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "I am counting my water."
+        }
+       ]
       }
      ]
     }

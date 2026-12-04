@@ -59,8 +59,29 @@
      {
       "id": "f2_offer",
       "opens": true,
-      "when": "f1>=100 !f2 st.freetags>=-19",
+      "when": "f1=100 !f2 st.freetags>=-19",
       "words": "You brought Pell. So I'll show you the door I told you about. Behind this bus, in the still shed, there's a hatch. Under it, the dam. There are four people sitting in a room down there, and they've been sitting for six days, because nobody I've got can walk four out in one night. One's got a broken ankle. One's two days off Hush. Two can run.",
+      "answers": [
+       {
+        "words": "I will walk them out.",
+        "next": "f2_how",
+        "does": "f2=2 hatch=1 (!drain.barred)drain.open=1",
+        "log": "Took Weir's work: four people, from under the dam, out by the wall drain to the boat house in the Bones."
+       },
+       {
+        "words": "Out to where?",
+        "next": "f2_where"
+       },
+       {
+        "words": "Not this one."
+       }
+      ]
+     },
+     {
+      "id": "f2_offer_back",
+      "opens": true,
+      "when": "f1=107|f1=108 st.freetags>=10 !f2",
+      "words": "You didn't bring Pell. I've not forgotten it. But I hear what you've done since, from people with no reason to speak for you. So. Behind this bus, in the still shed, there's a hatch. Under it, the dam. There are four people sitting in a room down there, and they've been sitting for six days, because nobody I've got can walk four out in one night. One's got a broken ankle. One's two days off Hush. Two can run.",
       "answers": [
        {
         "words": "I will walk them out.",

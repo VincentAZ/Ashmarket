@@ -1,0 +1,16 @@
+{
+ "about": "Hot goods: Fen lost Tarp Nine before he was asked for the crate. The work is ended, and said to be. (Until 4 December it stood on the WORK page for good.)",
+ "water": 20,
+ "marks": "r1=100 r2=2 fen.gone=1",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "expect": "r2=101"
+  },
+  {
+   "gone": "Fen"
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "about": "The Block's first piece of work on the caller's side, 'Lot cards' (for-review/design/characters-and-vendor-quests.md, Part C, 7, Part 1). Every lot has a card: age, health, what they know. The price follows the card. Caller Strand wants a hand to write the cards for three of tonight's people, who stand along the holding yard's fence, which means asking them. Each card is written true (5 L); written up, with a thing they do not know (8 L: the buyer finds out, and takes it out on them); written down, with a skill left off so that somebody at the rail can afford them (Strand notices one time in three, and docks the night's pay); or 'sick', and nobody bids. Marks: b1 (2 taken, 100 paid), b1.wren / b1.splint / b1.lark (how each card was written: 1 true, 2 up, 3 down, 4 sick), b1.n (cards written), b1.pay (what is owed for them), b1.down, b1.roll, b1.docked. CALLS THAT ARE MINE: the three are not then seen on the truck bed, and what was written does not change a hammer; the three are 'he' and 'she' by their bodies.",
+ "about": "The Block's first piece of work on the caller's side, 'Lot cards' (for-review/design/characters-and-vendor-quests.md, Part C, 7, Part 1). Every lot has a card: age, health, what they know. The price follows the card. Caller Strand wants a hand to write the cards for three of tonight's people, who stand along the holding yard's fence, which means asking them. Each card is written true (5 L); written up, with a thing they do not know (8 L: the buyer finds out, and takes it out on them); written down, with a skill left off so that somebody at the rail can afford them (Strand notices one time in three, and docks the night's pay); or 'sick', and nobody bids. Marks: b1 (2 taken, 100 paid), b1.wren / b1.splint / b1.lark (how each card was written: 1 true, 2 up, 3 down, 4 sick), b1.n (cards written), b1.pay (what is owed for them), b1.down, b1.roll, b1.docked. CALLS THAT ARE MINE: the three are not then seen on the truck bed, and what was written does not change a hammer; the three are 'he' and 'she' by their bodies. SINCE 4 DECEMBER it comes round every sale night, as Strand says it does (b1.back): until then he offered it again as soon as it was paid, the cards were still written, and he paid again for nothing, as often as he was asked.",
  "key": "b1",
  "name": "Lot cards",
  "faction": "",
@@ -19,6 +19,13 @@
    "words": "Write three cards",
    "count": "b1.n",
    "of": 3
+  }
+ ],
+ "always": [
+  {
+   "when": "b1=100 day>=@b1.back",
+   "does": "b1=0 b1.n=0 b1.pay=0 b1.wren=0 b1.splint=0 b1.lark=0 b1.down=0 b1.roll=0 b1.docked=0",
+   "note": "The next sale night: three more by the fence, and nothing written. (A game kept from before 4 December has no b1.back: its cards come round at once, and are to be written again.)"
   }
  ],
  "places": {
@@ -207,7 +214,7 @@
       "opens": true,
       "when": "b1=2 b1.n>=3 !b1.down|b1.roll!=1",
       "words": "Three. Let me see them. ... Good hand. Legible. They'll go for what they're written as, and that's all a card's for. There's your water. Come back any sale night: there's always three by the fence.",
-      "does": "water+@b1.pay b1=100",
+      "does": "water+@b1.pay b1=100 b1.back=@day+1",
       "log": "Paid by Caller Strand for three lot cards."
      },
      {
@@ -215,8 +222,14 @@
       "opens": true,
       "when": "b1=2 b1.n>=3 b1.down b1.roll=1",
       "words": "Three. Let me see them. ... Wait. This one. You've left something off. I've been calling lots for nineteen years: I can hear a skill somebody isn't telling me about. No. You write them down on your own time. That's the night's pay docked, all three. Get off my bed.",
-      "does": "b1=100 b1.docked=1",
+      "does": "b1=100 b1.docked=1 b1.back=@day+1",
       "log": "Caller Strand saw that a card was written down, and docked the night's pay."
+     },
+     {
+      "id": "b1_after",
+      "opens": true,
+      "when": "b1=100",
+      "words": "Not tonight. They're carded. Tomorrow there'll be three more by the fence with nothing chalked on them."
      }
     ]
    }

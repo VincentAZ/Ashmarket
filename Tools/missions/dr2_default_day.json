@@ -770,7 +770,7 @@
      "prompt": "Send one of them down the hatch, to the room under the dam",
      "x": -47.6,
      "y": 331.6,
-     "when": "dr2=2 tow hatch|f1>=100",
+     "when": "dr2=2 tow hatch|f1=100",
      "does": "hand:* dr2.weir+1 st.freetags+2 st.chainmen-1 (dr2.promised)dr2.promised-1",
      "said": "The plate comes up. A hand comes up out of the dark and takes a wrist, and the rope is cut from below. Nobody says a name."
     }

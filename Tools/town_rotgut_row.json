@@ -173,7 +173,7 @@
   {"prompt": "South, round the tail, to the Last Call", "x": -46.8, "y": 292.9, "deed": "go", "to": "/Game/Town/Lvl_LastCall", "arrive": "from_row", "walk_through": true,
    "mouth": {"x": [-47.5, -46.1], "y": [292.5, 293.35]}, "note": "the furrow's south-west corner, by the tail's tip: a lantern marks it"},
   {"prompt": "Look up at the Cot Room", "x": -47.2, "y": 308.6, "shut": "Two camper shells behind The Sump, with a blanket for a door and somebody paid to watch who looks at it."},
-  {"prompt": "Down the hatch in the Still Shed, to the drain under the dam", "x": -47.2, "y": 333.2, "deed": "go", "to": "/Game/Town/Lvl_UnderDam", "arrive": "from_the_row", "when": "f1>=100|hatch",
+  {"prompt": "Down the hatch in the Still Shed, to the drain under the dam", "x": -47.2, "y": 333.2, "deed": "go", "to": "/Game/Town/Lvl_UnderDam", "arrive": "from_the_row", "when": "f1=100|hatch",
    "shut": "Behind Detention, Mash's still shed: tubs, a coil, and a square of plate in the floor with a ring in it. Mash's boy is sitting on the plate. He does not get up."},
   {"prompt": "Look in at the bus", "x": -43.4, "y": 337.6, "shut": "Twenty drinkers on the seats, and Mash's tubs where the driver sat. Full, as she said."}
  ],

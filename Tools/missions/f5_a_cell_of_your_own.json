@@ -17,6 +17,7 @@
   {"words": "Tell Weir", "when": "f5>=100"}
  ],
  "always": [
+  {"when": "f5=2 weir.sold", "does": "f5=101", "said": "Weir is gone from the bus on Rotgut Row, and the Free Tags with her. There will be no cell of yours."},
   {"when": "took.tail.out=1 f5=2 !f5.house", "does": "f5.house=2", "said": "The man who slept in the drain's mouth is face down in the Tailwater's trickle. The far end of the wall drain is yours.", "log": "Cleared the far end of the wall drain, at the Tailwater, for a house."},
   {"when": "took.tail.out=2 f5=2 !f5.house", "does": "f5.house=2", "said": "The man who slept in the drain's mouth is dead in it. Outside the wall, nobody asks. The far end of the wall drain is yours.", "log": "Killed the man who held the far end of the wall drain, and took it for a house."},
   {"when": "took.mace.out=1 f5=2 f5.vance=1", "does": "f5.vance=2 st.chainmen-15", "said": "Mace is down under his own truck's tail. Dita Vance will hear of it before you are up the Zigzag."},
@@ -137,7 +138,7 @@
      "when": "f5=2 f2>=100",
      "lines": [
       {
-       "id": "f5_vance_knows", "opens": true, "when": "!f5.vance !f5.squared c2>=100|s1.sold|slip.f=3|slip.k=3|slip.a=3|f1=7",
+       "id": "f5_vance_knows", "opens": true, "when": "!f5.vance !f5.squared c2>=100|s1.sold|slip.f=3|slip.k=3|slip.a=3|f1=107",
        "words": "No. I know you. I know the other thing you've done. There's a woman under this roof who was on Harrow's truck line the same week as us, and she told me who walked her there. You put people on that Block. I won't sit in a room with you. Not unless you've taken one of them off it again.",
        "answers": [
         {"words": "Thirty litres: a tag, struck at the Pump's own desk, for whoever she names.", "needs": "water>=30", "next": "f5_vance_squared", "does": "water-30 f5.squared=1 trust+2", "log": "Bought a tag for somebody I once put on the Block."},
@@ -146,7 +147,7 @@
       },
       {"id": "f5_vance_squared", "words": "A real one. In the register. All right. That's one. I'll remember the others for you, since you won't. Ask me again what I want."},
       {
-       "id": "f5_vance", "opens": true, "when": "!f5.vance f5.squared|c2<100 f5.squared|!s1.sold f5.squared|slip.f!=3 f5.squared|slip.k!=3 f5.squared|slip.a!=3 f5.squared|f1!=7",
+       "id": "f5_vance", "opens": true, "when": "!f5.vance f5.squared|c2<100 f5.squared|!s1.sold f5.squared|slip.f!=3 f5.squared|slip.k!=3 f5.squared|slip.a!=3 f5.squared|f1!=107",
        "words": "I'll come. I can hold four frightened people together in the dark, you saw that. I want one thing. The man who drives Harrow's truck. Mace. He counted my sister onto that bed like a crate. I'm not asking for him dead. I'm asking for him on the ground, so he knows what the ground's like.",
        "answers": [
         {"words": "Mace will be on the ground.", "next": "f5_vance_asked", "does": "f5.vance=1", "log": "Dita Vance will join, when Mace, Harrow's driver, has been put down."},

@@ -1,0 +1,90 @@
+{
+ "about": "Lot cards come round every sale night, as Caller Strand says: paid once for three cards written; nothing more that night; and the next night three more to write. (Until 4 December he offered it again at once, the cards were still written, and he paid again for nothing.)",
+ "water": 10,
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "what a card is",
+   "say": [
+    "I will write them"
+   ]
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Wren",
+   "hears": "I ran a kiosk",
+   "say": [
+    "Thirty-four. Sound"
+   ]
+  },
+  {
+   "talk": "Splint",
+   "hears": "I set bones",
+   "say": [
+    "And that you can pull teeth"
+   ]
+  },
+  {
+   "talk": "Lark",
+   "hears": "My brother sold me",
+   "say": [
+    "I am writing: sick"
+   ]
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "Good hand"
+  },
+  {
+   "expect": "b1=100 water=23"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "Not tonight"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "Not tonight"
+  },
+  {
+   "expect": "b1=100 water=23"
+  },
+  {
+   "place": "Pool Street"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "expect": "b1=0 b1.n=0 b1.pay=0 b1.wren=0 water=23"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "what a card is",
+   "say": [
+    "I will write them"
+   ]
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "here": "Wren"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "By the fence"
+  },
+  {
+   "expect": "b1=2 b1.n=0 water=23"
+  }
+ ]
+}
