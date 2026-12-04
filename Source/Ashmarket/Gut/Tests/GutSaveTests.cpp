@@ -49,11 +49,13 @@ bool FGutSavedWholeTest::RunTest(const FString& Parameters)
 		// this test's own slot, with saving on for as long as it takes
 		const bool bWasEnabled = Run->bSaveEnabled;
 		const FString WasSlot = Run->SaveSlotName;
+		const FString WasStem = Run->GameSlotStem;
 		const bool bWasGood = Run->bDiskGameGood;
 		const FTownStoryState WasStory = Run->Story;
 
 		Run->bSaveEnabled = true;
 		Run->SaveSlotName = Slot;
+		Run->GameSlotStem = Slot;
 		Run->bDiskGameGood = false;
 
 		Run->Story.Marks.Add(FName("savedwhole"), 1);
@@ -121,6 +123,7 @@ bool FGutSavedWholeTest::RunTest(const FString& Parameters)
 
 		Run->Story = WasStory;
 		Run->SaveSlotName = WasSlot;
+		Run->GameSlotStem = WasStem;
 		Run->bSaveEnabled = bWasEnabled;
 		Run->bDiskGameGood = bWasGood;
 	} });
@@ -164,6 +167,7 @@ bool FGutSavedBuildTest::RunTest(const FString& Parameters)
 
 		const bool bWasEnabled = Run->bSaveEnabled;
 		const FString WasSlot = Run->SaveSlotName;
+		const FString WasStem = Run->GameSlotStem;
 		const bool bWasGood = Run->bDiskGameGood;
 		const FTownStoryState WasStory = Run->Story;
 		const int32 WasBuild = Run->GameBuild;
@@ -171,6 +175,7 @@ bool FGutSavedBuildTest::RunTest(const FString& Parameters)
 
 		Run->bSaveEnabled = true;
 		Run->SaveSlotName = Slot;
+		Run->GameSlotStem = Slot;
 		Run->bDiskGameGood = false;
 		Run->bGameIsNewer = false;
 
@@ -215,6 +220,15 @@ bool FGutSavedBuildTest::RunTest(const FString& Parameters)
 
 		TestFalse(TEXT("A game begun afresh is nobody's but this build's"), Run->bGameIsNewer);
 
+		// and no test reads or writes under the player's own names, whatever its command line says (asked, not tried on them)
+		TestTrue(TEXT("Under a name of its own a test may write"), Run->MayWrite());
+
+		Run->GameSlotStem = TEXT("GutRun");
+
+		TestFalse(TEXT("Under the player's own names it may not"), Run->MayWrite());
+
+		Run->GameSlotStem = Slot;
+
 		// as it was
 		for (const FString& Old : { Path, Path + TEXT(".bak"), Path + TEXT(".broken"), Path + TEXT(".new") })
 		{
@@ -223,6 +237,7 @@ bool FGutSavedBuildTest::RunTest(const FString& Parameters)
 
 		Run->Story = WasStory;
 		Run->SaveSlotName = WasSlot;
+		Run->GameSlotStem = WasStem;
 		Run->bSaveEnabled = bWasEnabled;
 		Run->bDiskGameGood = bWasGood;
 		Run->GameBuild = WasBuild;

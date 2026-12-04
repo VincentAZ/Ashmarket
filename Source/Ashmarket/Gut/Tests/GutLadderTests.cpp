@@ -771,6 +771,7 @@ bool FGutRanksTest::RunTest(const FString& Parameters)
 
 		// switch saving on, in a slot of the test's own
 		GameInstance->SaveSlotName = TEXT("GutAutomation");
+		GameInstance->GameSlotStem = TEXT("GutAutomation");
 		GameInstance->bSaveEnabled = true;
 
 		TestTrue(TEXT("The run is written to disk"), GameInstance->SaveRun());
@@ -799,6 +800,7 @@ bool FGutRanksTest::RunTest(const FString& Parameters)
 
 		GameInstance->bSaveEnabled = false;
 		GameInstance->SaveSlotName = TEXT("GutRun");
+		GameInstance->GameSlotStem = TEXT("GutRun");
 
 		// --- on to the top of the ladder by the short way: the Champion's fight, with a name ---
 

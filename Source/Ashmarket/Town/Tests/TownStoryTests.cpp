@@ -4713,6 +4713,134 @@ bool FTownTakingThroughTest::RunTest(const FString& Parameters)
 }
 
 /**
+ *  Ashmarket.Town.BeatThrough    a fight that a mission asks for, from one end to the other, with nothing held shut and
+ *                                nothing told by hand: in "The badge" the player says the writ to Sergeant Rook, the dead
+ *                                end opens with the two of them in it, Rook is beaten down, the town opens again, and the
+ *                                story has heard of it by its own rule (Rook is in the cells). From build 16 to build 26
+ *                                the answer began nothing, and every test of the mission wrote the outcome by hand.
+ */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownBeatThroughTest, "Ashmarket.Town.BeatThrough", GutTests::Flags)
+
+bool FTownBeatThroughTest::RunTest(const FString& Parameters)
+{
+	using namespace TownTests;
+	using namespace StoryTests;
+
+	struct FNotes
+	{
+		FTownStoryState Story;
+		FGutStableState Stable;
+		bool bAsked = false;
+	};
+
+	TSharedRef<FNotes> Notes = MakeShared<FNotes>();
+
+	if (!AutomationOpenMap(TEXT("/Game/Town/Lvl_MainStreet"), true))
+	{
+		AddError(TEXT("Could not open Main Street's level"));
+		return false;
+	}
+
+	TArray<FScript::FStep> Steps;
+
+	Steps.Add({ 0.8f, [this, Notes]()
+	{
+		ATownGameMode* Town = GetTown();
+		UGutGameInstance* Run = GetRun();
+		const UTownPlaceData* Place = Town->GetPlace();
+
+		Notes->Story = Run->Story;
+		Notes->Stable = Run->Stable;
+
+		Run->Stable = FGutStableState();
+		Run->Taking = FGutTaking();
+
+		// the Captain's writ is in the player's coat
+		Run->Story = FTownStoryState();
+		Run->Story.Marks.Add(FName("w5"), 2);
+
+		const int32 Who = Place->People.IndexOfByPredicate([](const FTownPerson& Person) { return Person.Name == TEXT("Sergeant Rook"); });
+
+		if (!TestTrue(TEXT("Sergeant Rook is at the tally desk"), Who != INDEX_NONE && Town->GetPeople().IsValidIndex(Who) && Town->GetPeople()[Who]))
+		{
+			return;
+		}
+
+		TestEqual(TEXT("He has a mark to be fought under"), Place->People[Who].Taken, FName("took.rook"));
+
+		const FVector At = Town->GetPeople()[Who]->GetActorLocation();
+
+		StandOn(FVector2D(At.X - 105.0f, At.Y), 0.0f);
+
+		Town->Tick(0.0f);
+		Town->Interact();
+
+		Notes->bAsked = TestTrue(TEXT("The writ is said to him"), Town->IsTalking() && Say(TEXT("By the Captain's writ")));
+	}, []() { return IsStreetReady(); } });
+
+	// the dead end, with the two of them in it
+	Steps.Add({ 0.5f, [this, Notes]()
+	{
+		const GutTests::FFight Fight = GutTests::GetFight();
+
+		if (!Notes->bAsked || !TestTrue(TEXT("The dead end opened with the two of them in it"), Fight.IsValid() && Fight.GameMode->IsTaking()))
+		{
+			Notes->bAsked = false;
+			return;
+		}
+
+		TestTrue(*FString::Printf(TEXT("It is fought in the dead end (%s)"), *Fight.GameMode->GetWorld()->GetMapName()), Fight.GameMode->GetWorld()->GetMapName().Contains(TEXT("Alley")));
+
+		Fight.Enemy->SetHealth(Fight.Enemy->GetMaxHealth() * (Fight.GameMode->TakenAtHealth - 0.05f));
+	}, [Notes]()
+	{
+		const GutTests::FFight Fight = GutTests::GetFight();
+
+		return !Notes->bAsked || (Fight.IsValid() && Fight.GameMode->GetPhase() == EGutFightPhase::Fighting);
+	} });
+
+	Steps.Add({ 0.3f, [this, Notes]()
+	{
+		const GutTests::FFight Fight = GutTests::GetFight();
+
+		if (Notes->bAsked && TestTrue(TEXT("He is beaten, and it can be gone on from"), Fight.IsValid() && Fight.GameMode->GetTakingOutcome() != 0 && Fight.GameMode->CanRestart()))
+		{
+			Fight.GameMode->RequestRestart();
+		}
+	}, [Notes]()
+	{
+		const GutTests::FFight Fight = GutTests::GetFight();
+
+		return !Notes->bAsked || (Fight.IsValid() && Fight.GameMode->GetTakingOutcome() != 0 && Fight.GameMode->GetPhaseTime() >= 5.0f);
+	} });
+
+	// back in the town, and the story has heard
+	Steps.Add({ 1.5f, [this, Notes]()
+	{
+		ATownGameMode* Town = GetTown();
+		UGutGameInstance* Run = GetRun();
+
+		if (Notes->bAsked && TestNotNull(TEXT("The town opened again"), Town))
+		{
+			TestTrue(*FString::Printf(TEXT("It is Main Street the player comes back to (%s)"), *Town->GetPlace()->Name), Town->GetPlace()->Name == TEXT("Main Street"));
+			TestTrue(*FString::Printf(TEXT("How it came out is written where the mission reads it (took.rook.out is %d)"), Town->GetMark(FName("took.rook.out"))),
+				Town->GetMark(FName("took.rook.out")) == 1 || Town->GetMark(FName("took.rook.out")) == 2);
+			TestEqual(TEXT("And the mission's own rule has put Rook in the cells"), Town->GetMark(FName("rook")), 1);
+			TestEqual(TEXT("By the writ"), Town->GetMark(FName("w5.how")), 1);
+			TestFalse(TEXT("Nobody is being fought any more, and the cage is nobody's"), Run->Taking.bOn || Run->bSandbox);
+		}
+
+		Run->Story = Notes->Story;
+		Run->Stable = Notes->Stable;
+		Run->Taking = FGutTaking();
+	}, [Notes]() { return !Notes->bAsked || IsStreetReady(); } });
+
+	ADD_LATENT_AUTOMATION_COMMAND(FScript(this, MoveTemp(Steps)));
+
+	return true;
+}
+
+/**
  *  Ashmarket.Town.SellAtBlock  somebody the player owns and has behind them is sold at the clerk's table on Block Square:
  *                              the answer is there only while somebody is in tow to sell, the table lists them with what
  *                              the Block gives, and sold they are gone from behind the player and out of the stable.

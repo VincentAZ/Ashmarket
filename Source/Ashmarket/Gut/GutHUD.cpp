@@ -1656,7 +1656,7 @@ void AGutHUD::DrawDoor(const AGutGameMode* GameMode, float CenterX)
 			}
 			else if (GameInstance->Stable.bStarted)
 			{
-				Line = FString::Printf(TEXT("Through the yard gate, to your fighters  \u00B7  day %d, %d in the yard, %.0f L"), GameInstance->Stable.Day, GameInstance->Stable.Fighters.Num(), GameInstance->Stable.Water);
+				Line = FString::Printf(TEXT("Through the yard gate, to your fighters  \u00B7  day %d, %d in the yard, %.0f L"), GameInstance->GetDay(), GameInstance->Stable.Fighters.Num(), GameInstance->Stable.Water);
 			}
 			else
 			{

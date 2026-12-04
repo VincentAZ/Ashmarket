@@ -4,12 +4,7 @@
  "name": "Sable",
  "faction": "",
  "giver": "Sable, outside the fighters' door on Pool Street; or Nell Dace, at Ridgeline's winch in the Bones",
- "steps": [
-  [
-   2,
-   "Sable."
-  ]
- ],
+ "steps": [],
  "tally": [],
  "places": {
   "Pool Street": {
@@ -369,9 +364,9 @@
       0.04,
       0.03
      ],
-     "x": -9.0,
-     "y": -26.8,
-     "facing": 25,
+     "x": -10.4,
+     "y": -25.2,
+     "facing": 80,
      "stand": "crossed",
      "when": "sab.side=2 c2=2",
      "bumped": [

@@ -356,9 +356,10 @@ void ATownGameMode::InitGame(const FString& MapName, const FString& Options, FSt
 	SettleTaking();
 
 	// a day gone by since the player was last out in the town: said on the dark the place opens out of, and lit by its name
-	if (UGutGameInstance* GameInstance = GetGutGameInstance(); GameInstance && GameInstance->Stable.bStarted)
+	// (for everybody: somebody with no yard has days of their own since 4 December)
+	if (UGutGameInstance* GameInstance = GetGutGameInstance())
 	{
-		bDayNew = GameInstance->DaySeen > 0 && GameInstance->Stable.Day > GameInstance->DaySeen;
+		bDayNew = GameInstance->DaySeen > 0 && GameInstance->GetDay() > GameInstance->DaySeen;
 
 		// a day gone by is a day's thirst and a day's hunger, and a day's mending
 		if (bDayNew && bNeedsClock)
@@ -366,7 +367,7 @@ void ATownGameMode::InitGame(const FString& MapName, const FString& Options, FSt
 			GameInstance->Needs.Add(12.5f, 17.5f, -25.0f);
 		}
 
-		GameInstance->DaySeen = GameInstance->Stable.Day;
+		GameInstance->DaySeen = GameInstance->GetDay();
 	}
 
 	// -GutMarks=w1=100,wynn=1 sets the town's marks as the place opens (commas for spaces): for seeing how something came
@@ -2931,6 +2932,22 @@ void ATownGameMode::Do(ETownDeed Deed, const FTownDoor* Door)
 	// The day sat out in the yard: everybody eats, whoever has a tag is paid, and it is tomorrow
 	if (Deed == ETownDeed::Rest)
 	{
+		// Somebody who keeps nobody: a night's sleep, and it is tomorrow. Nothing is due. (Until 4 December this was
+		// refused: "You have nobody to feed and nothing to wait for." There was a great deal to wait for.)
+		if (GameInstance->Stable.Fighters.IsEmpty())
+		{
+			GameInstance->PassDayAlone();
+			GameInstance->SaveRun();
+
+			ShowNotice(FString::Printf(TEXT("You sleep. It is day %d."), GameInstance->GetDay()));
+
+			NoticeUntil = GetWorld()->GetTimeSeconds() + TownConstants::GivenTime;
+
+			UE_LOG(LogTown, Log, TEXT("Street: %s"), *Notice);
+
+			return;
+		}
+
 		if (const AGutGameMode* Rules = GetCageRules(); Rules && GameInstance->Stable.bStarted)
 		{
 			const TArray<FGutStableFighter> Before = GameInstance->Stable.Fighters;
@@ -2946,7 +2963,7 @@ void ATownGameMode::Do(ETownDeed Deed, const FTownDoor* Door)
 
 			GameInstance->SaveRun();
 
-			ShowNotice(FString::Printf(TEXT("The day goes by. It is day %d. %s"), GameInstance->Stable.Day, *Paid));
+			ShowNotice(FString::Printf(TEXT("The day goes by. It is day %d. %s"), GameInstance->GetDay(), *Paid));
 
 			NoticeUntil = GetWorld()->GetTimeSeconds() + TownConstants::GivenTime;
 
@@ -5748,6 +5765,9 @@ FGutStableState ATownGameMode::GetOwnerState() const
 	if (GameInstance)
 	{
 		State.Water = FMath::Max(GameInstance->GetStartingWater(State.Water), 0.0f);
+
+		// and the day is the day they have lived to: the Block's book is a new one each morning for them as for an owner
+		State.Day = GameInstance->GetDay();
 	}
 
 	return State;
@@ -8234,7 +8254,7 @@ void ATownGameMode::OpenYardPage(int32 Which)
 	ShopSaid += TEXT("\n") + Who.Billing.ToString() + (Who.Wins > 0 ? FString::Printf(TEXT(" %d %s for you."), Who.Wins, Who.Wins == 1 ? TEXT("fight won") : TEXT("fights won")) : FString()) + Mood;
 
 	// what a day costs, said where a day can be spent: somebody on a wage who is not paid walks
-	ShopSaid += FString::Printf(TEXT("\nA day gone by costs %.0f L in feed and wages. You hold %.0f L. It is day %d."), GetDayDue(), GameInstance->Stable.Water, GameInstance->Stable.Day);
+	ShopSaid += FString::Printf(TEXT("\nA day gone by costs %.0f L in feed and wages. You hold %.0f L. It is day %d."), GetDayDue(), GameInstance->Stable.Water, GameInstance->GetDay());
 
 	if (APlayerController* Hands = UGameplayStatics::GetPlayerController(this, 0))
 	{
@@ -8516,7 +8536,7 @@ bool ATownGameMode::DoYardLine(int32 Line)
 
 	// a day gone by may have lost somebody, the one being seen to among them
 	const FString Day = GameInstance->Stable.Day != DayBefore
-		? FString::Printf(TEXT(" The day is gone with it: it is day %d. %s"), GameInstance->Stable.Day, *SettleAfterDay(Before, DebtBefore)) : FString();
+		? FString::Printf(TEXT(" The day is gone with it: it is day %d. %s"), GameInstance->GetDay(), *SettleAfterDay(Before, DebtBefore)) : FString();
 
 	if (GameInstance->Stable.Day != DayBefore && !GameInstance->Stable.Fighters.IsValidIndex(YardFocus))
 	{
@@ -8881,8 +8901,8 @@ FString ATownGameMode::GetShopPurse() const
 	if (const UGutGameInstance* GameInstance = GetGutGameInstance(); bAtYardPage && GameInstance)
 	{
 		return GameInstance->Stable.Debt > 0.5f
-			? FString::Printf(TEXT("You hold %.0f L  \u00B7  the yard owes %.0f L  \u00B7  day %d"), GameInstance->Stable.Water, GameInstance->Stable.Debt, GameInstance->Stable.Day)
-			: FString::Printf(TEXT("You hold %.0f L  \u00B7  day %d"), GameInstance->Stable.Water, GameInstance->Stable.Day);
+			? FString::Printf(TEXT("You hold %.0f L  \u00B7  the yard owes %.0f L  \u00B7  day %d"), GameInstance->Stable.Water, GameInstance->Stable.Debt, GameInstance->GetDay())
+			: FString::Printf(TEXT("You hold %.0f L  \u00B7  day %d"), GameInstance->Stable.Water, GameInstance->GetDay());
 	}
 
 	// (an owner or a gambler at the counter holds water too, and is sold to since 25 November)

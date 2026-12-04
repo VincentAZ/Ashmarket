@@ -82,7 +82,7 @@ void UGutGameInstance::Init()
 
 void UGutGameInstance::KeepLoudness() const
 {
-	if (!bSaveEnabled)
+	if (!MayWrite())
 	{
 		return;
 	}
@@ -145,9 +145,9 @@ void UGutGameInstance::ResetLadder(float StartingWater)
 
 	PendingStory = EGutStory::Sold;
 
-	if (bSaveEnabled)
+	if (MayWrite())
 	{
-		if (Window.bStarted || Stable.bStarted || Story.Marks.Num() > 0 || bOnePurse)
+		if (Window.bStarted || Stable.bStarted || CountTownMarks(Story) > 0 || bOnePurse)
 		{
 			// the new ladder is what is on disk now, beside whatever the gambler, the owner and the town have going
 			SaveRun();
@@ -224,7 +224,7 @@ float UGutGameInstance::GetPumpPrice() const
 
 	// a drought begun by hand has no day of its own, and is at its first
 	const int32 Began = Story.Marks.FindRef(FName("drought.day"));
-	const int32 Since = Began > 0 ? FMath::Max(0, Stable.Day - Began) : 0;
+	const int32 Since = Began > 0 ? FMath::Max(0, GetDay() - Began) : 0;
 
 	const bool bOtherWater = Story.Marks.FindRef(FName("meridian")) != 0 || Story.Marks.FindRef(FName("tank")) != 0;
 
@@ -441,7 +441,7 @@ bool UGutGameInstance::SaveRun()
 {
 	// (Something done in the town is a game begun, as a fight, a bet or a yard is: with several games kept, one in which
 	// the player had only walked and talked was written nowhere, and was gone when another was taken up.)
-	if (!bSaveEnabled || !(bLadderStarted || Window.bStarted || Stable.bStarted || Story.Marks.Num() > 0 || bOnePurse))
+	if (!MayWrite() || !(bLadderStarted || Window.bStarted || Stable.bStarted || CountTownMarks(Story) > 0 || bOnePurse))
 	{
 		return false;
 	}
@@ -520,7 +520,7 @@ bool UGutGameInstance::SaveRun()
 
 bool UGutGameInstance::LoadRun()
 {
-	if (!bSaveEnabled || !HasSavedRun())
+	if (!MayWrite() || !HasSavedRun())
 	{
 		return false;
 	}
@@ -671,7 +671,7 @@ FString UGutGameInstance::DescribeGame(int32 Which) const
 	const bool bClimbing = Kept ? Kept->bLadderStarted : bLadderStarted;
 	const bool bOne = Kept ? Kept->bOnePurse : bOnePurse;
 
-	const int32 Done = Kept ? Kept->Story.Marks.Num() : Story.Marks.Num();
+	const int32 Done = CountTownMarks(Kept ? Kept->Story : Story);
 
 	if (!bClimbing && !Bets.bStarted && !Yard.bStarted && Done == 0 && !bOne)
 	{
@@ -685,7 +685,7 @@ FString UGutGameInstance::DescribeGame(int32 Which) const
 
 	if (Yard.bStarted)
 	{
-		Line = FString::Printf(TEXT("day %d  \u00B7  %s  \u00B7  %d in the yard"), Yard.Day, *Line, Yard.Fighters.Num());
+		Line = FString::Printf(TEXT("day %d  \u00B7  %s  \u00B7  %d in the yard"), Yard.Day + (Kept ? Kept->Story.Marks.FindRef(FName("days.alone")) : Story.Marks.FindRef(FName("days.alone"))), *Line, Yard.Fighters.Num());
 	}
 
 	if (Owed > 0.5f)
@@ -725,7 +725,7 @@ void UGutGameInstance::ForgetGame(int32 Which)
 {
 	Which = FMath::Clamp(Which, 0, GameCount - 1);
 
-	if (bSaveEnabled && UGameplayStatics::DoesSaveGameExist(GetGameSlot(Which), 0))
+	if (MayWrite() && UGameplayStatics::DoesSaveGameExist(GetGameSlot(Which), 0))
 	{
 		UGameplayStatics::DeleteGameInSlot(GetGameSlot(Which), 0);
 		IFileManager::Get().Delete(*(FPaths::ProjectSavedDir() / TEXT("SaveGames") / (GetGameSlot(Which) + TEXT(".sav.bak"))), false, true, true);

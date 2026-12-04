@@ -216,6 +216,7 @@
 
  "doors": [
   {"prompt": "Go in at the fighters' door", "x": 95.0, "y": 179.4, "deed": "fight"},
+  {"prompt": "Sleep in the cells until tomorrow", "x": 104.0, "y": 179.0, "deed": "rest", "when": "owns<1"},
   {"prompt": "Try the public gate", "x": 81.2, "y": 201.2, "shut": "Chained. It opens to the public on fight nights."},
   {"prompt": "In at the Scrappers' gate", "x": 111.6, "y": 176.1, "deed": "go", "to": "/Game/Town/Lvl_ScrappersYard", "arrive": "from_pool_street", "walk_through": true,
    "mouth": {"x": [111.5, 112.4], "y": [174.2, 178.1]}},

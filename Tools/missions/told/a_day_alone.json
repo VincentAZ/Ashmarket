@@ -1,0 +1,52 @@
+{
+ "about": "Tomorrow comes for somebody who keeps nobody: a night in the cells is a day, and what waits on days comes. Dolores's second quest begins two days after her first is settled: it is not begun on the first day, and after two nights in the cells the old man is at her bar. (Until 4 December a day passed only through a yard, and for somebody without one it never began.) And the bed the Free Tags give at the boat house is another place to sleep.",
+ "water": 20,
+ "marks": "d1=100",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "expect": "d2.at !d2 days.alone=0 owns=0"
+  },
+  {
+   "gone": "Wendell Pruitt"
+  },
+  {
+   "place": "Pool Street"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "expect": "days.alone=1 !d2"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "expect": "days.alone=2 day>=@d2.at"
+  },
+  {
+   "place": "The Last Call"
+  },
+  {
+   "expect": "d2=2"
+  },
+  {
+   "here": "Wendell Pruitt"
+  },
+  {
+   "set": "bed.boathouse=1"
+  },
+  {
+   "place": "The Bones"
+  },
+  {
+   "door": "Sleep at the boat house until tomorrow"
+  },
+  {
+   "expect": "days.alone=3"
+  }
+ ]
+}

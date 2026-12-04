@@ -108,7 +108,7 @@ int32 ATownGameMode::GetMark(const FName& Key) const
 
 	if (Named == TEXT("day"))
 	{
-		return GameInstance->Stable.Day;
+		return GameInstance->GetDay();
 	}
 
 	// what is owed to Ham Rask, and the two parts of it he deals in
@@ -544,7 +544,7 @@ FString ATownGameMode::Apply(const FString& Does)
 			// two clean days from the last thing held against the player, the least of it is forgotten
 			if (Stands > Stood)
 			{
-				GameInstance->Story.Marks.Add(FName("heat.cool"), GameInstance->Stable.Day + 2);
+				GameInstance->Story.Marks.Add(FName("heat.cool"), GameInstance->GetDay() + 2);
 			}
 		}
 
@@ -718,7 +718,7 @@ void ATownGameMode::WriteLog(const FString& Words)
 		return;
 	}
 
-	GameInstance->Story.Journal.Add(GameInstance->Stable.Day > 0 ? FString::Printf(TEXT("Day %d. %s"), GameInstance->Stable.Day, *Words) : Words);
+	GameInstance->Story.Journal.Add(GameInstance->GetDay() > 0 ? FString::Printf(TEXT("Day %d. %s"), GameInstance->GetDay(), *Words) : Words);
 
 	UE_LOG(LogTownStory, Log, TEXT("Story: written down: %s"), *Words);
 }
@@ -773,7 +773,8 @@ int32 ATownGameMode::GetDay() const
 {
 	const UGutGameInstance* GameInstance = GetGutGameInstance();
 
-	return (GameInstance && GameInstance->Stable.bStarted) ? GameInstance->Stable.Day : 0;
+	// (for whoever keeps a yard, and for whoever has lived a day without one)
+	return (GameInstance && (GameInstance->Stable.bStarted || GameInstance->Story.Marks.FindRef(FName("days.alone")) > 0)) ? GameInstance->GetDay() : 0;
 }
 
 FString ATownGameMode::GetMissionStep(const FTownMission& Mission) const

@@ -1655,6 +1655,13 @@ void AGutGameMode::SettleLadderFight(bool bPlayerWon, bool bSpared, bool bThrown
 	// and the same opponent is still there to be fought.
 	if (bPlayerWon || bSpared || bThrown)
 	{
+		// A fight takes the day: the player's own, for somebody who keeps nobody. (Somebody with people in a yard has
+		// their days from the yard, where feed and wages fall due: UGutGameInstance::GetDay.)
+		if (GameInstance->Stable.Fighters.IsEmpty())
+		{
+			GameInstance->PassDayAlone();
+		}
+
 		GameInstance->LadderAtRungStart = State;
 		GameInstance->SaveRun();
 	}

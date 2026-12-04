@@ -452,6 +452,13 @@ public:
 	UPROPERTY(BlueprintReadWrite, Category="Gut")
 	bool bSaveEnabled = true;
 
+	/**
+	 *  Whether a game may be read from disk or written to it now. Not while tests are being run under the player's own
+	 *  names: a test run from the editor's own window, with no -GutNoSave on its command line, played on the player's
+	 *  games and wrote them (the audit of 30 November, I). A test that tries saving does it under a name of its own.
+	 */
+	bool MayWrite() const { return bSaveEnabled && !(GIsAutomationTesting && GameSlotStem == TEXT("GutRun")); }
+
 	/** Name of the save the run is kept in */
 	UPROPERTY(BlueprintReadWrite, Category="Gut")
 	FString SaveSlotName = TEXT("GutRun");
@@ -465,6 +472,26 @@ public:
 	 *  drop whatever it does not know of. Raise it with each build that adds to what a game keeps.
 	 */
 	static constexpr int32 SaveBuild = 23;
+
+	/**
+	 *  The day it is in the town. Somebody with people in a yard has their days from the yard (Stable.Day: a fighter
+	 *  sent in, a day's training or hiring out, a day sat out, with feed and wages falling due). Somebody who keeps nobody
+	 *  has theirs from fighting in the cage themselves and from sleeping, counted in the story's mark "days.alone". The
+	 *  two are added, so that the first yard somebody starts does not turn the day back. (Until 4 December only the
+	 *  yard's days were days: for somebody who had never owned anybody tomorrow never came, and nothing in the town that
+	 *  waits on a day ever happened.)
+	 */
+	int32 GetDay() const { return Stable.Day + Story.Marks.FindRef(FName("days.alone")); }
+
+	/**
+	 *  How many of the town's marks say that something has been done there: every mark but the count of days lived
+	 *  alone, which a fight in the cage raises too. (Counted with the rest, a fighter who began the ladder again with
+	 *  nothing else in hand had the run kept on disk where it is meant to be forgotten: Ashmarket.Gut.Ranks.)
+	 */
+	static int32 CountTownMarks(const FTownStoryState& Of) { return Of.Marks.Num() - (Of.Marks.Contains(FName("days.alone")) ? 1 : 0); }
+
+	/** A day goes by for somebody who keeps nobody in a yard: a fight of their own, or a night's sleep */
+	void PassDayAlone() { Story.Marks.FindOrAdd(FName("days.alone"))++; }
 
 	/** The build that wrote the game in hand (0: before build 23, or a new game), and whether that is later than this one */
 	int32 GameBuild = 0;
