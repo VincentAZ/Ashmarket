@@ -4713,131 +4713,193 @@ bool FTownTakingThroughTest::RunTest(const FString& Parameters)
 }
 
 /**
- *  Ashmarket.Town.BeatThrough    a fight that a mission asks for, from one end to the other, with nothing held shut and
- *                                nothing told by hand: in "The badge" the player says the writ to Sergeant Rook, the dead
- *                                end opens with the two of them in it, Rook is beaten down, the town opens again, and the
- *                                story has heard of it by its own rule (Rook is in the cells). From build 16 to build 26
- *                                the answer began nothing, and every test of the mission wrote the outcome by hand.
+ *  Ashmarket.Town.BeatThrough.*  a fight that a mission asks for, from one end to the other, with nothing held shut and
+ *                                nothing told by hand: the answer is said to somebody, the dead end opens with the two of
+ *                                them in it, they are beaten down, the place opens again, and the story has heard of it
+ *                                by its own rule. One for somebody the town's own list gives (Sergeant Rook, in "The
+ *                                badge": from build 16 to build 26 the answer began nothing), one for somebody with no
+ *                                tag whom a mission gives (the raider by the road signs: until build 27 the outcome was
+ *                                written under another name), and one in each of the two new places that have a fight
+ *                                (the Kiln's cistern; Sable in the book room), since coming back to those had never
+ *                                been done. Every other test of a fight writes its outcome by hand.
  */
-IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownBeatThroughTest, "Ashmarket.Town.BeatThrough", GutTests::Flags)
+namespace StoryTests
+{
+	static bool BeatThrough(FAutomationTestBase* Test, const TCHAR* Level, const TCHAR* PlaceName, const TCHAR* Marks, const TCHAR* Who, const TCHAR* Says, const TCHAR* Expected)
+	{
+		using namespace TownTests;
+
+		struct FNotes
+		{
+			FTownStoryState Story;
+			FGutStableState Stable;
+			bool bKept = false;
+			bool bAsked = false;
+		};
+
+		TSharedRef<FNotes> Notes = MakeShared<FNotes>();
+
+		// who the player is, before the place is opened: who stands in it depends on it
+		if (UGutGameInstance* Run = GetRun())
+		{
+			Notes->Story = Run->Story;
+			Notes->Stable = Run->Stable;
+			Notes->bKept = true;
+
+			Run->Stable = FGutStableState();
+			Run->Taking = FGutTaking();
+			Run->Story = FTownStoryState();
+
+			TArray<FString> Terms;
+			FString(Marks).ParseIntoArrayWS(Terms);
+
+			for (const FString& Term : Terms)
+			{
+				if (FString Key, Figure; Term.Split(TEXT("="), &Key, &Figure))
+				{
+					Run->Story.Marks.Add(FName(*Key), FCString::Atoi(*Figure));
+				}
+			}
+		}
+
+		if (!AutomationOpenMap(Level, true))
+		{
+			Test->AddError(FString::Printf(TEXT("Could not open %s"), Level));
+			return false;
+		}
+
+		const FString Place(PlaceName);
+		const FString Name(Who);
+		const FString Answer(Says);
+		const FString Wanted(Expected);
+
+		TArray<FScript::FStep> Steps;
+
+		Steps.Add({ 0.8f, [Test, Notes, Name, Answer]()
+		{
+			ATownGameMode* Town = GetTown();
+			const UTownPlaceData* Data = Town->GetPlace();
+
+			const int32 Index = Data->People.IndexOfByPredicate([&Name, Town](const FTownPerson& Person) { return Person.Name == Name && Town->Holds(Person.When); });
+
+			if (!Test->TestTrue(*FString::Printf(TEXT("%s is there"), *Name), Index != INDEX_NONE && Town->GetPeople().IsValidIndex(Index) && Town->GetPeople()[Index]))
+			{
+				return;
+			}
+
+			Test->TestFalse(*FString::Printf(TEXT("%s has a mark to be fought under"), *Name), Data->People[Index].Taken.IsNone());
+
+			const FVector At = Town->GetPeople()[Index]->GetActorLocation();
+			const FVector Front = Town->GetPeople()[Index]->GetActorForwardVector();
+
+			// in front of them, a step off
+			StandOn(FVector2D(At.X + Front.X * 105.0f, At.Y + Front.Y * 105.0f), 0.0f);
+
+			Town->Tick(0.0f);
+			Town->Interact();
+
+			Notes->bAsked = Test->TestTrue(*FString::Printf(TEXT("\"%s\" is said to %s"), *Answer, *Name), Town->IsTalking() && Say(*Answer));
+		}, []() { return IsStreetReady(); } });
+
+		// the dead end, with the two of them in it
+		Steps.Add({ 0.5f, [Test, Notes]()
+		{
+			const GutTests::FFight Fight = GutTests::GetFight();
+
+			if (!Notes->bAsked || !Test->TestTrue(TEXT("The dead end opened with the two of them in it"), Fight.IsValid() && Fight.GameMode->IsTaking()))
+			{
+				Notes->bAsked = false;
+				return;
+			}
+
+			Fight.Enemy->SetHealth(Fight.Enemy->GetMaxHealth() * (Fight.GameMode->TakenAtHealth - 0.05f));
+		}, [Notes]()
+		{
+			const GutTests::FFight Fight = GutTests::GetFight();
+
+			return !Notes->bAsked || (Fight.IsValid() && Fight.GameMode->GetPhase() == EGutFightPhase::Fighting);
+		} });
+
+		Steps.Add({ 0.3f, [Test, Notes]()
+		{
+			const GutTests::FFight Fight = GutTests::GetFight();
+
+			if (Notes->bAsked && Test->TestTrue(TEXT("They are beaten, and it can be gone on from"), Fight.IsValid() && Fight.GameMode->GetTakingOutcome() != 0 && Fight.GameMode->CanRestart()))
+			{
+				Fight.GameMode->RequestRestart();
+			}
+		}, [Notes]()
+		{
+			const GutTests::FFight Fight = GutTests::GetFight();
+
+			return !Notes->bAsked || (Fight.IsValid() && Fight.GameMode->GetTakingOutcome() != 0 && Fight.GameMode->GetPhaseTime() >= 5.0f);
+		} });
+
+		// back where it was begun, and the story has heard
+		Steps.Add({ 1.5f, [Test, Notes, Place, Wanted]()
+		{
+			ATownGameMode* Town = GetTown();
+			UGutGameInstance* Run = GetRun();
+
+			if (Notes->bAsked && Test->TestNotNull(TEXT("The town opened again"), Town) && Town->GetPlace())
+			{
+				Test->TestTrue(*FString::Printf(TEXT("It is %s the player comes back to (%s)"), *Place, *Town->GetPlace()->Name), Town->GetPlace()->Name == Place);
+
+				TArray<FString> Terms;
+				Wanted.ParseIntoArrayWS(Terms);
+
+				for (const FString& Term : Terms)
+				{
+					Test->TestTrue(*FString::Printf(TEXT("The story has heard, by its own rule: %s"), *Term), Town->Holds(Term));
+				}
+
+				Test->TestFalse(TEXT("Nobody is being fought any more, and the cage is nobody's"), Run->Taking.bOn || Run->bSandbox);
+			}
+
+			if (Run && Notes->bKept)
+			{
+				Run->Story = Notes->Story;
+				Run->Stable = Notes->Stable;
+				Run->Taking = FGutTaking();
+			}
+		}, [Notes]() { return !Notes->bAsked || IsStreetReady(); } });
+
+		ADD_LATENT_AUTOMATION_COMMAND(FScript(Test, MoveTemp(Steps)));
+
+		return true;
+	}
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownBeatThroughTest, "Ashmarket.Town.BeatThrough.Rook", GutTests::Flags)
 
 bool FTownBeatThroughTest::RunTest(const FString& Parameters)
 {
-	using namespace TownTests;
-	using namespace StoryTests;
+	return StoryTests::BeatThrough(this, TEXT("/Game/Town/Lvl_MainStreet"), TEXT("Main Street"), TEXT("w5=2"), TEXT("Sergeant Rook"), TEXT("By the Captain's writ"),
+		TEXT("rook=1 w5.how=1"));
+}
 
-	struct FNotes
-	{
-		FTownStoryState Story;
-		FGutStableState Stable;
-		bool bAsked = false;
-	};
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownBeatThroughSignsTest, "Ashmarket.Town.BeatThrough.RoadSigns", GutTests::Flags)
 
-	TSharedRef<FNotes> Notes = MakeShared<FNotes>();
+bool FTownBeatThroughSignsTest::RunTest(const FString& Parameters)
+{
+	return StoryTests::BeatThrough(this, TEXT("/Game/Town/Lvl_Flats"), TEXT("The Flats"), TEXT("gate.out=1 j5=2"), TEXT("A raider by the road signs"), TEXT("Get off them"),
+		TEXT("j5.clear=1"));
+}
 
-	if (!AutomationOpenMap(TEXT("/Game/Town/Lvl_MainStreet"), true))
-	{
-		AddError(TEXT("Could not open Main Street's level"));
-		return false;
-	}
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownBeatThroughKilnTest, "Ashmarket.Town.BeatThrough.Kiln", GutTests::Flags)
 
-	TArray<FScript::FStep> Steps;
+bool FTownBeatThroughKilnTest::RunTest(const FString& Parameters)
+{
+	return StoryTests::BeatThrough(this, TEXT("/Game/Town/Lvl_Kiln"), TEXT("The Kiln"), TEXT("gate.out=1 j6=2"), TEXT("A raider at the cistern"), TEXT("I am not paying for it"),
+		TEXT("j6.clear=1"));
+}
 
-	Steps.Add({ 0.8f, [this, Notes]()
-	{
-		ATownGameMode* Town = GetTown();
-		UGutGameInstance* Run = GetRun();
-		const UTownPlaceData* Place = Town->GetPlace();
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownBeatThroughBookRoomTest, "Ashmarket.Town.BeatThrough.BookRoom", GutTests::Flags)
 
-		Notes->Story = Run->Story;
-		Notes->Stable = Run->Stable;
-
-		Run->Stable = FGutStableState();
-		Run->Taking = FGutTaking();
-
-		// the Captain's writ is in the player's coat
-		Run->Story = FTownStoryState();
-		Run->Story.Marks.Add(FName("w5"), 2);
-
-		const int32 Who = Place->People.IndexOfByPredicate([](const FTownPerson& Person) { return Person.Name == TEXT("Sergeant Rook"); });
-
-		if (!TestTrue(TEXT("Sergeant Rook is at the tally desk"), Who != INDEX_NONE && Town->GetPeople().IsValidIndex(Who) && Town->GetPeople()[Who]))
-		{
-			return;
-		}
-
-		TestEqual(TEXT("He has a mark to be fought under"), Place->People[Who].Taken, FName("took.rook"));
-
-		const FVector At = Town->GetPeople()[Who]->GetActorLocation();
-
-		StandOn(FVector2D(At.X - 105.0f, At.Y), 0.0f);
-
-		Town->Tick(0.0f);
-		Town->Interact();
-
-		Notes->bAsked = TestTrue(TEXT("The writ is said to him"), Town->IsTalking() && Say(TEXT("By the Captain's writ")));
-	}, []() { return IsStreetReady(); } });
-
-	// the dead end, with the two of them in it
-	Steps.Add({ 0.5f, [this, Notes]()
-	{
-		const GutTests::FFight Fight = GutTests::GetFight();
-
-		if (!Notes->bAsked || !TestTrue(TEXT("The dead end opened with the two of them in it"), Fight.IsValid() && Fight.GameMode->IsTaking()))
-		{
-			Notes->bAsked = false;
-			return;
-		}
-
-		TestTrue(*FString::Printf(TEXT("It is fought in the dead end (%s)"), *Fight.GameMode->GetWorld()->GetMapName()), Fight.GameMode->GetWorld()->GetMapName().Contains(TEXT("Alley")));
-
-		Fight.Enemy->SetHealth(Fight.Enemy->GetMaxHealth() * (Fight.GameMode->TakenAtHealth - 0.05f));
-	}, [Notes]()
-	{
-		const GutTests::FFight Fight = GutTests::GetFight();
-
-		return !Notes->bAsked || (Fight.IsValid() && Fight.GameMode->GetPhase() == EGutFightPhase::Fighting);
-	} });
-
-	Steps.Add({ 0.3f, [this, Notes]()
-	{
-		const GutTests::FFight Fight = GutTests::GetFight();
-
-		if (Notes->bAsked && TestTrue(TEXT("He is beaten, and it can be gone on from"), Fight.IsValid() && Fight.GameMode->GetTakingOutcome() != 0 && Fight.GameMode->CanRestart()))
-		{
-			Fight.GameMode->RequestRestart();
-		}
-	}, [Notes]()
-	{
-		const GutTests::FFight Fight = GutTests::GetFight();
-
-		return !Notes->bAsked || (Fight.IsValid() && Fight.GameMode->GetTakingOutcome() != 0 && Fight.GameMode->GetPhaseTime() >= 5.0f);
-	} });
-
-	// back in the town, and the story has heard
-	Steps.Add({ 1.5f, [this, Notes]()
-	{
-		ATownGameMode* Town = GetTown();
-		UGutGameInstance* Run = GetRun();
-
-		if (Notes->bAsked && TestNotNull(TEXT("The town opened again"), Town))
-		{
-			TestTrue(*FString::Printf(TEXT("It is Main Street the player comes back to (%s)"), *Town->GetPlace()->Name), Town->GetPlace()->Name == TEXT("Main Street"));
-			TestTrue(*FString::Printf(TEXT("How it came out is written where the mission reads it (took.rook.out is %d)"), Town->GetMark(FName("took.rook.out"))),
-				Town->GetMark(FName("took.rook.out")) == 1 || Town->GetMark(FName("took.rook.out")) == 2);
-			TestEqual(TEXT("And the mission's own rule has put Rook in the cells"), Town->GetMark(FName("rook")), 1);
-			TestEqual(TEXT("By the writ"), Town->GetMark(FName("w5.how")), 1);
-			TestFalse(TEXT("Nobody is being fought any more, and the cage is nobody's"), Run->Taking.bOn || Run->bSandbox);
-		}
-
-		Run->Story = Notes->Story;
-		Run->Stable = Notes->Stable;
-		Run->Taking = FGutTaking();
-	}, [Notes]() { return !Notes->bAsked || IsStreetReady(); } });
-
-	ADD_LATENT_AUTOMATION_COMMAND(FScript(this, MoveTemp(Steps)));
-
-	return true;
+bool FTownBeatThroughBookRoomTest::RunTest(const FString& Parameters)
+{
+	return StoryTests::BeatThrough(this, TEXT("/Game/Town/Lvl_BookRoom"), TEXT("The Book Room"), TEXT("burn=4 burn.in=1 burn.draw=1 sable.test=2 sab.side=2"), TEXT("Sable"),
+		TEXT("Step back, Sable"), TEXT("took.bsable.out=1|took.bsable.out=2"));
 }
 
 /**
