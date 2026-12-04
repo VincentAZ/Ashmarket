@@ -1,0 +1,225 @@
+{
+ "about": "The Block's first piece of work on the caller's side, 'Lot cards' (for-review/design/characters-and-vendor-quests.md, Part C, 7, Part 1). Every lot has a card: age, health, what they know. The price follows the card. Caller Strand wants a hand to write the cards for three of tonight's people, who stand along the holding yard's fence, which means asking them. Each card is written true (5 L); written up, with a thing they do not know (8 L: the buyer finds out, and takes it out on them); written down, with a skill left off so that somebody at the rail can afford them (Strand notices one time in three, and docks the night's pay); or 'sick', and nobody bids. Marks: b1 (2 taken, 100 paid), b1.wren / b1.splint / b1.lark (how each card was written: 1 true, 2 up, 3 down, 4 sick), b1.n (cards written), b1.pay (what is owed for them), b1.down, b1.roll, b1.docked. CALLS THAT ARE MINE: the three are not then seen on the truck bed, and what was written does not change a hammer; the three are 'he' and 'she' by their bodies.",
+ "key": "b1",
+ "name": "Lot cards",
+ "faction": "",
+ "giver": "Caller Strand, at the truck bed on Block Square",
+ "steps": [
+  [
+   2,
+   "Lot cards: three of tonight's people stand along the holding yard's fence, on the east side of Block Square. Ask each what they are, and write the card. Caller Strand pays by the card."
+  ],
+  [
+   100,
+   "Lot cards: done."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Write three cards",
+   "count": "b1.n",
+   "of": 3
+  }
+ ],
+ "places": {
+  "Block Square": {
+   "people": [
+    {
+     "name": "Wren",
+     "prompt": "Talk to the woman at the fence",
+     "body": "Folk12",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": 29.3,
+     "y": 136.0,
+     "facing": 270,
+     "stand": "clasp",
+     "collared": true,
+     "when": "b1=2",
+     "lines": [
+      {
+       "id": "b1_wren",
+       "opens": true,
+       "when": "!b1.wren",
+       "words": "Wren. That's what they've chalked on me. I ran a kiosk on Main Street till the price went up: flour, lamp oil, thread. I can keep a book. Double entry. I'm thirty-four and there's nothing wrong with me but this. Write that. Or write what you like. They told me the card's the price.",
+       "answers": [
+        {
+         "words": "Thirty-four. Sound. Keeps a book. As you say it.",
+         "does": "b1.wren=1 b1.n+1 b1.pay+5"
+        },
+        {
+         "words": "And that you can cook for a crew. (She cannot.)",
+         "does": "b1.wren=2 b1.n+1 b1.pay+8 trust-1"
+        },
+        {
+         "words": "I will leave the book-keeping off. Somebody at the rail may be able to afford you.",
+         "does": "b1.wren=3 b1.n+1 b1.pay+5 b1.down+1 b1.roll=?3 trust+1"
+        },
+        {
+         "words": "I am writing: sick. Nobody will bid.",
+         "does": "b1.wren=4 b1.n+1"
+        },
+        {
+         "words": "I will come back to you."
+        }
+       ]
+      },
+      {
+       "id": "b1_wren_done",
+       "opens": true,
+       "when": "b1.wren",
+       "words": "It's written, then. Whatever it says, that's who I am by the second bell."
+      }
+     ]
+    },
+    {
+     "name": "Splint",
+     "prompt": "Talk to the man with the bound wrists",
+     "body": "Folk06",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": 29.3,
+     "y": 138.0,
+     "facing": 270,
+     "stand": "clasp",
+     "collared": true,
+     "when": "b1=2",
+     "lines": [
+      {
+       "id": "b1_splint",
+       "opens": true,
+       "when": "!b1.splint",
+       "words": "Splint. It's a joke: I set bones for the Guild. Eleven years. Then one of theirs died on my table with his leg half off, and they wanted somebody to owe for him. I'm forty-eight. I can cut, set, sew and dose. I'd rather the card didn't say the Guild.",
+       "answers": [
+        {
+         "words": "Forty-eight. A medic: cuts, sets, sews. As you say it.",
+         "does": "b1.splint=1 b1.n+1 b1.pay+5"
+        },
+        {
+         "words": "And that you can pull teeth and birth children. (He has done neither.)",
+         "does": "b1.splint=2 b1.n+1 b1.pay+8 trust-1"
+        },
+        {
+         "words": "I will leave 'medic' off, and write 'strong back'. The Guild's people are at the rail.",
+         "does": "b1.splint=3 b1.n+1 b1.pay+5 b1.down+1 b1.roll=?3 trust+1"
+        },
+        {
+         "words": "I am writing: sick. Nobody will bid.",
+         "does": "b1.splint=4 b1.n+1"
+        },
+        {
+         "words": "I will come back to you."
+        }
+       ]
+      },
+      {
+       "id": "b1_splint_done",
+       "opens": true,
+       "when": "b1.splint",
+       "words": "It's written, then. Whatever it says, that's who I am by the second bell."
+      }
+     ]
+    },
+    {
+     "name": "Lark",
+     "prompt": "Talk to the young man at the end of the fence",
+     "body": "Folk07",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": 29.3,
+     "y": 140.0,
+     "facing": 270,
+     "stand": "clasp",
+     "collared": true,
+     "when": "b1=2",
+     "lines": [
+      {
+       "id": "b1_lark",
+       "opens": true,
+       "when": "!b1.lark",
+       "words": "Lark. My brother sold me. Nine litres he owed, and he's tagged and I'm not. He's on the Row now, drinking the change. I'm twenty-three. I can carry, and I can read a little, and I can keep quiet. I've one thing to ask whoever writes this. If he defaults too, don't let the same buyer have us both.",
+       "answers": [
+        {
+         "words": "Twenty-three. Carries. Reads a little. As you say it.",
+         "does": "b1.lark=1 b1.n+1 b1.pay+5"
+        },
+        {
+         "words": "And that you have fought, and won. (He never has.)",
+         "does": "b1.lark=2 b1.n+1 b1.pay+8 trust-1"
+        },
+        {
+         "words": "I will leave the reading off. And I will write: not to be sold with a brother.",
+         "does": "b1.lark=3 b1.n+1 b1.pay+5 b1.down+1 b1.roll=?3 trust+1"
+        },
+        {
+         "words": "I am writing: sick. Nobody will bid.",
+         "does": "b1.lark=4 b1.n+1"
+        },
+        {
+         "words": "I will come back to you."
+        }
+       ]
+      },
+      {
+       "id": "b1_lark_done",
+       "opens": true,
+       "when": "b1.lark",
+       "words": "It's written, then. Whatever it says, that's who I am by the second bell."
+      }
+     ]
+    }
+   ],
+   "lines": {
+    "Caller Strand": [
+     {
+      "id": "b1_offer",
+      "opens": true,
+      "when": "!b1",
+      "words": "You! You've been up on this bed yourself, I never forget a lot. So you know what a card is. It's the whole of them, in four lines, in chalk. I've three by the fence with no cards and a sale at the second bell. Go and ask them what they are and write it down. Five litres a card. Eight, if you've a gift for making people sound like more than they are.",
+      "answers": [
+       {
+        "words": "I will write them.",
+        "does": "b1=2",
+        "log": "Took Caller Strand's work: three lot cards to write, at the holding yard's fence."
+       },
+       {
+        "words": "Not that. Not me."
+       }
+      ]
+     },
+     {
+      "id": "b1_waiting",
+      "opens": true,
+      "when": "b1=2 b1.n<3",
+      "words": "Three cards. By the fence. The bell doesn't wait and nor do I."
+     },
+     {
+      "id": "b1_paid",
+      "opens": true,
+      "when": "b1=2 b1.n>=3 !b1.down|b1.roll!=1",
+      "words": "Three. Let me see them. ... Good hand. Legible. They'll go for what they're written as, and that's all a card's for. There's your water. Come back any sale night: there's always three by the fence.",
+      "does": "water+@b1.pay b1=100",
+      "log": "Paid by Caller Strand for three lot cards."
+     },
+     {
+      "id": "b1_docked",
+      "opens": true,
+      "when": "b1=2 b1.n>=3 b1.down b1.roll=1",
+      "words": "Three. Let me see them. ... Wait. This one. You've left something off. I've been calling lots for nineteen years: I can hear a skill somebody isn't telling me about. No. You write them down on your own time. That's the night's pay docked, all three. Get off my bed.",
+      "does": "b1=100 b1.docked=1",
+      "log": "Caller Strand saw that a card was written down, and docked the night's pay."
+     }
+    ]
+   }
+  }
+ }
+}

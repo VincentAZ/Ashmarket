@@ -1,0 +1,20 @@
+{
+ "place": "Rotgut Row",
+ "marks": "r1=2 r1.name=1 r1.ring=1",
+ "views": [
+  {
+   "name": "quests_row_1_the_house_fighter",
+   "from": [
+    -46.8,
+    306.4,
+    10.7
+   ],
+   "at": [
+    -44.4,
+    309.6,
+    10.5
+   ],
+   "fov": 55
+  }
+ ]
+}

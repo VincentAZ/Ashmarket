@@ -1,0 +1,39 @@
+{
+ "about": "The Boss's chair: the price moved up a twentieth, and a counter asks less for it; and not again for seven days.",
+ "water": 50,
+ "marks": "p5=100 boss=1",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "expect": "price=100"
+  },
+  {
+   "asks": "Doc Stitch",
+   "for": "Splint",
+   "litres": 6
+  },
+  {
+   "talk": "The Pipe",
+   "hears": "one adjustment in seven days",
+   "say": [
+    "Up a twentieth"
+   ]
+  },
+  {
+   "expect": "price=105 price.move=1 trust=38"
+  },
+  {
+   "asks": "Doc Stitch",
+   "for": "Splint",
+   "litres": 5.5
+  },
+  {
+   "set": "drought=1"
+  },
+  {
+   "expect": "price=210"
+  }
+ ]
+}

@@ -487,6 +487,33 @@
   },
   "The Bones/One of Thole's crew": {
    "design": "American English, plain working speech. A labourer of about forty who has worked in a collar for years. A low, guarded, exhausted voice, speaking without moving his lips much, with a flicker of hope. A natural, unpolished speaking voice."
+  },
+  "The Last Call/Wendell Pruitt": {
+   "design": "American English. A drifter of sixty-seven, three drinks in, who loves an audience. A reedy, cracked, sing-song old man's voice, pleased with himself, sly, and frightened underneath. A natural, unpolished speaking voice."
+  },
+  "Rotgut Row/The Sump's house fighter": {
+   "design": "American English, plain working speech. A bar's house fighter of about thirty-five, big, slow and good-natured. A deep, soft, unhurried bass with no anger in it at all. A natural, unpolished speaking voice."
+  },
+  "The Flats/A raider with a cart of rubber": {
+   "same_as": "The Flats/A raider"
+  },
+  "The Pump/Lupe Ferris": {
+   "design": "American English, plain working speech. A woman of forty-four who was a plumber and now sells boiled water illegally. A dry, practical, husky alto, unafraid and unsentimental, with a tradesman's bluntness. A natural, unpolished speaking voice."
+  },
+  "Main Street/A Warden recruit": {
+   "design": "American English, plain working speech. A young militia guard of about twenty, shaken and embarrassed, trying to sound steadier than he feels. A light, unsteady, earnest voice. A natural, unpolished speaking voice."
+  },
+  "Block Square/A bench hand": {
+   "design": "American English, plain working speech. A forge worker of about forty caught having done something shameful on orders. A low, thick, defensive voice, mouth half full, sullen and then frightened. A natural, unpolished speaking voice."
+  },
+  "Block Square/Wren": {
+   "same_as": "Main Street/Somebody"
+  },
+  "Block Square/Splint": {
+   "same_as": "The Last Call/A drifter"
+  },
+  "Block Square/Lark": {
+   "same_as": "Block Square/The Block's runner"
   }
  },
  "format_about": "Uncompressed, 44.1 kHz: each line is a WAV. 'mp3_44100_128' is what any plan allows, and makes MP3s.",

@@ -1,0 +1,39 @@
+{
+ "about": "Bad batch: called out in the ring, where Lottie's fighter is put down by word of the outcome.",
+ "water": 20,
+ "marks": "r1=2 r1.name=1",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "gone": "The Sump's house fighter"
+  },
+  {
+   "talk": "Big Lottie",
+   "say": [
+    "One of your hands bought a tin of Fen.",
+    "Your ring"
+   ]
+  },
+  {
+   "expect": "r1.ring=1"
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "here": "The Sump's house fighter"
+  },
+  {
+   "talk": "The Sump's house fighter",
+   "hears": "She says it's you"
+  },
+  {
+   "set": "took.sumpfighter.out=1"
+  },
+  {
+   "expect": "r1=3 r1.how=1 fear=2"
+  }
+ ]
+}

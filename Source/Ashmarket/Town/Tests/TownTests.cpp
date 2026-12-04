@@ -332,7 +332,8 @@ bool FTownTalkTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("The key starts the talk"), Town->IsTalking());
 		TestEqual(TEXT("With them"), Town->GetSpeaker(), Person.Name);
 		TestEqual(TEXT("At their first line"), Town->GetWords(), Person.Lines[0].Words);
-		TestEqual(TEXT("With every answer they wait for"), Town->GetAnswers().Num(), Person.Lines[0].Answers.Num());
+		// (every answer whose time it is: work that can be asked after is an answer only while there is any)
+		TestEqual(TEXT("With every answer they wait for"), Town->GetAnswers().Num(), Person.Lines[0].Answers.FilterByPredicate([Town](const FTownAnswer& Answer) { return Town->Holds(Answer.When); }).Num());
 		TestTrue(TEXT("Nothing is offered while they are talking"), Town->GetPrompt().IsEmpty());
 		TestTrue(TEXT("And the player stands still to listen"), UGameplayStatics::GetPlayerController(Town, 0)->IsMoveInputIgnored());
 	} });
@@ -345,11 +346,22 @@ bool FTownTalkTest::RunTest(const FString& Parameters)
 		GutTests::Screenshot(TEXT("71_street_talk"));
 
 		// the answer that leads to another line and does nothing else, if they have one: the second, on the list as it stands
-		int32 Asking = INDEX_NONE;
+		// (among the answers that are shown: those whose time it is)
+		TArray<int32> Shown;
 
 		for (int32 i = 0; i < Person.Lines[0].Answers.Num(); ++i)
 		{
-			if (Person.Lines[0].Answers[i].Deed == ETownDeed::None && Person.Lines[0].Answers[i].Next >= 0)
+			if (Town->Holds(Person.Lines[0].Answers[i].When))
+			{
+				Shown.Add(i);
+			}
+		}
+
+		int32 Asking = INDEX_NONE;
+
+		for (int32 i = 0; i < Shown.Num(); ++i)
+		{
+			if (Person.Lines[0].Answers[Shown[i]].Deed == ETownDeed::None && Person.Lines[0].Answers[Shown[i]].Next >= 0)
 			{
 				Asking = i;
 				break;
@@ -371,10 +383,10 @@ bool FTownTalkTest::RunTest(const FString& Parameters)
 		Town->HandleMenuInput(EGutMenuInput::Confirm);
 
 		TestTrue(TEXT("Asking keeps them talking"), Town->IsTalking());
-		TestEqual(TEXT("And gets the line that answers it"), Town->GetWords(), Person.Lines[Person.Lines[0].Answers[Asking].Next].Words);
+		TestEqual(TEXT("And gets the line that answers it"), Town->GetWords(), Person.Lines[Person.Lines[0].Answers[Shown[Asking]].Next].Words);
 
 		// what was said back has nothing after it, and the talk does not end for that: everything that could be said can be said still
-		TestEqual(TEXT("The answers are still there under what was said back"), Town->GetAnswers().Num(), Person.Lines[0].Answers.Num());
+		TestEqual(TEXT("The answers are still there under what was said back"), Town->GetAnswers().Num(), Person.Lines[0].Answers.FilterByPredicate([Town](const FTownAnswer& Answer) { return Town->Holds(Answer.When); }).Num());
 		TestTrue(TEXT("And what was asked is marked as asked"), Town->GetAnswersAsked().IsValidIndex(Asking) && Town->GetAnswersAsked()[Asking]);
 
 		Town->Interact();
@@ -383,8 +395,8 @@ bool FTownTalkTest::RunTest(const FString& Parameters)
 		TestTrue(TEXT("Pressing on does not end a talk that has answers"), Town->IsTalking());
 
 		// the answer that does nothing and is answered with nothing is the player leaving
-		const int32 Count = Person.Lines[0].Answers.Num();
-		const int32 Leaving = Person.Lines[0].Answers.IndexOfByPredicate([](const FTownAnswer& Answer) { return Answer.Deed == ETownDeed::None && Answer.Next < 0; });
+		const int32 Count = Shown.Num();
+		const int32 Leaving = Shown.IndexOfByPredicate([&Person](int32 Which) { return Person.Lines[0].Answers[Which].Deed == ETownDeed::None && Person.Lines[0].Answers[Which].Next < 0; });
 
 		if (!TestTrue(TEXT("The first person can be left"), Leaving != INDEX_NONE))
 		{

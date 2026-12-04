@@ -22,6 +22,8 @@ Words that can be said, and what they ask and do, are the same everywhere (see A
     "needs": "water>=30"        an answer that is always shown, and refused with what is lacking
     "does": "st.wardens+10 water+25 w1=100 walk:through"
     "log": "..."                a line in the player's own account of what it has done
+    "ask": "The old man at your bar."    on a line: it is not said first, but reached by an answer with these words on
+                                the first thing that person says (see asks): for work offered by somebody with a counter
 """
 
 import glob
@@ -120,6 +122,61 @@ def talks(listed):
                 line["answers"] = answers[:-1] + [{"words": "Something else.", "other": True}, last] if leaving else answers + [{"words": "Something else.", "other": True}]
 
 
+WARDENS = ("Warden", "Gate Warden", "Lane Warden", "A Warden corporal", "Sergeant Rook", "The day-book Warden")
+
+
+def heat(listed):
+    """What every Warden says to somebody the Wardens hold something against (Tools/missions/heat.json): a fine at Heat 1
+    and at 2, doubled in the drought, and the Captain's price at 3 and over. The lines' work is "heat", so that while
+    there is any they are said before whatever else a Warden has to say; they are last in each list, to come before a
+    piece of work that is also in hand."""
+    def fine(key, when, said, litres):
+        return {"id": key, "opens": True, "work": "heat", "when": when, "words": said,
+                "answers": [{"words": "{} litres.".format(litres.capitalize()), "needs": "water>={}".format({"five": 5, "ten": 10, "twenty": 20, "forty": 40}[litres]),
+                             "does": "water-{} heat=0".format({"five": 5, "ten": 10, "twenty": 20, "forty": 40}[litres]), "log": "Paid a Warden a fine of {} litres.".format(litres)},
+                            {"words": "You have the wrong face.", "does": "heat+1", "log": "Would not pay a Warden's fine."}]}
+
+    for person in listed["people"]:
+        if person["name"] not in WARDENS or person.get("unseen"):
+            continue
+
+        person["lines"] = (person.get("lines") or []) + [
+            fine("heat_1", "heat=1 !badge !drought", "Hold it. I've a description from this morning, and you're standing in it. Five litres, here, and I lose the paper.", "five"),
+            fine("heat_1d", "heat=1 !badge drought", "Hold it. I've a description from this morning, and you're standing in it. Ten litres, here, and I lose the paper. It was five. Everything's double.", "ten"),
+            fine("heat_2", "heat=2 !badge !drought", "Stand where you are. That's an arrest. Unless it's twenty litres. It's usually twenty litres.", "twenty"),
+            fine("heat_2d", "heat=2 !badge drought", "Stand where you are. That's an arrest. Unless it's forty litres. It was twenty, before the well went quiet.", "forty"),
+            {"id": "heat_3", "opens": True, "work": "heat", "when": "heat>=3",
+             "words": "You're on the board. I'm not paid enough to bring you in on my own, and you know it. The Captain has a price for taking a name off. Go and ask her what it is, before somebody who is paid enough sees you."},
+        ]
+
+
+def asks(listed):
+    """A line with "ask" is not said first. It is reached by an answer with those words, while the line's own time
+    holds: from the first thing that person says (their counter, their slate, their bar), and from anything else they
+    may begin with that can be answered. So somebody who keeps a shop can be given work to offer without the offer
+    standing between the player and the counter at every visit."""
+    for person in listed["people"]:
+        lines = person.get("lines") or []
+        added = [{"words": line["ask"], "when": line.get("when", ""), "next": line["id"]} for line in lines[1:] if line.get("ask")]
+
+        if not added:
+            continue
+
+        if lines[0].get("opens") or lines[0].get("ask"):
+            raise RuntimeError("{} in {}: the first line cannot be asked from, since it is not what they always say".format(person["name"], listed["name"]))
+
+        for line in lines[1:]:
+            if line.get("ask"):
+                line["opens"] = False
+
+        for line in [lines[0]] + [line for line in lines[1:] if line.get("opens") and any(answer.get("words") for answer in line.get("answers") or [])]:
+            answers = line.get("answers") or []
+            last = answers[-1] if answers else None
+            leaving = last is not None and not (last.get("next") or last.get("does") or last.get("deed") or last.get("needs"))
+            mine = [dict(answer) for answer in added if answer["next"] != line.get("id")]
+            line["answers"] = answers[:-1] + mine + [last] if leaving else answers + mine
+
+
 def story():
     """The town's powers, where its marks begin, and every piece of work there is."""
     told = json.load(open(STORY)) if os.path.exists(STORY) else {}
@@ -169,6 +226,8 @@ def place(path):
 
     untagged(listed)
     bumped(listed)
+    asks(listed)
     talks(listed)
+    heat(listed)
 
     return listed

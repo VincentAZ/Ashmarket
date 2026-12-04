@@ -1,0 +1,49 @@
+{
+ "about": "Bad batch: the name bought of Fen and taken to Captain Voss, and Mash pays.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "Mash",
+   "hears": "Somebody put something in it",
+   "say": [
+    "I will find who"
+   ]
+  },
+  {
+   "talk": "Fen",
+   "say": [
+    "Somebody bought a tin from you on Tuesday.",
+    "Ten litres"
+   ]
+  },
+  {
+   "expect": "r1.name=1 water=10"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "A poisoning on the Row",
+   "say": [
+    "One of Big Lottie's hands"
+   ]
+  },
+  {
+   "expect": "r1=3 r1.how=2 water=20 st.wardens=5"
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "Mash",
+   "hears": "It's settled"
+  },
+  {
+   "expect": "r1=100 water=32"
+  }
+ ]
+}

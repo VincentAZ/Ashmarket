@@ -1,0 +1,33 @@
+{
+ "about": "Last call: in the drought the 320 L lent with nothing written, and two fifths paid three days on.",
+ "water": 400,
+ "marks": "d1=100 d2=100 d2.how=1 flare=1 d2.case=1 drought=1 dr1=100 dr4=100 dr2=100",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "expect": "d3=2"
+  },
+  {
+   "talk": "Captain Dolores",
+   "say": [
+    "The paper on your table.",
+    "Three hundred and twenty litres"
+   ]
+  },
+  {
+   "expect": "d3=100 call=1 water=80 trust=43"
+  },
+  {
+   "set": "call.paid=0"
+  },
+  {
+   "expect": "water=175"
+  },
+  {
+   "talk": "Captain Dolores",
+   "hears": "Co-pilot"
+  }
+ ]
+}

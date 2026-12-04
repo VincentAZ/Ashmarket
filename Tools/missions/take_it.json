@@ -322,7 +322,8 @@
        {
         "words": "No promises."
        }
-      ]
+      ],
+      "ask": "Ham Rask has a hand at the count."
      },
      {
       "id": "take_rask_yes",

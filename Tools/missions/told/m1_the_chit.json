@@ -1,0 +1,43 @@
+{
+ "about": "Half price: Lupe Ferris found at the back of the queue; a carrier's chit bought in her name. (Her idle line is said first, and the offer after it.)",
+ "water": 40,
+ "marks": "p1=100 p2=100",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "gone": "Lupe Ferris"
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "The price is on the board",
+   "say": [
+    "I will find who"
+   ]
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "here": "Lupe Ferris"
+  },
+  {
+   "talk": "Lupe Ferris",
+   "hears": "Half a litre the cap",
+   "say": [
+    "Nobody"
+   ]
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "Has it stopped",
+   "say": [
+    "Sell me a carrier's chit"
+   ]
+  },
+  {
+   "expect": "m1=100 m1.how=6 ferris=2 water=20 st.pump=5"
+  }
+ ]
+}

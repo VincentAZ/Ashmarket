@@ -11,8 +11,8 @@
   },
   {
    "talk": "Chalk",
-   "hears": "You're square with Ham",
    "say": [
+    "What does Ham Rask want of me?",
     "Post the card"
    ]
   },
@@ -21,8 +21,8 @@
   },
   {
    "talk": "Chalk",
-   "hears": "the line I did not write",
    "say": [
+    "The window's line on Ham's card.",
     "I will take the forty"
    ]
   },

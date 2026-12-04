@@ -1,0 +1,20 @@
+{
+ "place": "The Last Call",
+ "marks": "d1=100 d2=2",
+ "views": [
+  {
+   "name": "quests_call_1_pruitt",
+   "from": [
+    -33.4,
+    253.0,
+    11.9
+   ],
+   "at": [
+    -36.4,
+    255.4,
+    11.6
+   ],
+   "fov": 55
+  }
+ ]
+}

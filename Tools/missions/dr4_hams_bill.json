@@ -90,7 +90,8 @@
        {
         "words": "I will think about it."
        }
-      ]
+      ],
+      "ask": "What does Ham Rask want of me?"
      },
      {
       "id": "dr4_terms_paid",
@@ -121,7 +122,8 @@
        {
         "words": "I will think about it."
        }
-      ]
+      ],
+      "ask": "What does Ham Rask want of me?"
      },
      {
       "id": "dr4_half",
@@ -158,7 +160,8 @@
        {
         "words": "No. I fight it straight."
        }
-      ]
+      ],
+      "ask": "The window's line on Ham's card."
      },
      {
       "id": "dr4_down",

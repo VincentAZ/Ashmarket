@@ -1,0 +1,42 @@
+{
+ "about": "Short stock: bought across the Guild's plate, and paid for by Needle.",
+ "water": 40,
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Needle",
+   "say": [
+    "You look short of stock.",
+    "I will bring them"
+   ]
+  },
+  {
+   "expect": "h1=2"
+  },
+  {
+   "place": "The Scrappers' Yard"
+  },
+  {
+   "talk": "Guildmaster Okafor-Reyes",
+   "hears": "For the twins",
+   "say": [
+    "Twenty-four litres"
+   ]
+  },
+  {
+   "expect": "h1=3 h1.how=1 water=16"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Needle",
+   "hears": "even round"
+  },
+  {
+   "expect": "h1=100 water=31"
+  }
+ ]
+}

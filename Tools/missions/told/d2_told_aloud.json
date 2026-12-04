@@ -1,0 +1,55 @@
+{
+ "about": "Seat 14C: Pruitt comes two days after the tabs; the bar is told aloud; and three days on Dolores opens the flight case.",
+ "water": 30,
+ "marks": "d1=100",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "expect": "d2=0 d2.at>=2"
+  },
+  {
+   "gone": "Wendell Pruitt"
+  },
+  {
+   "set": "d2.at=1"
+  },
+  {
+   "expect": "d2=2"
+  },
+  {
+   "place": "The Last Call"
+  },
+  {
+   "here": "Wendell Pruitt"
+  },
+  {
+   "talk": "Captain Dolores",
+   "say": [
+    "The old man at your bar.",
+    "I will tell them myself"
+   ]
+  },
+  {
+   "expect": "d2=100 d2.how=5 flare=1 trust=42"
+  },
+  {
+   "gone": "Wendell Pruitt"
+  },
+  {
+   "talk": "Captain Dolores",
+   "hears": "Not yet, sweetheart"
+  },
+  {
+   "set": "dolores.quiet=0"
+  },
+  {
+   "talk": "Captain Dolores",
+   "hears": "Captain's flight case"
+  },
+  {
+   "expect": "d2.case=1"
+  }
+ ]
+}

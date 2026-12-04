@@ -119,6 +119,13 @@ int32 ATownGameMode::GetMark(const FName& Key) const
 		return FMath::CeilToInt((Named == TEXT("bill") ? Owed : Named == TEXT("bill.half") ? Owed * 0.5f : Owed * 0.2f) - 0.01f);
 	}
 
+	// what became of Sable, the cellmate, in the third fight: 1 dead, 2 alive (who would not finish the player), 0 not
+	// yet fought. Read from the cage's own roll of the dead: Sable is the third of the first rank.
+	if (Named == TEXT("sable"))
+	{
+		return GameInstance->Roster.Dead.Contains(2) ? 1 : (GameInstance->bLadderStarted && GameInstance->Ladder.Rank >= 1) ? 2 : 0;
+	}
+
 	// what a litre buys, in hundredths of an ordinary day's: 200 in the drought
 	if (Named == TEXT("price"))
 	{
@@ -523,6 +530,12 @@ FString ATownGameMode::Apply(const FString& Does)
 		else if (Key == TEXT("heat"))
 		{
 			Stands = FMath::Clamp(Stands, 0, 5);
+
+			// two clean days from the last thing held against the player, the least of it is forgotten
+			if (Stands > Stood)
+			{
+				GameInstance->Story.Marks.Add(FName("heat.cool"), GameInstance->Stable.Day + 2);
+			}
 		}
 
 		GameInstance->Story.Marks.Add(Mark, Stands);
@@ -972,7 +985,14 @@ int32 ATownGameMode::FindOpening(int32 Person, const TArray<int32>& Passed) cons
 
 	// And failing any of those, what they always say, if that is something to be answered (a lender's book, a stall):
 	// unless that is where the talk has been already. Somebody whose first line is only a greeting has nothing else.
-	return (Lines.IsEmpty() || Passed.Contains(0) || Lines[0].bOpens || Lines[0].Answers.IsEmpty()) ? INDEX_NONE : 0;
+	// (their first line is worth going on to only if something can be said back to it now: an answer that asks after
+	// work is there only while there is the work)
+	const bool bAnswered = !Lines.IsEmpty() && Lines[0].Answers.ContainsByPredicate([this](const FTownAnswer& Answer)
+	{
+		return !Answer.bOther && !Answer.Words.IsEmpty() && Holds(Answer.When);
+	});
+
+	return (Lines.IsEmpty() || Passed.Contains(0) || Lines[0].bOpens || !bAnswered) ? INDEX_NONE : 0;
 }
 
 void ATownGameMode::DoTalkLine()

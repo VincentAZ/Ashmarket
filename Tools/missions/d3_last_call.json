@@ -1,0 +1,139 @@
+{
+ "about": "The Last Call's third piece of work, 'Last call' (for-review/design/characters-and-vendor-quests.md, Part C, 1, Part 3). In the drought rotgut has doubled, and the bar cannot restock without credit; Mother Ledger offers 320 L against the fuselage. Lend Dolores the 320 L with nothing written (a partner: two fifths, about 95 L every third day). Buy the bar for 800 L (owner: about 240 L every third day; she stays as Captain on a wage). Force a sale with the dead Captain's crew list, for 400 L (owner; she leaves, and half the regulars with her). Or carry Mother Ledger's loan to her (20 L; she defaults, and is an enemy). Marks: d3 (2 asked, 100 settled, 101 the loan was carried), call (1 partner, 2 owner, 3 owner by the crew list), call.paid (the day the next share is due). CALLS THAT ARE MINE: a Captain's Night at the knife game is not built; an owner sets no prices and hires nobody: the bar pays, and that is all; what the town remembers (the toast, 'the Forty', the new verse) is said in her lines.",
+ "key": "d3",
+ "name": "Last call",
+ "faction": "",
+ "giver": "Captain Dolores, at the Last Call, in the drought",
+ "steps": [
+  [
+   2,
+   "The Last Call cannot restock: rotgut has doubled. Mother Ledger has offered Captain Dolores 320 L against the fuselage. She has not signed yet."
+  ],
+  [
+   100,
+   "Last call: the bar is open, and some of it is yours."
+  ],
+  [
+   101,
+   "Last call: Captain Dolores took Mother Ledger's loan."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "drought d2>=100 dolores>=0 !d3",
+   "does": "d3=2",
+   "said": "The Last Call's shelves are half empty. Rotgut has doubled, and there is a paper from the counting house on Captain Dolores's table that she has not signed."
+  },
+  {
+   "when": "call=1 day>=@call.paid",
+   "does": "water+95 call.paid=@day+3",
+   "said": "Your two fifths of the Last Call: ninety-five litres, in a flight bag, left with the winch hand."
+  },
+  {
+   "when": "call>=2 day>=@call.paid",
+   "does": "water+240 call.paid=@day+3",
+   "said": "The Last Call's take, less wages: two hundred and forty litres."
+  }
+ ],
+ "places": {
+  "The Last Call": {
+   "lines": {
+    "Captain Dolores": [
+     {
+      "id": "d3_ask",
+      "opens": true,
+      "when": "d3=2",
+      "words": "Rotgut's doubled, sweetheart, and I've four days of it left. Mother Ledger will lend me three hundred and twenty against the aircraft. I've read her paper. It's very fair. It's so fair I'd be hers in two restocks. I am not asking you for anything. I am telling you the altitude.",
+      "answers": [
+       {
+        "words": "Three hundred and twenty litres. Nothing written.",
+        "needs": "water>=320",
+        "next": "d3_partner",
+        "does": "water-320 call=1 call.paid=@day+3 d3=100 trust+3",
+        "log": "Lent Captain Dolores 320 L, with nothing written. Two fifths of the Last Call are mine."
+       },
+       {
+        "words": "I will buy the Last Call. Eight hundred litres. You stay on, as Captain.",
+        "needs": "water>=800",
+        "next": "d3_owner",
+        "does": "water-800 call=2 call.paid=@day+3 d3=100",
+        "log": "Bought the Last Call for 800 L. Dolores stays as its Captain, on a wage."
+       },
+       {
+        "words": "Four hundred. Or the crew list goes up on your own board, with your name under cabin crew.",
+        "when": "d2.case",
+        "needs": "water>=400",
+        "next": "d3_forced",
+        "does": "water-400 call=3 call.paid=@day+3 d3=100 trust-4 dolores=-1",
+        "log": "Forced the sale of the Last Call with the dead Captain's crew list: 400 L. Dolores has gone."
+       },
+       {
+        "words": "I cannot help you."
+       }
+      ],
+      "ask": "The paper on your table."
+     },
+     {
+      "id": "d3_partner",
+      "words": "Three hundred and twenty. And you don't want it written. ... Then I'll write it where I can see it. Two fifths of every restock, in a flight bag, for as long as I'm flying this. I'm going to ping the seat-belt sign twice at last call tonight, and the whole bar is going to drink to the co-pilot. Don't be modest about it. It's bad for business."
+     },
+     {
+      "id": "d3_owner",
+      "words": "Eight hundred. Then she's yours, wings and all, and I wear the stripes for five litres a day. That's more than they paid me to carry trays. The regulars will call the place something, when they hear. They always do. Don't ask me what."
+     },
+     {
+      "id": "d3_forced",
+      "words": "So that's what you kept it for. Four hundred, and my name on my own board. Take her. I'll be out by the tail before the sign goes off, and half that bar will walk out behind me, and the half that stays will call your place the Forty. Ask them why."
+     },
+     {
+      "id": "d3_partner_after",
+      "opens": true,
+      "when": "d3=100 call=1",
+      "words": "Co-pilot. We're at altitude and the cabin is quiet. Your bag goes to the winch hand every third day."
+     },
+     {
+      "id": "d3_owner_after",
+      "opens": true,
+      "when": "d3=100 call=2",
+      "words": "Captain speaking, to the owner. Shelves are full. Nobody's started anything. That's the whole report."
+     },
+     {
+      "id": "d3_lost",
+      "opens": true,
+      "when": "d3=101",
+      "words": "I signed her paper, sweetheart. Somebody carried it to me with the ink still wet. Exits are here, and here."
+     }
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "d3_loan",
+      "opens": true,
+      "when": "d3=2",
+      "words": "The Last Call. Three hundred and twenty litres, against an aircraft that will never move. I have had the paper drawn for a week, and she will not come to my table to sign it. Somebody she drinks with might carry it to hers. Twenty litres, for the walk.",
+      "answers": [
+       {
+        "words": "I will carry it to her. (20 L)",
+        "next": "d3_carried",
+        "does": "water+20 st.chainmen+15 st.freetags-7 dolores=-1 d3=101",
+        "log": "Carried Mother Ledger's loan to Captain Dolores. The Last Call will be the book's in two restocks."
+       },
+       {
+        "words": "No."
+       }
+      ],
+      "ask": "The Last Call's paper."
+     },
+     {
+      "id": "d3_carried",
+      "words": "Written. She will default at the second restock: the figures do not allow anything else. I have wanted that bar for eleven years. It is the last business in Ashmarket with no page, and now it is a page."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "about": "The Last Call's second piece of work, 'Seat 14C' (for-review/design/characters-and-vendor-quests.md, Part C, 1, Part 2). Two days after the tabs are settled, Wendell Pruitt, 67, a drifter, is drinking down the length of the bar saying he was in seat 14C the day the plane came down, and that the Captain poured his drink: she was cabin crew, and never flew anything. He wants 50 L to stop. A collector has offered him 80 L for a signed statement. Pay him; walk him out of the gate; take him to the collector at the fire (30 L, and the Last Call gets its first page in the book: Dolores is an enemy); or tell the whole bar yourself, with her standing there, so that the story can no longer be sold by anybody. If the story is kept or made harmless she opens the Captain's flight case: the flare pistol and the logbook. Marks: d2 (2 he is at the bar, 100 settled, 101 sold), d2.at (the day he comes), d2.how (1 paid, 3 walked out, 4 taken to the collector, 5 told aloud), pruitt (1 gone from the bar), flare (the flare pistol and the logbook are the player's), dolores (-1 an enemy), dolores.quiet (the day she speaks to the player again). CALLS THAT ARE MINE: the knife game is not built, so Pruitt cannot be beaten at it; he does not come back for more; the flare pistol is said and cannot be fired.",
+ "key": "d2",
+ "name": "Seat 14C",
+ "faction": "",
+ "giver": "Captain Dolores, at the Last Call, two days after her tabs are settled",
+ "steps": [
+  [
+   2,
+   "An old drifter called Pruitt is drinking his way down the Last Call's bar, telling anybody who will listen what Captain Dolores was doing the day the plane came down. He wants fifty litres to stop."
+  ],
+  [
+   100,
+   "Seat 14C: settled."
+  ],
+  [
+   101,
+   "Seat 14C: sold to the book."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "d1>=100 dolores>=0 !d2 !d2.at",
+   "does": "d2.at=@day+2"
+  },
+  {
+   "when": "d2.at day>=@d2.at !d2 dolores>=0",
+   "does": "d2=2",
+   "said": "At the Last Call an old man is drinking his way down the bar and talking. Captain Dolores is polishing the same glass she was polishing an hour ago."
+  }
+ ],
+ "places": {
+  "The Last Call": {
+   "people": [
+    {
+     "name": "Wendell Pruitt",
+     "prompt": "Talk to the old man at the bar",
+     "body": "Pruitt",
+     "cloth": [
+      0.06,
+      0.055,
+      0.05
+     ],
+     "x": -36.4,
+     "y": 255.4,
+     "facing": 300,
+     "stand": "hip_l",
+     "when": "d2=2 !pruitt",
+     "bumped": [
+      "Steady, steady.",
+      "Mind an old man.",
+      "That was my drinking arm."
+     ],
+     "lines": [
+      {
+       "id": "d2_pruitt",
+       "opens": true,
+       "words": "Fourteen C. Aisle seat, over the wing. I had the chicken. And that woman there, with the four stripes, the one they all call Captain? She brought it to me. On a tray. She asked did I want ice. Captain! She's never flown anything but a drinks cart. I'll stop saying it for fifty litres. There's a man by the fire who'll give me eighty to write it down.",
+       "answers": [
+        {
+         "words": "Fifty litres. And then you were never on that plane.",
+         "needs": "water>=50",
+         "next": "d2_bought",
+         "does": "water-50 d2=100 d2.how=1 trust+1 pruitt=1 flare=1",
+         "log": "Paid Wendell Pruitt fifty litres to stop telling the Last Call who its Captain was."
+        },
+        {
+         "words": "Get up. You are leaving town tonight, and I am walking you to the wicket.",
+         "next": "d2_walked",
+         "does": "d2=100 d2.how=3 fear+2 pruitt=1 flare=1 dark:5",
+         "log": "Walked Wendell Pruitt, sixty-seven, out of the gate and onto the Flats."
+        },
+        {
+         "words": "Finish your drink."
+        }
+       ]
+      },
+      {
+       "id": "d2_bought",
+       "words": "Fifty. Then it was a different plane. I get them mixed. I was on a great many planes. ... She did ask about the ice, though. She had a lovely manner."
+      },
+      {
+       "id": "d2_walked",
+       "words": "Now? I haven't... it's dark out there. It's the Flats. Son. Miss. Whoever you are. I only wanted the fifty."
+      }
+     ]
+    }
+   ],
+   "lines": {
+    "Captain Dolores": [
+     {
+      "id": "d2_ask",
+      "opens": true,
+      "when": "d2=2 !pruitt",
+      "words": "You've heard him, sweetheart. Everybody's heard him. I've been Captain of this aircraft for eleven years, and for six hours before that I was something else, with a tray. It's the eleven years that keeps forty people fed. He wants fifty. The book wants him for eighty. I can't pay either, and I won't ask you to. I'm only telling you where the exits are.",
+      "answers": [
+       {
+        "words": "I will tell them myself. All of them, now, with you standing here.",
+        "next": "d2_told",
+        "does": "d2=100 d2.how=5 trust+2 pruitt=1 flare=1 dolores.quiet=@day+3",
+        "log": "Told the whole of the Last Call what Captain Dolores was on the day the plane came down, with her standing there. Nobody can sell it now."
+       },
+       {
+        "words": "I will see to him."
+       }
+      ],
+      "ask": "The old man at your bar."
+     },
+     {
+      "id": "d2_told",
+      "words": "... Well. The bar went quiet, and then somebody ordered. That's all that happened. Eleven years I've been afraid of that, and it was one breath long. Don't speak to me for a few days, sweetheart. And then come and see what's in the Captain's flight case. I think it's yours."
+     },
+     {
+      "id": "d2_thanks",
+      "opens": true,
+      "when": "d2=100 d2.how!=5 flare !d2.case",
+      "words": "He's gone quiet, and I don't ask how. Come round the bar. This is the Captain's flight case. The real one's: he's in the hold, where he landed. A flare pistol, one shell. And his logbook, which has every name that was on board. Mine's in it, sweetheart. Under cabin crew. You'd better have both.",
+      "does": "d2.case=1",
+      "log": "Captain Dolores gave me the dead Captain's flare pistol and his logbook."
+     },
+     {
+      "id": "d2_case",
+      "opens": true,
+      "when": "d2=100 d2.how=5 flare !d2.case day>=@dolores.quiet",
+      "words": "There you are. Come round the bar. This is the Captain's flight case. The real one's: he's in the hold, where he landed. A flare pistol, one shell. And his logbook. My name's in it, under cabin crew, and now everybody knows it, so it's only a book. You'd better have both.",
+      "does": "d2.case=1",
+      "log": "Captain Dolores gave me the dead Captain's flare pistol and his logbook."
+     },
+     {
+      "id": "d2_silent",
+      "opens": true,
+      "when": "d2=100 d2.how=5 !d2.case day<@dolores.quiet",
+      "words": "Not yet, sweetheart."
+     }
+    ],
+    "A Chainmen collector": [
+     {
+      "id": "d2_collector",
+      "opens": true,
+      "when": "d2=2 !pruitt",
+      "words": "The old man? Eighty litres he's worth to her, signed and witnessed. That bar's the one business in this town with no page. Bring him to this table sober enough to hold a pen, and there's thirty in it for you.",
+      "answers": [
+       {
+        "words": "He will sign. Thirty.",
+        "next": "d2_signed",
+        "does": "water+30 st.chainmen+10 st.freetags-5 dolores=-1 d2=101 d2.how=4 pruitt=1",
+        "log": "Brought Wendell Pruitt to the collector's table to sign. The Last Call has a page in the book."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "d2_signed",
+      "words": "Fourteen C. Chicken. Ice. Signed. That's the first line anybody ever wrote on that woman, and she'll feel it by morning. Thirty. You've a head for this."
+     }
+    ]
+   }
+  }
+ }
+}

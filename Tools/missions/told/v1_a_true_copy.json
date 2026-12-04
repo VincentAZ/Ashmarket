@@ -1,0 +1,39 @@
+{
+ "about": "The figure: a true copy bought of Margin, and told to Madam Corazon.",
+ "water": 40,
+ "steps": [
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Madam Corazon",
+   "hears": "Five hundred and forty",
+   "say": [
+    "I will find the book's figure"
+   ]
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Margin",
+   "say": [
+    "The Velvet Tin's notice.",
+    "Thirty litres"
+   ]
+  },
+  {
+   "expect": "v1=3 v1.how=1 water=10"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Madam Corazon",
+   "hears": "Three hundred and sixty"
+  },
+  {
+   "expect": "v1=100 water=25 trust=41"
+  }
+ ]
+}

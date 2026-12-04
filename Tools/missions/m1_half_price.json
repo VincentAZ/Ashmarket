@@ -1,0 +1,183 @@
+{
+ "about": "The Pump's first piece of work at its windows, 'Half price' (for-review/design/characters-and-vendor-quests.md, Part C, 5, Part 1). Somebody is selling boiled wasteland water to the back of the queue at half the posted price. Under Law 5 the Pump sets the price, and Meter Tolliver wants it ended before the Wardens make a hanging of it. The seller is Lupe Ferris, at the back of the queue, with a still made of a water heater out on the Flats. Report her (15 L; she hangs, and the clerk who did not report her is dismissed); warn her off and tell Tolliver the trail is cold; buy the still (30 L); buy her a carrier's chit of Tolliver (20 L: she carries the Pump's water to the back of the queue, legally and dearer); or go in with her (6 L every third day; found out three times in ten, and then Heat 5 and the Pump at -20). Marks: m1 (2 taken, 3 she has stopped, 100 done), m1.how (1 reported, 2 warned off, 3 the still bought, 4 in with her, 5 found out, 6 the chit), m1.paid, m1.roll, ferris (1 hanged, 2 carries for the Pump), still (the player's). CALLS THAT ARE MINE: Tolliver gives it after Short measure, not at the third purchase of water; the still boils nothing for the player yet; nobody is seen on the gantry.",
+ "key": "m1",
+ "name": "Half price",
+ "faction": "",
+ "giver": "Meter Tolliver, by the price board at the Pump, after Short measure",
+ "steps": [
+  [
+   2,
+   "Half price: somebody is selling boiled wasteland water to the back of the Pump's queue at half the board. Find who, and settle it. Meter Tolliver wants it ended before the Wardens hear."
+  ],
+  [
+   3,
+   "Half price: she has stopped. Meter Tolliver, by the price board, wants to be told something."
+  ],
+  [
+   100,
+   "Half price: done."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "m1.how=4 day>=@m1.paid",
+   "does": "water+6 m1.paid=@day+3 m1.roll=?10",
+   "said": "Six litres from Ferris, for your part of what the back of the queue drinks."
+  },
+  {
+   "when": "m1.how=4 m1.roll>=1 m1.roll<=3",
+   "does": "m1.how=5 m1.roll=0 ferris=1 heat=5 st.pump-20",
+   "said": "A clerk followed a child with a cap to the still. Lupe Ferris named you from the gantry, loudly, twice, before the lever. THE GATE IS SEALED.",
+   "log": "Found out, selling water under the price with Lupe Ferris. She hanged, and named me."
+  }
+ ],
+ "places": {
+  "The Pump": {
+   "people": [
+    {
+     "name": "Lupe Ferris",
+     "prompt": "Talk to the woman with the drum, at the back of the queue",
+     "body": "Ferris",
+     "cloth": [
+      0.06,
+      0.05,
+      0.04
+     ],
+     "x": -151.0,
+     "y": 29.2,
+     "facing": 80,
+     "stand": "hip_r",
+     "when": "m1=2|m1.how=4",
+     "bumped": [
+      "Mind the drum.",
+      "Back of the line's behind me.",
+      "Easy."
+     ],
+     "lines": [
+      {
+       "id": "m1_ferris",
+       "opens": true,
+       "when": "m1=2",
+       "words": "Half a litre the cap. Boiled an hour in a water heater out on the salt, and strained through a shirt. Nobody's died of mine, which is more than the carts can say. The Pump sent a clerk to warn me off. He bought two caps. So who are you?",
+       "answers": [
+        {
+         "words": "Take it further out. Sell to the convoys. I never found you.",
+         "next": "m1_warned",
+         "does": "m1=3 m1.how=2",
+         "log": "Warned Lupe Ferris off the Pump's queue."
+        },
+        {
+         "words": "I will buy the still. Thirty litres, and you stop.",
+         "needs": "water>=30",
+         "next": "m1_sold",
+         "does": "water-30 m1=3 m1.how=3 still=1",
+         "log": "Bought Lupe Ferris's still for thirty litres."
+        },
+        {
+         "words": "I am in. What does a partner get?",
+         "next": "m1_in",
+         "does": "m1=100 m1.how=4 m1.paid=@day+3",
+         "log": "Went in with Lupe Ferris, selling water under the Pump's price."
+        },
+        {
+         "words": "Nobody."
+        }
+       ]
+      },
+      {
+       "id": "m1_warned",
+       "words": "Further out. Aye. The convoys pay better and ask less. It's only the back of this line that goes back to drinking it raw. You'll want to not think about that. I do it by counting."
+      },
+      {
+       "id": "m1_sold",
+       "words": "Thirty. It's behind the Drive-In, under a tarp, and it leaks at the top seam. Light the fire before you fill it or it'll crack. I was a plumber. Before."
+      },
+      {
+       "id": "m1_in",
+       "words": "Six litres every third day, and you never stand near me in the queue. If they take me, I'll say a name. I won't want to. It's what the lever's for."
+      },
+      {
+       "id": "m1_partner",
+       "opens": true,
+       "when": "m1.how=4",
+       "words": "Don't stand near me."
+      }
+     ]
+    }
+   ],
+   "lines": {
+    "Meter Tolliver": [
+     {
+      "id": "m1_offer",
+      "opens": true,
+      "when": "p1>=100 !m1",
+      "words": "Something else, and this one is not on the board. Somebody is selling water to the back of my queue at half the price. Boiled, from outside. Law 5: the Pump sets the price. If the Wardens hear before I do, it is a hanging, and I shall have to write the notice. I would rather it simply stopped. Fifteen litres if it stops.",
+      "answers": [
+       {
+        "words": "I will find who.",
+        "does": "m1=2",
+        "log": "Took Meter Tolliver's work: somebody is selling water under the price."
+       },
+       {
+        "words": "Not today."
+       }
+      ]
+     },
+     {
+      "id": "m1_tell",
+      "opens": true,
+      "when": "m1=2|m1=3",
+      "words": "Well? The back of the queue. Has it stopped, and do I need to know why?",
+      "answers": [
+       {
+        "words": "Her name is Lupe Ferris. She is at the back of your queue now.",
+        "when": "m1=2",
+        "next": "m1_reported",
+        "does": "water+15 st.pump+10 trust-2 m1=100 m1.how=1 ferris=1",
+        "log": "Reported Lupe Ferris to the Pump. She hangs from the gantry."
+       },
+       {
+        "words": "Sell me a carrier's chit, in her name. Twenty litres.",
+        "when": "m1=2",
+        "needs": "water>=20",
+        "next": "m1_chit",
+        "does": "water-20 st.pump+5 m1=100 m1.how=6 ferris=2",
+        "log": "Bought Lupe Ferris a carrier's chit. She carries the Pump's water to the back of the queue."
+       },
+       {
+        "words": "The trail is cold. It has stopped.",
+        "when": "m1=3 m1.how=2",
+        "next": "m1_cold",
+        "does": "trust+2 st.pump+3 m1=100",
+        "log": "Told Meter Tolliver the trail was cold."
+       },
+       {
+        "words": "It has stopped. I bought the still.",
+        "when": "m1=3 m1.how=3",
+        "next": "m1_cold",
+        "does": "st.pump+5 m1=100",
+        "log": "Told Meter Tolliver the selling had stopped."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "m1_reported",
+      "words": "Ferris. I have the form. Fifteen litres. ... It will be the gantry, and three days in sight of the street, and the clerk I sent to warn her will be dismissed for what he did not report: Dipper. He owes the book eighteen litres. I know what happens to him next. I write that sort of thing down for a living."
+     },
+     {
+      "id": "m1_chit",
+      "words": "A carrier's chit. In her name. Then she buys at my window and sells at the back of the line at the board's price and a cap on top, and it is legal, and it is dearer than what she sold yesterday. I shall stamp it. It is the kindest thing the Pump knows how to do, and it costs the poor more."
+     },
+     {
+      "id": "m1_cold",
+      "words": "Stopped. I shall write that it stopped. I shall not write why, because I have not been told, and I am grateful."
+     }
+    ]
+   }
+  }
+ }
+}

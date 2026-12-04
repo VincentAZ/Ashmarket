@@ -185,7 +185,8 @@ float UGutGameInstance::GetPumpPrice() const
 {
 	if (Story.Marks.FindRef(FName("drought")) == 0)
 	{
-		return 1.0f;
+		// (the Boss's chair moves an ordinary day's price too)
+		return 1.0f + (0.05f * FMath::Clamp(Story.Marks.FindRef(FName("price.move")), -1, 1));
 	}
 
 	// a drought begun by hand has no day of its own, and is at its first
@@ -201,6 +202,9 @@ float UGutGameInstance::GetPumpPrice() const
 	{
 		Price = FMath::Min(Price, 1.5f);
 	}
+
+	// whoever sits in the Boss's chair may move it a twentieth, once a week ("price.move": 1 up, -1 down)
+	Price *= 1.0f + (0.05f * FMath::Clamp(Story.Marks.FindRef(FName("price.move")), -1, 1));
 
 	return Price;
 }

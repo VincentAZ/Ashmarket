@@ -1,0 +1,259 @@
+{
+ "about": "Tooth & Trigger's first piece of work, 'Misfire' (for-review/design/characters-and-vendor-quests.md, Part C, 4, Part 1). A pipe pistol sold from Brass's drawer burst and took two fingers off a Warden recruit. The price of a hand is 40 L, or the truck is closed. Brass says the barrel was drilled after it left the truck. (It was: by a bench hand at the Chainmen's forge, on orders. Mother Ledger wants to stop paying Brass for collars.) Pay the recruit (40 L; Brass repays 20). Or buy the burst barrel off the Gate Post's evidence shelf (8 L) and bring it to Captain Voss: the Chainmen are fined, and Brass owes the player. Or take Brass's contract on the bench hand, who is by the holding yard's fence on Block Square (deed 'beat': 25 L; inside the walls it is Heat 3 if he dies). Or swear to the recruit that the gun was bad, which is what a collector will pay 20 L to have said: Brass is fined, and the Wardens stop buying at the truck. Marks: t1 (2 taken, 3 settled, 100 paid), t1.how (1 the recruit paid, 2 the contract, 3 the barrel to Voss, 4 sworn bad), t1.barrel (in hand), brass (1 owes the player, -1 an enemy), took.benchhand.out. CALLS THAT ARE MINE: the recruit speaks for himself and his sergeant is not asked; a mod fitted free and the contract board are not built; collars are not late.",
+ "key": "t1",
+ "name": "Misfire",
+ "faction": "",
+ "giver": "Brass, at Tooth & Trigger on Main Street",
+ "steps": [
+  [
+   2,
+   "Misfire: a pistol from Brass's drawer took two fingers off a Warden recruit, who sits by the Gate Post. Forty litres, or the truck is closed. Brass says the barrel was drilled after it left her. The burst barrel is on the Gate Post's evidence shelf."
+  ],
+  [
+   3,
+   "Misfire: it is settled. Brass, at Tooth & Trigger, will want to hear."
+  ],
+  [
+   100,
+   "Misfire: done."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "t1=2 took.benchhand.out=1",
+   "does": "t1=3 t1.how=2 fear+2 st.chainmen-15",
+   "said": "The bench hand is down against the holding yard's fence with his drilling hand under him. He will not hold a bit for a month.",
+   "log": "Took Brass's contract on the bench hand who drilled the barrel."
+  },
+  {
+   "when": "t1=2 took.benchhand.out=2",
+   "does": "t1=3 t1.how=2 fear+2 st.chainmen-15 heat+3",
+   "said": "The bench hand is dead against the holding yard's fence, inside the walls, with the Square watching.",
+   "log": "Took Brass's contract on the bench hand who drilled the barrel, and killed him."
+  },
+  {
+   "when": "t1=2 took.benchhand.out=3",
+   "does": "took.benchhand.out=0 took.benchhand=0",
+   "said": "You come round against the fence. The bench hand has gone back to his forge."
+  }
+ ],
+ "places": {
+  "Main Street": {
+   "people": [
+    {
+     "name": "A Warden recruit",
+     "prompt": "Talk to the recruit with the bound hand",
+     "body": "Recruit",
+     "cloth": [
+      0.035,
+      0.04,
+      0.035
+     ],
+     "x": 10.4,
+     "y": 9.6,
+     "facing": 270,
+     "stand": "clasp",
+     "when": "t1=2",
+     "bumped": [
+      "Mind the hand!",
+      "Watch it.",
+      "Christ."
+     ],
+     "lines": [
+      {
+       "id": "t1_recruit",
+       "opens": true,
+       "words": "Don't look at it. Everybody looks at it. Two fingers, off the left, the first time I ever pulled it. Sergeant says a hand's forty litres, or he shuts her truck. I don't want her truck shut. I want my fingers. But it's forty or nothing, and I've a mother.",
+       "answers": [
+        {
+         "words": "Forty litres. From the truck. It ends here.",
+         "needs": "water>=40",
+         "next": "t1_took",
+         "does": "water-40 st.wardens+3 t1=3 t1.how=1",
+         "log": "Paid a Warden recruit forty litres for two fingers, for Brass."
+        },
+        {
+         "words": "It was a bad gun. I will swear to that, to anybody.",
+         "next": "t1_sworn",
+         "does": "water+20 st.chainmen+10 t1=100 t1.how=4 brass=-1",
+         "log": "Swore that Brass's pistol was a bad gun. A collector paid twenty litres to have it said."
+        },
+        {
+         "words": "I am still asking."
+        }
+       ]
+      },
+      {
+       "id": "t1_took",
+       "words": "Forty. I'll tell the sergeant it's square. ... She came down here herself, you know. Brass. Stood where you are and looked at it for a long time and didn't say sorry. I think that was her being sorry."
+      },
+      {
+       "id": "t1_sworn",
+       "words": "A bad gun. Then it's her fault, and the post won't buy off that truck again, and she's fined the forty. There was a man in a collector's coat asked me yesterday if anybody would say that. He'll be pleased. I'm not. I don't know why I'm not."
+      }
+     ]
+    }
+   ],
+   "lines": {
+    "Brass": [
+     {
+      "id": "t1_offer",
+      "opens": true,
+      "when": "!t1",
+      "words": "You'll have heard. One of my pipe pistols opened like a flower in a Warden boy's hand. I've made four hundred of those and not one has burst, because I proof every barrel myself, with a double charge, behind a wall. Somebody drilled that one after it left my drawer. The post wants forty litres or my truck shut. I want to know whose drill.",
+      "answers": [
+       {
+        "words": "I will look into it.",
+        "next": "t1_where",
+        "does": "t1=2",
+        "log": "Took Brass's work: whose drill burst the Warden recruit's pistol."
+       },
+       {
+        "words": "Not my trade."
+       }
+      ],
+      "ask": "I heard about the pistol."
+     },
+     {
+      "id": "t1_where",
+      "words": "The boy's by the Gate Post, and the barrel's on their evidence shelf with a tag on it. If you want my guess, it's the forge behind the Block. I make their collars, and somebody over there has decided I cost too much. A drill bit's cheaper than a new smith."
+     },
+     {
+      "id": "t1_waiting",
+      "opens": true,
+      "when": "t1=2 !t1.barrel",
+      "words": "The boy's by the Gate Post. The barrel's on their shelf. Bring me whose drill, or bring me quiet."
+     },
+     {
+      "id": "t1_contract",
+      "opens": true,
+      "when": "t1=2 t1.barrel",
+      "words": "Give it here. ... There. See the land? That's a number-nine bit, run in a hand's breadth from the breech. There's one number-nine bit in this town that isn't mine, and it's on the bench at the Chainmen's forge. He takes his dinner at the holding yard's fence. Twenty-five litres says he doesn't drill again. Or carry that to Voss, and let her fine his masters. Your choice. I've made mine.",
+      "answers": [
+       {
+        "words": "I will find him at the fence."
+       },
+       {
+        "words": "It goes to Voss."
+       }
+      ]
+     },
+     {
+      "id": "t1_repaid",
+      "opens": true,
+      "when": "t1=3 t1.how=1",
+      "words": "You paid the boy. Out of your own. Here's twenty back: I'll not have it said I let somebody else buy my mistakes whole. It wasn't my mistake. But he's short two fingers either way.",
+      "does": "water+20 t1=100",
+      "log": "Brass repaid twenty of the forty litres."
+     },
+     {
+      "id": "t1_paid",
+      "opens": true,
+      "when": "t1=3 t1.how=2",
+      "words": "I heard. Twenty-five. He'll not hold a bit again, and whoever sent him knows I know. Collars'll be late this month. Let them be late.",
+      "does": "water+25 t1=100",
+      "log": "Paid by Brass for the bench hand: 25 L."
+     },
+     {
+      "id": "t1_owed",
+      "opens": true,
+      "when": "t1=3 t1.how=3",
+      "words": "Voss fined them. Fined the Chainmen, on a Warden's fingers and my barrel. I've not smiled since the flood year, and I'm not smiling now, but mark the day. I owe you. I don't say that. Ask me for something.",
+      "does": "brass=1 t1=100 trust+1",
+      "log": "Brass owes me, for carrying the drilled barrel to Captain Voss."
+     },
+     {
+      "id": "t1_enemy",
+      "opens": true,
+      "when": "brass<0",
+      "words": "A bad gun. You stood in front of a boy with eight fingers and said I made a bad gun. Buy somewhere else."
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Buy the burst barrel off the Gate Post's evidence shelf (8 L)",
+     "x": 8.2,
+     "y": 3.6,
+     "when": "t1=2 !t1.barrel water>=8",
+     "does": "water-8 t1.barrel=1",
+     "said": "Eight litres to the shelf's keeper, who writes 'lost' against tag forty-one without looking up. The barrel is split like a seed pod, and too light.",
+     "log": "Bought the burst pistol barrel off the Gate Post's evidence shelf."
+    }
+   ]
+  },
+  "Block Square": {
+   "people": [
+    {
+     "name": "A bench hand",
+     "prompt": "Talk to the man eating by the fence",
+     "body": "Bench",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": 25.4,
+     "y": 135.6,
+     "facing": 200,
+     "stand": "stand",
+     "taken": "took.benchhand",
+     "fights": [
+      3,
+      2,
+      2,
+      2
+     ],
+     "when": "t1=2 t1.barrel",
+     "lines": [
+      {
+       "id": "t1_bench",
+       "opens": true,
+       "words": "Forge's shut for dinner. ... That's the barrel. Where'd you... all right. All right. I was told to. A number nine, a hand in from the breech, and put it back in her crate at the gate. I didn't ask whose hand it'd be in. Nobody tells you that part.",
+       "answers": [
+        {
+         "words": "Brass sent me. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Who told you?",
+         "next": "t1_who"
+        },
+        {
+         "words": "Eat your dinner."
+        }
+       ]
+      },
+      {
+       "id": "t1_who",
+       "words": "Who d'you think? She doesn't say it. She says a thing costs too much, and looks at you, and then it's your idea."
+      }
+     ]
+    }
+   ]
+  },
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "t1_voss",
+      "opens": true,
+      "when": "t1=2 t1.barrel",
+      "words": "That's off my own evidence shelf. I won't ask. ... Drilled. So somebody maimed one of mine to put a gunsmith out of business. I don't much mind the gunsmith. I mind the fingers: they were Warden fingers. The Chainmen will pay a fine for those, and they'll know who carried this to me.",
+      "answers": [
+       {
+        "words": "Fine them.",
+        "does": "st.wardens+5 st.chainmen-10 t1=3 t1.how=3",
+        "log": "Carried the drilled barrel to Captain Voss. The Chainmen are fined."
+       },
+       {
+        "words": "Give it back."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

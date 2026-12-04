@@ -1,0 +1,30 @@
+{
+ "about": "Lot cards: one written down, and seen: the night's pay is docked.",
+ "water": 10,
+ "marks": "b1=2 b1.wren=1 b1.splint=1 b1.n=2 b1.pay=10",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "thrown": 1
+  },
+  {
+   "talk": "Lark",
+   "hears": "My brother sold me",
+   "say": [
+    "I will leave the reading off"
+   ]
+  },
+  {
+   "expect": "b1.n=3 b1.down=1 b1.roll=1 trust=41"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "You've left something off"
+  },
+  {
+   "expect": "b1=100 b1.docked=1 water=10"
+  }
+ ]
+}

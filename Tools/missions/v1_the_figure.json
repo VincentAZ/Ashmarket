@@ -1,0 +1,141 @@
+{
+ "about": "The Velvet Tin's first piece of work, 'The figure' (for-review/design/characters-and-vendor-quests.md, Part C, 9, Part 1). A collector has served notice on the house: 540 L across twelve names, over three auction nights, or the house in payment. Madam Corazon does not believe the figure. The true one is 360 L, as the book has it in Mother Ledger's own hand: the notice was padded by Margin. Buy a true copy of Margin (30 L; she knows who is asking). Or read the house's pages in the counting house, by its vault door on Block Square (caught one time in three: Heat 2). Or count the house for Mother Ledger instead (20 L; Corazon watches it done, and is an enemy). Corazon pays 15 L for the figure. Marks: v1 (2 taken, 3 the true figure is known, 100 told, 101 the house was counted for the book), v1.how (1 Margin, 2 read), v1.roll, corazon (-1 an enemy). CALLS THAT ARE MINE: Marigold does not copy the pages, since the house keeps no account of how well the player is known to any one worker; the three nights that follow (Part 2) are not built, so the figure is only known.",
+ "key": "v1",
+ "name": "The figure",
+ "faction": "",
+ "giver": "Madam Corazon, in the Velvet Tin's court",
+ "steps": [
+  [
+   2,
+   "The figure: a collector has served notice on the Velvet Tin for 540 L. Madam Corazon does not believe it. Margin, at the Block, writes the notices; the book itself is in the counting house."
+  ],
+  [
+   3,
+   "The figure: the book says 360 L. Madam Corazon, in the Velvet Tin's court, is waiting to hear it."
+  ],
+  [
+   100,
+   "The figure: told."
+  ],
+  [
+   101,
+   "The figure: the house was counted for the book."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "v1.how=2 v1.roll=1 !v1.seen",
+   "does": "v1.seen=1 heat+2",
+   "said": "The lamp in the upper box moved while you were reading. Somebody saw a light in the counting house that should not have been there, and a shape."
+  }
+ ],
+ "places": {
+  "The Velvet Tin": {
+   "lines": {
+    "Madam Corazon": [
+     {
+      "id": "v1_offer",
+      "opens": true,
+      "when": "!v1",
+      "words": "Corazon, a moment. A man in a collector's coat stood in my court this morning and read me a paper. Five hundred and forty litres, across twelve of my people's names, over three sale nights. Or the house. I keep my own count of what each of them owes that woman, and it is not five hundred and forty. But my count is not the book. I want the book's figure. I cannot be seen to ask.",
+      "answers": [
+       {
+        "words": "I will find the book's figure.",
+        "does": "v1=2",
+        "log": "Took Madam Corazon's work: the true figure of the Velvet Tin's debt."
+       },
+       {
+        "words": "That is between you and the book."
+       }
+      ]
+     },
+     {
+      "id": "v1_waiting",
+      "opens": true,
+      "when": "v1=2",
+      "words": "The book's figure, corazon. Not the notice's. Margin writes the notices. The old woman writes the book."
+     },
+     {
+      "id": "v1_told",
+      "opens": true,
+      "when": "v1=3",
+      "words": "Three hundred and sixty. Then the notice is padded by half as much again, and it is padded in Margin's hand, and the old woman may not even know. That is worth more to me than the hundred and eighty. Fifteen litres, for the walk. And you do not pay at my door this week.",
+      "does": "water+15 trust+1 v1=100",
+      "log": "Told Madam Corazon the book's figure: 360 L, not 540."
+     },
+     {
+      "id": "v1_enemy",
+      "opens": true,
+      "when": "corazon<0",
+      "words": "You counted my house. My beds. My lamps. With me standing there. Every door under this roof is shut to you."
+     }
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Margin": [
+     {
+      "id": "v1_margin",
+      "opens": true,
+      "when": "v1=2",
+      "words": "The Tin's notice. I wrote it. I write all of them. You want to know whether what I wrote is what she wrote. Thirty litres buys a true copy: the twelve names and the sums as they stand in the book, in my hand, unsigned. And I shall know who asked.",
+      "answers": [
+       {
+        "words": "Thirty litres.",
+        "needs": "water>=30",
+        "next": "v1_copy",
+        "does": "water-30 v1=3 v1.how=1",
+        "log": "Bought a true copy of the Velvet Tin's pages from Margin: 360 L, not 540."
+       },
+       {
+        "words": "No."
+       }
+      ],
+      "ask": "The Velvet Tin's notice."
+     },
+     {
+      "id": "v1_copy",
+      "words": "Twelve names. Three hundred and sixty litres. The notice says five hundred and forty. The difference is a hundred and eighty, and it is not in the book. I should not ask where it is, if I were you. I sold you the figures. I did not sell you that."
+     }
+    ],
+    "Mother Ledger": [
+     {
+      "id": "v1_count",
+      "opens": true,
+      "when": "v1=2",
+      "words": "You are asking about the house on Tin Lane. Then be useful about it. I want it counted before the first night: trailers, fittings, a week's takings. An inventory, made while she watches. Twenty litres.",
+      "answers": [
+       {
+        "words": "I will count the house.",
+        "next": "v1_counted",
+        "does": "water+20 st.chainmen+10 st.freetags-5 corazon=-1 v1=101",
+        "log": "Counted the Velvet Tin for Mother Ledger, with Madam Corazon watching."
+       },
+       {
+        "words": "No."
+       }
+      ],
+      "ask": "The house on Tin Lane."
+     },
+     {
+      "id": "v1_counted",
+      "words": "Five trailers. Fourteen beds. A bar, a bath and a great many lamps. Written down. She watched you do it, and she will not forget your face. People never forget the one who counts."
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Read the Velvet Tin's pages in the counting house",
+     "x": 28.4,
+     "y": 166.0,
+     "when": "v1=2",
+     "does": "v1=3 v1.how=2 v1.roll=?3 dark:5",
+     "said": "The house on Tin Lane has two pages. Twelve names in her small upright hand, and a sum at the foot of the second page, ruled off twice. Three hundred and sixty litres. Not five hundred and forty.",
+     "log": "Read the Velvet Tin's pages in the book itself: 360 L, not 540."
+    }
+   ]
+  }
+ }
+}

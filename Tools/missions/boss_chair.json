@@ -1,0 +1,51 @@
+{
+ "about": "What the Boss's chair gives (for-review/design/faction-quests.md, P5, 'The town remembers'): whoever took the chair at the meeting may move the Pump's price a twentieth, up or down, once in seven days. It is said into the Pipe's tube. The mark 'price.move' (1 up, -1 down, 0 as it was) is read by UGutGameInstance::GetPumpPrice, so every counter in town asks a little less or a little more. Marks: price.move, chair.next (the day it may next be moved). CALLS THAT ARE MINE: hearing the price a day early is not built, since the price does not yet move by itself from day to day; a move up does not push anybody named into default.",
+ "key": "chair",
+ "name": "The Boss's chair",
+ "faction": "pump",
+ "giver": "The Pipe, at the Pump, for whoever took the chair",
+ "steps": [],
+ "tally": [],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "The Pipe": [
+     {
+      "id": "chair_move",
+      "opens": true,
+      "when": "boss=1 !sell !ended day>=@chair.next",
+      "words": "Four one one seven. The chair is entitled to one adjustment in seven days. A twentieth, up or down. Whatever figure comes down the stair, the clerks will chalk it and this tube will read it. They always have. Nobody has ever asked the clerks who sends it.",
+      "answers": [
+       {
+        "words": "Up a twentieth.",
+        "next": "chair_moved",
+        "does": "price.move=1 chair.next=@day+7 st.pump+3 trust-2",
+        "log": "Moved the Pump's price up a twentieth, from the Boss's chair."
+       },
+       {
+        "words": "Down a twentieth.",
+        "next": "chair_moved",
+        "does": "price.move=-1 chair.next=@day+7 st.pump-3 trust+2",
+        "log": "Moved the Pump's price down a twentieth, from the Boss's chair."
+       },
+       {
+        "words": "As it was, before anybody moved it.",
+        "when": "price.move!=0",
+        "next": "chair_moved",
+        "does": "price.move=0 chair.next=@day+7",
+        "log": "Put the Pump's price back where it stood, from the Boss's chair."
+       },
+       {
+        "words": "Not today."
+       }
+      ]
+     },
+     {
+      "id": "chair_moved",
+      "words": "It is chalked. It will be read at first light. Somewhere in the container rows a litre will buy a little more than it did, or a little less, and somebody will decide something because of it. The chair does not hear which."
+     }
+    ]
+   }
+  }
+ }
+}

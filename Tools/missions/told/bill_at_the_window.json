@@ -1,0 +1,34 @@
+{
+ "about": "The bill: paid down at Chalk's window, twenty litres and then all of it.",
+ "water": 100,
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "set": "bill=50"
+  },
+  {
+   "talk": "Chalk",
+   "hears": "Slate's up",
+   "say": [
+    "Put water against",
+    "Twenty litres of it"
+   ]
+  },
+  {
+   "expect": "bill=30 water=80"
+  },
+  {
+   "talk": "Chalk",
+   "hears": "Slate's up",
+   "say": [
+    "Put water against",
+    "All of it"
+   ]
+  },
+  {
+   "expect": "bill=0 water=50"
+  }
+ ]
+}

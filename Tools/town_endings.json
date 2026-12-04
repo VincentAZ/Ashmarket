@@ -30,6 +30,18 @@
      "words": "THE GUT\n\nHam Rask got his water from the gate sergeant in a sealed drum, counted it twice, and said you were the only investment that ever paid out and then walked. He sounded proud. He was not."
     },
     {
+     "when": "sable=2 x1.bill<3",
+     "words": "SABLE\n\nSable, who would not finish you, is still in Ashmarket. Nobody told Sable you were going. Sable knew."
+    },
+    {
+     "when": "sable=2 x1.bill>=3",
+     "words": "SABLE\n\nSable signed as surety for your bill, the night of the third fight. Sable is paying it. There is a card up for Friday with Sable's name on it, and yours is not on it."
+    },
+    {
+     "when": "sable=1",
+     "words": "Over the betting window there is a machete on two nails. Ham Rask tells every new buyer whose it was, and who put its owner down, and where that one went."
+    },
+    {
      "when": "dr4.how=1",
      "words": "Three slips are struck in the Block's book: Edda Calder, Dipper, Joss Ridley. Your number is written beside them."
     },
@@ -196,6 +208,14 @@
      "words": "THE GUT\n\nThe Gut pays the book double what it paid her. Ham Rask pays it on the day, to the litre, and tells the story of the forty litres to anyone who will listen."
     },
     {
+     "when": "sable=2",
+     "words": "SABLE\n\nYou sent Sable water, the week after the count. It came back, the seal unbroken. Sable is on the other side of the book now, and you are the book."
+    },
+    {
+     "when": "sable=1",
+     "words": "Ham Rask took the machete down from over the betting window, and sent it to you wrapped in a clean cloth, as a gift for the new office. You have not unwrapped it."
+    },
+    {
      "when": "take.page=1",
      "words": "Your own page is struck. The litre in the Kiln is gone from the book, and so is everything after it. Nobody but Margin knows it was ever there."
     },
@@ -326,6 +346,14 @@
      "words": "THE GUT\n\nSentences are served there now. The crowd has thinned. Ham Rask pays whoever holds the book, and tells the story of the forty litres to anyone who will listen."
     },
     {
+     "when": "sable=2",
+     "words": "SABLE\n\nOne of the people on the road behind your cart was Sable. Sable did not drop back when the drums came off. Sable was not following the water."
+    },
+    {
+     "when": "sable=1",
+     "words": "The machete stays on its two nails over the betting window. It belonged to somebody who kept you alive, once."
+    },
+    {
      "when": "",
      "words": "MOTHER LEDGER\n\nThey kept her. Only she and Margin can read her short hand, and Margin cannot read all of it. She sits at a clerk's desk with the book open in front of her, and reads it aloud, for whoever owns it this year."
     },
@@ -438,6 +466,14 @@
     {
      "when": "burn.pts>=3",
      "words": "THE GUT\n\nHam Rask's bills are ash. He opened the next night anyway, with volunteers, and took water at the door. Nobody is sent in for a debt. There are no debts."
+    },
+    {
+     "when": "sable=2",
+     "words": "SABLE\n\nThe sixty litres Sable signed for burned with everything else. Sable owes nobody, for the first time since the cell. So do you."
+    },
+    {
+     "when": "sable=1",
+     "words": "In the riot somebody took the machete down from over the betting window. Nobody saw who. The two nails are still there."
     },
     {
      "when": "ledger=5",

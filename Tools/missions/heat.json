@@ -1,0 +1,110 @@
+{
+ "about": "Heat (for-review/design/numbers-pass.md, 8): what the Wardens hold against the player, 0 to 5. It is a mark like any other ('heat+1' in what something does), and this list is what it costs. Every Warden in every place is given the same few lines by Tools/town_lists.py (see heat() there): at Heat 1 a fine of 5 L on contact, at Heat 2 a fine of 20 L, each doubled in the drought; refused, Heat goes up one. At Heat 3 and 4 there is no fine: the Warden names Captain Voss's price. Somebody with the badge is not stopped at 1 or 2. Captain Voss, at the Velvet Tin, clears any Heat for her price: 10, 40, 120, 300, 1,000 L. Heat 1 fades by itself after two clean days ('heat.cool' is the day, set as Heat rises). Heat 5 seals the gate. Its key is 'heat', so that its lines are work in hand while there is any, and are said before anything else a Warden has to say; and so that the bag's WORK page says how things stand. CALLS THAT ARE MINE: Heat is whole numbers, not tenths; nobody is arrested, shot at, hunted or sold for it yet; fines are not the weapon in hand; lying low outside the walls is not built; Rook as Captain does not change it.",
+ "key": "heat",
+ "name": "Heat",
+ "faction": "wardens",
+ "giver": "The Wardens",
+ "steps": [
+  [
+   1,
+   "Heat 1. The Wardens have a description of you. Any Warden you speak to will fine you 5 L. It fades in two clean days. Captain Voss, at the Velvet Tin, clears it for 10 L."
+  ],
+  [
+   2,
+   "Heat 2. The Wardens mean to arrest you. Any Warden you speak to will fine you 20 L. It does not fade. Captain Voss, at the Velvet Tin, clears it for 40 L."
+  ],
+  [
+   3,
+   "Heat 3. The Wardens have you on the board. No fine will do. Captain Voss, at the Velvet Tin, clears it for 120 L."
+  ],
+  [
+   4,
+   "Heat 4. There is a price on you. Captain Voss, at the Velvet Tin, clears it for 300 L."
+  ],
+  [
+   5,
+   "Heat 5. The gate is sealed against you. Captain Voss, at the Velvet Tin, clears it for 1,000 L."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "heat=1 heat.cool day>=@heat.cool",
+   "does": "heat=0",
+   "said": "Two clean days. Whatever description the Wardens had of you, somebody has pinned a newer one over it."
+  },
+  {
+   "when": "heat>=5 !gate.sealed",
+   "does": "gate.sealed=1",
+   "said": "THE GATE IS SEALED. By order of the Captain, until one person is found. The Wardens know which one."
+  },
+  {
+   "when": "heat<5 gate.sealed dr1.how!=4",
+   "does": "gate.sealed=0",
+   "said": "The gate is open again."
+  }
+ ],
+ "places": {
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "heat_voss",
+      "opens": true,
+      "when": "heat>=1",
+      "words": "You're on my desk. Not by name: I don't need the name, I've the description, and I'm looking at it. It can come off my desk. Everything on it has a price, and I wrote the list myself.",
+      "answers": [
+       {
+        "words": "Ten litres.",
+        "when": "heat=1",
+        "needs": "water>=10",
+        "next": "heat_voss_done",
+        "does": "water-10 heat=0",
+        "log": "Paid Captain Voss ten litres to have a description lost."
+       },
+       {
+        "words": "Forty litres.",
+        "when": "heat=2",
+        "needs": "water>=40",
+        "next": "heat_voss_done",
+        "does": "water-40 heat=0",
+        "log": "Paid Captain Voss forty litres to have an arrest forgotten."
+       },
+       {
+        "words": "A hundred and twenty litres.",
+        "when": "heat=3",
+        "needs": "water>=120",
+        "next": "heat_voss_done",
+        "does": "water-120 heat=0",
+        "log": "Paid Captain Voss a hundred and twenty litres to come off the board."
+       },
+       {
+        "words": "Three hundred litres.",
+        "when": "heat=4",
+        "needs": "water>=300",
+        "next": "heat_voss_done",
+        "does": "water-300 heat=0",
+        "log": "Paid Captain Voss three hundred litres to have the price taken off my head."
+       },
+       {
+        "words": "A thousand litres.",
+        "when": "heat=5",
+        "needs": "water>=1000",
+        "next": "heat_voss_done",
+        "does": "water-1000 heat=0",
+        "log": "Paid Captain Voss a thousand litres to have the gate unsealed."
+       },
+       {
+        "words": "Not today."
+       }
+      ]
+     },
+     {
+      "id": "heat_voss_done",
+      "words": "Then it never came to my desk. Don't make me write it twice. The second time costs a tenth more, and I've a long memory for a tenth."
+     }
+    ]
+   }
+  }
+ }
+}

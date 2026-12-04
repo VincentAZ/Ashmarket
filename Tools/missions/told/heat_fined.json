@@ -1,0 +1,64 @@
+{
+ "about": "Heat: a Warden fines somebody at Heat 1, and it is gone; refused at Heat 2 it goes up; Captain Voss clears three for her price; and one fades by itself in two clean days.",
+ "water": 200,
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "set": "heat+1"
+  },
+  {
+   "expect": "heat=1 heat.cool>=2"
+  },
+  {
+   "talk": "Gate Warden",
+   "hears": "Five litres",
+   "say": [
+    "Five litres"
+   ]
+  },
+  {
+   "expect": "heat=0 water=195"
+  },
+  {
+   "set": "heat+2"
+  },
+  {
+   "talk": "Gate Warden",
+   "hears": "twenty litres",
+   "say": [
+    "You have the wrong"
+   ]
+  },
+  {
+   "expect": "heat=3"
+  },
+  {
+   "talk": "Gate Warden",
+   "hears": "The Captain"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "You're on my desk",
+   "say": [
+    "A hundred and twenty"
+   ]
+  },
+  {
+   "expect": "heat=0 water=75"
+  },
+  {
+   "set": "heat+1"
+  },
+  {
+   "set": "heat.cool=1"
+  },
+  {
+   "expect": "heat=0"
+  }
+ ]
+}

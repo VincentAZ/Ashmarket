@@ -1,0 +1,34 @@
+{
+ "place": "Block Square",
+ "marks": "t1=2 t1.barrel=1 b1=2",
+ "views": [
+  {
+   "name": "quests_square_1_the_bench_hand",
+   "from": [
+    22.0,
+    138.6,
+    6.2
+   ],
+   "at": [
+    25.4,
+    135.6,
+    6.0
+   ],
+   "fov": 55
+  },
+  {
+   "name": "quests_square_2_three_at_the_fence",
+   "from": [
+    24.6,
+    138.0,
+    6.2
+   ],
+   "at": [
+    29.3,
+    138.0,
+    6.0
+   ],
+   "fov": 64
+  }
+ ]
+}

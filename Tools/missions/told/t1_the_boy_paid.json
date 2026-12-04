@@ -1,0 +1,27 @@
+{
+ "about": "Misfire: the recruit paid forty litres, and Brass gives twenty back.",
+ "water": 50,
+ "marks": "t1=2",
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "A Warden recruit",
+   "hears": "Two fingers",
+   "say": [
+    "Forty litres"
+   ]
+  },
+  {
+   "expect": "t1=3 t1.how=1 water=10"
+  },
+  {
+   "talk": "Brass",
+   "hears": "Here's twenty back"
+  },
+  {
+   "expect": "t1=100 water=30"
+  }
+ ]
+}

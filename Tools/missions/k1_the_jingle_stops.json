@@ -1,0 +1,134 @@
+{
+ "about": "Doc Stitch's first piece of work, 'The jingle stops' (for-review/design/characters-and-vendor-quests.md, Part C, 6, Part 1). The truck's generator has failed: what is in the freezer spoils in a day. A generator head is bought of Brass at Tooth & Trigger (25 L); or pulled out of the works depot in the Bones; or the Gut's generator lead is borrowed for a night from behind the public gate on Pool Street (seen one time in two: Heat 1). Doc Stitch pays 15 L. Or it is let thaw, and what is spoiling bought for 10 L. Marks: k1 (2 taken, 3 a generator head or lead is in hand, 100 done), k1.how (1 Brass, 2 the depot, 3 the Gut's lead, 4 let thaw, 5 too late), k1.until (the day it spoils), k1.roll. CALLS THAT ARE MINE: the slate is not wiped and stims are no cheaper; the Gut's odds are not wrong for a night.",
+ "key": "k1",
+ "name": "The jingle stops",
+ "faction": "",
+ "giver": "Doc Stitch, at the truck in the Pump's yard",
+ "steps": [
+  [
+   2,
+   "The jingle stops: the generator on Doc Stitch's truck has failed, and the freezer has a day. Brass, at Tooth & Trigger on Main Street, has a generator head. So has the works depot in the Bones. So, for a night, has the Gut."
+  ],
+  [
+   3,
+   "The jingle stops: you have what will run the freezer. Doc Stitch, at the truck in the Pump's yard."
+  ],
+  [
+   100,
+   "The jingle stops: done."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "k1=2 day>@k1.until",
+   "does": "k1=100 k1.how=5 trust-2",
+   "said": "Doc Stitch's truck is silent, and the freezer's door is standing open to let the smell out."
+  },
+  {
+   "when": "k1.how=3 k1.roll=1 !k1.seen",
+   "does": "k1.seen=1 heat+1",
+   "said": "Somebody at the Gut's rail saw who walked off with forty feet of live cable."
+  }
+ ],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "Doc Stitch": [
+     {
+      "id": "k1_offer",
+      "opens": true,
+      "when": "!k1",
+      "words": "Hear that? No, you don't. That's the trouble. The generator's gone, and that freezer is the last cold thing in this town. There's a day in it. After that I've a truck full of spoiled parts, and one thing in a jar I'm not going to describe to you. I need a generator head, or a live lead for a night. Fifteen litres.",
+      "answers": [
+       {
+        "words": "I will find one.",
+        "does": "k1=2 k1.until=@day+1",
+        "log": "Took Doc Stitch's work: a generator head, inside a day."
+       },
+       {
+        "words": "Let it thaw. I will buy what is spoiling. (10 L)",
+        "needs": "water>=10",
+        "next": "k1_thaw",
+        "does": "water-10 bag.jerky+3 trust-3 k1=100 k1.how=4",
+        "log": "Let Doc Stitch's freezer thaw, and bought what was spoiling."
+       },
+       {
+        "words": "Not my trade."
+       }
+      ],
+      "ask": "Your truck has gone quiet."
+     },
+     {
+      "id": "k1_thaw",
+      "words": "You stood there and watched it drip. Ten litres. Take it to the carts before it turns, they'll never know. The jar might live. If it doesn't, a lot of people in this town are going to find out what I was keeping in it."
+     },
+     {
+      "id": "k1_waiting",
+      "opens": true,
+      "when": "k1=2",
+      "words": "A day. Less, now. Brass has one in the drawer. The works depot in the Bones had three, once. And the Gut has a lead that'd reach, if Ham doesn't count his cables."
+     },
+     {
+      "id": "k1_paid",
+      "opens": true,
+      "when": "k1=3",
+      "words": "Give it here. Hold that. No, the other end. ... There. Hear that? That's the jingle. That's forty people who'll live to complain about my prices. Fifteen litres, and next time you're opened up, I'll close you neat.",
+      "does": "water+15 k1=100",
+      "log": "Got Doc Stitch's freezer running again: 15 L."
+     }
+    ]
+   }
+  },
+  "Main Street": {
+   "lines": {
+    "Brass": [
+     {
+      "id": "k1_brass",
+      "opens": true,
+      "when": "k1=2",
+      "words": "A generator head. For the Doc. I've one, off a pump that drowned. Twenty-five litres, and I'd not sell it for less to my own mother, because she'd sell it on.",
+      "answers": [
+       {
+        "words": "Twenty-five.",
+        "needs": "water>=25",
+        "does": "water-25 k1=3 k1.how=1",
+        "log": "Bought a generator head of Brass: 25 L."
+       },
+       {
+        "words": "Not at that."
+       }
+      ],
+      "ask": "A generator head, for Doc Stitch."
+     }
+    ]
+   }
+  },
+  "The Bones": {
+   "doors": [
+    {
+     "prompt": "Pull a generator head out of the works depot",
+     "x": 354.6,
+     "y": 275.4,
+     "when": "k1=2",
+     "does": "k1=3 k1.how=2 dark:5",
+     "said": "The depot's own set, under a tarp at the back, seized solid. Its head comes off four bolts and weighs what a child weighs.",
+     "log": "Pulled a generator head out of the works depot in the Bones."
+    }
+   ]
+  },
+  "Pool Street": {
+   "doors": [
+    {
+     "prompt": "Borrow the Gut's generator lead for the night",
+     "x": 79.2,
+     "y": 196.4,
+     "when": "k1=2",
+     "does": "k1=3 k1.how=3 k1.roll=?2 dark:4",
+     "said": "Forty feet of cable, live at one end, coiled over your shoulder like something that might bite. Tonight the Gut's cage wire is just wire, and somebody at the window has the odds wrong.",
+     "log": "Borrowed the Gut's generator lead for a night, for Doc Stitch's freezer."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,61 @@
+{
+ "about": "Misfire: the barrel bought off the shelf, shown to Brass, carried to Voss; and Brass owes.",
+ "water": 20,
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Brass",
+   "say": [
+    "I heard about the pistol.",
+    "I will look into it"
+   ]
+  },
+  {
+   "expect": "t1=2"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "here": "A Warden recruit"
+  },
+  {
+   "door": "Buy the burst barrel off the Gate Post's evidence shelf"
+  },
+  {
+   "expect": "t1.barrel=1 water=12"
+  },
+  {
+   "talk": "Brass",
+   "hears": "number-nine bit",
+   "say": [
+    "It goes to Voss"
+   ]
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "my own evidence shelf",
+   "say": [
+    "Fine them"
+   ]
+  },
+  {
+   "expect": "t1=3 t1.how=3 st.wardens=5"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Brass",
+   "hears": "I owe you"
+  },
+  {
+   "expect": "t1=100 brass=1"
+  }
+ ]
+}

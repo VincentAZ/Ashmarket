@@ -1,0 +1,20 @@
+{
+ "place": "Main Street",
+ "marks": "t1=2",
+ "views": [
+  {
+   "name": "quests_main_1_the_recruit",
+   "from": [
+    6.6,
+    7.6,
+    2.9
+   ],
+   "at": [
+    10.4,
+    9.6,
+    2.7
+   ],
+   "fov": 55
+  }
+ ]
+}

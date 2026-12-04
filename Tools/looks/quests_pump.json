@@ -1,0 +1,20 @@
+{
+ "place": "The Pump",
+ "marks": "p1=100 m1=2",
+ "views": [
+  {
+   "name": "quests_pump_1_ferris",
+   "from": [
+    -146.4,
+    27.4,
+    2.9
+   ],
+   "at": [
+    -151.0,
+    29.2,
+    2.7
+   ],
+   "fov": 55
+  }
+ ]
+}

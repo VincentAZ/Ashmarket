@@ -1,0 +1,169 @@
+{
+ "about": "Hide & Plate's first piece of work, 'Short stock' (for-review/design/characters-and-vendor-quests.md, Part C, 3, Part 1). The convoy carrying their cloth and cut rubber was raided: Needle and Thread need ten tire treads and six road signs before the Wardens' coats are due. Buy them across the Guild's plate (24 L); cut them in the Bones without paying dues (seen one time in three, and then the Scrappers think the worse of it); take the Wardens' markers off the wall road in the Gate Yard (Heat 1); or find the raider who has the load, outside the wall, and fight for it (everything back, and 10 L). Needle pays 15 L. Marks: h1 (2 taken, 3 the stock is in hand, 100 paid), h1.how (1 the Guild, 2 cut unpaid, 3 the wall's markers, 4 the raider), h1.roll, h1.seen, took.rubber.out. CALLS THAT ARE MINE: a fitted road-sign piece in place of the 15 L, and use of the bench, are not built; nobody carries anything.",
+ "key": "h1",
+ "name": "Short stock",
+ "faction": "",
+ "giver": "Needle, at Hide & Plate on Main Street",
+ "steps": [
+  [
+   2,
+   "Short stock: Hide & Plate wants ten tire treads and six road signs. The Guild sells them across its plate; the Bones have them for the cutting; the wall road has signs of the Wardens' own; and somebody outside the wall has the load that was meant for the shop."
+  ],
+  [
+   3,
+   "Short stock: you have the treads and the signs. Needle, at Hide & Plate, pays for them."
+  ],
+  [
+   100,
+   "Short stock: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "h1=2 took.rubber.out=1|took.rubber.out=2",
+   "does": "h1=3 h1.how=4 water+10",
+   "said": "The raider is down beside the cart. Ten treads, six signs, two bolts of cloth, and ten litres in a tobacco tin under the seat.",
+   "log": "Took back the load that was raided on its way to Hide & Plate."
+  },
+  {
+   "when": "h1=2 took.rubber.out=3",
+   "does": "took.rubber.out=0 took.rubber=0",
+   "said": "You come round in the salt. The cart is still there, and so is the raider."
+  },
+  {
+   "when": "h1.how=2 h1.roll=1 !h1.seen",
+   "does": "h1.seen=1 st.scrappers-10",
+   "said": "A Guild hand riding the Skip saw whose cart that was, and what was on it, and that no tithe went over the plate."
+  }
+ ],
+ "places": {
+  "Main Street": {
+   "lines": {
+    "Needle": [
+     {
+      "id": "h1_offer",
+      "opens": true,
+      "when": "!h1",
+      "words": "Stand there a minute, I'm not fitting you. Our cloth and our rubber were on a cart that got as far as the Stuck Mile. Raiders. So I've forty Warden coats due and nothing to cut them from. Ten treads. Six road signs. Before the restock. Fifteen litres to whoever brings them, and I don't much care where they've been.",
+      "answers": [
+       {
+        "words": "I will bring them.",
+        "does": "h1=2 gate.out=1",
+        "log": "Took Needle's work: ten tire treads and six road signs for Hide & Plate."
+       },
+       {
+        "words": "Not today."
+       }
+      ],
+      "ask": "You look short of stock."
+     },
+     {
+      "id": "h1_waiting",
+      "opens": true,
+      "when": "h1=2",
+      "words": "Ten treads, six signs. The Guild sells them, if you like paying. The Bones grow them, if you don't."
+     },
+     {
+      "id": "h1_paid",
+      "opens": true,
+      "when": "h1=3",
+      "words": "Ten. Six. And they're even round. Fifteen litres. Thread will have the first coat off the line by morning. If the lining looks odd to you, don't say so to a Warden.",
+      "does": "water+15 h1=100",
+      "log": "Brought Needle ten treads and six road signs: 15 L."
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Take the Wardens' road markers off the wall road",
+     "x": 9.4,
+     "y": 13.6,
+     "when": "h1=2",
+     "does": "h1=3 h1.how=3 heat+1 st.wardens-5 dark:4",
+     "said": "Six of the Wardens' own markers, off their posts along the foot of the wall, in the time it takes a shift to change. And ten treads off the pile behind the Gate Post that nobody was counting.",
+     "log": "Took the Wardens' road markers for Hide & Plate."
+    }
+   ]
+  },
+  "The Scrappers' Yard": {
+   "lines": {
+    "Guildmaster Okafor-Reyes": [
+     {
+      "id": "h1_guild",
+      "opens": true,
+      "when": "h1=2",
+      "words": "For the twins. I heard about their cart. Ten treads, six signs: twenty-four litres across the plate, weighed and tithed, and nobody can say afterwards that it was not theirs.",
+      "answers": [
+       {
+        "words": "Twenty-four litres.",
+        "needs": "water>=24",
+        "does": "water-24 st.scrappers+3 h1=3 h1.how=1",
+        "log": "Bought ten treads and six signs across the Guild's plate: 24 L."
+       },
+       {
+        "words": "Not at that."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "The Bones": {
+   "doors": [
+    {
+     "prompt": "Cut ten treads and six signs, and pay no dues",
+     "x": 337.4,
+     "y": 264.2,
+     "when": "h1=2",
+     "does": "h1=3 h1.how=2 h1.roll=?3 dark:5",
+     "said": "A dead truck on its rims gives up ten treads to a hooked knife. The signs are on the Drive itself: SPEED 25. LAKE ACCESS. NO LIFEGUARD ON DUTY.",
+     "log": "Cut ten treads and six signs in the Bones, and paid the Guild nothing."
+    }
+   ]
+  },
+  "The Flats": {
+   "people": [
+    {
+     "name": "A raider with a cart of rubber",
+     "prompt": "Talk to the raider with the cart",
+     "body": "Meat18",
+     "cloth": [
+      0.09,
+      0.04,
+      0.03
+     ],
+     "x": 5.4,
+     "y": -82.6,
+     "facing": 330,
+     "stand": "hips",
+     "taken": "took.rubber",
+     "fights": [
+      3,
+      2,
+      3,
+      2
+     ],
+     "no_tag": true,
+     "when": "h1=2",
+     "lines": [
+      {
+       "id": "h1_raider",
+       "opens": true,
+       "words": "This? Found it. Cart and all, standing in the road with nobody near. Well. Nobody after we'd finished. It's cloth and tyre. You can't drink it. I've been trying to think who'd want it.",
+       "answers": [
+        {
+         "words": "The people it was going to. Step away from it. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Keep thinking."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

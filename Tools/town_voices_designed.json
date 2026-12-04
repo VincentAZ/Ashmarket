@@ -1,4 +1,41 @@
 {
+ "Block Square/A bench hand": {
+  "chosen": "2026-12-03",
+  "description": "American English, plain working speech. A forge worker of about forty caught having done something shameful on orders. A low, thick, defensive voice, mouth half full, sullen and then frightened. A natural, unpolished speaking voice.",
+  "first_said": "Forge's shut for dinner. ... That's the barrel. Where'd you... all right. All right. I was told to. A number nine, a hand in from the breech, and put it back in her crate at the gate. I didn't ask whose hand it'd be in. Nobody tells you that part. Who d'you think? She doesn't say it. She says a thing costs too much, and looks at you, and then it's your idea.",
+  "generated_voice_id": "RrttuWwK7NtZ4Iobj7uJ",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.008,
+   "air": -14.062,
+   "background": 4.188,
+   "body": 0.264,
+   "coloration": 4.549,
+   "low": 0.264,
+   "nisqa": 4.829,
+   "note": 121.35,
+   "read_back": 0.945,
+   "roll": 7644.287,
+   "utmos": 4.305
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.032,
+   "air": -9.933,
+   "background": 4.194,
+   "body": 0.336,
+   "coloration": 4.458,
+   "low": 0.336,
+   "nisqa": 4.782,
+   "note": 94.115,
+   "read_back": 0.945,
+   "roll": 12424.658,
+   "utmos": 4.141
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "RrttuWwK7NtZ4Iobj7uJ"
+ },
  "Block Square/A woman from the cell": {
   "chosen": "2026-12-03",
   "description": "American English. A woman of about thirty who breaks people out of captivity and is about to do it. A low, quick, level voice, very controlled, urgent without being loud, with no threat in it and no doubt either. A natural, unpolished speaking voice.",
@@ -546,6 +583,43 @@
   "route": "designed",
   "to_be_looked_at": [],
   "voice_id": "U0jNPdItHQp8OhEfqQVq"
+ },
+ "Main Street/A Warden recruit": {
+  "chosen": "2026-12-03",
+  "description": "American English, plain working speech. A young militia guard of about twenty, shaken and embarrassed, trying to sound steadier than he feels. A light, unsteady, earnest voice. A natural, unpolished speaking voice.",
+  "first_said": "Don't look at it. Everybody looks at it. Two fingers, off the left, the first time I ever pulled it. Sergeant says a hand's forty litres, or he shuts her truck. I don't want her truck shut. I want my fingers. But it's forty or nothing, and I've a mother. Forty. I'll tell the sergeant it's square. ... She came down here herself, you know. Brass.",
+  "generated_voice_id": "UYj5J3mNczwp6FtRsiVP",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.013,
+   "air": -14.026,
+   "background": 4.206,
+   "body": 0.287,
+   "coloration": 4.551,
+   "low": 0.287,
+   "nisqa": 4.832,
+   "note": 138.591,
+   "read_back": 1.0,
+   "roll": 8537.915,
+   "utmos": 4.212
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.013,
+   "air": -13.589,
+   "background": 4.175,
+   "body": 0.3,
+   "coloration": 4.591,
+   "low": 0.3,
+   "nisqa": 4.929,
+   "note": 122.76,
+   "read_back": 0.977,
+   "roll": 8430.249,
+   "utmos": 4.397
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "UYj5J3mNczwp6FtRsiVP"
  },
  "Main Street/A cart hand": {
   "chosen": "2026-11-30",
@@ -1825,6 +1899,43 @@
   ],
   "voice_id": "XYC9sQo7c2DcugYwHXdg"
  },
+ "Rotgut Row/The Sump's house fighter": {
+  "chosen": "2026-12-03",
+  "description": "American English, plain working speech. A bar's house fighter of about thirty-five, big, slow and good-natured. A deep, soft, unhurried bass with no anger in it at all. A natural, unpolished speaking voice.",
+  "first_said": "She says it's you. Bare hands, in the chalk, till one of us stays down. I've nothing against you. I've nothing against anybody. That's why she pays me. There's room to go round. I'm standing here. Easy.",
+  "generated_voice_id": "weOO5EJBxVK7vOrKcaBu",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.008,
+   "air": -15.247,
+   "background": 4.218,
+   "body": 0.419,
+   "coloration": 4.454,
+   "low": 0.419,
+   "nisqa": 4.797,
+   "note": 121.35,
+   "read_back": 0.921,
+   "roll": 7149.023,
+   "utmos": 4.278
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.009,
+   "air": -13.544,
+   "background": 4.182,
+   "body": 0.646,
+   "coloration": 4.475,
+   "low": 0.646,
+   "nisqa": 4.827,
+   "note": 102.634,
+   "read_back": 1.0,
+   "roll": 7622.754,
+   "utmos": 4.487
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "weOO5EJBxVK7vOrKcaBu"
+ },
  "Rotgut Row/Tully": {
   "chosen": "2026-12-03",
   "description": "American English, plain working speech. A woman of about forty who sells from a tray in the street and wants no trouble. A flat, tired, practical voice, quick and low, giving nothing away. A natural, unpolished speaking voice.",
@@ -2872,6 +2983,43 @@
   "to_be_looked_at": [],
   "voice_id": "kbEmtDxXZ8NaLIM96iyS"
  },
+ "The Last Call/Wendell Pruitt": {
+  "chosen": "2026-12-03",
+  "description": "American English. A drifter of sixty-seven, three drinks in, who loves an audience. A reedy, cracked, sing-song old man's voice, pleased with himself, sly, and frightened underneath. A natural, unpolished speaking voice.",
+  "first_said": "Fourteen C. Aisle seat, over the wing. I had the chicken. And that woman there, with the four stripes, the one they all call Captain? She brought it to me. On a tray. She asked did I want ice. Captain! She's never flown anything but a drinks cart. I'll stop saying it for fifty litres. There's a man by the fire who'll give me eighty to write it down. Fifty.",
+  "generated_voice_id": "YThPNEZ5X7xQaCrDzSTj",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.005,
+   "air": -18.516,
+   "background": 4.232,
+   "body": 0.297,
+   "coloration": 4.486,
+   "low": 0.297,
+   "nisqa": 4.785,
+   "note": 143.479,
+   "read_back": 0.978,
+   "roll": 6061.597,
+   "utmos": 4.147
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.005,
+   "air": -19.159,
+   "background": 4.198,
+   "body": 0.421,
+   "coloration": 4.421,
+   "low": 0.421,
+   "nisqa": 4.609,
+   "note": 119.956,
+   "read_back": 0.964,
+   "roll": 4941.87,
+   "utmos": 4.177
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "YThPNEZ5X7xQaCrDzSTj"
+ },
  "The Pump/A Pump clerk": {
   "chosen": "2026-12-03",
   "description": "American English. A woman clerk of about thirty who has said the same sentences to a queue all day. A flat, fast, bored voice, precise and uninterested, already looking at whoever is next. A natural, unpolished speaking voice.",
@@ -2982,6 +3130,43 @@
   "route": "designed",
   "to_be_looked_at": [],
   "voice_id": "3HfFRsVoua8RH6kFFRLs"
+ },
+ "The Pump/Lupe Ferris": {
+  "chosen": "2026-12-03",
+  "description": "American English, plain working speech. A woman of forty-four who was a plumber and now sells boiled water illegally. A dry, practical, husky alto, unafraid and unsentimental, with a tradesman's bluntness. A natural, unpolished speaking voice.",
+  "first_said": "Half a litre the cap. Boiled an hour in a water heater out on the salt, and strained through a shirt. Nobody's died of mine, which is more than the carts can say. The Pump sent a clerk to warn me off. He bought two caps. So who are you? Further out. Aye. The convoys pay better and ask less. It's only the back of this line that goes back to drinking it raw.",
+  "generated_voice_id": "byaXBQGx9fMgm2LtpmaF",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.011,
+   "air": -17.828,
+   "background": 4.207,
+   "body": 0.239,
+   "coloration": 4.621,
+   "low": 0.239,
+   "nisqa": 5.019,
+   "note": 159.2,
+   "read_back": 1.0,
+   "roll": 8301.05,
+   "utmos": 4.43
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.022,
+   "air": -15.091,
+   "background": 4.147,
+   "body": 0.297,
+   "coloration": 4.592,
+   "low": 0.297,
+   "nisqa": 5.003,
+   "note": 151.135,
+   "read_back": 1.0,
+   "roll": 11606.396,
+   "utmos": 4.244
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "byaXBQGx9fMgm2LtpmaF"
  },
  "The Pump/Meter Tolliver": {
   "chosen": "2026-12-03",

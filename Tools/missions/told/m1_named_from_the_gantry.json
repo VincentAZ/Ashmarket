@@ -1,0 +1,29 @@
+{
+ "about": "Half price: in with Ferris, paid on the third day, and found out.",
+ "water": 10,
+ "marks": "p1=100 m1=2",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "Lupe Ferris",
+   "hears": "Half a litre the cap",
+   "say": [
+    "I am in"
+   ]
+  },
+  {
+   "expect": "m1=100 m1.how=4"
+  },
+  {
+   "thrown": 2
+  },
+  {
+   "set": "m1.paid=0"
+  },
+  {
+   "expect": "water=16 m1.how=5 heat=5 ferris=1 st.pump=-20"
+  }
+ ]
+}

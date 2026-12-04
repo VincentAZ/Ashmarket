@@ -167,9 +167,18 @@
      "answers": [
       {"words": "Put water on tonight's card.", "deed": "bet"},
       {"words": "Which way is the money moving?", "next": "money"},
+      {"words": "Put water against what I owe Ham Rask.", "when": "bill", "next": "bill"},
       {"words": "Not tonight."}
      ]},
-    {"id": "money", "words": "That's three litres, and what it buys you is fuck all: what the crowd thinks, which is not the same as what happens. Come back when you are holding some."}
+    {"id": "money", "words": "That's three litres, and what it buys you is fuck all: what the crowd thinks, which is not the same as what happens. Come back when you are holding some."},
+    {"id": "bill", "words": "Paying Ham from outside the cage. He'll take it. He'll ask me where it came from, and I'll say I didn't look, and he'll write down what he thinks you're worth now. How much?",
+     "answers": [
+      {"words": "All of it.", "needs": "water>=@bill", "next": "bill_square", "does": "water-@bill bill=0", "log": "Paid Ham Rask's bill in full, at the Gut's window."},
+      {"words": "Twenty litres of it.", "when": "bill>=20", "needs": "water>=20", "next": "bill_some", "does": "water-20 bill-20", "log": "Paid twenty litres against Ham Rask's bill, at the Gut's window."},
+      {"words": "Nothing, yet."}
+     ]},
+    {"id": "bill_square", "words": "That's the lot. He'll click the counter and say 'we're square', and he'll hate it. Nobody's meant to get square. That's not what the bill's for."},
+    {"id": "bill_some", "words": "Twenty off. It's still there, mind. It doesn't grow while you're fighting for him. It doesn't shrink much either."}
    ]
   },
   {

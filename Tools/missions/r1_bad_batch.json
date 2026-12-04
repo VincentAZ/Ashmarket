@@ -1,0 +1,229 @@
+{
+ "about": "Rotgut Row's first piece of work, 'Bad batch' (for-review/design/characters-and-vendor-quests.md, Part C, 2, Part 1). Four of Detention's drinkers are sick and one is blind: somebody put something in Mash's tub, and the Wardens close the bus unless there is a name. It was one of Big Lottie's hands, with a cutting agent bought of Fen. Fen sells the name for 10 L. Then: call it out in the ring in front of The Sump, against Lottie's house fighter (deed 'beat'); or take the name to Captain Voss (10 L back; Lottie is fined); or tip the rest of the tin into the Cot Room's drum (5 L; seen one time in four, and then Heat 3); or cover it for Lottie, for 20 L. Mash pays 12 L for the first three. Marks: r1 (2 taken, 3 settled, 100 paid or covered), r1.name (the name is bought), r1.how (1 the ring, 2 Voss, 3 the Cot Room's drum, 4 covered), r1.roll, r1.seen, took.sumpfighter.out. CALLS THAT ARE MINE: Mash does not sell at cost afterwards, and the bus is not closed; nobody is seen to be sick.",
+ "key": "r1",
+ "name": "Bad batch",
+ "faction": "",
+ "giver": "Mash, at Detention, the bus at the north end of Rotgut Row",
+ "steps": [
+  [
+   2,
+   "Bad batch: somebody put something in Mash's tub. Fen, at Tarp Nine, sells what it would have been done with. Find out who, and settle it."
+  ],
+  [
+   3,
+   "Bad batch: it is settled. Mash, at the bus, owes twelve litres."
+  ],
+  [
+   100,
+   "Bad batch: done."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Buy the name from Fen, at Tarp Nine",
+   "when": "r1.name|r1>=3"
+  },
+  {
+   "words": "Settle it",
+   "when": "r1>=3"
+  }
+ ],
+ "always": [
+  {
+   "when": "r1=2 took.sumpfighter.out=1|took.sumpfighter.out=2",
+   "does": "r1=3 r1.how=1 fear+2",
+   "said": "Lottie's fighter is down in the chalk, in front of everybody the Row holds. Big Lottie counts five litres into each of four hands without being asked, and does not look at you.",
+   "log": "Put down Big Lottie's house fighter in the ring at The Sump, for what was done to Mash's tub."
+  },
+  {
+   "when": "r1=2 took.sumpfighter.out=3",
+   "does": "took.sumpfighter.out=0 took.sumpfighter=0",
+   "said": "You come round in the chalk. Lottie's fighter is having a cup. The Row has gone back to its drinking."
+  },
+  {
+   "when": "r1.how=3 r1.roll=1 !r1.seen",
+   "does": "r1.seen=1 heat+3",
+   "said": "Somebody on the Cot Room's step saw whose hand that was. By morning the Wardens have a description."
+  }
+ ],
+ "places": {
+  "Rotgut Row": {
+   "people": [
+    {
+     "name": "The Sump's house fighter",
+     "prompt": "Talk to the fighter by the ring",
+     "body": "Meat20",
+     "cloth": [
+      0.09,
+      0.05,
+      0.04
+     ],
+     "x": -44.4,
+     "y": 309.6,
+     "facing": 250,
+     "stand": "crossed",
+     "taken": "took.sumpfighter",
+     "fights": [
+      3,
+      3,
+      3,
+      2
+     ],
+     "when": "r1=2 r1.name r1.ring",
+     "lines": [
+      {
+       "id": "r1_ring",
+       "opens": true,
+       "words": "She says it's you. Bare hands, in the chalk, till one of us stays down. I've nothing against you. I've nothing against anybody. That's why she pays me.",
+       "answers": [
+        {
+         "words": "In the chalk, then.",
+         "deed": "beat"
+        },
+        {
+         "words": "Not yet."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "lines": {
+    "Mash": [
+     {
+      "id": "r1_offer",
+      "opens": true,
+      "when": "!r1",
+      "words": "You. You've got legs and nobody owns them. Four of mine are sick off Tuesday's tub, and one of them can't see my hand in front of his face. I've made that tub for nine years and it's never blinded a soul. Somebody put something in it. The Wardens shut this bus at the next restock unless they've a name, and I haven't got a name. Twelve litres. Find me who.",
+      "answers": [
+       {
+        "words": "I will find who.",
+        "next": "r1_how",
+        "does": "r1=2",
+        "log": "Took Mash's work: somebody put something in the tub at Detention."
+       },
+       {
+        "words": "Not my trouble."
+       }
+      ]
+     },
+     {
+      "id": "r1_how",
+      "words": "Start at Tarp Nine. Whatever it was, it came out of a tin, and there's one bastard on this Row who sells tins and never asks what for."
+     },
+     {
+      "id": "r1_waiting",
+      "opens": true,
+      "when": "r1=2",
+      "words": "A name. That's all. Fen knows it, and Fen knows what it's worth."
+     },
+     {
+      "id": "r1_paid",
+      "opens": true,
+      "when": "r1=3",
+      "words": "It's settled. I heard, and I don't want to hear more. Twelve. And you drink here without my hand out, till one of us is dead.",
+      "does": "water+12 r1=100",
+      "log": "Paid by Mash for settling what was done to the tub: 12 L."
+     },
+     {
+      "id": "r1_covered",
+      "opens": true,
+      "when": "r1=100 r1.how=4",
+      "words": "No name. Then the bus shuts at the restock, and I'm a woman with a still and nowhere to pour. You looked. That's what you'll say. You looked."
+     }
+    ],
+    "Fen": [
+     {
+      "id": "r1_fen",
+      "opens": true,
+      "when": "r1=2 !r1.name",
+      "words": "Mash's tub. Yes. A cutting agent: wood spirit, mostly. I sold a tin of it on Tuesday, to somebody who walked straight up the Row with it. I didn't ask. I never ask. But I've eyes. Ten litres, and I say who.",
+      "answers": [
+       {
+        "words": "Ten litres.",
+        "needs": "water>=10",
+        "next": "r1_named",
+        "does": "water-10 r1.name=1",
+        "log": "Bought a name from Fen: one of Big Lottie's hands bought the tin that went into Mash's tub."
+       },
+       {
+        "words": "Not for ten."
+       }
+      ],
+      "ask": "Somebody bought a tin from you on Tuesday."
+     },
+     {
+      "id": "r1_named",
+      "words": "One of Lottie's. The thin one, who carries for the Cot Room. Lottie owes the book seventy-five litres and Detention's the biggest bar on the Row. I'm not saying she sent him. I'm saying I sold a tin."
+     }
+    ],
+    "Big Lottie": [
+     {
+      "id": "r1_lottie",
+      "opens": true,
+      "when": "r1=2 r1.name !r1.ring",
+      "words": "So Fen has sold me as well as the tin. Sit, sit. One of mine did a foolish thing with a tin, yes. I did not send him. I did not stop him either, and that is the same on this Row. So. What will you do with a name?",
+      "answers": [
+       {
+        "words": "Your ring. Your fighter and me, in front of the Row. Then you pay the sick.",
+        "next": "r1_called",
+        "does": "r1.ring=1"
+       },
+       {
+        "words": "What is it worth to you that Mash never hears it?",
+        "next": "r1_cover",
+        "does": "water+20 r1=100 r1.how=4 trust-2",
+        "log": "Took twenty litres from Big Lottie to keep a name from Mash."
+       },
+       {
+        "words": "I am still deciding."
+       }
+      ],
+      "ask": "One of your hands bought a tin of Fen."
+     },
+     {
+      "id": "r1_called",
+      "words": "Hah! That is how it was done when I was a girl. Good. He is by the fire. Put him down in my chalk with the whole Row watching, and I pay those four people five litres each, and nobody says poison again."
+     },
+     {
+      "id": "r1_cover",
+      "words": "Twenty litres. And Mash's bus is shut by the Wardens, and the Row drinks at The Sump. You are a sensible person. I do not like sensible people. I only pay them."
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Tip the rest of Fen's tin into the Cot Room's drum (5 L)",
+     "x": -46.2,
+     "y": 311.4,
+     "when": "r1=2 r1.name !r1.ring water>=5",
+     "does": "water-5 r1=3 r1.how=3 r1.roll=?4 trust-3 dark:4",
+     "said": "Five litres to Fen for what was left in the tin. It goes into the Cot Room's drum without a sound. Three of Lottie's drinkers will be dead by the weekend, and none of them was the thin one.",
+     "log": "Poisoned the Cot Room's drink, in return for Mash's tub."
+    }
+   ]
+  },
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "r1_voss",
+      "opens": true,
+      "when": "r1=2 r1.name !r1.ring",
+      "words": "A poisoning on the Row, and you've a name. Names are what I buy. Ten litres, which I gather is what it cost you. I'll fine her forty, she'll borrow it from the book, and everybody's page gets longer but mine.",
+      "answers": [
+       {
+        "words": "One of Big Lottie's hands. With a tin from Tarp Nine.",
+        "does": "water+10 st.wardens+5 r1=3 r1.how=2",
+        "log": "Took the name to Captain Voss. Big Lottie is fined forty litres, and borrows it from the book."
+       },
+       {
+        "words": "I have changed my mind."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

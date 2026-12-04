@@ -1,0 +1,53 @@
+{
+ "about": "Lot cards: three written, one true, one up and one 'sick'; and paid by the card.",
+ "water": 10,
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "gone": "Wren"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "what a card is",
+   "say": [
+    "I will write them"
+   ]
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Wren",
+   "hears": "I ran a kiosk",
+   "say": [
+    "Thirty-four. Sound"
+   ]
+  },
+  {
+   "talk": "Splint",
+   "hears": "I set bones",
+   "say": [
+    "And that you can pull teeth"
+   ]
+  },
+  {
+   "talk": "Lark",
+   "hears": "My brother sold me",
+   "say": [
+    "I am writing: sick"
+   ]
+  },
+  {
+   "expect": "b1.n=3 b1.pay=13 b1.wren=1 b1.splint=2 b1.lark=4 trust=39"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "Good hand"
+  },
+  {
+   "expect": "b1=100 water=23"
+  }
+ ]
+}
