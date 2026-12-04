@@ -1,0 +1,84 @@
+{
+ "about": "Side job J11, Three days' rope (comes back). Somebody broke Law 1 and ran for the Kiln: he is in the bed of the Dry Wash, past the Tag Tree. The Wardens want him alive, to hang: 22 L from the Gate Warden on Main Street. Or he is sent on up the wash, to where the Free Tags hand people on. Marks: j11 (2 pulled, 100 done), j11.who (on the rope, or gone), j11.back. CALLS THAT ARE MINE: nothing is paid for him dead; the Gate Warden pays, since Sergeant Rook may be gone.",
+ "key": "j11",
+ "name": "Three days' rope",
+ "faction": "",
+ "giver": "The jobs board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Three days' rope: somebody who broke Law 1 has run for the Kiln, and is hiding in the bed of the Dry Wash. The Gate Warden, on Main Street, pays 22 L for him alive."
+  ],
+  [
+   100,
+   "Three days' rope: done."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Kiln": {
+   "people": [
+    {
+     "name": "A man who ran",
+     "prompt": "Talk to the man by the dead tree",
+     "body": "Fugitive",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -370.2,
+     "y": 99.8,
+     "facing": 190,
+     "stand": "shift_l",
+     "taken": "j11.who",
+     "when": "j11=2",
+     "lines": [
+      {
+       "id": "j11_ran",
+       "opens": true,
+       "words": "Don't come closer. I know what's on the board. I hit a Warden. He was taking my sister's water at the gate, the third time that week, and I hit him, once, and he sat down. That's Law 1. That's three days on the gantry where she can see. I've a litre and a half. I was going to the tree. They say somebody comes to the tree.",
+       "answers": [
+        {
+         "words": "The Wardens want you alive. Walk in front of me.",
+         "does": "lead:j11.who",
+         "log": "Took a man who broke Law 1 out of the Kiln, for the Wardens."
+        },
+        {
+         "words": "Go on up the wash. There is water under the tree, and somebody will come.",
+         "does": "j11=100 j11.back=@day+3 j11.who=1 st.freetags+2 trust+1",
+         "log": "Sent a man who broke Law 1 on up the Dry Wash, to the Tag Tree."
+        },
+        {
+         "words": "I was never here."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "Main Street": {
+   "lines": {
+    "Gate Warden": [
+     {
+      "id": "j11_warden",
+      "opens": true,
+      "when": "j11=2 held.j11.who",
+      "words": "That's him. That's the one that sat Corporal Hale down. Law 1. Twenty-two litres, alive, and I'll write it up. Three days. His sister's been at this post every morning asking. I'll not have to tell her anything, now: she'll see.",
+      "answers": [
+       {
+        "words": "Twenty-two.",
+        "does": "hand:j11.who water+22 st.wardens+3 trust-2 j11=100 j11.back=@day+3",
+        "log": "Brought the Wardens a man who broke Law 1: 22 L. He hangs for three days."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

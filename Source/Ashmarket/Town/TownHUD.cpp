@@ -1,6 +1,7 @@
 // Ashmarket: the town outside the cage.
 
 #include "TownHUD.h"
+#include "GutGameInstance.h"
 
 #if WITH_EDITOR
 #include "TextureCompiler.h"
@@ -151,6 +152,13 @@ void ATownHUD::DrawHUD()
 	if (const UTownPlaceData* Place = Town->GetPlace())
 	{
 		DrawLabel(Place->Name.ToUpper(), 50.0f, 44.0f, 28, GutHUDColors::Text);
+
+		// an older copy of the game, started on a game a later one wrote down: said plainly, since nothing done now is kept
+		if (const UGutGameInstance* Run = GetGameInstance<UGutGameInstance>(); Run && Run->bGameIsNewer)
+		{
+			DrawLabel(FString::Printf(TEXT("This game was kept by build %d. This is an older copy (build %d): nothing done here is saved."), Run->GameBuild, UGutGameInstance::SaveBuild),
+				CenterX, 8.0f, 18, GutHUDColors::Warning, true);
+		}
 
 		// And the day it is, for whoever keeps a yard and has days to pay for: beside the place's name, where it is always
 		// to be seen ("how do I know a day has passed?", 25 November). Lit for a while after it has turned.

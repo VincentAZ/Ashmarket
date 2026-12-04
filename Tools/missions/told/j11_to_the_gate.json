@@ -1,0 +1,33 @@
+{
+ "about": "Three days' rope: the man who ran is walked back and handed to the Gate Warden.",
+ "water": 20,
+ "marks": "gate.out=1 d1=100 j11=2",
+ "steps": [
+  {
+   "place": "The Kiln"
+  },
+  {
+   "talk": "A man who ran",
+   "hears": "I hit a Warden",
+   "say": [
+    "The Wardens want you alive"
+   ]
+  },
+  {
+   "expect": "held.j11.who tow=1"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Gate Warden",
+   "hears": "That's him",
+   "say": [
+    "Twenty-two"
+   ]
+  },
+  {
+   "expect": "j11=100 water=42 tow=0 st.wardens=3"
+  }
+ ]
+}

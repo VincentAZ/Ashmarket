@@ -1,0 +1,855 @@
+{
+ "about": "The Kiln, at the Dry Wash (for-review/design/map-of-ashmarket.md, 'The wasteland', the Kiln: the Dry Wash, the Tag Tree, a raider camp). The open desert west and north of the town. What is built of it is one reach of the Dry Wash, 120 m of its bed between banks three metres high: the head of the Spillway Track at its east end, which comes up from the foot of the dam; the Tag Tree, a dead tree hung with cut collars, where the Free Tags leave water; a bank of clean sand; and at the west end a raider camp round a fire, with a cistern, a buggy and a cart of sheet metal. Read by Tools/build_town_level.py (GUT_TOWN_LIST). Built of models the Flats and the Bones already have. It is night here, as everywhere: the Kiln by day kills, and nobody crosses it then.",
+ "name": "The Kiln",
+ "level": "/Game/Town/Lvl_Kiln",
+ "data": "/Game/Town/DA_Town_Kiln",
+ "origin": {
+  "x": 95.0,
+  "y": 208.0,
+  "z": 3.0
+ },
+ "street_height": 1.2,
+ "alley": {
+  "from_y": 1000.0,
+  "rise_per_metre": 0.0
+ },
+ "sky": {
+  "x": -360.0,
+  "y": 94.0,
+  "z": 0.0,
+  "size": 900,
+  "turn": 180
+ },
+ "moon": {
+  "bearing": 195,
+  "elevation": 34,
+  "lux": 55.0
+ },
+ "start": {
+  "x": -304.0,
+  "y": 94.0,
+  "facing": 270
+ },
+ "arrivals": [
+  {
+   "name": "from_the_spillway",
+   "x": -304.0,
+   "y": 94.0,
+   "facing": 270
+  }
+ ],
+ "beds": [],
+ "errand": [
+  "THE KILN",
+  "East: the Spillway Track, back down to the foot of the dam.",
+  "Along the wash: a dead tree with something hung in it.",
+  "West, where the wash bends: a fire. Raiders."
+ ],
+ "surfaces": {
+  "Sand": {
+   "from": "gravelly_sand",
+   "size": 520
+  },
+  "Rock": {
+   "from": "cliff_side",
+   "size": 900
+  },
+  "Dry": {
+   "from": "dry_ground_01",
+   "size": 620
+  }
+ },
+ "ground": [
+  {
+   "label": "DesertNorth",
+   "x": [
+    -480.0,
+    -240.0
+   ],
+   "y": [
+    120.0,
+    170.0
+   ],
+   "z": 4.2,
+   "surface": "Dry"
+  },
+  {
+   "label": "DesertSouth",
+   "x": [
+    -480.0,
+    -240.0
+   ],
+   "y": [
+    20.0,
+    68.0
+   ],
+   "z": 4.2,
+   "surface": "Dry"
+  },
+  {
+   "label": "DesertEast",
+   "x": [
+    -290.0,
+    -240.0
+   ],
+   "y": [
+    68.0,
+    120.0
+   ],
+   "z": 4.2,
+   "surface": "Dry"
+  },
+  {
+   "label": "DesertWest",
+   "x": [
+    -480.0,
+    -436.0
+   ],
+   "y": [
+    68.0,
+    120.0
+   ],
+   "z": 4.2,
+   "surface": "Dry"
+  },
+  {
+   "label": "WashBed",
+   "x": [
+    -424.0,
+    -298.0
+   ],
+   "y": [
+    82.0,
+    106.0
+   ],
+   "z": 1.2,
+   "surface": "Sand"
+  }
+ ],
+ "walk": [
+  {
+   "x": [
+    -420.0,
+    -301.0
+   ],
+   "y": [
+    84.6,
+    103.4
+   ],
+   "note": "the bed of the Dry Wash, from the head of the Spillway Track to the raiders' camp"
+  }
+ ],
+ "walls": [
+  {
+   "label": "BankNorth",
+   "x": [
+    -426.0,
+    -296.0
+   ],
+   "y": [
+    103.4,
+    120.0
+   ],
+   "height": 4.2,
+   "raise": -1.2,
+   "surface": "Rock"
+  },
+  {
+   "label": "BankSouth",
+   "x": [
+    -426.0,
+    -296.0
+   ],
+   "y": [
+    68.0,
+    84.6
+   ],
+   "height": 4.2,
+   "raise": -1.2,
+   "surface": "Rock"
+  },
+  {
+   "label": "BankEast",
+   "x": [
+    -301.0,
+    -290.0
+   ],
+   "y": [
+    68.0,
+    120.0
+   ],
+   "height": 4.2,
+   "raise": -1.2,
+   "surface": "Rock",
+   "note": "the lip the Spillway Track comes up over"
+  },
+  {
+   "label": "BankWest",
+   "x": [
+    -436.0,
+    -420.0
+   ],
+   "y": [
+    68.0,
+    120.0
+   ],
+   "height": 4.2,
+   "raise": -1.2,
+   "surface": "Rock",
+   "note": "where the wash bends away north, behind the camp"
+  }
+ ],
+ "rows": [],
+ "runs": [],
+ "things": [
+  {
+   "model": "main_lantern",
+   "x": -303.2,
+   "y": 96.4,
+   "yaw": 30,
+   "light": {
+    "candela": 1300,
+    "reach": 7,
+    "colour": "lantern",
+    "off": 0.2,
+    "size": 0.1,
+    "shadows": true,
+    "note": "a lantern at the head of the Spillway Track"
+   },
+   "note": "at the head of the track"
+  },
+  {
+   "model": "bones_dead_tree",
+   "x": -331.0,
+   "y": 98.6,
+   "yaw": 40,
+   "note": "the Tag Tree: cut collars hang in it"
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.248,
+   "y": 97.829,
+   "z": 4.233,
+   "yaw": 60,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false,
+   "note": "the collars in the Tag Tree: each hooked under the branch it hangs from"
+  },
+  {
+   "model": "steel_collar",
+   "x": -330.895,
+   "y": 97.734,
+   "z": 4.319,
+   "yaw": 90,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.001,
+   "y": 97.82,
+   "z": 4.306,
+   "yaw": 300,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -330.914,
+   "y": 97.741,
+   "z": 4.331,
+   "yaw": 210,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -330.599,
+   "y": 99.086,
+   "z": 3.469,
+   "yaw": 15,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -330.455,
+   "y": 98.293,
+   "z": 5.233,
+   "yaw": 315,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.313,
+   "y": 98.074,
+   "z": 3.561,
+   "yaw": 75,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.556,
+   "y": 97.842,
+   "z": 4.19,
+   "yaw": 45,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.393,
+   "y": 97.66,
+   "z": 4.832,
+   "yaw": 180,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.126,
+   "y": 97.506,
+   "z": 5.078,
+   "yaw": 120,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -332.111,
+   "y": 97.875,
+   "z": 4.447,
+   "yaw": 60,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.819,
+   "y": 97.694,
+   "z": 4.376,
+   "yaw": 60,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -332.276,
+   "y": 97.68,
+   "z": 4.547,
+   "yaw": 60,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.75,
+   "y": 97.246,
+   "z": 4.227,
+   "yaw": 135,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -332.019,
+   "y": 97.481,
+   "z": 4.559,
+   "yaw": 15,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.731,
+   "y": 97.273,
+   "z": 4.219,
+   "yaw": 45,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.75,
+   "y": 97.181,
+   "z": 4.211,
+   "yaw": 135,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.711,
+   "y": 97.274,
+   "z": 4.222,
+   "yaw": 105,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -330.529,
+   "y": 98.69,
+   "z": 4.156,
+   "yaw": 150,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -330.849,
+   "y": 99.263,
+   "z": 3.517,
+   "yaw": 240,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.031,
+   "y": 99.525,
+   "z": 3.818,
+   "yaw": 45,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.096,
+   "y": 99.432,
+   "z": 3.922,
+   "yaw": 150,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -329.821,
+   "y": 99.54,
+   "z": 3.517,
+   "yaw": 120,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -330.113,
+   "y": 99.408,
+   "z": 3.582,
+   "yaw": 210,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -329.916,
+   "y": 99.898,
+   "z": 4.332,
+   "yaw": 15,
+   "pitch": 90,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -329.79,
+   "y": 98.18,
+   "yaw": 140,
+   "blocking": false,
+   "loose": false,
+   "note": "and those the wind has brought down"
+  },
+  {
+   "model": "steel_collar",
+   "x": -329.4,
+   "y": 98.97,
+   "yaw": 160,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.42,
+   "y": 97.38,
+   "yaw": 300,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -331.01,
+   "y": 100.1,
+   "yaw": 140,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -330.51,
+   "y": 96.85,
+   "yaw": 20,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "steel_collar",
+   "x": -329.11,
+   "y": 98.44,
+   "yaw": 180,
+   "blocking": false,
+   "loose": false
+  },
+  {
+   "model": "main_lantern",
+   "x": -329.4,
+   "y": 96.8,
+   "yaw": 200,
+   "light": {
+    "candela": 1100,
+    "reach": 7,
+    "colour": "lantern",
+    "off": 0.2,
+    "size": 0.1,
+    "shadows": true,
+    "note": "a lantern left burning under the Tag Tree"
+   }
+  },
+  {
+   "model": "plastic_bottle_gallon",
+   "x": -330.2,
+   "y": 97.4,
+   "yaw": 80,
+   "note": "water, left under the tree"
+  },
+  {
+   "model": "plastic_jerrycan",
+   "x": -331.8,
+   "y": 97.0,
+   "yaw": 10
+  },
+  {
+   "model": "flats_wreck",
+   "x": -346.0,
+   "y": 101.0,
+   "yaw": 70,
+   "note": "something the last flood brought down"
+  },
+  {
+   "model": "old_tyre",
+   "x": -349.6,
+   "y": 87.2
+  },
+  {
+   "model": "flats_handcart",
+   "x": -355.4,
+   "y": 88.6,
+   "yaw": 20,
+   "note": "by the bank of clean sand"
+  },
+  {
+   "model": "main_lantern",
+   "x": -356.8,
+   "y": 87.2,
+   "yaw": 120,
+   "light": {
+    "candela": 900,
+    "reach": 6,
+    "colour": "lantern",
+    "off": 0.2,
+    "size": 0.1,
+    "shadows": true,
+    "note": "a lantern by the sand bank"
+   }
+  },
+  {
+   "model": "bones_dead_tree",
+   "x": -372.0,
+   "y": 101.2,
+   "yaw": 200
+  },
+  {
+   "model": "flats_buggy",
+   "x": -398.4,
+   "y": 87.6,
+   "yaw": 110,
+   "note": "the camp's buggy"
+  },
+  {
+   "model": "bones_cart",
+   "x": -391.6,
+   "y": 100.4,
+   "yaw": 60,
+   "note": "a cart of sheet metal: somebody's roof"
+  },
+  {
+   "model": "bones_tent",
+   "x": -410.6,
+   "y": 88.2,
+   "yaw": 20
+  },
+  {
+   "model": "bones_tent",
+   "x": -413.0,
+   "y": 96.0,
+   "yaw": 350
+  },
+  {
+   "model": "flats_lean_to",
+   "x": -409.0,
+   "y": 101.6,
+   "yaw": 320,
+   "note": "over the cistern"
+  },
+  {
+   "model": "dam_cistern",
+   "x": -404.6,
+   "y": 101.0,
+   "yaw": 0,
+   "note": "the camp's cistern: a tank on its side with a tap knocked into it"
+  },
+  {
+   "model": "main_fire_drum",
+   "x": -402.6,
+   "y": 93.6,
+   "yaw": 40,
+   "light": {
+    "candela": 4200,
+    "reach": 13,
+    "colour": "fire",
+    "flicker": true,
+    "off": 0.3,
+    "size": 0.2,
+    "shadows": true,
+    "note": "the raiders' fire"
+   }
+  },
+  {
+   "model": "main_lantern",
+   "x": -393.4,
+   "y": 99.0,
+   "yaw": 10,
+   "light": {
+    "candela": 900,
+    "reach": 6,
+    "colour": "lantern",
+    "off": 0.2,
+    "size": 0.1,
+    "shadows": true,
+    "note": "a lantern hung on the cart of sheet metal"
+   }
+  },
+  {
+   "model": "Barrel_01",
+   "x": -406.4,
+   "y": 90.0
+  },
+  {
+   "model": "barrel_03",
+   "x": -400.0,
+   "y": 97.4
+  },
+  {
+   "model": "wooden_crate_02",
+   "x": -405.6,
+   "y": 95.4,
+   "yaw": 30
+  },
+  {
+   "model": "metal_jerrycan",
+   "x": -401.0,
+   "y": 90.4,
+   "yaw": 60
+  },
+  {
+   "model": "can_rusted",
+   "x": -383.0,
+   "y": 92.6,
+   "yaw": 20
+  },
+  {
+   "model": "trashbag",
+   "x": -397.0,
+   "y": 102.0
+  }
+ ],
+ "pictures": [],
+ "pasted": [],
+ "bulbs": [],
+ "bystanders": [],
+ "people": [
+  {
+   "name": "Wire",
+   "prompt": "Talk to the woman across the fire",
+   "body": "Try01",
+   "cloth": [
+    0.09,
+    0.04,
+    0.03
+   ],
+   "x": -404.3,
+   "y": 93.5,
+   "facing": 90,
+   "stand": "hips",
+   "bumped": [
+    "Watch the fire.",
+    "Careful, town.",
+    "Mind."
+   ],
+   "lines": [
+    {
+     "id": "camp",
+     "words": "That's far enough. You're from under the wall: I can smell the soap. This is the wash, and the wash is ours from the tree to the bend. You can look at the tree. Everybody looks at the tree. Past it you want a reason.",
+     "answers": [
+      {
+       "words": "What is the tree?",
+       "next": "tree"
+      },
+      {
+       "words": "I am only walking.",
+       "next": "walking"
+      },
+      {
+       "words": "I am going."
+      }
+     ]
+    },
+    {
+     "id": "tree",
+     "words": "Collars. Every one of them came off a neck. The people under your dam hang them there when they get somebody out this way, and leave water under it for the next. We don't touch the water. We're not animals. We tax the road. The tree's not on the road."
+    },
+    {
+     "id": "walking",
+     "words": "Nobody walks the Kiln. They cross it, at night, fast, with somewhere to be. Walk back."
+    }
+   ]
+  },
+  {
+   "name": "A raider at the cistern",
+   "prompt": "Talk to the raider by the cistern",
+   "body": "Try09",
+   "cloth": [
+    0.08,
+    0.04,
+    0.03
+   ],
+   "x": -406.6,
+   "y": 99.2,
+   "facing": 110,
+   "stand": "crossed",
+   "lines": [
+    {
+     "id": "tank",
+     "words": "Don't even look at it. Two hundred litres in there, and every one of them was carried here on somebody's back. Not ours. Somebody's."
+    }
+   ],
+   "taken": "took.kilntank",
+   "fights": [
+    3,
+    2,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "A raider by the cart",
+   "prompt": "Talk to the raider by the cart",
+   "body": "Mix10",
+   "cloth": [
+    0.09,
+    0.05,
+    0.03
+   ],
+   "x": -393.4,
+   "y": 97.4,
+   "facing": 140,
+   "stand": "stand",
+   "lines": [
+    {
+     "id": "roof",
+     "words": "Sheet tin. Off a roof on the edge of the Bones, forty sheets, clean. The Guild would pay for it. We're still working out how you sell a thing to people you robbed it near."
+    }
+   ],
+   "taken": "took.kilncart",
+   "fights": [
+    2,
+    3,
+    2,
+    2
+   ]
+  }
+ ],
+ "doors": [
+  {
+   "prompt": "Down the Spillway Track, to the foot of the dam",
+   "x": -302.2,
+   "y": 94.0,
+   "deed": "go",
+   "to": "/Game/Town/Lvl_Flats",
+   "arrive": "from_the_kiln"
+  },
+  {
+   "prompt": "Look at the Tag Tree",
+   "x": -331.0,
+   "y": 96.4,
+   "shut": "A dead cottonwood in the bed of the wash, and on every branch that would take one, hooked over the wood, a steel collar cut through at the hinge. Thirty. More, with the ones the wind has brought down. Under it: a gallon of water, sealed, and a stone on a scrap of card with a clipped corner. Nobody has written anything on the card."
+  },
+  {
+   "prompt": "Look up the bank",
+   "x": -360.0,
+   "y": 102.6,
+   "shut": "Three metres of water-cut rock, and over it the Kiln: flat, pale, and going on. Far off south-west something tall stands up out of it with a light on top that is not a lamp. In the morning this bank is the only shade for a mile."
+  }
+ ],
+ "finds": [
+  {
+   "good": "flask",
+   "x": -333.4,
+   "y": 99.6,
+   "facing": 30
+  },
+  {
+   "good": "scrap",
+   "x": -347.4,
+   "y": 99.4,
+   "facing": 120
+  },
+  {
+   "good": "tag",
+   "x": -371.0,
+   "y": 88.0,
+   "facing": 200
+  },
+  {
+   "good": "scrap",
+   "x": -386.4,
+   "y": 101.6,
+   "facing": 60
+  }
+ ]
+}

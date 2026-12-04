@@ -130,4 +130,108 @@ bool FGutSavedWholeTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+/**
+ *  Ashmarket.Gut.SavedBuild    a game says which build wrote it down; one written by a later build than this is played and
+ *                              never written over (the audit of 30 November, C). Under a name of its own.
+ */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FGutSavedBuildTest, "Ashmarket.Gut.SavedBuild", GutTests::Flags)
+
+bool FGutSavedBuildTest::RunTest(const FString& Parameters)
+{
+	using namespace GutTests;
+	using FStep = FScriptCommand::FStep;
+
+	if (!OpenCage(this, true))
+	{
+		return false;
+	}
+
+	TArray<FStep> Steps;
+
+	Steps.Add({ 0.3f, [this](const FFight& Fight)
+	{
+		UGutGameInstance* Run = Fight.GameMode->GetGameInstance<UGutGameInstance>();
+
+		const FString Slot = TEXT("GutSavedBuildTrial");
+		const FString Path = FPaths::ProjectSavedDir() / TEXT("SaveGames") / (Slot + TEXT(".sav"));
+
+		IFileManager& Files = IFileManager::Get();
+
+		for (const FString& Old : { Path, Path + TEXT(".bak"), Path + TEXT(".broken"), Path + TEXT(".new") })
+		{
+			Files.Delete(*Old, false, true, true);
+		}
+
+		const bool bWasEnabled = Run->bSaveEnabled;
+		const FString WasSlot = Run->SaveSlotName;
+		const bool bWasGood = Run->bDiskGameGood;
+		const FTownStoryState WasStory = Run->Story;
+		const int32 WasBuild = Run->GameBuild;
+		const bool bWasNewer = Run->bGameIsNewer;
+
+		Run->bSaveEnabled = true;
+		Run->SaveSlotName = Slot;
+		Run->bDiskGameGood = false;
+		Run->bGameIsNewer = false;
+
+		Run->Story.Marks.Add(FName("savedbuild"), 1);
+
+		TestTrue(TEXT("A game is written"), Run->SaveRun());
+
+		const UGutSaveGame* Written = Cast<UGutSaveGame>(UGameplayStatics::LoadGameFromSlot(Slot, 0));
+
+		TestTrue(TEXT("It says which build wrote it"), Written && Written->Build == UGutGameInstance::SaveBuild);
+
+		// the same game, as a later build would have written it down
+		UGutSaveGame* Later = Cast<UGutSaveGame>(UGameplayStatics::LoadGameFromSlot(Slot, 0));
+
+		if (Later)
+		{
+			Later->Build = UGutGameInstance::SaveBuild + 1;
+			Later->Story.Marks.Add(FName("savedbuild"), 7);
+
+			UGameplayStatics::SaveGameToSlot(Later, Slot, 0);
+		}
+
+		const int64 Size = Files.FileSize(*Path);
+		const FDateTime Stamp = Files.GetTimeStamp(*Path);
+
+		AddExpectedError(TEXT("was written down by build"), EAutomationExpectedErrorFlags::Contains, 1);
+
+		Run->Story.Marks.Remove(FName("savedbuild"));
+
+		TestTrue(TEXT("A later build's game is taken up"), Run->LoadRun());
+		TestEqual(TEXT("As that build left it"), Run->Story.Marks.FindRef(FName("savedbuild")), 7);
+		TestTrue(TEXT("And is known to be a later build's"), Run->bGameIsNewer && Run->GameBuild == UGutGameInstance::SaveBuild + 1);
+
+		Run->Story.Marks.Add(FName("savedbuild"), 8);
+
+		TestFalse(TEXT("It is not written over"), Run->SaveRun());
+		TestTrue(TEXT("The file is as it was"), Files.FileSize(*Path) == Size && Files.GetTimeStamp(*Path) == Stamp);
+		TestTrue(TEXT("The list of games says so"), Run->DescribeGame(Run->Game).Contains(TEXT("will not save")));
+
+		// a game of this build, or an older one, is written as ever
+		Run->ClearRun();
+
+		TestFalse(TEXT("A game begun afresh is nobody's but this build's"), Run->bGameIsNewer);
+
+		// as it was
+		for (const FString& Old : { Path, Path + TEXT(".bak"), Path + TEXT(".broken"), Path + TEXT(".new") })
+		{
+			Files.Delete(*Old, false, true, true);
+		}
+
+		Run->Story = WasStory;
+		Run->SaveSlotName = WasSlot;
+		Run->bSaveEnabled = bWasEnabled;
+		Run->bDiskGameGood = bWasGood;
+		Run->GameBuild = WasBuild;
+		Run->bGameIsNewer = bWasNewer;
+	} });
+
+	ADD_LATENT_AUTOMATION_COMMAND(FScriptCommand(this, MoveTemp(Steps)));
+
+	return true;
+}
+
 #endif // WITH_DEV_AUTOMATION_TESTS

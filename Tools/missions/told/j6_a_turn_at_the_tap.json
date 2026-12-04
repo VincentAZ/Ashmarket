@@ -1,0 +1,57 @@
+{
+ "about": "Raider water: a turn at the tap paid for, twenty litres carried, five more at the board.",
+ "water": 20,
+ "marks": "gate.out=1",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The raiding cards",
+    "RAIDER WATER"
+   ]
+  },
+  {
+   "expect": "j6=2 water=19"
+  },
+  {
+   "place": "The Kiln"
+  },
+  {
+   "talk": "A raider at the cistern",
+   "hears": "I mind the tap",
+   "say": [
+    "Ten litres"
+   ]
+  },
+  {
+   "expect": "j6.clear=1 water=9"
+  },
+  {
+   "door": "Fill what you can carry"
+  },
+  {
+   "wait": 5.5
+  },
+  {
+   "expect": "j6=3 water=29"
+  },
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "I have work to hand in",
+    "Raider water"
+   ]
+  },
+  {
+   "expect": "j6=100 water=34"
+  }
+ ]
+}

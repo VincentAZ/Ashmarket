@@ -1,0 +1,73 @@
+{
+ "about": "Side job J6, Raider water (comes back). The raiders' camp in the Dry Wash, in the Kiln, has a cistern. The raider who minds it is paid for a turn at the tap (10 L) or fought (deed 'beat'); then what can be carried is carried: 20 L, and 5 L more from the board for the trouble caused. Marks: j6 (2 pulled, 3 the water is carried, 100 paid), j6.clear, j6.back, took.kilntank.out.",
+ "key": "j6",
+ "name": "Raider water",
+ "faction": "",
+ "giver": "The jobs board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Raider water: the raiders' camp at the west end of the Dry Wash, in the Kiln, has a cistern, and somebody minding it."
+  ],
+  [
+   3,
+   "You have carried off what you could of the raiders' water. Five litres more are owed at the Last Call's board."
+  ],
+  [
+   100,
+   "Raider water: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Kiln": {
+   "lines": {
+    "A raider at the cistern": [
+     {
+      "id": "j6_tap",
+      "opens": true,
+      "when": "j6=2 !j6.clear",
+      "words": "You've a card in your pocket. I can see the corner of it. Somebody under the wall has put a price on our water. Well. I mind the tap. It's ten litres for a turn at it, same as for anybody, and what you can carry you can carry.",
+      "answers": [
+       {
+        "words": "Ten litres.",
+        "needs": "water>=10",
+        "does": "water-10 j6.clear=1"
+       },
+       {
+        "words": "I am not paying for it. (It will be a fight.)",
+        "deed": "beat"
+       },
+       {
+        "words": "Another night."
+       }
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Fill what you can carry from the cistern",
+     "x": -403.6,
+     "y": 99.4,
+     "when": "j6=2 j6.clear",
+     "does": "j6=3 water+20 fear+1 dark:4",
+     "said": "Two jerrycans and a skin, filled to the neck from a tap knocked into the side of a tank. Twenty litres. It tastes of iron and of whoever carried it here first.",
+     "log": "Carried twenty litres off from the raiders' cistern in the Kiln."
+    }
+   ]
+  }
+ },
+ "always": [
+  {
+   "when": "j6=2 !j6.clear took.kilntank.out=1|took.kilntank.out=2",
+   "does": "j6.clear=1",
+   "said": "The raider is down beside the tank. The fire is forty feet off, and nobody at it has looked round yet."
+  },
+  {
+   "when": "j6=2 took.kilntank.out=3",
+   "does": "took.kilntank.out=0 took.kilntank=0",
+   "said": "You come round in the sand with a boot on your chest. Then the boot is taken off, and you are let walk."
+  }
+ ]
+}

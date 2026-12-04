@@ -1,0 +1,47 @@
+{
+ "about": "Tin roof: the raider paid six litres, the cart taken, eighteen litres across the Guild's plate.",
+ "water": 20,
+ "marks": "gate.out=1",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The raiding cards",
+    "TIN ROOF"
+   ]
+  },
+  {
+   "place": "The Kiln"
+  },
+  {
+   "talk": "A raider by the cart",
+   "hears": "The Guild sent you",
+   "say": [
+    "Six litres"
+   ]
+  },
+  {
+   "door": "Take the cart of sheet metal"
+  },
+  {
+   "wait": 6.5
+  },
+  {
+   "expect": "j9=3 water=13"
+  },
+  {
+   "place": "The Scrappers' Yard"
+  },
+  {
+   "talk": "Guildmaster Okafor-Reyes",
+   "hears": "Forty sheets"
+  },
+  {
+   "expect": "j9=100 water=31 st.scrappers=2"
+  }
+ ]
+}

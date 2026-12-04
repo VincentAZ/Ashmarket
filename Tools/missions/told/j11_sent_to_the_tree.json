@@ -1,0 +1,40 @@
+{
+ "about": "Three days' rope: the man who ran is found in the wash and sent on to the Tag Tree.",
+ "water": 20,
+ "marks": "gate.out=1 d1=100",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The bounty cards",
+    "THREE DAYS' ROPE"
+   ]
+  },
+  {
+   "expect": "j11=2"
+  },
+  {
+   "place": "The Kiln"
+  },
+  {
+   "here": "A man who ran"
+  },
+  {
+   "talk": "A man who ran",
+   "hears": "I hit a Warden",
+   "say": [
+    "Go on up the wash"
+   ]
+  },
+  {
+   "expect": "j11=100 st.freetags=2 trust=41"
+  },
+  {
+   "gone": "A man who ran"
+  }
+ ]
+}

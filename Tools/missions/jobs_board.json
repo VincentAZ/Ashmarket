@@ -1,5 +1,5 @@
 {
- "about": "The Last Call's job board (for-review/design/faction-quests.md, 6: side jobs). Dolores pins the cards and takes a litre for each one pulled. The board is talked to as a thing that is read (a person who is 'unseen'): its answers are the cards. A card pulled sets that job's mark to 2; what each job is, is in its own list (j1_copper_run.json and the rest). Jobs that pay at the board are handed in here. Marks: each job's own. The bounty cards are 'the better tier' that Dolores gives for her tabs (d1): until that is done, their clips are empty. A bounty posted against the player (the mark 'bounty') is a card on it. CALLS THAT ARE MINE: eleven of the design's twenty cards are built, the ones that can be done in the places there are: the Kiln's four (filter sand, raider water, tin roof, three days' rope) wait for the Kiln, and empties, somebody else's tanker, new meat and skilled hands are not built. A repeatable card comes back three days after it is paid.",
+ "about": "The Last Call's job board (for-review/design/faction-quests.md, 6: side jobs). Dolores pins the cards and takes a litre for each one pulled. The board is talked to as a thing that is read (a person who is 'unseen'): its answers are the cards. A card pulled sets that job's mark to 2; what each job is, is in its own list (j1_copper_run.json and the rest). Jobs that pay at the board are handed in here. Marks: each job's own. The bounty cards are 'the better tier' that Dolores gives for her tabs (d1): until that is done, their clips are empty. A bounty posted against the player (the mark 'bounty') is a card on it. CALLS THAT ARE MINE: fifteen of the design's twenty cards are built (four more with the Kiln, 3 December), the ones that can be done in the places there are: empties, somebody else's tanker, new meat and skilled hands are not built. A repeatable card comes back three days after it is paid.",
  "key": "jobs",
  "name": "The jobs board",
  "faction": "",
@@ -56,12 +56,16 @@
          "next": "board_kept"
         },
         {
+         "words": "The raiding cards.",
+         "next": "board_raid"
+        },
+        {
          "words": "The clipped corners, and the odd ones.",
          "next": "board_other"
         },
         {
          "words": "I have work to hand in.",
-         "when": "j1=3|j7=3",
+         "when": "j1=3|j7=3|j6=3",
          "next": "board_done"
         },
         {
@@ -100,6 +104,13 @@
          "needs": "water>=1",
          "does": "water-1 j5=2 gate.out=1",
          "log": "Pulled a card at the Last Call: Stop signs."
+        },
+        {
+         "words": "FILTER SAND. Clean sand out of the Dry Wash, in the Kiln, for the Pump's filters. 25 L. See the head clerk. (1 L)",
+         "when": "!j4",
+         "needs": "water>=1",
+         "does": "water-1 j4=2 gate.out=1",
+         "log": "Pulled a card at the Last Call: Filter sand."
         },
         {
          "words": "Back.",
@@ -145,6 +156,37 @@
          "needs": "water>=1",
          "does": "water-1 j17=2",
          "log": "Pulled a card at the Last Call: The one who left."
+        },
+        {
+         "words": "THREE DAYS' ROPE. Somebody broke Law 1 and ran for the Kiln. The Wardens want him alive, to hang. 22 L, at the Gate Post. (1 L)",
+         "when": "!j11",
+         "needs": "water>=1",
+         "does": "water-1 j11=2 gate.out=1",
+         "log": "Pulled a card at the Last Call: Three days' rope."
+        },
+        {
+         "words": "Back.",
+         "next": "board"
+        }
+       ]
+      },
+      {
+       "id": "board_raid",
+       "words": "RAID.",
+       "answers": [
+        {
+         "words": "RAIDER WATER. The raiders' camp in the Dry Wash has a cistern. What you can carry, and 5 L from this board for the trouble. (1 L)",
+         "when": "!j6",
+         "needs": "water>=1",
+         "does": "water-1 j6=2 gate.out=1",
+         "log": "Pulled a card at the Last Call: Raider water."
+        },
+        {
+         "words": "TIN ROOF. A raider crew's haul of sheet metal, in the Dry Wash. Cart it to the Scrappers' yard. 18 L. (1 L)",
+         "when": "!j9",
+         "needs": "water>=1",
+         "does": "water-1 j9=2 gate.out=1",
+         "log": "Pulled a card at the Last Call: Tin roof."
         },
         {
          "words": "Back.",
@@ -200,6 +242,12 @@
          "log": "Paid for the collar steel: 30 L, from under the board."
         },
         {
+         "words": "Raider water: it was carried. (5 L)",
+         "when": "j6=3",
+         "does": "water+5 j6=100 j6.back=@day+3",
+         "log": "Paid the board's five litres for the raiders' water."
+        },
+        {
          "words": "Back.",
          "next": "board"
         }
@@ -238,6 +286,22 @@
   {
    "when": "j19=100 day>=@j19.back",
    "does": "j19=0 j19.who=0"
+  },
+  {
+   "when": "j4=100 day>=@j4.back",
+   "does": "j4=0"
+  },
+  {
+   "when": "j6=100 day>=@j6.back",
+   "does": "j6=0 j6.clear=0 took.kilntank=0 took.kilntank.out=0"
+  },
+  {
+   "when": "j9=100 day>=@j9.back",
+   "does": "j9=0 j9.clear=0 took.kilncart=0 took.kilncart.out=0"
+  },
+  {
+   "when": "j11=100 day>=@j11.back",
+   "does": "j11=0 j11.who=0"
   }
  ]
 }

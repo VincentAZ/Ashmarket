@@ -241,6 +241,10 @@ public:
 
 	UPROPERTY()
 	int32 BlockSoldSeed = 0;
+
+	/** Which build of the game wrote this down (UGutGameInstance::SaveBuild). Nothing before build 23 says: 0 */
+	UPROPERTY()
+	int32 Build = 0;
 };
 
 /**
@@ -454,6 +458,17 @@ public:
 
 	/** True once the game on disk in this slot is known to load: it was loaded, or was written whole here. Only then is it kept as the last good one when the next is written. */
 	bool bDiskGameGood = false;
+
+	/**
+	 *  This build of the game, as a saved game says it. A game written down by a later build than the one running (an
+	 *  older frozen copy started on the same folder of games) is played, and never written over: the older copy would
+	 *  drop whatever it does not know of. Raise it with each build that adds to what a game keeps.
+	 */
+	static constexpr int32 SaveBuild = 23;
+
+	/** The build that wrote the game in hand (0: before build 23, or a new game), and whether that is later than this one */
+	int32 GameBuild = 0;
+	bool bGameIsNewer = false;
 
 	/**
 	 *  Several games, each kept apart ("add a way to save - multiple games", 26 November). There are GameCount places

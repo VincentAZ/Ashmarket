@@ -1,0 +1,43 @@
+{
+ "about": "Filter sand: the card pulled, the sand dug in the Kiln, and paid for by the Pump. (A test does not go through a way: it opens the place.)",
+ "water": 10,
+ "marks": "gate.out=1",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The scavenging cards",
+    "FILTER SAND"
+   ]
+  },
+  {
+   "expect": "j4=2 water=9"
+  },
+  {
+   "place": "The Kiln"
+  },
+  {
+   "door": "Dig clean sand out of the bank"
+  },
+  {
+   "wait": 6.5
+  },
+  {
+   "expect": "j4=3"
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "Washed, by the look of it"
+  },
+  {
+   "expect": "j4=100 water=34 st.pump=2"
+  }
+ ]
+}

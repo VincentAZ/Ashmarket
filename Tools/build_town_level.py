@@ -1080,7 +1080,7 @@ def main():
         loose = bool(heavy) and entry.get("loose", True) and not entry.get("hollow") and not entry.get("lamp") and not entry.get("light") and not own_block and entry.get("z") is None
 
         actor, top, _ = stand(entry["model"], entry["x"], entry["y"], entry.get("yaw", (entry["x"] * 37.0 + entry["y"] * 91.0) % 360.0),
-                              base=entry.get("z"), scale=size,
+                              base=entry.get("z"), scale=size, pitch=float(entry.get("pitch", 0.0)),
                               blocking="legs" if entry.get("legs") else own_block is None and entry.get("blocking", True) and not loose)
         part = actor.get_editor_property("static_mesh_component")
 

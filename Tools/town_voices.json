@@ -536,6 +536,18 @@
   },
   "The Bones/Nell Dace": {
    "design": "American English, plain working speech. A winch hand of about thirty, strong, used to shouting over a cable drum. A clear, rough, direct voice that goes very quiet and careful when she is afraid of the answer. A natural, unpolished speaking voice."
+  },
+  "The Kiln/Wire": {
+   "design": "American English, plain working speech. A woman of about forty who leads a camp of road robbers in open desert. A slow, sun-dried, level voice, wary and dry, never raised. A natural, unpolished speaking voice."
+  },
+  "The Kiln/A raider at the cistern": {
+   "same_as": "The Flats/A raider"
+  },
+  "The Kiln/A raider by the cart": {
+   "same_as": "The Flats/A raider#2"
+  },
+  "The Kiln/A man who ran": {
+   "design": "American English, plain working speech. A man of about twenty-five who has run from a hanging and has not slept. A fast, breathless, hoarse voice, frightened and still angry. A natural, unpolished speaking voice."
   }
  },
  "format_about": "Uncompressed, 44.1 kHz: each line is a WAV. 'mp3_44100_128' is what any plan allows, and makes MP3s.",

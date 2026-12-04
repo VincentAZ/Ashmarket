@@ -431,6 +431,12 @@ bool UGutGameInstance::SaveRun()
 		return false;
 	}
 
+	// a game a later build wrote down is not written over by this one: it would lose whatever this one does not know of
+	if (bGameIsNewer)
+	{
+		return false;
+	}
+
 	// what is written down is one purse
 	if (bOnePurse)
 	{
@@ -438,6 +444,8 @@ bool UGutGameInstance::SaveRun()
 	}
 
 	UGutSaveGame* Save = Cast<UGutSaveGame>(UGameplayStatics::CreateSaveGameObject(UGutSaveGame::StaticClass()));
+
+	Save->Build = SaveBuild;
 
 	// a game closed in the middle of a fight comes back at that fight's card, as the player came to it
 	Save->Ladder = LadderAtRungStart;
@@ -558,6 +566,14 @@ bool UGutGameInstance::LoadRun()
 	BlockSoldDay = Save->BlockSoldDay;
 	DebtBook = Save->DebtBook;
 	BlockSoldSeed = Save->BlockSoldSeed;
+
+	GameBuild = Save->Build;
+	bGameIsNewer = Save->Build > SaveBuild;
+
+	if (bGameIsNewer)
+	{
+		UE_LOG(LogTemp, Warning, TEXT("[gut] the game in %s was written down by build %d, and this is build %d: it is played, and not written over"), *SaveSlotName, Save->Build, SaveBuild);
+	}
 	bPurseSeen = false;
 
 	if (FParse::Param(FCommandLine::Get(), TEXT("GutStoryAfresh")))
@@ -610,6 +626,9 @@ void UGutGameInstance::ClearRun()
 	Taking = FGutTaking();
 	DaySeen = 0;
 
+	GameBuild = 0;
+	bGameIsNewer = false;
+
 	// and nowhere in the town yet
 	TownStood = Fresh->TownStood;
 	TownArrive = Fresh->TownArrive;
@@ -657,6 +676,11 @@ FString UGutGameInstance::DescribeGame(int32 Which) const
 	if (Owed > 0.5f)
 	{
 		Line += FString::Printf(TEXT("  \u00B7  owing %.0f L"), Owed);
+	}
+
+	if ((Kept ? Kept->Build : GameBuild) > SaveBuild)
+	{
+		Line += FString::Printf(TEXT("  \u00B7  kept by build %d: this older copy will not save it"), Kept ? Kept->Build : GameBuild);
 	}
 
 	return Line;

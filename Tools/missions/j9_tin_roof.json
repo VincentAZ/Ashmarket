@@ -1,0 +1,87 @@
+{
+ "about": "Side job J9, Tin roof (comes back). A raider crew's haul of sheet metal stands on a cart at their camp in the Dry Wash, in the Kiln. The raider with it is paid (6 L) or fought (deed 'beat'), and the cart is taken to the Scrappers' yard: 18 L across the Guild's plate. Marks: j9 (2 pulled, 3 the cart is taken, 100 paid), j9.clear, j9.back, took.kilncart.out.",
+ "key": "j9",
+ "name": "Tin roof",
+ "faction": "",
+ "giver": "The jobs board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Tin roof: a cart of sheet metal at the raiders' camp, at the west end of the Dry Wash in the Kiln. The Guildmaster, at the Scrappers' yard, pays 18 L for it."
+  ],
+  [
+   3,
+   "You have the cart of sheet metal. The Guildmaster, at the Scrappers' yard, pays 18 L."
+  ],
+  [
+   100,
+   "Tin roof: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Kiln": {
+   "lines": {
+    "A raider by the cart": [
+     {
+      "id": "j9_cart",
+      "opens": true,
+      "when": "j9=2 !j9.clear",
+      "words": "The Guild sent you. Don't say it didn't. Forty sheets, and we've nobody to sell them to: you can't sell a roof to the street you took it off. Six litres, and you pull it away yourself, and the Guild never asks where it lay.",
+      "answers": [
+       {
+        "words": "Six litres.",
+        "needs": "water>=6",
+        "does": "water-6 j9.clear=1"
+       },
+       {
+        "words": "Step away from the cart. (It will be a fight.)",
+        "deed": "beat"
+       },
+       {
+        "words": "Another night."
+       }
+      ]
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Take the cart of sheet metal",
+     "x": -390.2,
+     "y": 98.2,
+     "when": "j9=2 j9.clear",
+     "does": "j9=3 dark:5",
+     "said": "Forty sheets on two wheels, down the wash and down the Spillway Track with the brake squealing. It is the loudest thing in the Kiln. Nobody comes.",
+     "log": "Took a cart of sheet metal from the raiders' camp in the Kiln."
+    }
+   ]
+  },
+  "The Scrappers' Yard": {
+   "lines": {
+    "Guildmaster Okafor-Reyes": [
+     {
+      "id": "j9_paid",
+      "opens": true,
+      "when": "j9=3",
+      "words": "Forty sheets. Galvanised, and not one of them bent. That was a roof in the Bones a week ago, with a Guild mark on the door under it. I shall not ask how it came down the Spillway Track. Eighteen litres across the plate.",
+      "does": "water+18 st.scrappers+2 j9=100 j9.back=@day+3",
+      "log": "Brought the Guild a cart of sheet metal out of the Kiln: 18 L."
+     }
+    ]
+   }
+  }
+ },
+ "always": [
+  {
+   "when": "j9=2 !j9.clear took.kilncart.out=1|took.kilncart.out=2",
+   "does": "j9.clear=1",
+   "said": "The raider is down beside the cart. The sheets ring when she falls against them."
+  },
+  {
+   "when": "j9=2 took.kilncart.out=3",
+   "does": "took.kilncart.out=0 took.kilncart=0",
+   "said": "You come round in the sand, and are let walk."
+  }
+ ]
+}

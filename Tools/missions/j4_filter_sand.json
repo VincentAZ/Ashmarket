@@ -1,0 +1,51 @@
+{
+ "about": "Side job J4, Filter sand (comes back). Clean sand for the Pump's filters, from a bank in the bed of the Dry Wash, in the Kiln. Meter Tolliver pays 25 L. Marks: j4 (2 pulled, 3 the sand is in hand, 100 paid), j4.back. CALLS THAT ARE MINE: it is night in the Kiln, as everywhere, so the heat does not double a thirst; no raider comes.",
+ "key": "j4",
+ "name": "Filter sand",
+ "faction": "",
+ "giver": "The jobs board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Filter sand: a bank of clean sand in the bed of the Dry Wash, in the Kiln, up the Spillway Track from the foot of the dam. Meter Tolliver, at the Pump, pays 25 L."
+  ],
+  [
+   3,
+   "You have a cart of clean sand. Meter Tolliver, at the Pump, pays 25 L."
+  ],
+  [
+   100,
+   "Filter sand: done, and paid."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "The Kiln": {
+   "doors": [
+    {
+     "prompt": "Dig clean sand out of the bank",
+     "x": -353.6,
+     "y": 86.6,
+     "when": "j4=2",
+     "does": "j4=3 dark:5",
+     "said": "The flood sorts it: gravel at the foot of the bank, and above it a hand's depth of sand as clean as salt. Two hours with a shovel fills the handcart. From the bend of the wash somebody watches you do it, and does not come.",
+     "log": "Dug a cart of clean sand out of the Dry Wash."
+    }
+   ]
+  },
+  "The Pump": {
+   "lines": {
+    "Meter Tolliver": [
+     {
+      "id": "j4_paid",
+      "opens": true,
+      "when": "j4=3",
+      "words": "Sand. Washed, by the look of it, and no clay. The filters have been running on what we could sweep off the yard. Twenty-five litres. Every cap that comes out of that window for a month has been through what you dug.",
+      "does": "water+25 st.pump+2 j4=100 j4.back=@day+3",
+      "log": "Brought the Pump a cart of filter sand: 25 L."
+     }
+    ]
+   }
+  }
+ }
+}

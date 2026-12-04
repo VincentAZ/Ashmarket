@@ -112,6 +112,29 @@ namespace TownConstants
 		{ TEXT("Pool Street"), FBox2D(FVector2D(2.0f, 172.0f), FVector2D(108.0f, 200.0f)), FBox2D(FVector2D(0.508f, 0.460f), FVector2D(0.661f, 0.420f)) },
 	};
 
+	/** A place the picture shows as one mark, not to scale: the player's figure stands on the mark, wherever in it they are */
+	struct FMapMark
+	{
+		const TCHAR* Place;
+		FVector2D Picture;
+	};
+
+	const FMapMark MapMarks[] =
+	{
+		{ TEXT("Rotgut Row"), FVector2D(0.330f, 0.205f) },
+		{ TEXT("The Last Call"), FVector2D(0.500f, 0.238f) },
+		{ TEXT("The Velvet Tin"), FVector2D(0.355f, 0.385f) },
+		{ TEXT("Inside the Velvet Tin"), FVector2D(0.355f, 0.385f) },
+		{ TEXT("The Scrappers' Yard"), FVector2D(0.780f, 0.425f) },
+		{ TEXT("The Yard"), FVector2D(0.640f, 0.462f) },
+		{ TEXT("The Book Room"), FVector2D(0.470f, 0.447f) },
+		{ TEXT("The Pump"), FVector2D(0.145f, 0.795f) },
+		{ TEXT("Under the Dam"), FVector2D(0.215f, 0.858f) },
+		{ TEXT("The Flats"), FVector2D(0.500f, 0.935f) },
+		{ TEXT("The Bones"), FVector2D(0.905f, 0.600f) },
+		{ TEXT("The Kiln"), FVector2D(0.075f, 0.140f) },
+	};
+
 	/** Where the level's own middle is on the town's map: every town level is laid out from the same one */
 	const FVector2D MapOrigin(95.0f, 208.0f);
 
@@ -2628,6 +2651,16 @@ bool ATownGameMode::GetMapSpot(FVector2D& OutSpot) const
 			const FVector2D Share((OnMap - Patch.Town.Min) / (Patch.Town.Max - Patch.Town.Min));
 
 			OutSpot = Patch.Picture.Min + (FVector2D(FMath::Clamp(Share.X, -0.1, 1.1), FMath::Clamp(Share.Y, -0.1, 1.1)) * (Patch.Picture.Max - Patch.Picture.Min));
+
+			return true;
+		}
+	}
+
+	for (const TownConstants::FMapMark& Mark : TownConstants::MapMarks)
+	{
+		if (PlaceData->Name == Mark.Place)
+		{
+			OutSpot = Mark.Picture;
 
 			return true;
 		}

@@ -12,6 +12,7 @@
 #   GUT_MODE=dam Tools/play_gut.sh                 under the dam, which is otherwise by the Pump's gallery door or the hatch behind Detention
 #   GUT_MODE=flats Tools/play_gut.sh               outside the wall, which is otherwise out by the wicket in the outer gate
 #   GUT_MODE=bones Tools/play_gut.sh               the Bones, which is otherwise up the Skip from the Scrappers' yard or the Zigzag from the Outwash
+#   GUT_MODE=kiln Tools/play_gut.sh                the Kiln at the Dry Wash, which is otherwise up the Spillway Track from the foot of the dam
 #   GUT_RANK=butcher GUT_MODE=main Tools/play_gut.sh   the same as a Butcher holding 60 L, to buy armor at Hide & Plate: a fighter made up
 #                                                  for the sitting, with nothing read from or written to the run kept on disk
 #   GUT_MODE=card Tools/play_gut.sh                the street as the card it was before it was a place, with the ways in listed on it
@@ -60,6 +61,8 @@ elif [[ "${GUT_MODE:-}" == "flats" && -f "$PROJECT_DIR/Content/Town/Lvl_Flats.um
 	MAP="/Game/Town/Lvl_Flats"
 elif [[ "${GUT_MODE:-}" == "bones" && -f "$PROJECT_DIR/Content/Town/Lvl_Bones.umap" ]]; then
 	MAP="/Game/Town/Lvl_Bones"
+elif [[ "${GUT_MODE:-}" == "kiln" && -f "$PROJECT_DIR/Content/Town/Lvl_Kiln.umap" ]]; then
+	MAP="/Game/Town/Lvl_Kiln"
 elif [[ "${GUT_MODE:-}" == "card" || ( -z "${GUT_MODE:-}" && -z "${GUT_WEAPONS:-}" && "${GUT_NEW:-0}" != "1" ) ]]; then
 	MAP="$MAP?Door=1"
 elif [[ "${GUT_MODE:-}" == "window" ]]; then

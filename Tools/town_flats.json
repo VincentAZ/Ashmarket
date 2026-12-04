@@ -15,7 +15,8 @@
  "arrivals": [
   {"name": "from_the_gate", "x": 1.75, "y": -22.4, "facing": 180},
   {"name": "from_the_drain", "x": 29.4, "y": -24.6, "facing": 200},
-  {"name": "from_the_zigzag", "x": 38.6, "y": -60.0, "facing": 270}
+  {"name": "from_the_zigzag", "x": 38.6, "y": -60.0, "facing": 270},
+  {"name": "from_the_kiln", "x": -38.6, "y": -30.0, "facing": 90}
  ],
 
  "arrive_does": "(f2.led=1)f2.cry=?3 (f2.led=1)f2.risk=1 (f2.watch)f2.risk=0 (f2.risk=1)f2.seen=1 (f2.dosed)f2.cry=2 (f2.cry=1)f2.seen=1 (f2.led=1)f2.led=2",
@@ -27,7 +28,7 @@
   "The wicket, in the outer gate: back in to the Gate Yard.",
   "East, under the dam: the Tailwater, and the Zigzag up to the Bones.",
   "South, down Gate Road: the Narrows. West of the road: somebody's fire.",
-  "South-east: a screen with no picture on it."
+  "South-east: a screen with no picture on it.", "West, under the dam: the Spillway Track, up to the Kiln."
  ],
 
  "surfaces": {
@@ -133,6 +134,7 @@
   {"prompt": "Up the Zigzag, to the Bones", "x": 40.2, "y": -60.0, "deed": "go", "to": "/Game/Town/Lvl_Bones", "arrive": "from_the_zigzag", "walk_through": true, "when": "f2!=2|!f2.seen|f2.clear",
    "shut": "Somebody is standing in the cut the Zigzag goes up by, with a lamp held low, and he has seen you. There is no going up past him as if he were not there.",
    "mouth": {"x": [40.6, 41.8], "y": [-62.4, -57.6]}},
+  {"prompt": "Up the Spillway Track, to the Kiln", "x": -40.0, "y": -30.0, "deed": "go", "to": "/Game/Town/Lvl_Kiln", "arrive": "from_the_spillway"},
   {"prompt": "Look down the road", "x": 0.0, "y": -98.6, "shut": "The Narrows: the road goes on between the bluffs, with the Stuck Mile's dead cars nose to tail across it, and then the Flats, white to the edge of the sky. Meridian is two hundred and ten miles of that. Nobody has asked you to walk it yet."},
   {"prompt": "Read the old sign", "x": 6.2, "y": -32.6, "shut": "Green once. Three names and three distances, shot out long ago. Somebody has painted over them, with a brush: WATER, and an arrow pointing at the dam. Somebody else has added, smaller: FOR A PRICE."}
  ],
