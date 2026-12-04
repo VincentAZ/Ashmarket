@@ -1,0 +1,180 @@
+{
+ "about": "Doc Stitch's third piece of work, 'The second tub' (for-review/design/characters-and-vendor-quests.md, Part C, 6, Part 3). In the drought the holding pens behind the Block fill, and an infection starts in them. Doc Stitch shows the player what is in the jar: a culture, enough for everybody if the truck is left alone for three nights. Mother Ledger wants only saleable people treated; the Pump wants the truck. Guard a three-night clinic at the pens: the collector who comes the first night is paid off (10 L) or fought (deed 'beat'), and then two more nights are stood (a partner in the truck: nothing is paid, and the town thinks the better of it). Buy the truck (350 L; Doc stays, on a wage: the owner, about 105 L every third day). Or carry the Pump's offer and press it (50 L; Doc takes 700 L and a room in the pump house, medicine triples, and she is an enemy). Marks: k3 (2 shown, 3 the first night is held, 100 settled), k3.night (nights stood), truck (1 a partner, 2 the owner, -1 an enemy), truck.paid, took.pencollector.out. CALLS THAT ARE MINE: the desperate of the second night and the clerk of the third are told; stealing the tub is not built; treatment is no cheaper for a partner.",
+ "key": "k3",
+ "name": "The second tub",
+ "faction": "",
+ "giver": "Doc Stitch, at the truck in the Pump's yard, in the drought, after the bad slates",
+ "steps": [
+  [
+   2,
+   "The second tub: there is an infection in the holding pens behind the Block, and Doc Stitch has what stops it, for everybody, if her clinic at the pens is left alone for three nights. The first night a collector will come."
+  ],
+  [
+   3,
+   "The second tub: the first night at the pens is held. Two more, by the holding yard's fence on Block Square."
+  ],
+  [
+   100,
+   "The second tub: settled."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Stand three nights at the pens",
+   "count": "k3.night",
+   "of": 3
+  }
+ ],
+ "always": [
+  {
+   "when": "k3=2 took.pencollector.out=1|took.pencollector.out=2",
+   "does": "k3=3 k3.night=1 st.chainmen-10",
+   "said": "The collector is down against the pens' fence. Behind you Doc Stitch has not looked up from the arm she is working on.",
+   "log": "Held the first night of Doc Stitch's clinic at the pens, against a collector."
+  },
+  {
+   "when": "k3=2 took.pencollector.out=3",
+   "does": "took.pencollector.out=0 took.pencollector=0",
+   "said": "You come round against the fence. The clinic's lamp is still lit. The collector is waiting for you to get up."
+  },
+  {
+   "when": "truck=2 day>=@truck.paid",
+   "does": "water+105 truck.paid=@day+3",
+   "said": "Doc Stitch's truck: a hundred and five litres, and a list of who was treated, in the order you set."
+  }
+ ],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "Doc Stitch": [
+     {
+      "id": "k3_offer",
+      "opens": true,
+      "when": "drought k2>=100 !k3 !truck",
+      "words": "Come round the back. Look in the jar. No, don't open it. That's mould, off a melon, eleven years old, and I've kept it alive through two floods and a generator. It kills what's killing them in the pens. There's enough for every person behind that fence if I'm left alone at it for three nights. I won't be. The old woman wants only the ones she can sell treated. The Pump wants the truck. I need somebody standing at the fence.",
+      "answers": [
+       {
+        "words": "I will stand at the fence. Three nights.",
+        "does": "k3=2",
+        "log": "Took Doc Stitch's work: three nights' guard on her clinic at the holding pens."
+       },
+       {
+        "words": "I will buy the truck. Three hundred and fifty. You stay, and you treat who I say.",
+        "needs": "water>=350",
+        "next": "k3_owner",
+        "does": "water-350 truck=2 truck.paid=@day+3 k3=100",
+        "log": "Bought Doc Stitch's truck for 350 L. She stays on a wage, and I set the order of treatment."
+       },
+       {
+        "words": "Not this."
+       }
+      ],
+      "ask": "What is in the jar?"
+     },
+     {
+      "id": "k3_owner",
+      "words": "Three hundred and fifty. Then it's your freezer, your jar and your list. I treated whoever got to the truck. You'll have a price, and an order, and the people at the bottom of it are the ones who can't pay. You can fit a switch to the jingle now. I never could bear to."
+     },
+     {
+      "id": "k3_partner",
+      "opens": true,
+      "when": "k3=100 truck=1",
+      "words": "Three nights. Every one of them walked out of those pens on their feet, and then she sold them healthy, for a tenth more a head. That's what we did. I'd do it again. You're patched at cost here till one of us is in the freezer."
+     },
+     {
+      "id": "k3_enemy",
+      "opens": true,
+      "when": "truck<0",
+      "words": "You brought me their offer and stood on my foot while I read it. Seven hundred litres. I took it. Get off my step."
+     }
+    ],
+    "The Pipe": [
+     {
+      "id": "k3_pump",
+      "opens": true,
+      "when": "k3=2|k3=3",
+      "words": "Four one one seven. The Boss is aware of the surgeon's jar. A town with one medicine and one price is simpler to keep. The Boss offers the surgeon seven hundred litres and a room in this house. The surgeon has not answered. Somebody she trusts might carry it to her, and stand close while she reads. Fifty litres.",
+      "answers": [
+       {
+        "words": "I will carry it, and stand close.",
+        "does": "water+50 st.pump+20 st.freetags-10 trust-4 truck=-1 k3=100",
+        "log": "Carried the Pump's offer to Doc Stitch, and pressed it. The jar is in the pump house. Medicine is three times the price."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "Block Square": {
+   "people": [
+    {
+     "name": "A collector at the pens",
+     "prompt": "Talk to the collector at the pens",
+     "body": "Try04",
+     "cloth": [
+      0.05,
+      0.04,
+      0.03
+     ],
+     "x": 22.2,
+     "y": 133.8,
+     "facing": 200,
+     "stand": "crossed",
+     "taken": "took.pencollector",
+     "fights": [
+      3,
+      2,
+      3,
+      2
+     ],
+     "when": "k3=2",
+     "lines": [
+      {
+       "id": "k3_collector",
+       "opens": true,
+       "words": "She's treating the wrong ones. There's eleven in there nobody will ever bid on, and she's using it up on them. I've a list of who's saleable. She treats the list, or she packs up. That's from the table.",
+       "answers": [
+        {
+         "words": "Ten litres, and you lost the list.",
+         "needs": "water>=10",
+         "does": "water-10 k3=3 k3.night=1",
+         "log": "Paid off the collector who came to Doc Stitch's clinic, the first night."
+        },
+        {
+         "words": "She treats who is sick. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "I am only passing."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Stand the second night at the pens",
+     "x": 21.6,
+     "y": 135.4,
+     "when": "k3=3 k3.night=1",
+     "does": "k3.night=2 dark:6",
+     "said": "The second night it is not collectors. It is people from the container rows who have heard there is medicine, with their sick on doors and in barrows. You make a line of them. It holds until morning. Not all of them were sick with what the jar is for.",
+     "log": "Held the second night of Doc Stitch's clinic at the pens."
+    },
+    {
+     "prompt": "Stand the third night at the pens",
+     "x": 21.6,
+     "y": 135.4,
+     "when": "k3=3 k3.night=2",
+     "does": "k3.night=3 truck=1 k3=100 st.freetags+15 trust+3 dark:6",
+     "said": "The third night a clerk comes with a paper and a figure on it, and stands a long time, and goes away. At first light Doc Stitch caps the jar. Everybody behind that fence is going to live. Then the Block will sell them.",
+     "log": "Held the third night of Doc Stitch's clinic at the pens. Everybody in them will live."
+    }
+   ]
+  }
+ }
+}

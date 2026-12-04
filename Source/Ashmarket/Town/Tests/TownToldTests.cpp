@@ -585,6 +585,24 @@ bool FTownToldTest::RunTest(const FString& Parameters)
 				{
 					Town->OpenStall(Who);
 
+					// somebody who will not serve the player: the stall does not open
+					if (Step->HasField(TEXT("shut")))
+					{
+						if (Town->IsShopping())
+						{
+							AddError(FString::Printf(TEXT("%s: %s serves the player, and was to refuse"), *Where, *Keeper));
+							Town->CloseShop();
+						}
+
+						return;
+					}
+
+					if (!Town->IsShopping())
+					{
+						AddError(FString::Printf(TEXT("%s: %s will not serve the player"), *Where, *Keeper));
+						return;
+					}
+
 					const TArray<FTownShopLine> Lines = Town->GetStallLines();
 					const FTownShopLine* Line = Lines.FindByPredicate([&Thing](const FTownShopLine& One) { return One.Name.Contains(Thing); });
 

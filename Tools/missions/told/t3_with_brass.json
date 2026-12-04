@@ -1,0 +1,37 @@
+{
+ "about": "The lathe: bought with Brass, a hundred litres each.",
+ "water": 120,
+ "marks": "drought=1 dr1=100 dr2=100 dr4=100 t1=100 t2=100 brass=1",
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Brass",
+   "say": [
+    "You wanted a lathe.",
+    "I will talk to the Guildmaster"
+   ]
+  },
+  {
+   "place": "The Scrappers' Yard"
+  },
+  {
+   "talk": "Guildmaster Okafor-Reyes",
+   "hears": "The lathe on the Lakeshore claim",
+   "say": [
+    "A hundred from me"
+   ]
+  },
+  {
+   "expect": "t3=100 trigger=1 water=20"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Brass",
+   "hears": "She's turning"
+  }
+ ]
+}

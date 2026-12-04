@@ -1,0 +1,20 @@
+{
+ "about": "From the flatbed: the reserves read aloud.",
+ "water": 10,
+ "marks": "drought=1 dr1=100 dr2=100 dr4=100 b1=100 b2=100",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "Forty lots in one evening",
+   "say": [
+    "Give me the bed"
+   ]
+  },
+  {
+   "expect": "b3=100 flatbed=-1 trust=44 st.chainmen=-30"
+  }
+ ]
+}

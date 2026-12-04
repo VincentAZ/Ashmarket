@@ -1236,7 +1236,7 @@ public:
 	const FTownAuction& GetAuction() const { return Auction; }
 
 	/** What a counter asks for something whose ordinary price is this: divided by what a litre buys today (the drought) */
-	float GetCounterPrice(float Ordinary) const;
+	float GetCounterPrice(float Ordinary, int32 Keeper = INDEX_NONE) const;
 
 	/** Puts up the lot a piece of work has on the Block under this mark, now, whatever the sale's own order. False if it is not on today's book. */
 	bool PutUpMarked(const FName& Mark);

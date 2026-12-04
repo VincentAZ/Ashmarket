@@ -1,0 +1,43 @@
+{
+ "about": "Forty coats: Thread's two coats promised, and thirty-eight counted out to Captain Voss.",
+ "water": 10,
+ "marks": "h1=100 h2.at=1",
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "expect": "h2.ready=1"
+  },
+  {
+   "talk": "Needle",
+   "say": [
+    "You have coats bundled for somebody.",
+    "Forty. I will carry them"
+   ]
+  },
+  {
+   "talk": "Thread",
+   "hears": "That lining is going to get people killed",
+   "say": [
+    "Two coats and the tracing"
+   ]
+  },
+  {
+   "expect": "h2=2 h2.lose=1"
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "I'll watch you count",
+   "say": [
+    "Thirty-eight"
+   ]
+  },
+  {
+   "expect": "h2=100 h2.how=2 water=30 st.freetags=15"
+  }
+ ]
+}

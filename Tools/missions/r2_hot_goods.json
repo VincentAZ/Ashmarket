@@ -1,0 +1,129 @@
+{
+ "about": "Rotgut Row's second piece of work, 'Hot goods' (for-review/design/characters-and-vendor-quests.md, Part C, 2, Part 2). Three days after the bad batch is settled the Wardens are searching the Row pitch by pitch, and Fen is holding a crate that cannot be sold: six tags struck from Hollis Quay's die, stamped like the Pump's, with no names against them in the register. Fen wants it off the Row. Carry it to the Free Tags, down the hatch in the still shed (six people leave by the gate); sell it to the Chainmen, through Harrow (60 L: the tags are put on six people and then 'found' false, which makes all six property); return it to Meter Tolliver (30 L: Fen hangs for dealing in the Pump's stamp); or keep it, for 40 L to Fen (six forged tags in the bag). Marks: r2 (2 Fen has asked, 3 the crate is in hand, 100 done), r2.at, r2.how (1 the Free Tags, 2 the Chainmen, 3 the Pump, 4 kept), fen.gone. CALLS THAT ARE MINE: carrying it is not Heat 2 if seen; the Row's next fence paying less is not built.",
+ "key": "r2",
+ "name": "Hot goods",
+ "faction": "",
+ "giver": "Fen, at Tarp Nine on Rotgut Row, three days after the bad batch",
+ "steps": [
+  [
+   2,
+   "Hot goods: the Wardens are searching Rotgut Row pitch by pitch, and Fen, at Tarp Nine, has something that must not be found."
+  ],
+  [
+   3,
+   "Hot goods: you are carrying a crate of six tags struck from a forger's die. The Free Tags want it, down the hatch in the still shed. Harrow would pay for it. So would Meter Tolliver."
+  ],
+  [
+   100,
+   "Hot goods: done."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "r1>=100 !r2 !r2.at !fen.gone",
+   "does": "r2.at=@day+3"
+  },
+  {
+   "when": "r2.at day>=@r2.at !r2 !fen.gone",
+   "does": "r2=2",
+   "said": "There are Wardens on Rotgut Row, turning out one pitch at a time from the south end. They are at pitch four."
+  }
+ ],
+ "places": {
+  "Rotgut Row": {
+   "lines": {
+    "Fen": [
+     {
+      "id": "r2_fen",
+      "opens": true,
+      "when": "r2=2",
+      "words": "You. Good. Don't look at the south end. Under this counter there's a crate I can't sell and can't be found with. Six tags, struck off the old man's die under the dam. Stamped like the Pump's. No names in the register. They pass a lamp at the gate and they fail at the desk. The Wardens are at pitch four and I'm nine. Take it off the Row. Anywhere. Or give me forty litres and it's yours, and so is whatever happens.",
+      "answers": [
+       {
+        "words": "I will carry it off the Row.",
+        "does": "r2=3",
+        "log": "Took a crate of six forged tags off Fen's hands, with the Wardens five pitches away."
+       },
+       {
+        "words": "Forty litres. They are mine.",
+        "needs": "water>=40",
+        "next": "r2_kept",
+        "does": "water-40 bag.forged+6 r2=100 r2.how=4",
+        "log": "Bought six forged tags of Fen for forty litres."
+       },
+       {
+        "words": "Not my crate."
+       }
+      ]
+     },
+     {
+      "id": "r2_kept",
+      "words": "Forty, and six. They're a hundred and eighty at the desk price, if the desk never looks. Each one's good until somebody reads the number against the book. After that it's a rope with your name on the other end. Go on. Out the north end."
+     },
+     {
+      "id": "r2_carrying",
+      "opens": true,
+      "when": "r2=3",
+      "words": "Why are you still standing here with it? North end. Now."
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Lower the crate down the hatch, to the Free Tags",
+     "x": -45.8,
+     "y": 331.6,
+     "when": "r2=3",
+     "does": "st.freetags+15 r2=100 r2.how=1",
+     "said": "A hand comes up out of the dark and takes the crate's weight. Nobody says anything. Inside a week six people who had no tag will walk out of the gate past a Warden's lamp, and not one of them will know your face.",
+     "log": "Lowered Fen's crate of forged tags down the hatch, to the Free Tags."
+    }
+   ]
+  },
+  "Block Square": {
+   "lines": {
+    "Harrow": [
+     {
+      "id": "r2_harrow",
+      "opens": true,
+      "when": "r2=3",
+      "words": "What's in the crate? ... Ah. The old man's die. Do you know what these are worth to me? Not the tag. The finding. You hang one of these on somebody, and a week later a clerk reads the number, and it's false: and a false tag is no tag, and somebody with no tag is mine. Sixty litres.",
+      "answers": [
+       {
+        "words": "Sixty.",
+        "does": "water+60 st.chainmen+10 st.freetags-5 trust-2 r2=100 r2.how=2",
+        "log": "Sold Fen's crate of forged tags to Harrow. Six people will be tagged, and then found."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "The Pump": {
+   "lines": {
+    "Meter Tolliver": [
+     {
+      "id": "r2_meter",
+      "opens": true,
+      "when": "r2=3",
+      "words": "Put it on the desk. ... Six. Our stamp, and not our strike. I have wanted to hold one of these for four years. With six I can lay any tag in Ashmarket against them and say whose die made it. Any tag. Thirty litres. And I must ask where it came from, and I shall have to write the answer down.",
+      "answers": [
+       {
+        "words": "Tarp Nine, on Rotgut Row.",
+        "does": "water+30 st.pump+15 fen.gone=1 r2=100 r2.how=3",
+        "log": "Returned Fen's crate of forged tags to the Pump. Fen hangs for dealing in the Pump's stamp."
+       },
+       {
+        "words": "I have changed my mind."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

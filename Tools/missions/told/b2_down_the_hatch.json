@@ -1,0 +1,41 @@
+{
+ "about": "Reserve: Strand's book lifted from the cab, and what it says sent down the hatch.",
+ "water": 10,
+ "marks": "b1=100 b2.at=1",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Margin",
+   "say": [
+    "You watch the caller's sums.",
+    "I will find out"
+   ]
+  },
+  {
+   "expect": "b2=2"
+  },
+  {
+   "thrown": 2
+  },
+  {
+   "door": "Lift Strand's lot book"
+  },
+  {
+   "wait": 5.5
+  },
+  {
+   "expect": "b2=3 b2.how=1 heat=0"
+  },
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "door": "Send what Strand's book says down the hatch"
+  },
+  {
+   "expect": "b2=100 b2.to=2 st.freetags=20"
+  }
+ ]
+}

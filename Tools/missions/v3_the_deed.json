@@ -1,0 +1,121 @@
+{
+ "about": "The Velvet Tin's third piece of work, 'The deed' (for-review/design/characters-and-vendor-quests.md, Part C, 9, Part 3). After the third night Mother Ledger calls the whole of the house's debt at once: 360 L. Pay it, and Madam Corazon offers a third of the house (a partner: about 100 L every third day). Pay it and 500 L more to Corazon for the deed (the owner: about 300 L every third day). Or hand the Tin to the Chainmen, by swearing to the padded figure at Mother Ledger's table (500 L at once and 10 L a day: an enemy of everybody inside). Marks: v3 (2 called, 100 settled), tin (1 a partner, 2 the owner, -1 handed over), tin.paid. CALLS THAT ARE MINE: helping Corazon fight it is not built; the debt is 360 L whatever was paid on the three nights; an owner manages nothing: the house pays, and that is all; the house's door shuts on somebody who handed it over.",
+ "key": "v3",
+ "name": "The deed",
+ "faction": "",
+ "giver": "Madam Corazon, in the Velvet Tin's court, after the three nights",
+ "steps": [
+  [
+   2,
+   "The deed: Mother Ledger has called the whole of the Velvet Tin's debt, three hundred and sixty litres, or the house. Madam Corazon, in the court."
+  ],
+  [
+   100,
+   "The deed: settled."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "v2=100 corazon>=0 !v3",
+   "does": "v3=2",
+   "said": "The collector's paper is nailed to the gate of the Velvet Tin's court. THE WHOLE, OR THE HOUSE."
+  },
+  {
+   "when": "tin=1 day>=@tin.paid",
+   "does": "water+100 tin.paid=@day+3",
+   "said": "Your third of the Velvet Tin: a hundred litres, in a velvet bag, with nothing written."
+  },
+  {
+   "when": "tin=2 day>=@tin.paid",
+   "does": "water+300 tin.paid=@day+3",
+   "said": "The Velvet Tin's take: three hundred litres, counted by Dram, who does not look at you while he counts."
+  },
+  {
+   "when": "tin=-1 day>=@tin.paid",
+   "does": "water+10 tin.paid=@day+1",
+   "said": "Ten litres from the Chainmen's keeper at the Velvet Tin, paid on the day."
+  }
+ ],
+ "places": {
+  "The Velvet Tin": {
+   "lines": {
+    "Madam Corazon": [
+     {
+      "id": "v3_ask",
+      "opens": true,
+      "when": "v3=2",
+      "words": "You have read the gate. The whole of it, or the house. Three hundred and sixty litres: I have ninety. I bought the first trailer with nine years of my own back, corazon, and I have never asked anybody for anything in this court. I am not asking now. I am telling you what a third of this house would cost somebody, tonight, if somebody wanted it.",
+      "answers": [
+       {
+        "words": "Three hundred and sixty. The debt is paid. A third.",
+        "needs": "water>=360",
+        "next": "v3_partner",
+        "does": "water-360 tin=1 tin.paid=@day+3 v3=100 trust+3",
+        "log": "Paid the Velvet Tin's debt: 360 L. A third of the house is mine."
+       },
+       {
+        "words": "Three hundred and sixty to her, and five hundred to you. The deed.",
+        "needs": "water>=860",
+        "next": "v3_owner",
+        "does": "water-860 tin=2 tin.paid=@day+3 v3=100",
+        "log": "Paid the Velvet Tin's debt and bought its deed of Madam Corazon: 860 L."
+       },
+       {
+        "words": "I cannot find that."
+       }
+      ]
+     },
+     {
+      "id": "v3_partner",
+      "words": "Paid. Every page. Then a third of what comes through that door is yours, and your bed here is safe whatever the Wardens are calling you that week. The old woman will spend your water by morning, on somebody else's debts. That is what it is to pay her. I know. I have done it for nine years."
+     },
+     {
+      "id": "v3_owner",
+      "words": "The deed. I signed it with the same pen I bought the first trailer with. They will work for you now: somebody who was sold on the Block in front of half of them. Pay them well, corazon. It is the only thing that will ever make that look like anything but what it is."
+     },
+     {
+      "id": "v3_partner_after",
+      "opens": true,
+      "when": "v3=100 tin=1",
+      "words": "Partner. The lamp is lit and nobody is owed. Come in."
+     },
+     {
+      "id": "v3_owner_after",
+      "opens": true,
+      "when": "v3=100 tin=2",
+      "words": "It is your house. I keep the door of it. Tell me if you want that changed."
+     }
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "v3_ledger",
+      "opens": true,
+      "when": "v3=2",
+      "ask": "The house on Tin Lane, again.",
+      "words": "The Tin. She will not pay, because she cannot, and she will not sign, because she is proud. A figure sworn before the Captain is a figure. Swear that five hundred and forty is what you counted, and the house is the book's by the bell. Five hundred litres, at once. And ten a day from the keeper I shall put at her desk, for as long as you live.",
+      "answers": [
+       {
+        "words": "Five hundred and forty. I will swear it.",
+        "next": "v3_handed",
+        "does": "water+500 st.chainmen+30 st.freetags-20 trust-6 corazon=-1 tin=-1 tin.paid=@day+1 v3=100",
+        "log": "Swore to the padded figure. The Velvet Tin is the Chainmen's."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "v3_handed",
+      "words": "Sworn. The velvet comes down within the week: it will sell as cloth. The ones with pages are collared against them, and the rest have half wages or the gate. She leaves in her coat. I shall have the catalogue thrown out. People should be entered by number."
+     }
+    ]
+   }
+  }
+ }
+}

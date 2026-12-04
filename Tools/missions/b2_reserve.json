@@ -1,0 +1,178 @@
+{
+ "about": "The Block's second piece of work, 'Reserve' (for-review/design/characters-and-vendor-quests.md, Part C, 7, Part 2). Three days after the lot cards, Margin suspects the caller: Strand calls a hammer price of forty and writes thirty-four, and keeps the difference; and one lot was never written at all, Odile Ferrant, a convoy medic, sold off the back step to a camp outside for 70 L. What is in Strand's own lot book is got by lifting it from the trailer's cab during a sale (seen one time in three: Heat 2), by hearing it from Sorrel at the Velvet Tin (25 L), or by joining the skim (6 L every third day). Then it goes to Mother Ledger, through Margin (60 L: Strand is sold from the flatbed he called from); to the Free Tags, down the hatch on Rotgut Row (Odile Ferrant can be brought back); or it is kept (10 L every third day from Strand). Marks: b2 (2 asked, 3 the book or what it says is in hand, 100 settled), b2.at, b2.how (1 lifted, 2 Sorrel, 3 the skim), b2.to (1 Mother Ledger, 2 the Free Tags, 3 kept), b2.paid (the day the next share is due), b2.roll, b2.seen, strand (-1 sold). CALLS THAT ARE MINE: Strand sold still calls; Odile Ferrant is not gone for.",
+ "key": "b2",
+ "name": "Reserve",
+ "faction": "",
+ "giver": "Margin, at the table on Block Square, three days after the lot cards",
+ "steps": [
+  [
+   2,
+   "Reserve: Margin thinks Caller Strand writes less than he calls, and that one lot was never written at all. Strand keeps a lot book of his own in the trailer's cab. Sorrel, at the Velvet Tin, hears him say everything."
+  ],
+  [
+   3,
+   "Reserve: you know what Strand's lot book says. Margin would pay for it. So would the Free Tags, down the hatch on Rotgut Row. So would Strand."
+  ],
+  [
+   100,
+   "Reserve: settled."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "b1>=100 !b2 !b2.at",
+   "does": "b2.at=@day+3"
+  },
+  {
+   "when": "b2.how=1 b2.roll=1 !b2.seen",
+   "does": "b2.seen=1 heat+2",
+   "said": "Somebody on the truck line saw the cab door open and shut during the sale, and who shut it."
+  },
+  {
+   "when": "b2.to=3 day>=@b2.paid",
+   "does": "water+10 b2.paid=@day+3",
+   "said": "Ten litres from Caller Strand, in an envelope with a lot number on it."
+  },
+  {
+   "when": "b2.how=3 b2.to!=3 b2=3 day>=@b2.paid",
+   "does": "water+6 b2.paid=@day+3",
+   "said": "Six litres: your part of what Caller Strand does not write down."
+  }
+ ],
+ "places": {
+  "Block Square": {
+   "lines": {
+    "Margin": [
+     {
+      "id": "b2_offer",
+      "opens": true,
+      "when": "b2.at day>=@b2.at !b2",
+      "words": "You wrote cards for him. So you have seen his hand. He calls forty and he writes thirty-four, and the house's fifth is taken on thirty-four. I keep the copies: I can see the sums and I cannot see the hammer. And last sale there were nineteen people in the trucks and eighteen cards. He keeps a book of his own, in the cab of the trailer. I want to know what is in it. Sixty litres, from her, if it is what I think.",
+      "answers": [
+       {
+        "words": "I will find out what is in it.",
+        "does": "b2=2",
+        "log": "Took Margin's work: what is in Caller Strand's own lot book."
+       },
+       {
+        "words": "Not that."
+       }
+      ],
+      "ask": "You watch the caller's sums."
+     },
+     {
+      "id": "b2_give",
+      "opens": true,
+      "when": "b2=3",
+      "words": "You have it. Or you have what it says. Which?",
+      "answers": [
+       {
+        "words": "Six litres off every hammer. And a medic, Odile Ferrant, sold off the back step for seventy.",
+        "next": "b2_given",
+        "does": "water+60 st.chainmen+20 strand=-1 b2=100 b2.to=1",
+        "log": "Took what Strand's lot book says to Mother Ledger, through Margin: 60 L. Strand is sold from his own flatbed."
+       },
+       {
+        "words": "Nothing that would interest her."
+       }
+      ],
+      "ask": "What Strand's book says."
+     },
+     {
+      "id": "b2_given",
+      "words": "Ferrant. Thirty-five. I had her card half written, and then she was not in the trucks. Sixty litres. He will go up on the bed he called from, and somebody will have to call him. I expect it will be me. I have never called a lot. I shall read it out as it is written."
+     }
+    ],
+    "Caller Strand": [
+     {
+      "id": "b2_strand",
+      "opens": true,
+      "when": "b2=2|b2=3",
+      "words": "You've a look. Margin's been at you. Listen: everybody on this bed takes a little. I take mine off the top where it doesn't hurt anybody who's still standing. There's room in it for a friend. Six litres, every sale night. And you never open my cab.",
+      "answers": [
+       {
+        "words": "Six litres a sale. And I see the book when I ask.",
+        "when": "b2=2",
+        "next": "b2_in",
+        "does": "b2=3 b2.how=3 b2.paid=@day+3",
+        "log": "Joined Caller Strand's skim: six litres a sale, and sight of his book."
+       },
+       {
+        "words": "I have read your book. Ten litres a sale, and it stays read by nobody else.",
+        "when": "b2=3",
+        "next": "b2_kept",
+        "does": "b2=100 b2.to=3 b2.paid=@day+3",
+        "log": "Kept what Strand's lot book says, for ten litres a sale."
+       },
+       {
+        "words": "No."
+       }
+      ]
+     },
+     {
+      "id": "b2_in",
+      "words": "That's a friend! Here: this column's what I called, this one's what I wrote. And that page with no number is a medic who walked out the back for seventy litres, to people who needed one more than a crew boss did. I thought of it as a kindness. Mostly I thought of the seventy."
+     },
+     {
+      "id": "b2_kept",
+      "words": "Ten. You're dearer than Margin's suspicion and cheaper than her proof. Done. I'll call your lots first and high, if you ever bring me any."
+     }
+    ]
+   },
+   "doors": [
+    {
+     "prompt": "Lift Strand's lot book out of the trailer's cab",
+     "x": 22.4,
+     "y": 143.2,
+     "when": "b2=2",
+     "does": "b2=3 b2.how=1 b2.roll=?3 dark:4",
+     "said": "The cab is not locked: nobody robs the caller. A school exercise book, two columns to a page. Called. Written. Six litres apart on every line. And one page with a name and no lot number: Ferrant, O. Medic. 70. Back step.",
+     "log": "Lifted Caller Strand's own lot book out of the trailer's cab."
+    }
+   ]
+  },
+  "Inside the Velvet Tin": {
+   "lines": {
+    "Sorrel": [
+     {
+      "id": "b2_sorrel",
+      "opens": true,
+      "when": "b2=2",
+      "words": "The caller again. He talks to me like I'm a ledger with a pulse. What is it this time?",
+      "answers": [
+       {
+        "words": "What he calls, and what he writes. Twenty-five litres.",
+        "needs": "water>=25",
+        "next": "b2_sorrel_told",
+        "does": "water-25 b2=3 b2.how=2",
+        "log": "Heard from Sorrel what Caller Strand calls and what he writes."
+       },
+       {
+        "words": "Another night.",
+        "next": "hello"
+       }
+      ]
+     },
+     {
+      "id": "b2_sorrel_told",
+      "words": "Six litres. Every hammer. He says it like a man saying grace. And once, very drunk, a name: Ferrant. A medic. Sold out of the back of the truck before the sale, for seventy, to a camp. He cried a bit about that one. Then he did the sum again, and stopped."
+     }
+    ]
+   }
+  },
+  "Rotgut Row": {
+   "doors": [
+    {
+     "prompt": "Send what Strand's book says down the hatch, to the Free Tags",
+     "x": -45.0,
+     "y": 331.0,
+     "when": "b2=3",
+     "does": "st.freetags+20 b2=100 b2.to=2",
+     "said": "A name, a camp and a price, on a folded card, down into the dark. Odile Ferrant, medic. If anybody can walk her back out of the Kiln, they are under your feet.",
+     "log": "Sent what Strand's lot book says to the Free Tags: who bought Odile Ferrant, and where."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "about": "Hot goods: kept, for forty litres: six forged tags in the bag.",
+ "water": 50,
+ "marks": "r1=100 r2=2",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "talk": "Fen",
+   "hears": "Don't look at the south end",
+   "say": [
+    "Forty litres"
+   ]
+  },
+  {
+   "expect": "r2=100 r2.how=4 water=10 bag.forged=6"
+  }
+ ]
+}

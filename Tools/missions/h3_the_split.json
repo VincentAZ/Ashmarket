@@ -1,0 +1,134 @@
+{
+ "about": "Hide & Plate's third piece of work, 'The split' (for-review/design/characters-and-vendor-quests.md, Part C, 3, Part 3). In the drought a Free Tag is killed at the gate in a coat with the new lining, and it is one of the two that went missing, or one cut to match. Captain Voss wants one twin for the gantry, or 150 L. Pay the fine (a partner in Hide & Plate: about 34 L every third day). Say the coat was the player's own (Heat 3, and the Wardens at -30: a partner, and the twins never charge again). Pay it as a loan against the container, entered in the book in the player's favour (150 L: the owner, about 84 L every third day; the twins work it off). Give Voss a twin, Needle or Thread (an enemy of the one who is left). Or put the coat on somebody else (8 L; seen one time in four): somebody who did nothing hangs. Marks: h3 (2 asked, 100 settled), h3.how (1 the fine, 2 the player's coat, 3 the loan, 4 a twin given, 5 somebody else), plate (1 a partner, 2 the owner, -1 an enemy), plate.paid, thread (2 hanged), needle (2 hanged), h3.roll, h3.seen. CALLS THAT ARE MINE: it does not open if Thread was reported in the second part; a hanged twin still stands in the shop; prices are no lower for a partner.",
+ "key": "h3",
+ "name": "The split",
+ "faction": "",
+ "giver": "Needle, at Hide & Plate on Main Street, in the drought, after the forty coats",
+ "steps": [
+  [
+   2,
+   "The split: a Free Tag was killed at the gate in a coat with the new lining. Captain Voss, at the Velvet Tin, wants one of the twins for the gantry, or a hundred and fifty litres."
+  ],
+  [
+   100,
+   "The split: settled."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "plate=1 day>=@plate.paid",
+   "does": "water+34 plate.paid=@day+3",
+   "said": "Your two fifths of Hide & Plate: thirty-four litres, folded in a coat pocket with a small mark sewn inside it."
+  },
+  {
+   "when": "plate=2 day>=@plate.paid",
+   "does": "water+84 plate.paid=@day+3",
+   "said": "Hide & Plate's take: eighty-four litres. The twins have counted it twice, at your bench."
+  },
+  {
+   "when": "h3.how=5 h3.roll=1 !h3.seen",
+   "does": "h3.seen=1 heat+2 trust-3",
+   "said": "Somebody saw whose hands put that coat on the drifter's back."
+  }
+ ],
+ "places": {
+  "Main Street": {
+   "lines": {
+    "Needle": [
+     {
+      "id": "h3_offer",
+      "opens": true,
+      "when": "drought h2>=100 !thread !h3",
+      "words": "They shot somebody at the gate this morning. In one of our coats. The lining was right. So it was one of the two that walked, or somebody cut one to match, and either way the Captain knows which bench the pattern came off. She wants one of us on the gantry. Or a hundred and fifty litres. We have forty. I would go. Thread would go. Neither of us will let the other. Will you talk to her?",
+      "answers": [
+       {
+        "words": "I will talk to her.",
+        "does": "h3=2",
+        "log": "Took Needle's work: Captain Voss wants a twin for the gantry, or a hundred and fifty litres."
+       },
+       {
+        "words": "I cannot."
+       }
+      ],
+      "ask": "Somebody was shot at the gate in one of your coats."
+     },
+     {
+      "id": "h3_waiting",
+      "opens": true,
+      "when": "h3=2",
+      "words": "She's at her table at the Tin. A hundred and fifty, or one of us. Don't tell me which you'd choose."
+     },
+     {
+      "id": "h3_partner",
+      "opens": true,
+      "when": "h3=100 plate=1",
+      "words": "Partner. There's a mark sewn inside everything you're wearing now. Our customers know it. You won't find it unless you know where to look."
+     },
+     {
+      "id": "h3_owner",
+      "opens": true,
+      "when": "h3=100 plate=2",
+      "words": "Owner. Seventy-five days at two litres, at our own bench, and then it's ours again. I've counted. Thread counts every morning."
+     },
+     {
+      "id": "h3_enemy",
+      "opens": true,
+      "when": "h3=100 plate<0",
+      "words": "There's one of us now. I wear the cuff and the bandolier both. We've nothing cut for you."
+     }
+    ]
+   }
+  },
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "h3_voss",
+      "opens": true,
+      "when": "h3=2",
+      "words": "The twins sent you. Of course. A coat with my lining on somebody who wasn't mine. That bench owes me a neck or a hundred and fifty litres, and I'm in a drought with a shift that hasn't been paid: I'd honestly rather the litres. But I'll take the neck.",
+      "answers": [
+       {
+        "words": "A hundred and fifty. The fine is paid.",
+        "needs": "water>=150",
+        "does": "water-150 plate=1 plate.paid=@day+3 h3=100 h3.how=1",
+        "log": "Paid Captain Voss the twins' fine: 150 L. Two fifths of Hide & Plate are mine."
+       },
+       {
+        "words": "A hundred and fifty, as a loan against their container. Written in the book, to me.",
+        "needs": "water>=150",
+        "does": "water-150 plate=2 plate.paid=@day+3 h3=100 h3.how=3 trust-2",
+        "log": "Paid the twins' fine as a loan against their container. Hide & Plate is mine until they work it off."
+       },
+       {
+        "words": "The coat was mine. I had it cut. They knew nothing.",
+        "does": "heat+3 st.wardens-30 plate=1 plate.paid=@day+3 h3=100 h3.how=2 trust+3",
+        "log": "Told Captain Voss the coat with the new lining was mine. The twins are clear."
+       },
+       {
+        "words": "Take Thread. She traced the lining.",
+        "does": "st.wardens+15 st.freetags-15 thread=2 plate=-1 h3=100 h3.how=4 trust-4",
+        "log": "Gave Captain Voss a twin: Thread, for the gantry."
+       },
+       {
+        "words": "Take Needle. She asked to go in her sister's place.",
+        "does": "st.wardens+15 needle=2 plate=-1 h3=100 h3.how=4 trust-4",
+        "log": "Gave Captain Voss a twin: Needle, who asked to go."
+       },
+       {
+        "words": "There is a drifter on the Row in a coat that will fit the story. Eight litres says so.",
+        "needs": "water>=8",
+        "does": "water-8 plate=1 plate.paid=@day+3 h3=100 h3.how=5 h3.roll=?4",
+        "log": "Put the coat on somebody else. A drifter who did nothing hangs for three days, and the twins are clear."
+       },
+       {
+        "words": "I am still thinking."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

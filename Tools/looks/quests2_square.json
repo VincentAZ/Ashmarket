@@ -1,0 +1,20 @@
+{
+ "place": "Block Square",
+ "marks": "k3=2",
+ "views": [
+  {
+   "name": "quests2_square_1_the_collector_at_the_pens",
+   "from": [
+    19.6,
+    137.6,
+    6.2
+   ],
+   "at": [
+    22.2,
+    133.8,
+    6.0
+   ],
+   "fov": 55
+  }
+ ]
+}

@@ -6558,6 +6558,13 @@ void ATownGameMode::OpenStall(int32 Keeper)
 		return;
 	}
 
+	// an enemy is not served
+	if (!PlaceData->People[Keeper].Shut.IsEmpty() && Holds(PlaceData->People[Keeper].Shut))
+	{
+		ShowNotice(FString::Printf(TEXT("%s will not serve you."), *PlaceData->People[Keeper].Name));
+		return;
+	}
+
 	ShopKeeper = Keeper;
 	ShopChoice = 0;
 	bShopping = true;
@@ -6603,7 +6610,7 @@ TArray<FTownShopLine> ATownGameMode::GetStallLines() const
 		Line.Detail = Good->Detail;
 		Line.About = Good->About;
 		// what the counter asks today: less of a litre that buys more
-		const float Asked = GetCounterPrice(Good->Price);
+		const float Asked = GetCounterPrice(Good->Price, ShopKeeper);
 
 		Line.Price = Asked;
 		Line.PriceText = TownConstants::Litres(Asked);
@@ -6740,7 +6747,7 @@ bool ATownGameMode::BuyAtStall(int32 Line)
 		return false;
 	}
 
-	const float Asked = GetCounterPrice(Good.Price);
+	const float Asked = GetCounterPrice(Good.Price, ShopKeeper);
 
 	if (*Held < Asked)
 	{
@@ -9344,7 +9351,7 @@ TArray<FString> ATownGameMode::GetStoppedLines() const
 		FString::Printf(TEXT("Your games: this is game %d of %d"), (GameInstance ? GameInstance->Game : 0) + 1, UGutGameInstance::GameCount), TEXT("Leave the game") };
 }
 
-float ATownGameMode::GetCounterPrice(float Ordinary) const
+float ATownGameMode::GetCounterPrice(float Ordinary, int32 Keeper) const
 {
 	const UGutGameInstance* GameInstance = GetGameInstance<UGutGameInstance>();
 
@@ -9364,6 +9371,12 @@ float ATownGameMode::GetCounterPrice(float Ordinary) const
 		Scale *= (Stood == 2 || Stood == 4) ? 0.95f : (Stood == 1 || Stood == 3) ? 1.05f : 1.0f;
 	}
 
+	// somebody the player is in business with asks less (vendor quests, the shared terms: "Partner. Prices -15%")
+	if (PlaceData && PlaceData->People.IsValidIndex(Keeper) && !PlaceData->People[Keeper].Partner.IsEmpty() && Holds(PlaceData->People[Keeper].Partner))
+	{
+		Scale *= 0.85f;
+	}
+
 	// an ordinary day's price is as it is written, to the part of a litre
-	return FMath::IsNearlyEqual(Scale, 1.0f) ? Ordinary : FMath::Max(0.5f, FMath::RoundToFloat(Ordinary * Scale * 2.0f) * 0.5f);
+	return FMath::IsNearlyEqual(Scale, 1.0f) ? Ordinary : FMath::Max(0.1f, FMath::RoundToFloat(Ordinary * Scale * 10.0f) * 0.1f);
 }

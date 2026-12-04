@@ -1,0 +1,26 @@
+{
+ "about": "Bad slates: the slates bought for eighty litres, and twelve come in three days on.",
+ "water": 100,
+ "marks": "k1=100 k1.how=1 k2.at=1",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "Doc Stitch",
+   "say": [
+    "Your board is full of slates.",
+    "I will buy the slates"
+   ]
+  },
+  {
+   "expect": "k2=100 k2.how=3 slates=1 water=20"
+  },
+  {
+   "set": "slates.paid=0"
+  },
+  {
+   "expect": "water=32 slates.n=1"
+  }
+ ]
+}

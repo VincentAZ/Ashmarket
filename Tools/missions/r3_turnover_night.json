@@ -1,0 +1,143 @@
+{
+ "about": "Rotgut Row's third piece of work, 'Turnover night' (for-review/design/characters-and-vendor-quests.md, Part C, 2, Part 3). In the drought, or three days after the hot goods, all three leases on the Row are on the card table, because all three holders owe; and a Chainmen proxy has a seat and enough water to buy every hand. Stake Mash and mark the deck for her (88 L; seen one time in five, and then the table goes over: Heat 1): a partner, about 14 L every third day. Sit in and win (80 L, and one chance in two; with the deck marked, three in four): the owner of all three named bars, about 108 L every third day. Deal for the proxy (80 L to the player: the Row is the Chainmen's, and Mash is an enemy). Or break the game before the last hand (Heat 2): nobody wins. Marks: r3 (2 the night is called, 100 over), r3.how (1 Mash staked, 2 sat in, 3 dealt for the proxy, 4 broken), r3.roll, r3.marked, row (1 a partner, 2 the owner, -1 an enemy), row.paid. CALLS THAT ARE MINE: the cards are not played, they are thrown for; Lottie and Fen say nothing about it; rotgut at cost and the fence's six tenths are not built.",
+ "key": "r3",
+ "name": "Turnover night",
+ "faction": "",
+ "giver": "Mash, at Detention on Rotgut Row, on the night the leases are played for",
+ "steps": [
+  [
+   2,
+   "Turnover night: all three of Rotgut Row's leases are on the card table at Detention, and a Chainmen proxy has bought a seat. Buy-in is eighty litres. Mash, at the bus."
+  ],
+  [
+   100,
+   "Turnover night: over."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "r2>=100 !r3 !r3.at",
+   "does": "r3.at=@day+3"
+  },
+  {
+   "when": "r3.at day>=@r3.at !r3",
+   "does": "r3=2",
+   "said": "There is a card table set up in front of the bus on Rotgut Row, with four chairs, and a man in a collector's coat is already sitting in one of them."
+  },
+  {
+   "when": "r3=2 r3.how=1 r3.roll=1",
+   "does": "r3=100 r3.how=4 heat+1 r3.roll=0",
+   "said": "The proxy turns your marked card over with one finger and looks at you. Then the table goes over. Nobody wins. The holders keep their leases another month."
+  },
+  {
+   "when": "r3=2 r3.how=1 r3.roll>=2",
+   "does": "r3=100 row=1 row.paid=@day+3 r3.roll=0",
+   "said": "Mash wins the last hand on a card she should not have had. The proxy counts the deck twice and cannot prove it. Detention is hers, free and clear, and two fifths of it are yours.",
+   "log": "Staked Mash at the Turnover, with the deck marked. She kept Detention, and I have two fifths of it."
+  },
+  {
+   "when": "r3=2 r3.how=2 r3.marked r3.roll>=2",
+   "does": "r3=100 row=2 row.paid=@day+3 r3.roll=0",
+   "said": "You win it. All three leases, on the last hand. The Row has never had a landlord. It has one now.",
+   "log": "Sat in at the Turnover with a marked deck, and won all three of the Row's named bars."
+  },
+  {
+   "when": "r3=2 r3.how=2 !r3.marked r3.roll>=3",
+   "does": "r3=100 row=2 row.paid=@day+3 r3.roll=0",
+   "said": "You win it. All three leases, on the last hand, straight. The Row has never had a landlord. It has one now.",
+   "log": "Sat in at the Turnover and won all three of the Row's named bars."
+  },
+  {
+   "when": "r3=2 r3.how=2 r3.roll>=1",
+   "does": "r3=100 row=-1 r3.roll=0",
+   "said": "The proxy wins the last hand. Eighty litres of yours are in the middle of the table, and the Row belongs to the book.",
+   "log": "Sat in at the Turnover, and lost. The Row is the Chainmen's."
+  },
+  {
+   "when": "row=1 day>=@row.paid",
+   "does": "water+14 row.paid=@day+3",
+   "said": "Your two fifths of Detention: fourteen litres, and a jar of the batch Mash has named after you."
+  },
+  {
+   "when": "row=2 day>=@row.paid",
+   "does": "water+108 row.paid=@day+3",
+   "said": "The Row's three bars: a hundred and eight litres. Nobody on it stands you a drink."
+  }
+ ],
+ "places": {
+  "Rotgut Row": {
+   "lines": {
+    "Mash": [
+     {
+      "id": "r3_night",
+      "opens": true,
+      "when": "r3=2",
+      "words": "Turnover. Every month-end whoever holds a lease on this Row puts it on the table, and whoever wins the night holds it till the next. That's how I got the bus. That's how Lottie got the Sump. Only tonight we all three owe, and that bastard in the coat has more water than the three of us and a seat. Eighty to sit. I've forty. I'm not asking. I'm saying what a seat costs.",
+      "answers": [
+       {
+        "words": "Eighty-eight litres. You sit, and I deal, and the deck knows you.",
+        "needs": "water>=88",
+        "does": "water-88 r3.how=1 r3.roll=?5",
+        "log": "Staked Mash at the Turnover, and marked the deck for her."
+       },
+       {
+        "words": "I will sit in myself. Straight. (80 L)",
+        "needs": "water>=80",
+        "does": "water-80 r3.how=2 r3.roll=?4",
+        "log": "Sat in at the Turnover on Rotgut Row."
+       },
+       {
+        "words": "I will sit in myself, with my own deck. (80 L)",
+        "needs": "water>=80",
+        "does": "water-80 r3.how=2 r3.marked=1 r3.roll=?4",
+        "log": "Sat in at the Turnover on Rotgut Row, with a marked deck."
+       },
+       {
+        "words": "I am dealing for the coat. He pays eighty.",
+        "next": "r3_proxy",
+        "does": "water+80 st.chainmen+20 st.freetags-10 trust-4 row=-1 r3=100 r3.how=3",
+        "log": "Dealt the Turnover for the Chainmen's proxy. The Row is the book's."
+       },
+       {
+        "words": "Nobody is winning this. (Turn the table over.)",
+        "next": "r3_broken",
+        "does": "heat+2 r3=100 r3.how=4",
+        "log": "Broke the Turnover before the last hand. Nobody won."
+       },
+       {
+        "words": "I am only drinking."
+       }
+      ]
+     },
+     {
+      "id": "r3_proxy",
+      "words": "You dealt him the Row. Off the bottom, with me watching your hands. Get out of my bus. There'll be a new name on the destination board by morning, and it'll be yours, and under it it'll say NOT IN SERVICE."
+     },
+     {
+      "id": "r3_broken",
+      "words": "Hah! Cards in the mud and the Wardens coming. Nobody wins. We keep the leases another month, and he comes back with four more coats behind him. A month's a month. Have a cup. It's the last free one."
+     },
+     {
+      "id": "r3_partner",
+      "opens": true,
+      "when": "r3=100 row=1",
+      "words": "Partner. There's a batch with your name on it on every tab on the Row. It's not the good batch. Don't let it go to your head."
+     },
+     {
+      "id": "r3_owner",
+      "opens": true,
+      "when": "r3=100 row=2",
+      "words": "Landlord. The table's still out front, with three empty chairs. People touch it on the way past. I'd leave it there, if I were you. You are not me."
+     },
+     {
+      "id": "r3_enemy",
+      "opens": true,
+      "when": "r3=100 row<0",
+      "words": "Read the board on the front of my bus. Then get off my Row."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -122,7 +122,8 @@
  "doors": [
   {"prompt": "Out through the curtain, to Block Square", "x": -86.0, "y": 188.2, "deed": "go", "to": "/Game/Town/Lvl_BlockSquare", "arrive": "from_tin", "walk_through": true,
    "mouth": {"x": [-87.6, -84.4], "y": [187.5, 188.75]}},
-  {"prompt": "Go in to the house", "x": -85.6, "y": 207.5, "deed": "go", "to": "/Game/Town/Lvl_TinHouse", "arrive": "from_court"},
+  {"prompt": "Go in to the house", "x": -85.6, "y": 207.5, "deed": "go", "to": "/Game/Town/Lvl_TinHouse", "arrive": "from_court", "when": "corazon>=0"},
+  {"prompt": "Try the door of the house", "x": -85.6, "y": 207.5, "when": "corazon<0", "said": "The lamp over the door is out, for you. Somebody inside slides a bolt as you come up the step."},
   {"prompt": "Try the back trailer", "x": -104.8, "y": 207.5, "shut": "Bolted from inside. There is music behind it, played low on something with one string missing."}
  ],
 

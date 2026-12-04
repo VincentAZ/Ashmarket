@@ -1,0 +1,23 @@
+{
+ "about": "Turnover night: sat in straight, and lost.",
+ "water": 100,
+ "marks": "r1=100 r2=100 r3=2",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "thrown": 2
+  },
+  {
+   "talk": "Mash",
+   "hears": "Turnover",
+   "say": [
+    "I will sit in myself. Straight"
+   ]
+  },
+  {
+   "expect": "r3=100 row=-1 water=20"
+  }
+ ]
+}

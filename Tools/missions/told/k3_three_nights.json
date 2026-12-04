@@ -1,0 +1,48 @@
+{
+ "about": "The second tub: the collector paid off the first night, and two more nights stood: a partner in the truck.",
+ "water": 20,
+ "marks": "drought=1 dr1=100 dr2=100 dr4=100 k1=100 k1.how=1 k2=100",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "Doc Stitch",
+   "say": [
+    "What is in the jar?",
+    "I will stand at the fence"
+   ]
+  },
+  {
+   "expect": "k3=2"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "A collector at the pens",
+   "hears": "She's treating the wrong ones",
+   "say": [
+    "Ten litres"
+   ]
+  },
+  {
+   "expect": "k3=3 k3.night=1 water=10"
+  },
+  {
+   "door": "Stand the second night at the pens"
+  },
+  {
+   "wait": 7.5
+  },
+  {
+   "door": "Stand the third night at the pens"
+  },
+  {
+   "wait": 7.5
+  },
+  {
+   "expect": "k3=100 truck=1 k3.night=3 st.freetags=15"
+  }
+ ]
+}

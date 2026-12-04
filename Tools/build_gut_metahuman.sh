@@ -11,6 +11,14 @@ LOG="$PROJECT_DIR/Saved/Logs/build_gut_metahuman.log"
 
 for PRESET in "$@"; do
 	NAME="${PRESET//-/}"
+
+	# (a name that is empty, or has anything in it but letters and figures, would have this delete every built person, or
+	# something outside their folder: the audit of 30 November)
+	if [[ ! "$NAME" =~ ^[A-Za-z0-9]+$ ]]; then
+		echo "build_gut_metahuman.sh: \"$PRESET\" is not the name of somebody to build. Nothing was deleted." >&2
+		exit 2
+	fi
+
 	[ "$NAME" = all ] || [ "$NAME" = crowd ] || [ "$NAME" = meat ] || rm -rf "$PROJECT_DIR/Content/Gut/Art/MetaHumans/$NAME" "$PROJECT_DIR/Content/Gut/Art/MetaHumans/Characters/$NAME.uasset"
 done
 

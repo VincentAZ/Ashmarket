@@ -1,0 +1,35 @@
+{
+ "about": "Hot goods: Fen asks three days after the bad batch; the crate lowered down the hatch to the Free Tags.",
+ "water": 10,
+ "marks": "r1=100",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "expect": "r2=0 r2.at>=3"
+  },
+  {
+   "set": "r2.at=1"
+  },
+  {
+   "expect": "r2=2"
+  },
+  {
+   "talk": "Fen",
+   "hears": "Don't look at the south end",
+   "say": [
+    "I will carry it off the Row"
+   ]
+  },
+  {
+   "expect": "r2=3"
+  },
+  {
+   "door": "Lower the crate down the hatch"
+  },
+  {
+   "expect": "r2=100 r2.how=1 st.freetags=15"
+  }
+ ]
+}

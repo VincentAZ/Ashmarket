@@ -1,0 +1,108 @@
+{
+ "about": "Doc Stitch's second piece of work, 'Bad slates' (for-review/design/characters-and-vendor-quests.md, Part C, 6, Part 2). Three days after the freezer is running, Doc Stitch holds fourteen unpaid slates worth 160 L, and needs 80 L by the next sale for a convoy order of bandage and splints. Mother Ledger has offered exactly 80 L for the lot. Collect them gently (about 60 L; Doc makes up the rest); collect them hard (about 110 L, of which 30 are the player's; two debtors sell something they needed); buy the slates for 80 L (fourteen people owe the player 160 L under Law 2: it comes in at 12 L every third day); or carry Mother Ledger's offer (10 L; fourteen new pages in the book). Marks: k2 (2 asked, 100 done), k2.at, k2.how (1 gently, 2 hard, 3 bought, 4 the book's offer), slates (the player holds them), slates.paid (the day the next comes in), slates.n (how many times it has). CALLS THAT ARE MINE: nobody is gone round to; raiding a Chainmen convoy for the stock is not built; the Pipe being among the fourteen is said and nothing comes of it.",
+ "key": "k2",
+ "name": "Bad slates",
+ "faction": "",
+ "giver": "Doc Stitch, at the truck in the Pump's yard, three days after the freezer is running",
+ "steps": [
+  [
+   2,
+   "Bad slates: Doc Stitch has fourteen unpaid slates worth 160 L, and needs 80 L by the next sale. Mother Ledger has offered exactly 80 L for the lot."
+  ],
+  [
+   100,
+   "Bad slates: done."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "k1=100 k1.how<4 !k2 !k2.at",
+   "does": "k2.at=@day+3"
+  },
+  {
+   "when": "slates=1 slates.n<13 day>=@slates.paid",
+   "does": "water+12 slates.paid=@day+3 slates.n+1",
+   "said": "Twelve litres, in caps and a twist of cloth, from people who owe you on Doc Stitch's old slates."
+  }
+ ],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "Doc Stitch": [
+     {
+      "id": "k2_offer",
+      "opens": true,
+      "when": "k2.at day>=@k2.at !k2",
+      "words": "You again. Good. Look at this board. Fourteen slates. A hundred and sixty litres, owed me by people I've sewn shut, and not one of them has it. There's a convoy order for bandage and splints that wants eighty by the next sale, or half this town bleeds into rags. The old woman at the Block has offered eighty for the lot. Exactly eighty. She always knows the number.",
+      "answers": [
+       {
+        "words": "I will go round them, and ask.",
+        "next": "k2_gently",
+        "does": "k2=100 k2.how=1 trust+2 dark:6",
+        "log": "Went round Doc Stitch's fourteen slates, and asked. About sixty litres came in."
+       },
+       {
+        "words": "I will go round them, and not ask.",
+        "next": "k2_hard",
+        "does": "water+30 fear+3 trust-2 k2=100 k2.how=2 dark:6",
+        "log": "Collected Doc Stitch's slates hard. A hundred and ten litres came in, and thirty of them stayed with me."
+       },
+       {
+        "words": "I will buy the slates. Eighty litres.",
+        "needs": "water>=80",
+        "next": "k2_bought",
+        "does": "water-80 slates=1 slates.paid=@day+3 k2=100 k2.how=3",
+        "log": "Bought Doc Stitch's fourteen slates for eighty litres. Fourteen people owe me a hundred and sixty."
+       },
+       {
+        "words": "Not today."
+       }
+      ],
+      "ask": "Your board is full of slates."
+     },
+     {
+      "id": "k2_gently",
+      "words": "Sixty. From fourteen people who had nothing. I don't know what you said to them and I'd like to. I'll find the other twenty: there's a tooth in the freezer somebody will pay for. The order goes."
+     },
+     {
+      "id": "k2_hard",
+      "words": "A hundred and ten. I asked for eighty. ... Keep the thirty, I don't want to count it. The cart hand's sold his boots, did you know? And Abel's wife has pawned the stove. They'll be back on my table by winter with what that does to people. That's the trade. I patch what the collecting breaks."
+     },
+     {
+      "id": "k2_bought",
+      "words": "Eighty, and they're yours. Law 2: they owe you now, not me. One of them's a voice with no body that talks out of a wall, and I'd love to know how you mean to collect from that. Be slow with them. I was."
+     }
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "k2_ledger",
+      "opens": true,
+      "when": "k2.at day>=@k2.at !k2",
+      "words": "The surgeon's slates. Fourteen names. I have offered her eighty litres and she has not answered, because she knows what I do with names. She needs the eighty by the next sale. Carry my offer to her truck again, and say it as if it were your own idea. Ten litres.",
+      "answers": [
+       {
+        "words": "I will carry it.",
+        "next": "k2_carried",
+        "does": "water+10 st.chainmen+10 st.freetags-5 k2=100 k2.how=4",
+        "log": "Carried Mother Ledger's offer for Doc Stitch's slates. Fourteen new pages in the book."
+       },
+       {
+        "words": "No."
+       }
+      ],
+      "ask": "The surgeon's slates."
+     },
+     {
+      "id": "k2_carried",
+      "words": "She took it. They always do, in the end: the order has to go. Fourteen pages. After the price rises, five of them will be standing on that truck bed. I can tell you which five now, if you like. No? People never want to know."
+     }
+    ]
+   }
+  }
+ }
+}

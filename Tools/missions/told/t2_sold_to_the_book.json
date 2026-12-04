@@ -1,0 +1,20 @@
+{
+ "about": "The collar-maker: the rivet sold to Mother Ledger.",
+ "water": 10,
+ "marks": "t1=100 t1.how=3 brass=1 t2=2 t2.rivet=1",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Mother Ledger",
+   "say": [
+    "I am carrying something you would pay for.",
+    "Every collar Brass ever made"
+   ]
+  },
+  {
+   "expect": "t2=100 t2.how=4 brass=-3 water=160 st.chainmen=25"
+  }
+ ]
+}

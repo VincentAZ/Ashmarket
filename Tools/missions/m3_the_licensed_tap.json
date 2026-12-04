@@ -1,0 +1,91 @@
+{
+ "about": "The Pump's third piece of work at its windows, 'The licensed tap' (for-review/design/characters-and-vendor-quests.md, Part C, 5, Part 3). In the drought the window rations: one jug a tag a day. Meter Tolliver will license one private seller to run Tap 5, which serves the tarp fields and Rotgut Row, so that the anger there has somebody else to stand in front of. Buy the licence (150 L, or 80 L if Tolliver was pleased with how the half-price water ended): a partner, about 30 L every third day. Buy the licence and the lease on the grill-cart row (470 L, or 400 L): the owner, about 96 L every third day. Or refuse it in front of the queue, and sell a drum of the player's own water at the old price (100 L of it, and Heat 5: only the Pump sets the price): the Free Tags and the town think the better of it, and the Pump is an enemy. Marks: m3 (2 offered, 100 settled), tap (1 a partner, 2 the owner, -1 an enemy), tap.paid. CALLS THAT ARE MINE: the second part, the carts' meat, is not built, so this follows the first; nobody is turned away at the tap by the player's hand; taking the licence with what the player knows is not built.",
+ "key": "m3",
+ "name": "The licensed tap",
+ "faction": "",
+ "giver": "Meter Tolliver, by the price board at the Pump, in the drought, after Half price",
+ "steps": [
+  [
+   2,
+   "The licensed tap: Meter Tolliver will license one private seller to run Tap 5 in the drought. A hundred and fifty litres. Or less, if she was pleased with you."
+  ],
+  [
+   100,
+   "The licensed tap: settled."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "tap=1 day>=@tap.paid",
+   "does": "water+30 tap.paid=@day+3",
+   "said": "Tap five, under licence: thirty litres, the margin on three days of somebody else's thirst."
+  },
+  {
+   "when": "tap=2 day>=@tap.paid",
+   "does": "water+96 tap.paid=@day+3",
+   "said": "The grill-cart row and tap five: ninety-six litres. The awnings have your mark on them."
+  }
+ ],
+ "places": {
+  "The Pump": {
+   "lines": {
+    "Meter Tolliver": [
+     {
+      "id": "m3_offer",
+      "opens": true,
+      "when": "drought m1>=100 m1.how!=5 !m3",
+      "words": "One jug a tag a day, from this morning. There are five taps and I have clerks for three. Tap five serves the tarp fields and the Row, and that is where the anger is. The Boss will license one private seller to run it. They buy a tenth under the board and sell at the board, and they are the face the queue sees when the jug is refused. A hundred and fifty litres. I am told to say it is an opportunity.",
+      "answers": [
+       {
+        "words": "A hundred and fifty. The licence.",
+        "when": "m1.how!=6 m1.how!=1",
+        "needs": "water>=150",
+        "next": "m3_partner",
+        "does": "water-150 tap=1 tap.paid=@day+3 m3=100 st.pump+10",
+        "log": "Bought the licence for Tap 5: 150 L."
+       },
+       {
+        "words": "Eighty, you said, for somebody you were pleased with. The licence.",
+        "when": "m1.how=6|m1.how=1",
+        "needs": "water>=80",
+        "next": "m3_partner",
+        "does": "water-80 tap=1 tap.paid=@day+3 m3=100 st.pump+10",
+        "log": "Bought the licence for Tap 5: 80 L."
+       },
+       {
+        "words": "The licence, and the lease on the grill-cart row with it. Four hundred and seventy.",
+        "needs": "water>=470",
+        "next": "m3_owner",
+        "does": "water-470 tap=2 tap.paid=@day+3 m3=100 st.pump+10",
+        "log": "Bought the licence for Tap 5 and the lease on the grill-cart row: 470 L."
+       },
+       {
+        "words": "No. And I am standing a drum of my own at the end of your queue, at yesterday's price.",
+        "needs": "water>=100",
+        "next": "m3_refused",
+        "does": "water-100 tap=-1 m3=100 heat=5 st.freetags+20 st.pump-60 trust+5",
+        "log": "Refused the Pump's licence in front of the queue, and sold a drum of my own water at the old price. Only the Pump sets the price."
+       },
+       {
+        "words": "Not today."
+       }
+      ]
+     },
+     {
+      "id": "m3_partner",
+      "words": "Stamped. Tap five is open under licence: the Pipe will say so every morning, in those words, evenly. The queue has already got a name for it. They name everything. You will be turning people away by the second day. I would tell you it gets easier. I have never found that it does."
+     },
+     {
+      "id": "m3_owner",
+      "words": "The tap and the row. Then Tongs and seven cooks work under your mark, and when the meat is bad it is your name that is said at the back of the queue. I shall write the lease. The well is not in it. The well is never in it."
+     },
+     {
+      "id": "m3_refused",
+      "words": "Put that down. Put it... You cannot. Only the Pump sets... they are drinking it. Thirty people. At yesterday's price. I am to call the Wardens. I am calling the Wardens. I want you to know that I waited as long as I could before I called them."
+     }
+    ]
+   }
+  }
+ }
+}

@@ -491,7 +491,11 @@ float AGutGameMode::GetBlockPrice(const FGutStableFighter& Who) const
 float AGutGameMode::GetHirePay(const FGutStableFighter& Who) const
 {
 	// a back and a pair of legs: two litres for turning up, and more for whoever can carry more of it faster
-	return 2.0f + Who.Strength + FMath::FloorToFloat(Who.Speed * 0.5f);
+	// (in the drought a day's work pays fewer litres, as everything that floats does: numbers pass, "Day wages")
+	const UGutGameInstance* GameInstance = GetGutGameInstance();
+	const float Litre = GameInstance ? FMath::Max(GameInstance->GetPumpPrice(), 0.1f) : 1.0f;
+
+	return FMath::Max(1.0f, FMath::RoundToFloat((2.0f + Who.Strength + FMath::FloorToFloat(Who.Speed * 0.5f)) / Litre));
 }
 
 bool AGutGameMode::HireOutFighter(int32 FighterIndex)

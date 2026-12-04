@@ -1,0 +1,141 @@
+{
+ "about": "The Velvet Tin's second piece of work, 'Three nights' (for-review/design/characters-and-vendor-quests.md, Part C, 9, Part 2). Once the true figure is known, on each of three sale nights a collector comes to the house for whoever is due: Fennel (25 L) the first night; Clover and Dram (65 L between them) the second; Sorrel (120 L) the third. Each night, with Madam Corazon in the court: pay the entry, and that page is closed; hide them through the hatch in the back trailer (the Free Tags think the better of it); let the collector have them; or show him the door (10 L a head from the collector). Marks: v2 (2 the nights have begun, 100 over), v2.n (nights gone), v2.paid, v2.hid, v2.lost (how many were taken), v2.pointed. CALLS THAT ARE MINE: the three nights are three talks, and do not wait for sale nights; standing in for somebody in the cage under Law 4, and playing one of Corazon's cards on a leader, are not built; whoever is taken is still seen in the house.",
+ "key": "v2",
+ "name": "Three nights",
+ "faction": "",
+ "giver": "Madam Corazon, in the Velvet Tin's court, once the true figure is known",
+ "steps": [
+  [
+   2,
+   "Three nights: a collector comes to the Velvet Tin on each of three nights, for whoever is due. Madam Corazon, in the court, each night."
+  ],
+  [
+   100,
+   "Three nights: over."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Get the house through three nights",
+   "count": "v2.n",
+   "of": 3
+  }
+ ],
+ "always": [
+  {
+   "when": "v1=100 corazon>=0 !v2",
+   "does": "v2=2",
+   "said": "A collector has been seen in Tin Lane with a list. The first name on it is due tonight."
+  }
+ ],
+ "places": {
+  "The Velvet Tin": {
+   "lines": {
+    "Madam Corazon": [
+     {
+      "id": "v2_n1",
+      "opens": true,
+      "when": "v2=2 v2.n=0",
+      "words": "Tonight it is Fennel. Twenty-five litres, for a brother's funeral, two winters ago. She has paid it twice over in what the book calls interest. He is at the gate of the court now with his paper, corazon, and a rope over his arm, and she is behind the bar pretending to count glasses.",
+      "answers": [
+       {
+        "words": "I will pay it. (25 L)",
+        "needs": "water>=25",
+        "does": "water-25 v2.n+1 v2.paid+1 trust+1 (v2.n>=3)v2=100",
+        "log": "Paid Fennel's entry in the book, the first night: 25 L."
+       },
+       {
+        "words": "Through the hatch in the back trailer. The collector finds an empty bed.",
+        "does": "v2.n+1 v2.hid+1 st.freetags+5 (v2.n>=3)v2=100",
+        "log": "Put Fennel out through the hatch in the back trailer, the first night."
+       },
+       {
+        "words": "Let the collector have what is written.",
+        "does": "v2.n+1 v2.lost+1 (v2.n>=3)v2=100",
+        "log": "Let the collector take Fennel to the collector, the first night."
+       },
+       {
+        "words": "I will show him the right door myself. (10 L from the collector)",
+        "does": "water+10 st.chainmen+5 trust-3 v2.n+1 v2.lost+1 v2.pointed+1 (v2.n>=3)v2=100",
+        "log": "Pointed out Fennel to the collector, the first night."
+       },
+       {
+        "words": "I need a moment."
+       }
+      ]
+     },
+     {
+      "id": "v2_n2",
+      "opens": true,
+      "when": "v2=2 v2.n=1",
+      "words": "Tonight it is two. Clover, thirty litres. And Dram, who pours my bar, thirty-five: he has never told me what for. Sixty-five litres, or two of mine walk out of that gate on one rope. The house can stand to lose a girl. It cannot stand to lose the man who knows where everything is.",
+      "answers": [
+       {
+        "words": "I will pay it. (65 L)",
+        "needs": "water>=65",
+        "does": "water-65 v2.n+1 v2.paid+1 trust+1 (v2.n>=3)v2=100",
+        "log": "Paid Clover's and Dram's entries in the book, the second night: 65 L."
+       },
+       {
+        "words": "Through the hatch in the back trailer. The collector finds an empty bed.",
+        "does": "v2.n+1 v2.hid+1 st.freetags+5 (v2.n>=3)v2=100",
+        "log": "Put Clover and Dram out through the hatch in the back trailer, the second night."
+       },
+       {
+        "words": "Let the collector have what is written.",
+        "does": "v2.n+1 v2.lost+2 (v2.n>=3)v2=100",
+        "log": "Let the collector take Clover and Dram to the collector, the second night."
+       },
+       {
+        "words": "I will show him the right door myself. (20 L from the collector)",
+        "does": "water+20 st.chainmen+5 trust-3 v2.n+1 v2.lost+2 v2.pointed+1 (v2.n>=3)v2=100",
+        "log": "Pointed out Clover and Dram to the collector, the second night."
+       },
+       {
+        "words": "I need a moment."
+       }
+      ]
+     },
+     {
+      "id": "v2_n3",
+      "opens": true,
+      "when": "v2=2 v2.n=2",
+      "words": "Tonight it is Sorrel. A hundred and twenty litres. She was a cloth merchant with a stall and a name, and the whole of that is one line in the old woman's hand. They have sent three collectors for her, corazon, and one of them is carrying a collar already open.",
+      "answers": [
+       {
+        "words": "I will pay it. (120 L)",
+        "needs": "water>=120",
+        "does": "water-120 v2.n+1 v2.paid+1 trust+1 (v2.n>=3)v2=100",
+        "log": "Paid Sorrel's entry in the book, the third night: 120 L."
+       },
+       {
+        "words": "Through the hatch in the back trailer. The collector finds an empty bed.",
+        "does": "v2.n+1 v2.hid+1 st.freetags+5 (v2.n>=3)v2=100",
+        "log": "Put Sorrel out through the hatch in the back trailer, the third night."
+       },
+       {
+        "words": "Let the collector have what is written.",
+        "does": "v2.n+1 v2.lost+1 (v2.n>=3)v2=100",
+        "log": "Let the collector take Sorrel to the collectors, the third night."
+       },
+       {
+        "words": "I will show him the right door myself. (10 L from the collector)",
+        "does": "water+10 st.chainmen+5 trust-3 v2.n+1 v2.lost+1 v2.pointed+1 (v2.n>=3)v2=100",
+        "log": "Pointed out Sorrel to the collectors, the third night."
+       },
+       {
+        "words": "I need a moment."
+       }
+      ]
+     },
+     {
+      "id": "v2_after",
+      "opens": true,
+      "when": "v2=100 !v3",
+      "words": "Three nights. I have counted who is still under my roof. I count every morning. Tomorrow she calls the whole of it."
+     }
+    ]
+   }
+  }
+ }
+}

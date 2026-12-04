@@ -1,0 +1,42 @@
+{
+ "about": "Reserve: the skim joined, and paid three days on; then kept, for ten litres a sale.",
+ "water": 10,
+ "marks": "b1=100 b2=2",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "There's room in it for a friend",
+   "say": [
+    "Six litres a sale"
+   ]
+  },
+  {
+   "expect": "b2=3 b2.how=3"
+  },
+  {
+   "set": "b2.paid=0"
+  },
+  {
+   "expect": "water=16"
+  },
+  {
+   "talk": "Caller Strand",
+   "hears": "There's room in it for a friend",
+   "say": [
+    "I have read your book"
+   ]
+  },
+  {
+   "expect": "b2=100 b2.to=3"
+  },
+  {
+   "set": "b2.paid=0"
+  },
+  {
+   "expect": "water=26"
+  }
+ ]
+}

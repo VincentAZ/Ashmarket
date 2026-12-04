@@ -1,0 +1,43 @@
+{
+ "about": "The split: the fine paid as a loan against the container, and the take three days on.",
+ "water": 200,
+ "marks": "drought=1 dr1=100 dr2=100 dr4=100 h1=100 h2=100",
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Needle",
+   "say": [
+    "Somebody was shot at the gate in one of your coats.",
+    "I will talk to her"
+   ]
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Captain Voss",
+   "hears": "The twins sent you",
+   "say": [
+    "A hundred and fifty, as a loan"
+   ]
+  },
+  {
+   "expect": "h3=100 h3.how=3 plate=2 water=50"
+  },
+  {
+   "set": "plate.paid=0"
+  },
+  {
+   "expect": "water=134"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Needle",
+   "hears": "Seventy-five days"
+  }
+ ]
+}

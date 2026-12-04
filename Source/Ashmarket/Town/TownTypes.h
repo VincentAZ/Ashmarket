@@ -317,6 +317,14 @@ struct FTownPerson
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Person")
 	TArray<FName> Buys;
 
+	/** While this holds their stall is shut to the player ("dolores<0"): somebody who has been made an enemy of */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Person")
+	FString Shut;
+
+	/** While this holds they ask the player 15% less ("call>=1"): somebody the player is in business with */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Person")
+	FString Partner;
+
 	/** What they say. The talk begins at the first, or at a line that opens it (FTownLine::bOpens). */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Person")
 	TArray<FTownLine> Lines;

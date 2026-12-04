@@ -1613,6 +1613,43 @@
   "to_be_looked_at": [],
   "voice_id": "2ulUvMxQQi7ySmHwAVNX"
  },
+ "Rotgut Row/A go-between": {
+  "chosen": "2026-12-03",
+  "description": "American English, plain working speech. A man of about thirty who carries messages for people in hiding and trusts nobody. A quiet, quick, level tenor that gives nothing away. A natural, unpolished speaking voice.",
+  "first_said": "You're looking at me like somebody who's read a card. Sixty litres, for whoever makes the collars. That's all I carry: the question and the water. I don't know who asked. That's how it's kept. Have you a name for me? ... Show me. On this one, I've carried it a year. ... Christ. Like a bracelet. Eleven years of people in those, and it was one nail. The card comes down tonight.",
+  "generated_voice_id": "i54u5m41t4HBtNLCjauC",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.012,
+   "air": -13.26,
+   "background": 4.173,
+   "body": 0.437,
+   "coloration": 4.594,
+   "low": 0.437,
+   "nisqa": 4.865,
+   "note": 113.223,
+   "read_back": 1.0,
+   "roll": 8290.283,
+   "utmos": 4.387
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.016,
+   "air": -11.929,
+   "background": 4.224,
+   "body": 0.469,
+   "coloration": 4.618,
+   "low": 0.469,
+   "nisqa": 4.951,
+   "note": 96.873,
+   "read_back": 1.0,
+   "roll": 8947.046,
+   "utmos": 4.427
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "i54u5m41t4HBtNLCjauC"
+ },
  "Rotgut Row/A man with a bolt of cloth": {
   "chosen": "2026-12-03",
   "description": "American English, plain working speech. A man of about thirty-five trying to sell stolen goods and failing to sound easy about it. A light, hurried, wheedling voice that turns honest and scared. A natural, unpolished speaking voice.",

@@ -1,0 +1,81 @@
+{
+ "about": "The Block's third piece of work on the caller's side, 'The long lot, from the flatbed' (for-review/design/characters-and-vendor-quests.md, Part C, 7, Part 3). In the drought the first big sale is forty lots, and Caller Strand cannot call forty alone; and Mother Ledger has begun having his figures read back at her table. Call it beside him as second caller (30 L: a partner, about 8 L every third day; twenty people sold in the player's voice). Buy his concession before the sale (170 L, with the Chainmen at +20: the owner, about 25 L every third day). Or take the flatbed and call the reserves aloud, what each debt really was, so that the rail will not bid past it (half the lots go unsold; the town thinks the better of it, the Chainmen much the worse: an enemy). Marks: b3 (2 asked, 100 settled), flatbed (1 a partner, 2 the owner, -1 an enemy), flatbed.paid. CALLS THAT ARE MINE: it is settled in one talk, and not on the night itself; setting the running order and robbing the cash table are not built; what C4 and F4 do to it is not built.",
+ "key": "b3",
+ "name": "The long lot, from the flatbed",
+ "faction": "",
+ "giver": "Caller Strand, at the truck bed on Block Square, in the drought, after Reserve",
+ "steps": [
+  [
+   2,
+   "The long lot, from the flatbed: forty lots in one evening, and Caller Strand cannot call forty alone."
+  ],
+  [
+   100,
+   "The long lot, from the flatbed: settled."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "flatbed=1 day>=@flatbed.paid",
+   "does": "water+8 flatbed.paid=@day+3",
+   "said": "Eight litres from the Block: the second caller's part of a sale."
+  },
+  {
+   "when": "flatbed=2 day>=@flatbed.paid",
+   "does": "water+25 flatbed.paid=@day+3",
+   "said": "The caller's concession: twenty-five litres, a twentieth of every hammer. Mother Ledger has taken her fifth first."
+  }
+ ],
+ "places": {
+  "Block Square": {
+   "lines": {
+    "Caller Strand": [
+     {
+      "id": "b3_offer",
+      "opens": true,
+      "when": "drought b2>=100 strand>=0 !b3",
+      "words": "Forty. Forty lots in one evening, and one throat. She's having my figures read back at her table now, line for line, so I can't even call them fast. I need a second voice on this bed. You know the cards. You know what it is to stand here. Thirty litres, and twenty of them go under your call. Or buy me out of the whole night, if you've the water and she'll have you.",
+      "answers": [
+       {
+        "words": "I will call beside you.",
+        "next": "b3_second",
+        "does": "water+30 st.chainmen+25 st.freetags-12 trust-2 flatbed=1 flatbed.paid=@day+3 b3=100",
+        "log": "Called the long lot beside Strand, as second caller. Twenty people were sold in my voice."
+       },
+       {
+        "words": "A hundred and seventy litres. Your concession. I call it, and you stand down.",
+        "when": "st.chainmen>=20",
+        "needs": "water>=170",
+        "next": "b3_bought",
+        "does": "water-170 flatbed=2 flatbed.paid=@day+3 b3=100",
+        "log": "Bought Caller Strand's concession for 170 L. The order, the reserves and who may bid are mine."
+       },
+       {
+        "words": "Give me the bed. I will read them what each of these people really owes.",
+        "next": "b3_reserves",
+        "does": "st.chainmen-30 st.freetags+10 trust+4 flatbed=-1 b3=100",
+        "log": "Called the reserves aloud from the flatbed. The rail would not bid past what each debt was, and half the lots went unsold."
+       },
+       {
+        "words": "Not on that bed. Not again."
+       }
+      ]
+     },
+     {
+      "id": "b3_second",
+      "words": "Good! Breathe from low down, and never look at the lot, look at the rail. I'll bring you on by price. 'Sold on this very bed for forty, and look!' They love that. They'll bid just to be near it."
+     },
+     {
+      "id": "b3_bought",
+      "words": "A hundred and seventy. And she's passed it. Then it's your bed, your order, your reserves, and her fifth off the top whatever you do. You'll stand where you were sold and ask who'll start the bidding. I did it nineteen years. It never once felt like anything. I hope it does for you. I hope it doesn't."
+     },
+     {
+      "id": "b3_reserves",
+      "words": "Nine litres. Twelve. Fourteen, for soap! You're reading them the slips! Stop. They can hear what it is they're buying. Nobody bids past a debt. Half of them are going back to the pens unsold and she is looking straight at you. Get down. Get DOWN."
+     }
+    ]
+   }
+  }
+ }
+}

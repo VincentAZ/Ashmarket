@@ -1373,6 +1373,8 @@ def main():
 
         person.set_editor_property("sells", [unreal.Name(good) for good in entry.get("sells", [])])
         person.set_editor_property("buys", [unreal.Name(good) for good in entry.get("buys", [])])
+        person.set_editor_property("shut", entry.get("shut", ""))
+        person.set_editor_property("partner", entry.get("partner", ""))
 
         # a round they walk: each stop is [x, y], then how long they stand there, then which way they look while they do
         beat = []

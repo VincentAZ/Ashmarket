@@ -1,0 +1,188 @@
+{
+ "about": "Tooth & Trigger's second piece of work, 'The collar-maker' (for-review/design/characters-and-vendor-quests.md, Part C, 4, Part 2). Three days after the misfire is settled a contract comes through Brass's drawer from a Free Tags cell: 60 L for 'whoever makes the collars'. They do not know it is Brass. And Brass cannot answer it without saying what she has done: every collar she has made in eleven years has one soft rivet in the hinge, which a nail will push out. She says so only to somebody the misfire went her way with. The cell's go-between stands on Rotgut Row. Carry the truth to him (the contract is withdrawn; the Free Tags think the better of it; and the player can open a collar); or put him down (deed 'beat': 30 L from Brass and no thanks; a killing inside the walls is Heat 3); or take the contract (60 L; Brass is dead); or sell the rivet to Mother Ledger (150 L: Brass is collared, and chained to a Chainmen bench). Marks: t2 (2 asked, 100 done), t2.at, t2.rivet (the player has been shown), t2.how (1 the truth told, 2 the go-between put down, 3 the contract taken, 4 the rivet sold), brass (-2 dead, -3 on the Chainmen's bench), pick (a collar can be opened), took.between.out. CALLS THAT ARE MINE: Brass still stands at the truck when dead or sold, and says nothing; a collar opened in a third of the time is the mark 'pick' that the Free Tags' work already reads.",
+ "key": "t2",
+ "name": "The collar-maker",
+ "faction": "",
+ "giver": "Brass, at Tooth & Trigger on Main Street, three days after the misfire",
+ "steps": [
+  [
+   2,
+   "The collar-maker: a Free Tags cell has put sixty litres on 'whoever makes the collars'. They do not know it is Brass. Their go-between stands on Rotgut Row, by the cut to Pool Street."
+  ],
+  [
+   100,
+   "The collar-maker: done."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "t1>=100 brass>=0 !t2 !t2.at",
+   "does": "t2.at=@day+3"
+  },
+  {
+   "when": "t2=2 took.between.out=1",
+   "does": "t2=3 t2.how=2 st.chainmen+10 st.freetags-25",
+   "said": "The go-between is down in the cut. The contract dies with nobody to carry the answer.",
+   "log": "Put down the Free Tags' go-between, who carried the contract on the collar-maker."
+  },
+  {
+   "when": "t2=2 took.between.out=2",
+   "does": "t2=3 t2.how=2 st.chainmen+10 st.freetags-25 heat+3",
+   "said": "The go-between is dead in the cut, inside the walls. The contract dies with him.",
+   "log": "Killed the Free Tags' go-between, who carried the contract on the collar-maker."
+  },
+  {
+   "when": "t2=2 took.between.out=3",
+   "does": "took.between.out=0 took.between=0",
+   "said": "You come round in the cut. The go-between has gone to stand somewhere else for an hour."
+  }
+ ],
+ "places": {
+  "Main Street": {
+   "lines": {
+    "Brass": [
+     {
+      "id": "t2_offer",
+      "opens": true,
+      "when": "t2.at day>=@t2.at !t2 brass>=0",
+      "words": "Shut the drawer. This came through it last night, with sixty litres pinned to it. 'For whoever makes the collars.' From under the dam. They don't know who makes the collars. I make the collars. Eleven years, every neck in this town. I can't answer it, and I can't tell you why I can't.",
+      "answers": [
+       {
+        "words": "Tell me why.",
+        "when": "t1.how=2|t1.how=3",
+        "next": "t2_rivet",
+        "does": "t2=2 t2.rivet=1",
+        "log": "Brass showed me the rivet: every collar she has made opens with a nail."
+       },
+       {
+        "words": "I will see to their go-between.",
+        "does": "t2=2",
+        "log": "Took Brass's work: a contract on whoever makes the collars."
+       },
+       {
+        "words": "Not my trade."
+       }
+      ],
+      "ask": "Something came through your drawer."
+     },
+     {
+      "id": "t2_rivet",
+      "words": "Because you carried that barrel when you could have sworn against me. Here. This is a hinge. Four rivets: three steel, one lead, dipped to look the same. Push that one with a nail and the collar falls off like a bracelet. Every collar I've made since the flood year. Four thousand of them. I couldn't not make them. So I made them like that. Nobody knows. If the book ever knows, I'm on its bench with one of my own round my neck. Their go-between's on the Row, by the cut."
+     },
+     {
+      "id": "t2_waiting",
+      "opens": true,
+      "when": "t2=2",
+      "words": "The go-between's on the Row, by the cut to Pool Street. End it. I don't mind how. I mind that I don't mind."
+     },
+     {
+      "id": "t2_paid",
+      "opens": true,
+      "when": "t2=3",
+      "words": "It's ended. Thirty litres. I'd say thanks, but I know what it is you did, and so do you.",
+      "does": "water+30 t2=100",
+      "log": "Paid by Brass for ending the contract: 30 L."
+     },
+     {
+      "id": "t2_told",
+      "opens": true,
+      "when": "t2=100 t2.how=1",
+      "words": "A cell knows. And what a cell knows, travels. I've made my last quiet collar, I think. ... It was always going to be somebody. I'm glad it was a nail and not the book."
+     }
+    ]
+   }
+  },
+  "Rotgut Row": {
+   "people": [
+    {
+     "name": "A go-between",
+     "prompt": "Talk to the man by the cut",
+     "body": "Between",
+     "cloth": [
+      0.04,
+      0.04,
+      0.045
+     ],
+     "x": -40.4,
+     "y": 295.0,
+     "facing": 200,
+     "stand": "shift_r",
+     "taken": "took.between",
+     "fights": [
+      2,
+      3,
+      2,
+      3
+     ],
+     "when": "t2=2",
+     "lines": [
+      {
+       "id": "t2_between",
+       "opens": true,
+       "words": "You're looking at me like somebody who's read a card. Sixty litres, for whoever makes the collars. That's all I carry: the question and the water. I don't know who asked. That's how it's kept. Have you a name for me?",
+       "answers": [
+        {
+         "words": "I have something better than a name. A nail, and the fourth rivet.",
+         "when": "t2.rivet",
+         "next": "t2_truth",
+         "does": "st.freetags+20 pick=1 t2=100 t2.how=1",
+         "log": "Carried the truth of the fourth rivet to the Free Tags. The contract on the collar-maker is withdrawn."
+        },
+        {
+         "words": "Brass. At Tooth & Trigger. Sixty litres.",
+         "next": "t2_named",
+         "does": "water+60 brass=-2 heat+4 t2=100 t2.how=3 dark:6",
+         "log": "Took the Free Tags' contract. Brass, who made every collar in Ashmarket, is dead."
+        },
+        {
+         "words": "Nobody is answering that card. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "No name."
+        }
+       ]
+      },
+      {
+       "id": "t2_truth",
+       "words": "... Show me. On this one, I've carried it a year. ... Christ. Like a bracelet. Eleven years of people in those, and it was one nail. The card comes down tonight. And whoever she is, nobody under the dam will ever say her name, because nobody will ever be told it. Go."
+      },
+      {
+       "id": "t2_named",
+       "words": "The gunsmith. The old woman with the eight-fingered apprentice's blood on her step. Sixty. It'll be done before the bell. You'll not see me again, and you'll not want to."
+      }
+     ]
+    }
+   ]
+  },
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "t2_ledger",
+      "opens": true,
+      "when": "t2=2 t2.rivet",
+      "words": "You are carrying something. People who are carrying something stand a little to one side of it. Tell me what it is, and I shall tell you what it is worth.",
+      "answers": [
+       {
+        "words": "Every collar Brass ever made opens with a nail. The fourth rivet is lead.",
+        "next": "t2_sold",
+        "does": "water+150 st.chainmen+25 st.freetags-20 trust-5 brass=-3 t2=100 t2.how=4",
+        "log": "Sold the rivet to Mother Ledger: 150 L. Brass is collared, and chained to a Chainmen bench."
+       },
+       {
+        "words": "Nothing."
+       }
+      ],
+      "ask": "I am carrying something you would pay for."
+     },
+     {
+      "id": "t2_sold",
+      "words": "Four thousand collars. Eleven years. I have paid her for every one. ... A hundred and fifty litres, and it is cheap. She will make the next four thousand at my forge, with one of them on her own neck and a man watching the hinge. I shall not have her hurt. I never waste a smith."
+     }
+    ]
+   }
+  }
+ }
+}

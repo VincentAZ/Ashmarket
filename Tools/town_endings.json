@@ -150,6 +150,106 @@
      "words": "The last thing you saw of Ashmarket was the price board, doubled, and the Block's floodlights coming on."
     },
     {
+     "when": "call=1",
+     "words": "THE LAST CALL\n\nTwo fifths of it are still written in your name, on the inside of a cupboard door, where Dolores can see it. At last call she pings the seat-belt sign twice, and the bar drinks to the co-pilot."
+    },
+    {
+     "when": "call>=2",
+     "words": "THE LAST CALL\n\nThe regulars call it the Forty, after what its owner once fetched on the Block. It is not meant kindly, and it has stuck. Dolores still wears the four stripes, for a wage."
+    },
+    {
+     "when": "dolores<0",
+     "words": "THE LAST CALL\n\nThe landing story has a new verse, and you are in it. People new to Ashmarket have heard it before they have heard your name."
+    },
+    {
+     "when": "row=1",
+     "words": "ROTGUT ROW\n\nThere is a batch at Detention with your name on it. It is on every tab on the Row. It is not the good batch."
+    },
+    {
+     "when": "row=2",
+     "words": "ROTGUT ROW\n\nThe card table still stands in front of the bus, with three empty chairs. The Row has a landlord now. Drinkers touch the table on the way past."
+    },
+    {
+     "when": "row<0",
+     "words": "ROTGUT ROW\n\nThe destination board on the front of the bus has your name on it, and under it: NOT IN SERVICE."
+    },
+    {
+     "when": "plate=1",
+     "words": "HIDE & PLATE\n\nThe twins sew a small mark inside everything they cut for you. Their customers know it, and what it means that you carry it."
+    },
+    {
+     "when": "plate=2",
+     "words": "HIDE & PLATE\n\nThe twins count off their days at their own bench, under a debt they did not choose. Thread counts every morning."
+    },
+    {
+     "when": "plate<0",
+     "words": "HIDE & PLATE\n\nThere is one twin at the bench, wearing the magnet cuff and the bandolier both. The repair queue is twice as long, and people have started mending their own."
+    },
+    {
+     "when": "trigger=1",
+     "words": "TOOTH & TRIGGER\n\nThe lathe turns behind the truck from first light. Everything out of the drawer carries three casings, stamped small."
+    },
+    {
+     "when": "trigger=2",
+     "words": "TOOTH & TRIGGER\n\nBrass works to somebody's order again: the one thing her tag was bought to end. She has stopped test-firing behind the wall. One barrel in twenty is waiting for a hand."
+    },
+    {
+     "when": "trigger<0|brass=-3",
+     "words": "TOOTH & TRIGGER\n\nEvery collar fitted since is stamped with a small ruled page, and the fourth rivet is steel. People who got out before that day show their old collars as proof of when."
+    },
+    {
+     "when": "brass=-2",
+     "words": "TOOTH & TRIGGER\n\nThe truck is shuttered. Nobody in Ashmarket has learned to proof a barrel. They are learning now, a hand at a time."
+    },
+    {
+     "when": "truck=1",
+     "words": "DOC STITCH\n\nPeople you never met know who stood at the pens for three nights. Collectors nod to you in the street, which is worse."
+    },
+    {
+     "when": "truck=2",
+     "words": "DOC STITCH\n\nThe truck has a price list and an order of treatment. The people at the bottom of it are the ones who cannot pay. The jingle still plays. You could have fitted a switch."
+    },
+    {
+     "when": "truck<0",
+     "words": "DOC STITCH\n\nFour bare rectangles in the dust where the truck stood. The jar is in the pump house. People still wait beside the rectangles."
+    },
+    {
+     "when": "tap=1",
+     "words": "THE PUMP\n\nEvery morning the Pipe says, evenly: tap five is open under licence. The queue has its own name for it."
+    },
+    {
+     "when": "tap=2",
+     "words": "THE PUMP\n\nThe awnings on the grill-cart row carry your mark. When the meat is bad, it is your name that is said at the back of the queue."
+    },
+    {
+     "when": "tap<0",
+     "words": "THE PUMP\n\nEvery morning for a month the Pipe read: the Boss regrets that the price is up one cap, on account of one person. It gave the number of your tag."
+    },
+    {
+     "when": "flatbed=1",
+     "words": "THE BLOCK\n\nStrand brings on his second caller by price: sold on this very bed for forty, and look. Some of the people sold in your voice remember the voice."
+    },
+    {
+     "when": "flatbed=2",
+     "words": "THE BLOCK\n\nThe concession is yours: the order, the reserves, who may bid. You stood where you were sold, and asked who would start the bidding."
+    },
+    {
+     "when": "flatbed<0",
+     "words": "THE BLOCK\n\nThere is a board on the flatbed with the names of everybody who went back to the pens unsold the night the reserves were read. Against each one, a fine. Against each fine, your number."
+    },
+    {
+     "when": "tin=1",
+     "words": "THE VELVET TIN\n\nA third of the house is yours, and nothing is written. The lamp over the door is lit for you whatever the Wardens are calling you."
+    },
+    {
+     "when": "tin=2",
+     "words": "THE VELVET TIN\n\nThe deed is yours. Madam Corazon keeps the door of the house she spent nine years buying. Every leader with a favourite there assumes you have read their card."
+    },
+    {
+     "when": "tin<0",
+     "words": "THE VELVET TIN\n\nThe velvet came down within the week, and was sold as cloth. A Chainmen keeper sits at Corazon's desk. The catalogue was thrown out. People are entered by number."
+    },
+    {
      "when": "",
      "words": "At the counting table Mother Ledger turned to a clean page.\n\nThe Pipe read the morning price as the gate closed."
     }
@@ -264,6 +364,106 @@
      "words": "THE LAST CALL\n\nYour table is by the cockpit door. The jobs on the board are posted by the book now, in Margin's hand, and the clipped cards have stopped."
     },
     {
+     "when": "call=1",
+     "words": "THE LAST CALL\n\nTwo fifths of it are still written in your name, on the inside of a cupboard door, where Dolores can see it. At last call she pings the seat-belt sign twice, and the bar drinks to the co-pilot."
+    },
+    {
+     "when": "call>=2",
+     "words": "THE LAST CALL\n\nThe regulars call it the Forty, after what its owner once fetched on the Block. It is not meant kindly, and it has stuck. Dolores still wears the four stripes, for a wage."
+    },
+    {
+     "when": "dolores<0",
+     "words": "THE LAST CALL\n\nThe landing story has a new verse, and you are in it. People new to Ashmarket have heard it before they have heard your name."
+    },
+    {
+     "when": "row=1",
+     "words": "ROTGUT ROW\n\nThere is a batch at Detention with your name on it. It is on every tab on the Row. It is not the good batch."
+    },
+    {
+     "when": "row=2",
+     "words": "ROTGUT ROW\n\nThe card table still stands in front of the bus, with three empty chairs. The Row has a landlord now. Drinkers touch the table on the way past."
+    },
+    {
+     "when": "row<0",
+     "words": "ROTGUT ROW\n\nThe destination board on the front of the bus has your name on it, and under it: NOT IN SERVICE."
+    },
+    {
+     "when": "plate=1",
+     "words": "HIDE & PLATE\n\nThe twins sew a small mark inside everything they cut for you. Their customers know it, and what it means that you carry it."
+    },
+    {
+     "when": "plate=2",
+     "words": "HIDE & PLATE\n\nThe twins count off their days at their own bench, under a debt they did not choose. Thread counts every morning."
+    },
+    {
+     "when": "plate<0",
+     "words": "HIDE & PLATE\n\nThere is one twin at the bench, wearing the magnet cuff and the bandolier both. The repair queue is twice as long, and people have started mending their own."
+    },
+    {
+     "when": "trigger=1",
+     "words": "TOOTH & TRIGGER\n\nThe lathe turns behind the truck from first light. Everything out of the drawer carries three casings, stamped small."
+    },
+    {
+     "when": "trigger=2",
+     "words": "TOOTH & TRIGGER\n\nBrass works to somebody's order again: the one thing her tag was bought to end. She has stopped test-firing behind the wall. One barrel in twenty is waiting for a hand."
+    },
+    {
+     "when": "trigger<0|brass=-3",
+     "words": "TOOTH & TRIGGER\n\nEvery collar fitted since is stamped with a small ruled page, and the fourth rivet is steel. People who got out before that day show their old collars as proof of when."
+    },
+    {
+     "when": "brass=-2",
+     "words": "TOOTH & TRIGGER\n\nThe truck is shuttered. Nobody in Ashmarket has learned to proof a barrel. They are learning now, a hand at a time."
+    },
+    {
+     "when": "truck=1",
+     "words": "DOC STITCH\n\nPeople you never met know who stood at the pens for three nights. Collectors nod to you in the street, which is worse."
+    },
+    {
+     "when": "truck=2",
+     "words": "DOC STITCH\n\nThe truck has a price list and an order of treatment. The people at the bottom of it are the ones who cannot pay. The jingle still plays. You could have fitted a switch."
+    },
+    {
+     "when": "truck<0",
+     "words": "DOC STITCH\n\nFour bare rectangles in the dust where the truck stood. The jar is in the pump house. People still wait beside the rectangles."
+    },
+    {
+     "when": "tap=1",
+     "words": "THE PUMP\n\nEvery morning the Pipe says, evenly: tap five is open under licence. The queue has its own name for it."
+    },
+    {
+     "when": "tap=2",
+     "words": "THE PUMP\n\nThe awnings on the grill-cart row carry your mark. When the meat is bad, it is your name that is said at the back of the queue."
+    },
+    {
+     "when": "tap<0",
+     "words": "THE PUMP\n\nEvery morning for a month the Pipe read: the Boss regrets that the price is up one cap, on account of one person. It gave the number of your tag."
+    },
+    {
+     "when": "flatbed=1",
+     "words": "THE BLOCK\n\nStrand brings on his second caller by price: sold on this very bed for forty, and look. Some of the people sold in your voice remember the voice."
+    },
+    {
+     "when": "flatbed=2",
+     "words": "THE BLOCK\n\nThe concession is yours: the order, the reserves, who may bid. You stood where you were sold, and asked who would start the bidding."
+    },
+    {
+     "when": "flatbed<0",
+     "words": "THE BLOCK\n\nThere is a board on the flatbed with the names of everybody who went back to the pens unsold the night the reserves were read. Against each one, a fine. Against each fine, your number."
+    },
+    {
+     "when": "tin=1",
+     "words": "THE VELVET TIN\n\nA third of the house is yours, and nothing is written. The lamp over the door is lit for you whatever the Wardens are calling you."
+    },
+    {
+     "when": "tin=2",
+     "words": "THE VELVET TIN\n\nThe deed is yours. Madam Corazon keeps the door of the house she spent nine years buying. Every leader with a favourite there assumes you have read their card."
+    },
+    {
+     "when": "tin<0",
+     "words": "THE VELVET TIN\n\nThe velvet came down within the week, and was sold as cloth. A Chainmen keeper sits at Corazon's desk. The catalogue was thrown out. People are entered by number."
+    },
+    {
      "when": "",
      "words": "Every evening the floodlights come on over the Square, and somebody under them looks up at your seat to see what kind of evening it will be.\n\nYou decide. Every evening."
     }
@@ -356,6 +556,106 @@
     {
      "when": "",
      "words": "MOTHER LEDGER\n\nThey kept her. Only she and Margin can read her short hand, and Margin cannot read all of it. She sits at a clerk's desk with the book open in front of her, and reads it aloud, for whoever owns it this year."
+    },
+    {
+     "when": "call=1",
+     "words": "THE LAST CALL\n\nTwo fifths of it are still written in your name, on the inside of a cupboard door, where Dolores can see it. At last call she pings the seat-belt sign twice, and the bar drinks to the co-pilot."
+    },
+    {
+     "when": "call>=2",
+     "words": "THE LAST CALL\n\nThe regulars call it the Forty, after what its owner once fetched on the Block. It is not meant kindly, and it has stuck. Dolores still wears the four stripes, for a wage."
+    },
+    {
+     "when": "dolores<0",
+     "words": "THE LAST CALL\n\nThe landing story has a new verse, and you are in it. People new to Ashmarket have heard it before they have heard your name."
+    },
+    {
+     "when": "row=1",
+     "words": "ROTGUT ROW\n\nThere is a batch at Detention with your name on it. It is on every tab on the Row. It is not the good batch."
+    },
+    {
+     "when": "row=2",
+     "words": "ROTGUT ROW\n\nThe card table still stands in front of the bus, with three empty chairs. The Row has a landlord now. Drinkers touch the table on the way past."
+    },
+    {
+     "when": "row<0",
+     "words": "ROTGUT ROW\n\nThe destination board on the front of the bus has your name on it, and under it: NOT IN SERVICE."
+    },
+    {
+     "when": "plate=1",
+     "words": "HIDE & PLATE\n\nThe twins sew a small mark inside everything they cut for you. Their customers know it, and what it means that you carry it."
+    },
+    {
+     "when": "plate=2",
+     "words": "HIDE & PLATE\n\nThe twins count off their days at their own bench, under a debt they did not choose. Thread counts every morning."
+    },
+    {
+     "when": "plate<0",
+     "words": "HIDE & PLATE\n\nThere is one twin at the bench, wearing the magnet cuff and the bandolier both. The repair queue is twice as long, and people have started mending their own."
+    },
+    {
+     "when": "trigger=1",
+     "words": "TOOTH & TRIGGER\n\nThe lathe turns behind the truck from first light. Everything out of the drawer carries three casings, stamped small."
+    },
+    {
+     "when": "trigger=2",
+     "words": "TOOTH & TRIGGER\n\nBrass works to somebody's order again: the one thing her tag was bought to end. She has stopped test-firing behind the wall. One barrel in twenty is waiting for a hand."
+    },
+    {
+     "when": "trigger<0|brass=-3",
+     "words": "TOOTH & TRIGGER\n\nEvery collar fitted since is stamped with a small ruled page, and the fourth rivet is steel. People who got out before that day show their old collars as proof of when."
+    },
+    {
+     "when": "brass=-2",
+     "words": "TOOTH & TRIGGER\n\nThe truck is shuttered. Nobody in Ashmarket has learned to proof a barrel. They are learning now, a hand at a time."
+    },
+    {
+     "when": "truck=1",
+     "words": "DOC STITCH\n\nPeople you never met know who stood at the pens for three nights. Collectors nod to you in the street, which is worse."
+    },
+    {
+     "when": "truck=2",
+     "words": "DOC STITCH\n\nThe truck has a price list and an order of treatment. The people at the bottom of it are the ones who cannot pay. The jingle still plays. You could have fitted a switch."
+    },
+    {
+     "when": "truck<0",
+     "words": "DOC STITCH\n\nFour bare rectangles in the dust where the truck stood. The jar is in the pump house. People still wait beside the rectangles."
+    },
+    {
+     "when": "tap=1",
+     "words": "THE PUMP\n\nEvery morning the Pipe says, evenly: tap five is open under licence. The queue has its own name for it."
+    },
+    {
+     "when": "tap=2",
+     "words": "THE PUMP\n\nThe awnings on the grill-cart row carry your mark. When the meat is bad, it is your name that is said at the back of the queue."
+    },
+    {
+     "when": "tap<0",
+     "words": "THE PUMP\n\nEvery morning for a month the Pipe read: the Boss regrets that the price is up one cap, on account of one person. It gave the number of your tag."
+    },
+    {
+     "when": "flatbed=1",
+     "words": "THE BLOCK\n\nStrand brings on his second caller by price: sold on this very bed for forty, and look. Some of the people sold in your voice remember the voice."
+    },
+    {
+     "when": "flatbed=2",
+     "words": "THE BLOCK\n\nThe concession is yours: the order, the reserves, who may bid. You stood where you were sold, and asked who would start the bidding."
+    },
+    {
+     "when": "flatbed<0",
+     "words": "THE BLOCK\n\nThere is a board on the flatbed with the names of everybody who went back to the pens unsold the night the reserves were read. Against each one, a fine. Against each fine, your number."
+    },
+    {
+     "when": "tin=1",
+     "words": "THE VELVET TIN\n\nA third of the house is yours, and nothing is written. The lamp over the door is lit for you whatever the Wardens are calling you."
+    },
+    {
+     "when": "tin=2",
+     "words": "THE VELVET TIN\n\nThe deed is yours. Madam Corazon keeps the door of the house she spent nine years buying. Every leader with a favourite there assumes you have read their card."
+    },
+    {
+     "when": "tin<0",
+     "words": "THE VELVET TIN\n\nThe velvet came down within the week, and was sold as cloth. A Chainmen keeper sits at Corazon's desk. The catalogue was thrown out. People are entered by number."
     },
     {
      "when": "",
@@ -486,6 +786,106 @@
     {
      "when": "take.burned",
      "words": "MOTHER LEDGER\n\nShe watched it burn from the end of the table with her pen capped. Then she said the first name in it aloud, and the sum, and the date. She has not stopped."
+    },
+    {
+     "when": "call=1",
+     "words": "THE LAST CALL\n\nTwo fifths of it are still written in your name, on the inside of a cupboard door, where Dolores can see it. At last call she pings the seat-belt sign twice, and the bar drinks to the co-pilot."
+    },
+    {
+     "when": "call>=2",
+     "words": "THE LAST CALL\n\nThe regulars call it the Forty, after what its owner once fetched on the Block. It is not meant kindly, and it has stuck. Dolores still wears the four stripes, for a wage."
+    },
+    {
+     "when": "dolores<0",
+     "words": "THE LAST CALL\n\nThe landing story has a new verse, and you are in it. People new to Ashmarket have heard it before they have heard your name."
+    },
+    {
+     "when": "row=1",
+     "words": "ROTGUT ROW\n\nThere is a batch at Detention with your name on it. It is on every tab on the Row. It is not the good batch."
+    },
+    {
+     "when": "row=2",
+     "words": "ROTGUT ROW\n\nThe card table still stands in front of the bus, with three empty chairs. The Row has a landlord now. Drinkers touch the table on the way past."
+    },
+    {
+     "when": "row<0",
+     "words": "ROTGUT ROW\n\nThe destination board on the front of the bus has your name on it, and under it: NOT IN SERVICE."
+    },
+    {
+     "when": "plate=1",
+     "words": "HIDE & PLATE\n\nThe twins sew a small mark inside everything they cut for you. Their customers know it, and what it means that you carry it."
+    },
+    {
+     "when": "plate=2",
+     "words": "HIDE & PLATE\n\nThe twins count off their days at their own bench, under a debt they did not choose. Thread counts every morning."
+    },
+    {
+     "when": "plate<0",
+     "words": "HIDE & PLATE\n\nThere is one twin at the bench, wearing the magnet cuff and the bandolier both. The repair queue is twice as long, and people have started mending their own."
+    },
+    {
+     "when": "trigger=1",
+     "words": "TOOTH & TRIGGER\n\nThe lathe turns behind the truck from first light. Everything out of the drawer carries three casings, stamped small."
+    },
+    {
+     "when": "trigger=2",
+     "words": "TOOTH & TRIGGER\n\nBrass works to somebody's order again: the one thing her tag was bought to end. She has stopped test-firing behind the wall. One barrel in twenty is waiting for a hand."
+    },
+    {
+     "when": "trigger<0|brass=-3",
+     "words": "TOOTH & TRIGGER\n\nEvery collar fitted since is stamped with a small ruled page, and the fourth rivet is steel. People who got out before that day show their old collars as proof of when."
+    },
+    {
+     "when": "brass=-2",
+     "words": "TOOTH & TRIGGER\n\nThe truck is shuttered. Nobody in Ashmarket has learned to proof a barrel. They are learning now, a hand at a time."
+    },
+    {
+     "when": "truck=1",
+     "words": "DOC STITCH\n\nPeople you never met know who stood at the pens for three nights. Collectors nod to you in the street, which is worse."
+    },
+    {
+     "when": "truck=2",
+     "words": "DOC STITCH\n\nThe truck has a price list and an order of treatment. The people at the bottom of it are the ones who cannot pay. The jingle still plays. You could have fitted a switch."
+    },
+    {
+     "when": "truck<0",
+     "words": "DOC STITCH\n\nFour bare rectangles in the dust where the truck stood. The jar is in the pump house. People still wait beside the rectangles."
+    },
+    {
+     "when": "tap=1",
+     "words": "THE PUMP\n\nEvery morning the Pipe says, evenly: tap five is open under licence. The queue has its own name for it."
+    },
+    {
+     "when": "tap=2",
+     "words": "THE PUMP\n\nThe awnings on the grill-cart row carry your mark. When the meat is bad, it is your name that is said at the back of the queue."
+    },
+    {
+     "when": "tap<0",
+     "words": "THE PUMP\n\nEvery morning for a month the Pipe read: the Boss regrets that the price is up one cap, on account of one person. It gave the number of your tag."
+    },
+    {
+     "when": "flatbed=1",
+     "words": "THE BLOCK\n\nStrand brings on his second caller by price: sold on this very bed for forty, and look. Some of the people sold in your voice remember the voice."
+    },
+    {
+     "when": "flatbed=2",
+     "words": "THE BLOCK\n\nThe concession is yours: the order, the reserves, who may bid. You stood where you were sold, and asked who would start the bidding."
+    },
+    {
+     "when": "flatbed<0",
+     "words": "THE BLOCK\n\nThere is a board on the flatbed with the names of everybody who went back to the pens unsold the night the reserves were read. Against each one, a fine. Against each fine, your number."
+    },
+    {
+     "when": "tin=1",
+     "words": "THE VELVET TIN\n\nA third of the house is yours, and nothing is written. The lamp over the door is lit for you whatever the Wardens are calling you."
+    },
+    {
+     "when": "tin=2",
+     "words": "THE VELVET TIN\n\nThe deed is yours. Madam Corazon keeps the door of the house she spent nine years buying. Every leader with a favourite there assumes you have read their card."
+    },
+    {
+     "when": "tin<0",
+     "words": "THE VELVET TIN\n\nThe velvet came down within the week, and was sold as cloth. A Chainmen keeper sits at Corazon's desk. The catalogue was thrown out. People are entered by number."
     },
     {
      "when": "",

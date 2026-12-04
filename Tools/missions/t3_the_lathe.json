@@ -1,0 +1,130 @@
+{
+ "about": "Tooth & Trigger's third piece of work, 'The lathe' (for-review/design/characters-and-vendor-quests.md, Part C, 4, Part 3). In the drought, with Brass still free, a crew finds a working lathe and a reloading press in a machine shop in the Bones, on a Guild claim. The Guild wants 200 L for it, or a favour; and a Chainmen scrap crew is digging toward it from the next lot. Buy it with Brass (100 L each): a partner, about 10 L every third day. Pay the whole 200 L and hold the paper: the owner, about 135 L every third day, and Brass works to the player's order. Or tip the Chainmen's crew (50 L): the lathe goes to their forge, and Brass is an enemy. Marks: t3 (2 asked, 100 settled), trigger (1 a partner in the truck, 2 the owner, -1 an enemy), trigger.paid. CALLS THAT ARE MINE: the Guild's favour (a raider crew cleared off a claim) and the cart by night are not built; a third mod slot and cheaper reloads are not built.",
+ "key": "t3",
+ "name": "The lathe",
+ "faction": "",
+ "giver": "Brass, at Tooth & Trigger on Main Street, in the drought, after the collar-maker",
+ "steps": [
+  [
+   2,
+   "The lathe: there is a working lathe in a machine shop in the Bones, on a Guild claim. The Guildmaster wants two hundred litres for it. A Chainmen crew is digging toward it from the next lot."
+  ],
+  [
+   100,
+   "The lathe: settled."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "trigger=1 day>=@trigger.paid",
+   "does": "water+10 trigger.paid=@day+3",
+   "said": "Tooth & Trigger: ten litres, your part of the contract fees. The casings on the envelope are Brass's stamp."
+  },
+  {
+   "when": "trigger=2 day>=@trigger.paid",
+   "does": "water+135 trigger.paid=@day+3",
+   "said": "Tooth & Trigger's take: a hundred and thirty-five litres, and a list of every contract posted in town this week."
+  }
+ ],
+ "places": {
+  "Main Street": {
+   "lines": {
+    "Brass": [
+     {
+      "id": "t3_offer",
+      "opens": true,
+      "when": "drought t2>=100 brass>=0 !t3",
+      "words": "There's a lathe. In the Bones, in a machine shop on a Guild claim, under a fallen roof: dry, turning, with its chucks. And a reloading press beside it. I've made every gun in that drawer with a file and a treadle. With a lathe I could make them right. The Guildmaster wants two hundred for it. I have a hundred. And there's a Chainmen crew digging through from the next lot, because somebody at their forge can read a nameplate.",
+      "answers": [
+       {
+        "words": "I will talk to the Guildmaster.",
+        "does": "t3=2",
+        "log": "Took Brass's work: a lathe in the Bones, before the Chainmen dig through to it."
+       },
+       {
+        "words": "Not my trade."
+       }
+      ],
+      "ask": "You wanted a lathe."
+     },
+     {
+      "id": "t3_waiting",
+      "opens": true,
+      "when": "t3=2",
+      "words": "The Guildmaster, at the scale. Two hundred. Half of it's here under the bench, if you'll put the other half to it."
+     },
+     {
+      "id": "t3_partner",
+      "opens": true,
+      "when": "t3=100 trigger=1",
+      "words": "She's turning. Listen. That's a true bore, that is. Three casings on everything you carry out of here, from now. People will know whose stamp it is."
+     },
+     {
+      "id": "t3_owner",
+      "opens": true,
+      "when": "t3=100 trigger=2",
+      "words": "It's your lathe and it's your order book. I bought a tag eleven years ago so that nobody would ever say that to me again. Tell me what to make."
+     },
+     {
+      "id": "t3_enemy",
+      "opens": true,
+      "when": "t3=100 trigger<0",
+      "words": "It's at their forge. My lathe. They're cutting hard rivets on it. Every collar from now on. That was you."
+     }
+    ]
+   }
+  },
+  "The Scrappers' Yard": {
+   "lines": {
+    "Guildmaster Okafor-Reyes": [
+     {
+      "id": "t3_guild",
+      "opens": true,
+      "when": "t3=2",
+      "words": "The lathe on the Lakeshore claim. Yes. It is the Guild's by the mark, and the Guild does not turn barrels. Two hundred litres across the plate and it is whoever's paper says so. I would be quick. I can hear picks through the party wall.",
+      "answers": [
+       {
+        "words": "A hundred from me and a hundred from Brass. The paper is hers.",
+        "needs": "water>=100",
+        "does": "water-100 st.scrappers+5 trigger=1 trigger.paid=@day+3 t3=100",
+        "log": "Bought the lathe with Brass, a hundred litres each. I am a partner in Tooth & Trigger."
+       },
+       {
+        "words": "Two hundred, from me. The paper is mine.",
+        "needs": "water>=200",
+        "does": "water-200 st.scrappers+5 trigger=2 trigger.paid=@day+3 t3=100",
+        "log": "Bought the lathe outright, and hold the paper. Tooth & Trigger works to my order."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Harrow": [
+     {
+      "id": "t3_harrow",
+      "opens": true,
+      "when": "t3=2",
+      "words": "Our scrap crew in the Bones says they're a day off something with a nameplate. They'd be there tonight if they knew which wall. Fifty litres for which wall.",
+      "answers": [
+       {
+        "words": "The north wall, under the fallen roof.",
+        "does": "water+50 st.chainmen+15 st.scrappers-10 trust-3 brass=-1 trigger=-1 t3=100",
+        "log": "Told Harrow which wall. The lathe is at the Chainmen's forge."
+       },
+       {
+        "words": "I know nothing about a wall."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

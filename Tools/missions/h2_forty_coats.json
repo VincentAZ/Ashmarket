@@ -1,0 +1,151 @@
+{
+ "about": "Hide & Plate's second piece of work, 'Forty coats' (for-review/design/characters-and-vendor-quests.md, Part C, 3, Part 2). Three days after the short stock is made good, Captain Voss has ordered forty Warden coats with a new lining, a pattern meant to show up fakes. Needle wants them carried to her, clean. Thread asks, away from the bench, that two coats and a tracing of the lining be lost on the way, to the Free Tags. Deliver all forty (20 L); lose two and the tracing (20 L, and the Free Tags think the better of it); tell Voss what Thread asked (40 L: Thread is arrested, and is a lot at the next sale); or tell Needle (30 L to forget it). Marks: h2 (2 the coats are to be carried, 100 delivered), h2.at, h2.lose (Thread has been promised), h2.how (1 all forty, 2 two lost, 3 Voss told), h2.told (Needle told), thread (1 arrested). CALLS THAT ARE MINE: old fakes showing at the gate, a Warden disguise holding at half the distance and the twins not speaking are said and not built; Thread arrested still stands at the machine.",
+ "key": "h2",
+ "name": "Forty coats",
+ "faction": "",
+ "giver": "Needle, at Hide & Plate on Main Street, three days after the short stock",
+ "steps": [
+  [
+   2,
+   "Forty coats: forty Warden coats with a new lining are to be carried from Hide & Plate to Captain Voss, at the Velvet Tin. Thread, at the machine, wants a word first."
+  ],
+  [
+   100,
+   "Forty coats: delivered."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "h1>=100 !h2 !h2.at",
+   "does": "h2.at=@day+3"
+  },
+  {
+   "when": "h2.at day>=@h2.at !h2 !h2.ready !voss",
+   "does": "h2.ready=1"
+  }
+ ],
+ "places": {
+  "Main Street": {
+   "lines": {
+    "Needle": [
+     {
+      "id": "h2_offer",
+      "opens": true,
+      "when": "h2.ready !h2",
+      "words": "Forty coats, bundled in tens. The Captain's order, with her new lining: a weave in the sleeve that only shows when you turn the cuff. It's to catch the fakes. I don't ask what happens to somebody in a fake. I cut cloth. Carry them to her table at the Tin, count them out in front of her, and there's twenty litres. Forty. Not thirty-nine.",
+      "answers": [
+       {
+        "words": "Forty. I will carry them.",
+        "does": "h2=2",
+        "log": "Took forty Warden coats from Hide & Plate, to carry to Captain Voss."
+       },
+       {
+        "words": "Find another back."
+       }
+      ],
+      "ask": "You have coats bundled for somebody."
+     },
+     {
+      "id": "h2_tell",
+      "opens": true,
+      "when": "h2=2 h2.lose !h2.told",
+      "words": "Still here? They'll not walk to the Tin by themselves.",
+      "answers": [
+       {
+        "words": "Thread asked me to lose two of them, and a tracing of the lining.",
+        "next": "h2_needle_knows",
+        "does": "water+30 h2.told=1 h2.lose=0",
+        "log": "Told Needle what Thread asked. Thirty litres to forget it."
+       },
+       {
+        "words": "I am going."
+       }
+      ],
+      "ask": "Something about these coats."
+     },
+     {
+      "id": "h2_needle_knows",
+      "words": "... She would. She's been sewing for the people under the dam since the flood year and thinks I can't count thread. Thirty litres. You didn't hear it and I didn't hear you. Forty coats go to that table. And she and I are going to have a very quiet week."
+     },
+     {
+      "id": "h2_waiting",
+      "opens": true,
+      "when": "h2=2 !h2.lose",
+      "words": "Forty. To the Captain's table. Count them out where she can see."
+     }
+    ],
+    "Thread": [
+     {
+      "id": "h2_thread",
+      "opens": true,
+      "when": "h2=2 !h2.lose !h2.told",
+      "words": "Wait. While she's at the front. That lining is going to get people killed: everybody who walks out of that gate in one of our old coats. I've traced the weave. It's in this bundle, folded in the tenth coat. If two coats and that paper went missing between here and the Tin, I know who'd find them. She'll count thirty-eight. She won't say anything. She never does.",
+      "answers": [
+       {
+        "words": "Two coats and the tracing. They will go missing.",
+        "does": "h2.lose=1",
+        "log": "Promised Thread to lose two Warden coats and a tracing of the new lining, to the Free Tags."
+       },
+       {
+        "words": "Forty means forty."
+       }
+      ]
+     },
+     {
+      "id": "h2_thread_thanks",
+      "opens": true,
+      "when": "h2=2 h2.lose",
+      "words": "Down the hatch behind Detention, or to anybody on the Row with a clipped card. They'll know what it is. Go on, before she turns round."
+     }
+    ]
+   }
+  },
+  "The Velvet Tin": {
+   "lines": {
+    "Captain Voss": [
+     {
+      "id": "h2_voss",
+      "opens": true,
+      "when": "h2=2",
+      "words": "The coats. Put them down. I'll watch you count.",
+      "answers": [
+       {
+        "words": "Forty.",
+        "when": "!h2.lose",
+        "next": "h2_forty",
+        "does": "water+20 st.wardens+10 st.freetags-5 h2=100 h2.how=1",
+        "log": "Delivered forty Warden coats to Captain Voss. Every old fake now shows at the gate."
+       },
+       {
+        "words": "Thirty-eight. Two were short at the bench.",
+        "when": "h2.lose",
+        "next": "h2_short",
+        "does": "water+20 st.freetags+15 h2=100 h2.how=2",
+        "log": "Delivered thirty-eight Warden coats to Captain Voss. Two, and a tracing of the lining, went to the Free Tags."
+       },
+       {
+        "words": "Forty. And one of the twins asked me to lose two, with a tracing of your lining.",
+        "next": "h2_told",
+        "does": "water+40 st.wardens+20 st.freetags-15 trust-3 thread=1 h2=100 h2.how=3 h2.lose=0",
+        "log": "Told Captain Voss what Thread asked. Thread is arrested, and will be a lot at the next sale."
+       }
+      ]
+     },
+     {
+      "id": "h2_forty",
+      "words": "Forty. Turn a cuff. ... There. Any coat at my gate without that in the sleeve, from tonight, has somebody in it who isn't mine. Twenty litres. Tell the twins the lining is very fine work."
+     },
+     {
+      "id": "h2_short",
+      "words": "Thirty-eight. Short at the bench. ... I'll pay for forty and I'll remember thirty-eight. Tell the one who cuts that I can count. I don't need to tell the one who sews."
+     },
+     {
+      "id": "h2_told",
+      "words": "Did she. The quiet one. I'd have said the other, if I'd had to say. Forty litres. She'll be at the desk by the bell and on the truck bed by the third night. A seamstress fetches a good price. Her sister can bid."
+     }
+    ]
+   }
+  }
+ }
+}

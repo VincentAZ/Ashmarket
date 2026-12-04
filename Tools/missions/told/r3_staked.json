@@ -1,0 +1,36 @@
+{
+ "about": "Turnover night: Mash staked, the deck marked and not seen: a partner in Detention, paid three days on.",
+ "water": 100,
+ "marks": "r1=100 r2=100 r3.at=1",
+ "steps": [
+  {
+   "place": "Rotgut Row"
+  },
+  {
+   "expect": "r3=2"
+  },
+  {
+   "thrown": 3
+  },
+  {
+   "talk": "Mash",
+   "hears": "Turnover",
+   "say": [
+    "Eighty-eight litres"
+   ]
+  },
+  {
+   "expect": "r3=100 row=1 water=12"
+  },
+  {
+   "set": "row.paid=0"
+  },
+  {
+   "expect": "water=26"
+  },
+  {
+   "talk": "Mash",
+   "hears": "a batch with your name on it"
+  }
+ ]
+}

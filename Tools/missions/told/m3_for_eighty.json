@@ -1,0 +1,26 @@
+{
+ "about": "The licensed tap: bought for eighty by somebody Tolliver was pleased with, and its margin three days on.",
+ "water": 100,
+ "marks": "drought=1 dr1=100 dr2=100 dr4=100 p1=100 p2=100 m1=100 m1.how=6",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "The price is on the board",
+   "say": [
+    "Eighty, you said"
+   ]
+  },
+  {
+   "expect": "m3=100 tap=1 water=20"
+  },
+  {
+   "set": "tap.paid=0"
+  },
+  {
+   "expect": "water=50"
+  }
+ ]
+}

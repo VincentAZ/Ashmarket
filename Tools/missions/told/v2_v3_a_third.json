@@ -1,0 +1,59 @@
+{
+ "about": "Three nights: Fennel paid for, Clover and Dram hidden, Sorrel let go; and then the debt paid for a third of the house.",
+ "water": 500,
+ "marks": "v1=100",
+ "steps": [
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "expect": "v2=2"
+  },
+  {
+   "talk": "Madam Corazon",
+   "hears": "Tonight it is Fennel",
+   "say": [
+    "I will pay it"
+   ]
+  },
+  {
+   "expect": "v2.n=1 water=475"
+  },
+  {
+   "talk": "Madam Corazon",
+   "hears": "Tonight it is two",
+   "say": [
+    "Through the hatch"
+   ]
+  },
+  {
+   "expect": "v2.n=2 v2.hid=1 st.freetags=5"
+  },
+  {
+   "talk": "Madam Corazon",
+   "hears": "Tonight it is Sorrel",
+   "say": [
+    "Let the collector have"
+   ]
+  },
+  {
+   "expect": "v2=100 v2.lost=1 v3=2"
+  },
+  {
+   "talk": "Madam Corazon",
+   "hears": "You have read the gate",
+   "say": [
+    "Three hundred and sixty. The debt is paid"
+   ]
+  },
+  {
+   "expect": "v3=100 tin=1 water=115"
+  },
+  {
+   "set": "tin.paid=0"
+  },
+  {
+   "expect": "water=215"
+  }
+ ]
+}
