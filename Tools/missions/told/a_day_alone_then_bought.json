@@ -1,0 +1,35 @@
+{
+ "about": "The clock, for somebody with no yard who then buys: two nights are slept in the cells, and the first person bought at the Block (Calloway, bid for and won) does not turn the day back or count those nights twice. (Build 28 counted them twice.) With one purse, as the game is played: with three, somebody with no yard holds only the yard's stake at the Block.",
+ "water": 400,
+ "purse": true,
+ "marks": "c1=100 c2=100 c3=2",
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "expect": "days.alone=2 day=3 owns=0 water=400"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "put_up": "calloway"
+  },
+  {
+   "bid": 40
+  },
+  {
+   "hammer": true
+  },
+  {
+   "expect": "held.calloway owns=1 day=3 days.alone=0 water<400"
+  }
+ ]
+}

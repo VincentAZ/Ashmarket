@@ -27,7 +27,7 @@
  *                        put up and bid for, and what the town's marks must then be. So a piece of work written as
  *                        words in a list (Tools/missions/) is tested by words in a list, with no code of its own.
  *
- *      {"about": "...", "water": 40, "marks": "c1=100 st.chainmen=10", "owner": false, "steps": [
+ *      {"about": "...", "water": 40, "marks": "c1=100 st.chainmen=10", "owner": false, "purse": false, "steps": [
  *        {"place": "Block Square"},
  *        {"talk": "Harrow", "hears": "three slips", "say": ["I will close them"]},      "when": "c1" picks among namesakes; "off": [x, y] cm
  *        {"expect": "c1=2 water>=10"},  {"here": "Weir"},  {"gone": "Weir"},
@@ -131,7 +131,25 @@ namespace ToldTests
 		FGutNeeds Needs;
 		TOptional<bool> Forced;
 		bool bKept = false;
+
+		// with one purse (-GutToldOnePurse): the gambler's own water, and whether the tests shared water before
+		FGutWindowState Window;
+		bool bShared = false;
+		bool bOnePurse = false;
 	};
+
+	/**
+	 *  -GutToldOnePurse plays every list with ONE purse, as the game itself is played since 21 November. The tests are
+	 *  run with three (UGutGameInstance::ShareWater does nothing under them unless it is asked to), which is how somebody
+	 *  with 300 L came to be read at the Block as holding 70 (the audit of 30 November, A). Run the lists both ways:
+	 *      GUT_ARGS=-GutToldOnePurse GUT_TESTS=Ashmarket.Town.Told Tools/run_gut_tests.sh
+	 */
+	static bool IsOnePurse()
+	{
+		static const bool bAsked = FParse::Param(FCommandLine::Get(), TEXT("GutToldOnePurse"));
+
+		return bAsked;
+	}
 
 	class FPutBack : public IAutomationLatentCommand
 	{
@@ -154,6 +172,13 @@ namespace ToldTests
 				Run->Needs = Was->Needs;
 				Run->Taking = FGutTaking();
 				Run->bStreetForced = Was->Forced;
+
+				if (Was->bOnePurse)
+				{
+					Run->Window = Was->Window;
+					Run->bSharesWaterInTests = Was->bShared;
+					Run->ForgetPurse();
+				}
 			}
 
 			if (ATownGameMode* Town = TownTests::GetTown())
@@ -246,6 +271,21 @@ bool FTownToldTest::RunTest(const FString& Parameters)
 	{
 		Run->bLadderStarted = true;
 		Run->Ladder.Water = Water;
+	}
+
+	// one purse, holding what the list says the player holds and nothing else: for every list when it is asked for on
+	// the command line, and for a list that says "purse": true whenever it is run (somebody with no yard holds only the
+	// yard's stake at the Block with three purses, and cannot be made to buy there)
+	if (ToldTests::IsOnePurse() || (List->HasField(TEXT("purse")) && List->GetBoolField(TEXT("purse"))))
+	{
+		Was->Window = Run->Window;
+		Was->bShared = Run->bSharesWaterInTests;
+		Was->bOnePurse = true;
+
+		Run->Window = FGutWindowState();
+		Run->ForgetPurse();
+		Run->bSharesWaterInTests = true;
+		Run->ShareWater();
 	}
 
 	const auto SetMarks = [](UGutGameInstance* Into, const FString& Marks)
