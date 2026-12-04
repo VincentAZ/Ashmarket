@@ -523,6 +523,19 @@
   },
   "The Pump/Tongs": {
    "design": "American English, plain working speech. A street cook of about forty-five who runs a row of grill carts. A warm, loud, hoarse voice made for calling orders, gone tight and defensive. A natural, unpolished speaking voice."
+  },
+  "Pool Street/Sable": {
+   "design": "American English, plain working speech. A woman of thirty who was a tracker and a pit fighter. Quiet, short, practical. A low, dry, even voice with no waste in it, giving instructions rather than feelings, and tired. A natural, unpolished speaking voice.",
+   "design_text": "Drink half. Half now, half when you wake up. If you wake up, the plan is working. Don't learn their names. I learned yours, and look where that has got us."
+  },
+  "Under the Dam/Sable": {
+   "same_as": "Pool Street/Sable"
+  },
+  "Block Square/Sable": {
+   "same_as": "Pool Street/Sable"
+  },
+  "The Bones/Nell Dace": {
+   "design": "American English, plain working speech. A winch hand of about thirty, strong, used to shouting over a cable drum. A clear, rough, direct voice that goes very quiet and careful when she is afraid of the answer. A natural, unpolished speaking voice."
   }
  },
  "format_about": "Uncompressed, 44.1 kHz: each line is a WAV. 'mp3_44100_128' is what any plan allows, and makes MP3s.",

@@ -1,0 +1,20 @@
+{
+ "place": "The Pump",
+ "marks": "g2=2",
+ "views": [
+  {
+   "name": "sable_the_pump_tongs",
+   "from": [
+    -139.4,
+    33.3,
+    3.4
+   ],
+   "at": [
+    -136.4,
+    34.4,
+    3.1
+   ],
+   "fov": 50
+  }
+ ]
+}

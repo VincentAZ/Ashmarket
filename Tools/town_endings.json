@@ -30,16 +30,32 @@
      "words": "THE GUT\n\nHam Rask got his water from the gate sergeant in a sealed drum, counted it twice, and said you were the only investment that ever paid out and then walked. He sounded proud. He was not."
     },
     {
-     "when": "sable=2 x1.bill<3",
-     "words": "SABLE\n\nSable, who would not finish you, is still in Ashmarket. Nobody told Sable you were going. Sable knew."
+     "when": "sable=1 sab.dace!=1",
+     "words": "SABLE\n\nOver the betting window there is a machete on two nails. And at Ridgeline's winch, in the Bones, a woman has thirty litres saved for a tag, and nobody to hang it on."
     },
     {
-     "when": "sable=2 x1.bill>=3",
-     "words": "SABLE\n\nSable signed as surety for your bill, the night of the third fight. Sable is paying it. There is a card up for Friday with Sable's name on it, and yours is not on it."
+     "when": "sable=1 sab.dace=1",
+     "words": "SABLE\n\nOver the betting window there is a machete on two nails. Nell Dace knows whose hand put its owner down. She was told to her face. She gave the thirty litres away."
     },
     {
-     "when": "sable=1",
-     "words": "Over the betting window there is a machete on two nails. Ham Rask tells every new buyer whose it was, and who put its owner down, and where that one went."
+     "when": "sable=2 sab.side=1 x1.bill<3",
+     "words": "SABLE\n\nSable was at the tunnel door, counting four people through. Then she looked at the gate. With your bill paid she walked out beside you, as far as the Bones, where somebody was waiting at a winch."
+    },
+    {
+     "when": "sable=2 sab.side=1 x1.bill>=3",
+     "words": "SABLE\n\nSable was at the tunnel door, counting four people through. Then she looked at the gate. She signed as surety for your bill, and you left it on the book. She is paying it, from under the dam, a cap at a time."
+    },
+    {
+     "when": "sable=2 sab.side=2 x1.bill>=3",
+     "words": "SABLE\n\nSable, in a collector's coat, signed as surety for your bill. It is hers now. She walks it off at four litres a walk, and every door she knocks at is one more she can thank you for."
+    },
+    {
+     "when": "sable=2 sab.side=2 x1.bill<3",
+     "words": "SABLE\n\nSable, in a collector's coat, was reading a slip at somebody's door as you passed. She did not look up. She knew the step."
+    },
+    {
+     "when": "sable=2 !sab.side",
+     "words": "SABLE\n\nSable, who would not finish you, was still standing outside the fighters' door, working out what she thought of you. You never asked."
     },
     {
      "when": "dr4.how=1",
@@ -308,12 +324,20 @@
      "words": "THE GUT\n\nThe Gut pays the book double what it paid her. Ham Rask pays it on the day, to the litre, and tells the story of the forty litres to anyone who will listen."
     },
     {
-     "when": "sable=2",
-     "words": "SABLE\n\nYou sent Sable water, the week after the count. It came back, the seal unbroken. Sable is on the other side of the book now, and you are the book."
+     "when": "sable=1",
+     "words": "SABLE\n\nHam Rask took the machete down from over the betting window, and sent it to you wrapped in a clean cloth, as a gift for the new office. You have not unwrapped it."
     },
     {
-     "when": "sable=1",
-     "words": "Ham Rask took the machete down from over the betting window, and sent it to you wrapped in a clean cloth, as a gift for the new office. You have not unwrapped it."
+     "when": "sable=2 sab.side=1",
+     "words": "SABLE\n\nSable came up from under the dam once, and left a sealed cap on a cord lying on the book. 'I didn't keep you alive for this.' Then she went back down."
+    },
+    {
+     "when": "sable=2 sab.side=2",
+     "words": "SABLE\n\nSable is your chief collector. She is the best tracker the book has ever had. She has never once called you by a name."
+    },
+    {
+     "when": "sable=2 !sab.side",
+     "words": "SABLE\n\nSable is a line in your book now: sixty litres, to Ham Rask, for a kill the crowd did not get. It is in your hand to strike. You have not decided."
     },
     {
      "when": "take.page=1",
@@ -546,12 +570,20 @@
      "words": "THE GUT\n\nSentences are served there now. The crowd has thinned. Ham Rask pays whoever holds the book, and tells the story of the forty litres to anyone who will listen."
     },
     {
-     "when": "sable=2",
-     "words": "SABLE\n\nOne of the people on the road behind your cart was Sable. Sable did not drop back when the drums came off. Sable was not following the water."
+     "when": "sable=1",
+     "words": "SABLE\n\nThe machete stays on its two nails over the betting window. It belonged to somebody who kept you alive, once."
     },
     {
-     "when": "sable=1",
-     "words": "The machete stays on its two nails over the betting window. It belonged to somebody who kept you alive, once."
+     "when": "sable=2 sab.side=1",
+     "words": "SABLE\n\nSable was at the gate when you went out rich. She said nothing and did not move aside. She was one of the people on the road behind your cart, and she did not drop back when the drums came off. She was not following the water."
+    },
+    {
+     "when": "sable=2 sab.side=2",
+     "words": "SABLE\n\nSable was at the gate when you went out rich. She said nothing and did not move aside. Then she led the chase on the Flats. She found you once. She found the cart in an hour."
+    },
+    {
+     "when": "sable=2 !sab.side",
+     "words": "SABLE\n\nSable was at the gate when you went out rich. She said nothing, and did not move aside."
     },
     {
      "when": "",
@@ -768,12 +800,20 @@
      "words": "THE GUT\n\nHam Rask's bills are ash. He opened the next night anyway, with volunteers, and took water at the door. Nobody is sent in for a debt. There are no debts."
     },
     {
-     "when": "sable=2",
-     "words": "SABLE\n\nThe sixty litres Sable signed for burned with everything else. Sable owes nobody, for the first time since the cell. So do you."
+     "when": "sable=1",
+     "words": "SABLE\n\nIn the riot somebody took the machete down from over the betting window. Nobody saw who. The two nails are still there."
     },
     {
-     "when": "sable=1",
-     "words": "In the riot somebody took the machete down from over the betting window. Nobody saw who. The two nails are still there."
+     "when": "sable=2 sab.side=1",
+     "words": "SABLE\n\nSable carried the fire through the tunnels in a tin, and held the truck line while the bolts were cut. In the morning she led forty people out by the gate. The sixty litres she signed for burned with everything else."
+    },
+    {
+     "when": "sable=2 sab.side=2",
+     "words": "SABLE\n\nSable was at the foot of the stair, in a collector's coat. She did not shout either. Afterwards she stood a long time looking at what was left of the book, and then took the coat off, and left it there."
+    },
+    {
+     "when": "sable=2 !sab.side",
+     "words": "SABLE\n\nThe sixty litres Sable signed for burned with everything else. She owes nobody, for the first time since the cell. So do you."
     },
     {
      "when": "ledger=5",

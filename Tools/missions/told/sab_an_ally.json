@@ -1,0 +1,48 @@
+{
+ "about": "Sable met outside the Gut by somebody she spared: two kind answers of three make her an ally, who goes under the dam; and with the town's trust she says what she has not said.",
+ "water": 30,
+ "marks": "hatch=1 sable.test=2",
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "here": "Sable"
+  },
+  {
+   "talk": "Sable",
+   "hears": "Sixty litres",
+   "say": [
+    "You gave me half your water",
+    "Nothing that matters now",
+    "Here is ten against it"
+   ]
+  },
+  {
+   "expect": "sab.bond=2 sab.side=1 water=20 st.freetags=5"
+  },
+  {
+   "gone": "Sable"
+  },
+  {
+   "place": "Under the Dam"
+  },
+  {
+   "talk": "Sable",
+   "hears": "You shouldn't either"
+  },
+  {
+   "set": "trust+12"
+  },
+  {
+   "talk": "Sable",
+   "hears": "I'm going to say a thing once",
+   "say": [
+    "I know what the water was for"
+   ]
+  },
+  {
+   "expect": "sab.told=1"
+  }
+ ]
+}

@@ -73,6 +73,7 @@
  ],
 
  "things": [
+  {"model": "main_lantern", "x": -138.2, "y": 35.2, "yaw": 70, "light": {"candela": 1300, "reach": 7, "colour": "lantern", "off": 0.2, "size": 0.1, "shadows": true, "note": "a lantern on the ground by the grill carts"}},
   {"model": "pump_sale_window", "x": -156.0, "y": 16.05, "yaw": 270, "note": "the west window"},
   {"model": "pump_sale_window", "x": -150.0, "y": 16.05, "yaw": 270, "note": "the middle window"},
   {"model": "pump_sale_window", "x": -144.0, "y": 16.05, "yaw": 270, "note": "the east window"},

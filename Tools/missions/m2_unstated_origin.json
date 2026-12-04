@@ -42,7 +42,7 @@
      "y": 34.4,
      "facing": 250,
      "stand": "hips",
-     "when": "m2=2|m2>=100",
+     "when": "m2=2|m2>=100|g2=2 m2<3|m2>=100",
      "bumped": [
       "Hot! Mind the fat.",
       "Round the cart, not through it.",
@@ -52,7 +52,7 @@
       {
        "id": "m2_tongs",
        "opens": true,
-       "when": "m2=2",
+       "when": "m2=2 g2!=2|g2.tongs",
        "words": "Eleven. I heard. Don't look at me like that: I buy what the Gut sells, same as every row before mine, and I don't ask, because there's nothing I could do with the answer. One of them was bad. It happens. If I shut for three days I can't make rent, and then it's my cooks on the truck bed. Tell me how I get meat nobody has to ask about.",
        "answers": [
         {
@@ -114,7 +114,7 @@
       {
        "id": "m2_after",
        "opens": true,
-       "when": "m2>=100",
+       "when": "m2>=100 g2!=2|g2.tongs",
        "words": "It's meat. Don't ask. Nobody asks, here, any more than they did. Only now they all look at it first."
       }
      ]

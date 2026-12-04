@@ -1,0 +1,51 @@
+{
+ "about": "The Gut's third piece of work, 'The quarter' (for-review/design/characters-and-vendor-quests.md, Part C, 8, Part 3), as far as it can be done from the street: somebody who holds Ham Rask's paper can buy him out. The Gut is worth 2,400 L and is halved at the end of this line: 1,200 L, less the hundred he already owes the player. Ham stays as caller, on a wage. The owner has the high chair: the bills, the window's tenth, and about 120 L a day. Marks: g3 (100 bought), gut (2 the owner), gut.paid (the day the next comes in). CALLS THAT ARE MINE: the Champion's own offer, the fight for the Champion's stake, and siding with the Champion against Ham are not built, since they are fought in the cage; an owner reads nobody a bill for room and board and makes no match: the Gut pays, and that is all.",
+ "key": "g3",
+ "name": "The quarter",
+ "faction": "",
+ "giver": "Chalk, at the Gut's window on Pool Street, for somebody who holds Ham Rask's paper",
+ "steps": [
+  [
+   100,
+   "The Gut is yours."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "gut=2 day>@gut.paid",
+   "does": "water+120 gut.paid=@day",
+   "said": "The Gut's day: a hundred and twenty litres, after the purses, the window's tenth and what Doc Stitch paid for the dead."
+  }
+ ],
+ "places": {
+  "Pool Street": {
+   "lines": {
+    "Chalk": [
+     {
+      "id": "g3_buy",
+      "ask": "I hold his paper. What would he take for all of it?",
+      "when": "gut.paper !g3",
+      "words": "For the Gut? He'd say it isn't for sale, and then he'd say a number. Twelve hundred, he told the old woman once, drunk. You hold a hundred of his already. Eleven hundred, then. He stays on to call the fights, for a wage: nobody else knows where the bodies go. You'd have the high chair. You'd read the bill to the next one sold in here for forty litres. I'm only saying what the chair does.",
+      "answers": [
+       {
+        "words": "Eleven hundred litres. The Gut.",
+        "needs": "water>=1100",
+        "next": "g3_bought",
+        "does": "water-1100 gut=2 gut.paid=@day g3=100",
+        "log": "Bought the Gut of Ham Rask for eleven hundred litres and his own paper."
+       },
+       {
+        "words": "Not today."
+       }
+      ]
+     },
+     {
+      "id": "g3_bought",
+      "words": "Then it's yours. The iron they branded you with is yours as well: it's on a hook behind the window. Ham says to tell you he always said you were an investment, and that he never said whose."
+     }
+    ]
+   }
+  }
+ }
+}

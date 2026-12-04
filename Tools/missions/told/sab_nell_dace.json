@@ -1,0 +1,26 @@
+{
+ "about": "Sable dead: her partner at Ridgeline's winch is told the truth by somebody the town trusts, and gives the water she had saved.",
+ "water": 5,
+ "marks": "skip=1 sable.test=1 trust=46",
+ "steps": [
+  {
+   "place": "The Bones"
+  },
+  {
+   "here": "Nell Dace"
+  },
+  {
+   "talk": "Nell Dace",
+   "hears": "Tell me she's eating",
+   "say": [
+    "She is dead"
+   ]
+  },
+  {
+   "expect": "sab.dace=1 water=35 trust=48"
+  },
+  {
+   "gone": "Nell Dace"
+  }
+ ]
+}

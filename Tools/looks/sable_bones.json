@@ -1,0 +1,20 @@
+{
+ "place": "The Bones",
+ "marks": "sable.test=1",
+ "views": [
+  {
+   "name": "sable_the_bones_nell_dace",
+   "from": [
+    309.7,
+    277.2,
+    7.7
+   ],
+   "at": [
+    310.8,
+    280.2,
+    7.5
+   ],
+   "fov": 50
+  }
+ ]
+}

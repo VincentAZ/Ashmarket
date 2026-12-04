@@ -1,0 +1,20 @@
+{
+ "place": "Pool Street",
+ "marks": "sable.test=2",
+ "views": [
+  {
+   "name": "sable_pool_street_sable",
+   "from": [
+    88.8,
+    174.0,
+    7.0
+   ],
+   "at": [
+    90.4,
+    176.8,
+    6.7
+   ],
+   "fov": 50
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "about": "Sable met outside the Gut and given nothing: a rival, in a collector's coat at the Block.",
+ "water": 30,
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "talk": "Sable",
+   "hears": "Sixty litres",
+   "say": [
+    "You should have finished it",
+    "Nothing that matters now",
+    "It is your sixty"
+   ]
+  },
+  {
+   "expect": "sab.bond=0 sab.side=2"
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Sable",
+   "hears": "I found you once"
+  },
+  {
+   "expect": "sab.told=1"
+  }
+ ],
+ "marks": "sable.test=2"
+}

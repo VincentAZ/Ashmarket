@@ -1,6 +1,8 @@
 // Ashmarket: the town outside the cage.
 
 #include "EngineUtils.h"
+#include "HAL/FileManager.h"
+#include "Misc/Paths.h"
 #include "GutCrowd.h"
 #include "CoreMinimal.h"
 #include "Misc/AutomationTest.h"
@@ -3180,6 +3182,12 @@ bool FTownGamesTest::RunTest(const FString& Parameters)
 		for (int32 i = 0; i < UGutGameInstance::GameCount; ++i)
 		{
 			UGameplayStatics::DeleteGameInSlot(Run->GetGameSlot(i), 0);
+
+			// (and the last good one kept beside it, and anything put aside: nothing of this test's is left among the player's games)
+			for (const TCHAR* Kept : { TEXT(".sav.bak"), TEXT(".sav.broken"), TEXT(".sav.new") })
+			{
+				IFileManager::Get().Delete(*(FPaths::ProjectSavedDir() / TEXT("SaveGames") / (Run->GetGameSlot(i) + Kept)), false, true, true);
+			}
 		}
 
 		// something done in the first game
@@ -3275,6 +3283,12 @@ bool FTownGamesTest::RunTest(const FString& Parameters)
 		for (int32 i = 0; i < UGutGameInstance::GameCount; ++i)
 		{
 			UGameplayStatics::DeleteGameInSlot(Run->GetGameSlot(i), 0);
+
+			// (and the last good one kept beside it, and anything put aside: nothing of this test's is left among the player's games)
+			for (const TCHAR* Kept : { TEXT(".sav.bak"), TEXT(".sav.broken"), TEXT(".sav.new") })
+			{
+				IFileManager::Get().Delete(*(FPaths::ProjectSavedDir() / TEXT("SaveGames") / (Run->GetGameSlot(i) + Kept)), false, true, true);
+			}
 		}
 
 		UGameplayStatics::DeleteGameInSlot(Run->SettingsSlotName, 0);

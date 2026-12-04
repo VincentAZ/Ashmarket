@@ -1,0 +1,85 @@
+{
+ "about": "Tenths: heard from Chalk with nothing owed; all five tenths bought; and then the Gut bought with them.",
+ "water": 1400,
+ "marks": "p1=100 p2=100 fighter.test=1",
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "set": "bill=0"
+  },
+  {
+   "talk": "Chalk",
+   "say": [
+    "I am square with Ham Rask",
+    "I will buy the paper myself"
+   ]
+  },
+  {
+   "expect": "g2=2"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "talk": "Brass",
+   "say": [
+    "You hold a tenth of my bill",
+    "Twenty-five"
+   ]
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "Tongs",
+   "hears": "Ham's paper",
+   "say": [
+    "Twenty-five"
+   ]
+  },
+  {
+   "place": "The Velvet Tin"
+  },
+  {
+   "talk": "Madam Corazon",
+   "hears": "A tenth of you",
+   "say": [
+    "Twenty-five"
+   ]
+  },
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Mother Ledger",
+   "say": [
+    "You hold two tenths",
+    "A hundred and twenty"
+   ]
+  },
+  {
+   "expect": "g2=100 g2.how=1 g2.n=5 gut.paper=1 water=1205"
+  },
+  {
+   "place": "Pool Street"
+  },
+  {
+   "talk": "Chalk",
+   "say": [
+    "I hold his paper",
+    "Eleven hundred litres"
+   ]
+  },
+  {
+   "expect": "g3=100 gut=2 water=105"
+  },
+  {
+   "set": "gut.paid=0"
+  },
+  {
+   "expect": "water=225"
+  }
+ ]
+}

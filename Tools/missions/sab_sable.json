@@ -1,0 +1,304 @@
+{
+ "about": "Sable in the town (for-review/design/characters-and-vendor-quests.md, 'Sable'; faction quests, decisions 5 and 6). The cage knows only whether Sable is dead or would not finish the player (the mark 'sable', read from the cage's roll of the dead: 1 dead, 2 alive). IF SABLE IS ALIVE she stands outside the fighters' door on Pool Street, tagged, barred from the cage, billed sixty litres by Ham Rask for the kill the crowd did not get, and surety for the player's bill. What is said to her there, in three answers, is the bond the design sets in the cell: two of three and she is an ally, who goes under the dam to the Free Tags and stands by the Stump Bus; fewer, and she is a rival, who works the sixty off as a collector beside Harrow at the Block. With the town's trust at 50 an ally tells the one thing she has not said: she was on the crew that took the player in the Kiln, and found the tracks. A rival says it as a promise. IF SABLE IS DEAD her partner, Nell Dace, a winch hand at Ridgeline in the Bones, has thirty litres saved for a tag and nobody to hang it on, and asks anybody off the Gut's ladder what became of her: told the truth, she gives the thirty litres to somebody the town trusts (45), and to anybody else her face is one to remember; lied to, she keeps the water and waits. Marks: sab (2 Sable has been met, or Nell Dace has asked), sab.bond (0 to 3), sab.side (1 ally, 2 rival), sab.told (the secret is out), sab.dace (1 told the truth and given the water, -1 told the truth and an enemy, 2 lied to, 3 avoided). CALLS THAT ARE MINE: the bond is three answers in the street and not three choices in the cell, which the cage does not have; a bet against oneself is not counted; Sable is 'she', as her body in the cage is; her partner is Old Dace's daughter, since the Guild already has a Dace; an ally does not yet walk point in Dead weight, and a rival is not yet the collector sent after the player; nothing follows Nell Dace's enmity.",
+ "key": "sab",
+ "name": "Sable",
+ "faction": "",
+ "giver": "Sable, outside the fighters' door on Pool Street; or Nell Dace, at Ridgeline's winch in the Bones",
+ "steps": [
+  [
+   2,
+   "Sable."
+  ]
+ ],
+ "tally": [],
+ "places": {
+  "Pool Street": {
+   "people": [
+    {
+     "name": "Sable",
+     "prompt": "Talk to Sable",
+     "body": "Sable1",
+     "cloth": [
+      0.05,
+      0.05,
+      0.055
+     ],
+     "x": 90.4,
+     "y": 176.8,
+     "facing": 210,
+     "stand": "crossed",
+     "when": "sable=2 !sab.side",
+     "bumped": [
+      "Careful.",
+      "Mind.",
+      "Left side. Always your left."
+     ],
+     "lines": [
+      {
+       "id": "sab_meet",
+       "opens": true,
+       "words": "You're walking. Good. I wasn't sure the leg would hold. ... Sixty litres. That's what not finishing you cost me: Ham billed me for the kill the crowd didn't get. And he had me sign for yours as well. Surety. I'm barred from the cage, so I can't earn it there. I've been standing here working out what I think of you.",
+       "does": "sab=2",
+       "answers": [
+        {
+         "words": "You gave me half your water for a week. I have not forgotten it.",
+         "next": "sab_two",
+         "does": "sab.bond+1"
+        },
+        {
+         "words": "You should have finished it. I would have.",
+         "next": "sab_two"
+        }
+       ]
+      },
+      {
+       "id": "sab_two",
+       "words": "Would you. ... What did you tell the book about me? When they stood you on the bed. I saw her write for a long time.",
+       "answers": [
+        {
+         "words": "That you tracked for a crew, and were good at it. It was true, and I said it to live.",
+         "next": "sab_three",
+         "does": "sab.bond+1"
+        },
+        {
+         "words": "Nothing that matters now.",
+         "next": "sab_three"
+        }
+       ]
+      },
+      {
+       "id": "sab_three",
+       "words": "Sixty litres. I've one cap on a cord, and I'm not spending that one.",
+       "answers": [
+        {
+         "words": "Here is ten against it. It is what I can spare.",
+         "needs": "water>=10",
+         "next": "sab_end",
+         "does": "water-10 sab.bond+1"
+        },
+        {
+         "words": "It is your sixty. You signed for it.",
+         "next": "sab_end"
+        }
+       ]
+      },
+      {
+       "id": "sab_end",
+       "words": "",
+       "answers": [
+        {
+         "words": "",
+         "when": "sab.bond>=2",
+         "next": "sab_ally"
+        },
+        {
+         "words": "",
+         "next": "sab_rival"
+        }
+       ]
+      },
+      {
+       "id": "sab_ally",
+       "words": "Then I know what you are. I can't pay Ham, and I won't collect for Harrow to do it. There are people under the dam who get tags to those who have none. I'm going down to them. If you come that way, I'll know your step. Drink half. Keep half.",
+       "does": "sab.side=1 st.freetags+5",
+       "log": "Met Sable outside the Gut. She has gone under the dam, to the Free Tags."
+      },
+      {
+       "id": "sab_rival",
+       "words": "Then we're even on kindness, and I still owe sixty. Harrow has a coat that fits anybody. I found people for a crew before I was sold. I can find them again. Don't be one of them.",
+       "does": "sab.side=2",
+       "log": "Met Sable outside the Gut. She has taken a collector's coat, to work off sixty litres."
+      }
+     ]
+    }
+   ]
+  },
+  "Under the Dam": {
+   "people": [
+    {
+     "name": "Sable",
+     "prompt": "Talk to Sable",
+     "body": "Sable1",
+     "cloth": [
+      0.05,
+      0.05,
+      0.055
+     ],
+     "x": -95.0,
+     "y": -11.2,
+     "facing": 270,
+     "stand": "stand",
+     "when": "sab.side=1",
+     "bumped": [
+      "Careful.",
+      "Mind.",
+      "Quiet, down here."
+     ],
+     "lines": [
+      {
+       "id": "sab_under",
+       "opens": true,
+       "when": "!sab.told trust<50",
+       "words": "I heard you on the ladder. You still favour the left. ... They don't ask down here what I was. You shouldn't either. Not yet. Ask me when this town thinks better of you than it does."
+      },
+      {
+       "id": "sab_secret",
+       "opens": true,
+       "when": "!sab.told trust>=50",
+       "words": "Sit. I'm going to say a thing once. I tracked for the crew that took you in the Kiln. It was me that found your trail: a heel that drags, on the left. I led them to you. Then my boss came up short on a count and sold me the same week, into the same cell. That's what the water was for. I'm telling you because you would have found out, and I'd rather it came from me.",
+       "answers": [
+        {
+         "words": "I know what the water was for. We are even.",
+         "next": "sab_even",
+         "does": "sab.told=1 trust+1"
+        },
+        {
+         "words": "Then you owe me more than sixty litres.",
+         "next": "sab_owes",
+         "does": "sab.told=1 sab.owes=1"
+        },
+        {
+         "words": "(Say nothing.)",
+         "does": "sab.told=1"
+        }
+       ]
+      },
+      {
+       "id": "sab_even",
+       "words": "Even. ... I've wanted that word for a long time. I didn't think it would be you who said it. There's a cell runs the Kiln road on the dark of the moon. I know every crew's route out there. When you want collectors found before they find somebody, come down."
+      },
+      {
+       "id": "sab_owes",
+       "words": "I do. I've been trying to work out how much. When I know, you'll have it. I don't die owing. That's the only rule I've kept."
+      },
+      {
+       "id": "sab_after",
+       "opens": true,
+       "when": "sab.told",
+       "words": "Drink half. Keep half. I'll be here."
+      }
+     ]
+    }
+   ]
+  },
+  "Block Square": {
+   "people": [
+    {
+     "name": "Sable",
+     "prompt": "Talk to Sable",
+     "body": "Sable2",
+     "cloth": [
+      0.05,
+      0.04,
+      0.03
+     ],
+     "x": 22.4,
+     "y": 155.2,
+     "facing": 110,
+     "stand": "crossed",
+     "when": "sab.side=2",
+     "bumped": [
+      "Careful.",
+      "Mind.",
+      "Not here."
+     ],
+     "lines": [
+      {
+       "id": "sab_coat",
+       "opens": true,
+       "when": "!sab.told",
+       "words": "I'm working. Four litres a walk, against sixty. Don't stand near me: Harrow counts who I talk to. ... If they ever send somebody for you, it'll be me. I found you once. In the Kiln. A heel that drags, on the left. Ask yourself who led that crew to you.",
+       "does": "sab.told=1",
+       "log": "Sable, in a collector's coat: she was on the crew that took me in the Kiln, and found the tracks."
+      },
+      {
+       "id": "sab_coat_after",
+       "opens": true,
+       "when": "sab.told",
+       "words": "You've heard it. It doesn't change the sum. Walk on."
+      }
+     ]
+    }
+   ]
+  },
+  "The Bones": {
+   "people": [
+    {
+     "name": "Nell Dace",
+     "prompt": "Talk to the woman at the winch",
+     "body": "Nell",
+     "cloth": [
+      0.06,
+      0.055,
+      0.05
+     ],
+     "x": 310.8,
+     "y": 280.2,
+     "facing": 200,
+     "stand": "hip_r",
+     "when": "sable=1 !sab.dace",
+     "bumped": [
+      "Mind the cable!",
+      "Stand clear of the drum.",
+      "Easy."
+     ],
+     "lines": [
+      {
+       "id": "sab_dace",
+       "opens": true,
+       "words": "You. You've the Gut's mark on you, and it's fresh. Three weeks, four? There was somebody in the cells then. Sable. That's what they chalked on her. I've thirty litres saved for her tag, every cap of it off this winch, and Ham Rask won't tell me which cell. You'll have seen her. Tell me she's eating.",
+       "does": "sab=2",
+       "answers": [
+        {
+         "words": "She is dead. I killed her, in the third fight. It is the rule in there.",
+         "next": "sab_dace_truth"
+        },
+        {
+         "words": "She got a tag and went out by the gate. East.",
+         "next": "sab_dace_lied",
+         "does": "sab.dace=2 trust-2",
+         "log": "Told Nell Dace that Sable got a tag and went east. It was a lie."
+        },
+        {
+         "words": "I never knew anybody's name in there.",
+         "does": "sab.dace=3"
+        }
+       ]
+      },
+      {
+       "id": "sab_dace_truth",
+       "words": "",
+       "answers": [
+        {
+         "words": "",
+         "when": "trust>=45",
+         "next": "sab_dace_gives"
+        },
+        {
+         "words": "",
+         "next": "sab_dace_knife"
+        }
+       ]
+      },
+      {
+       "id": "sab_dace_gives",
+       "words": "... The rule. She'd have said that. She'd have said it just like that, and then told you which rack to go to. ... Nobody else in this town would have said it to my face. Here. No. Take it. Thirty litres. It was for a tag, and there's nobody left to hang it on. Buy one for somebody. Don't tell me who.",
+       "does": "water+30 sab.dace=1 trust+2",
+       "log": "Told Nell Dace the truth about Sable. She gave me the thirty litres she had saved for Sable's tag."
+      },
+      {
+       "id": "sab_dace_knife",
+       "words": "You. ... Get off Ridgeline's ground. Not here, with the cable running and people watching. But I know your face now. And I've walked the Flats every week of my life.",
+       "does": "sab.dace=-1 trust-1",
+       "log": "Told Nell Dace the truth about Sable. She knows my face now."
+      },
+      {
+       "id": "sab_dace_lied",
+       "words": "East. Without... She'd not have gone without telling me. Unless she would. She never said what she owed, either. ... Thirty litres. I'll keep it. In case she comes back along that road, and wants me."
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -129,7 +129,7 @@ TOWN = {"Rook": ("Walter", "Isaiah"), "Wynn": ("Celeste", "Etta"), "Mash": ("Tuy
         "Tolliver": ("Grace", "Vivian"), "Clerk": ("Asha", "Vivian"), "Pipe": ("Vivian", "Grace"), "Castellan": ("Jorge", "Mateo"),
         "Stitch": ("Sunita", "Lani"), "Quay": ("Omari", "Walter"), "Marsh": ("Vivian", "Asha"), "Teague": ("Cameron", "Bo"), "Joss": ("Tuya", "Etta"),
         # the Free Tags' four for the wall drain
-        "Lund": ("Aera", "Celeste"), "Marlowe": ("Kelvin", "Omari"), "Vance": ("Zuri", "Ada"), "Brody": ("Bo", "Cameron"), "Daybook": ("Walter", "Mikel"), "Thole": ("Bruce", "Victor"), "Tongs": ("Trey", "Orlando"), "Between": ("Jorge", "Kelvin"), "Recruit": ("Kelvin", "Mateo"), "Bench": ("Omari", "Isaiah"), "Ferris": ("Grace", "Sunita"), "Pruitt": ("Walter", "Bruce"),
+        "Lund": ("Aera", "Celeste"), "Marlowe": ("Kelvin", "Omari"), "Vance": ("Zuri", "Ada"), "Brody": ("Bo", "Cameron"), "Daybook": ("Walter", "Mikel"), "Thole": ("Bruce", "Victor"), "Nell": ("Etta", "Jelena"), "Tongs": ("Trey", "Orlando"), "Between": ("Jorge", "Kelvin"), "Recruit": ("Kelvin", "Mateo"), "Bench": ("Omari", "Isaiah"), "Ferris": ("Grace", "Sunita"), "Pruitt": ("Walter", "Bruce"),
         # the people of the Last Call's side jobs
         "Job01": ("Mateo", "Kelvin"), "Job02": ("Jelena", "Etta"), "Job03": ("Mikel", "Omari"), "Job04": ("Aera", "Grace"), "Job05": ("Cameron", "Aoi"),
         "Job06": ("Sunita", "Zuri"), "Job07": ("Dominic", "Trey"), "Job08": ("Celeste", "Ada"), "Job09": ("Isaiah", "Walter"),
@@ -171,6 +171,7 @@ GROOMING["Runner"] = {"Hair": GROOMS + "Hair/WI_Hair_S_BuzzCut"}
 GROOMING["Tolliver"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Updo"}
 GROOMING["Daybook"] = {"Hair": GROOMS + "Hair/WI_Hair_S_HairLoss", "Beard": GROOMS + "Beards/WI_Beard_S_Full"}
 GROOMING["Thole"] = {"Hair": GROOMS + "Hair/WI_Hair_S_SideSweptFringe", "Beard": GROOMS + "Beards/WI_Beard_S_Stubble"}
+GROOMING["Nell"] = {"Hair": GROOMS + "Hair/WI_Hair_S_PulledBack"}
 GROOMING["Tongs"] = {"Hair": GROOMS + "Hair/WI_Hair_S_CurlyFade", "Beard": GROOMS + "Beards/WI_Beard_M_Stubble"}
 GROOMING["Between"] = {"Hair": GROOMS + "Hair/WI_Hair_S_Messy", "Beard": GROOMS + "Beards/WI_Beard_S_Uneven"}
 GROOMING["Recruit"] = {"Hair": GROOMS + "Hair/WI_Hair_S_BrushCut"}
@@ -336,6 +337,9 @@ DRESSED = {
     "Brody": (None, [TEE_3Q, JEANS, BOOTS]),                   # Cal Brody
     "Daybook": (None, [VEST, TEE_3Q, CARGO, BOOTS]),           # the Warden with the day book, in the gate tunnel (Act 3, the gate)
     "Thole": (None, [SWEATER, JEANS_CUFFED, CHELSEA]),         # Garrick Thole, who buys crews at the Block (Act 3, take it)
+    "Nell": (None, [TEE_LONG, CARGO, BOOTS]),                  # Nell Dace, at Ridgeline's winch: Sable's partner
+    "Sable1": ("Tuya", [HOODIE, CARGO, BOOTS]),                # Sable, out of the cage and tagged: the cage's own Sable is Tuya
+    "Sable2": ("Tuya", [PA_07]),                               # Sable in a collector's coat
     "Tongs": (None, [TEE_PUSH, JEANS_CUFFED, BOOTS]),          # Tongs, who rents the grill-cart row at the Pump
     "Between": (None, [HOODIE, JEANS, BOOTS]),                 # the Free Tags' go-between, on the Row
     "Recruit": (None, [VEST, TEE, CARGO, BOOTS]),              # a Warden recruit, two fingers short

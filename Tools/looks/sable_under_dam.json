@@ -1,0 +1,20 @@
+{
+ "place": "Under the Dam",
+ "marks": "sable.test=2 sab.side=1 hatch=1",
+ "views": [
+  {
+   "name": "sable_under_the_dam_sable",
+   "from": [
+    -98.2,
+    -11.2,
+    2.2
+   ],
+   "at": [
+    -95.0,
+    -11.2,
+    1.9
+   ],
+   "fov": 50
+  }
+ ]
+}

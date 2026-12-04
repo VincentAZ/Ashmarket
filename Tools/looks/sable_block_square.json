@@ -1,0 +1,20 @@
+{
+ "place": "Block Square",
+ "marks": "sable.test=2 sab.side=2",
+ "views": [
+  {
+   "name": "sable_block_square_sable",
+   "from": [
+    25.4,
+    154.1,
+    6.2
+   ],
+   "at": [
+    22.4,
+    155.2,
+    6.0
+   ],
+   "fov": 50
+  }
+ ]
+}

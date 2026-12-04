@@ -1,0 +1,178 @@
+{
+ "about": "The Gut's second piece of work, 'Tenths' (for-review/design/characters-and-vendor-quests.md, Part C, 8, Part 2). Once the player owes Ham Rask nothing, it comes out, through Chalk, that Ham sold five tenths of the bill to backers, a bill that no longer exists, and has not the hundred litres to pay them out: Brass, Tongs and Madam Corazon hold a tenth each, and Mother Ledger two. Buy the paper: 25 L each from Brass, Tongs and Corazon, and 120 L for Mother Ledger's two; then the player holds Ham's hundred-litre debt. Or tell the yard that he sells shares in people (his fighters stop fighting to win; he pays the backers by selling two of them at the Block). Or let Mother Ledger call it (she takes a second fifth of the gate, and Ham blames the player). Marks: g2 (2 heard, 100 settled), g2.brass, g2.tongs, g2.corazon, g2.ledger (that paper is the player's), g2.n (tenths held, of five), g2.how (1 all the paper bought, 2 the yard told, 3 called by the book), gut (-1 Ham's enemy), gut.paper (the player holds Ham's debt). CALLS THAT ARE MINE: the three favours in the cage (a slow kill, a fight in the colours, a thrown fight) are not built; Tongs is at the grills for this as he is for the carts' meat (his person is in m2_unstated_origin.json, and this list is named to be read after that one).",
+ "key": "g2",
+ "name": "Tenths",
+ "faction": "",
+ "giver": "Chalk, at the Gut's window on Pool Street, once you owe Ham Rask nothing",
+ "steps": [
+  [
+   2,
+   "Tenths: Ham Rask sold five tenths of your bill to backers, and cannot pay them out. Brass, Tongs and Madam Corazon hold a tenth each, and Mother Ledger two."
+  ],
+  [
+   100,
+   "Tenths: settled."
+  ]
+ ],
+ "tally": [
+  {
+   "words": "Buy the backers' paper",
+   "count": "g2.n",
+   "of": 5
+  }
+ ],
+ "always": [
+  {
+   "when": "g2=2 g2.n>=5",
+   "does": "g2=100 g2.how=1 gut.paper=1",
+   "said": "Five tenths of a bill that was never owed, and all of it is in your pocket. Ham Rask owes a hundred litres, and he owes it to you.",
+   "log": "Bought all five tenths of the backers' paper on my own bill. Ham Rask owes me a hundred litres."
+  }
+ ],
+ "places": {
+  "Pool Street": {
+   "lines": {
+    "Chalk": [
+     {
+      "id": "g2_tenths",
+      "ask": "I am square with Ham Rask. Why does he look like that?",
+      "when": "fighter !bill !g2 dr4!=2",
+      "words": "Because you're square, and he sold you. Not you: your bill. Five tenths of it, to five backers, at twenty litres a tenth, the week you came in. They were to be paid out of your purses for years. Then you went and paid it. He owes them a hundred litres he's already spent. Brass has a tenth. Tongs, at the grills. Corazon. And the old woman has two.",
+      "does": "g2=2",
+      "answers": [
+       {
+        "words": "I will buy the paper myself.",
+        "next": "g2_buy"
+       },
+       {
+        "words": "His yard should hear that he sells shares in people.",
+        "next": "g2_yard",
+        "does": "g2=100 g2.how=2 fear+1 trust+1",
+        "log": "Told Ham Rask's yard that he sells shares in his fighters."
+       },
+       {
+        "words": "That is his trouble."
+       }
+      ]
+     },
+     {
+      "id": "g2_buy",
+      "words": "Twenty-five each off the three small ones: they'll be glad to see anything. The old woman will want sixty a tenth, and she'll want to know why you want them. Hold all five and it's you he owes."
+     },
+     {
+      "id": "g2_yard",
+      "words": "You told the yard. Drum's stopped fighting to win: he just stands there and takes it, to cost Ham the gate. Ham's sold two of his own at the Block to pay the backers. He knows who talked. He always knows. I'd bet somewhere else for a while."
+     }
+    ]
+   }
+  },
+  "Main Street": {
+   "lines": {
+    "Brass": [
+     {
+      "id": "g2_brass",
+      "ask": "You hold a tenth of my bill. Twenty-five litres for it.",
+      "when": "g2=2 !g2.brass",
+      "words": "I do. I bought it the week you came in, at twenty: I thought you'd last. Twenty-five and it's yours. I never liked holding paper on a person. It's why I've a drawer and not a book.",
+      "answers": [
+       {
+        "words": "Twenty-five.",
+        "needs": "water>=25",
+        "does": "water-25 g2.brass=1 g2.n+1",
+        "log": "Bought Brass's tenth of my bill."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "The Pump": {
+   "lines": {
+    "Tongs": [
+     {
+      "id": "g2_tongs",
+      "opens": true,
+      "when": "g2=2 !g2.tongs",
+      "words": "Ham's paper? A tenth of some fighter's bill. I took it against a month of what he owes the row for scraps. Is that you? You don't look like twenty litres. Twenty-five, and I'll never think about it again.",
+      "answers": [
+       {
+        "words": "Twenty-five.",
+        "needs": "water>=25",
+        "does": "water-25 g2.tongs=1 g2.n+1",
+        "log": "Bought Tongs's tenth of my bill."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "g2_tongs_idle",
+      "opens": true,
+      "when": "g2=2 g2.tongs !m2",
+      "words": "Paper's gone, and good riddance to it. I sell meat. You eating, or standing?"
+     }
+    ]
+   }
+  },
+  "The Velvet Tin": {
+   "lines": {
+    "Madam Corazon": [
+     {
+      "id": "g2_corazon",
+      "opens": true,
+      "when": "g2=2 !g2.corazon corazon>=0",
+      "words": "A tenth of you, corazon. Yes. Ham pays his account here in paper when he has no water, and I take it, because paper on a fighter is worth something or nothing and nobody can tell which. You have come to tell me which. Twenty-five litres.",
+      "answers": [
+       {
+        "words": "Twenty-five.",
+        "needs": "water>=25",
+        "does": "water-25 g2.corazon=1 g2.n+1",
+        "log": "Bought Madam Corazon's tenth of my bill."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     }
+    ]
+   }
+  },
+  "Block Square": {
+   "lines": {
+    "Mother Ledger": [
+     {
+      "id": "g2_ledger",
+      "ask": "You hold two tenths of a bill I have paid.",
+      "when": "g2=2 !g2.ledger",
+      "words": "Two tenths of a bill that was paid in full on a day I have written down. So the paper is worth nothing against you, and a hundred litres against Mr Rask, who cannot find it. Sixty litres a tenth. Or leave it with me, and I shall call it, and take a second fifth of his gate for as long as he lives. I had rather that. It is neater.",
+      "answers": [
+       {
+        "words": "A hundred and twenty litres. Both tenths.",
+        "needs": "water>=120",
+        "does": "water-120 g2.ledger=1 g2.n+2",
+        "log": "Bought Mother Ledger's two tenths of my bill."
+       },
+       {
+        "words": "Call it.",
+        "next": "g2_called",
+        "does": "g2=100 g2.how=3 st.chainmen+10 gut=-1",
+        "log": "Let Mother Ledger call the backers' paper. She has a second fifth of the Gut's gate."
+       },
+       {
+        "words": "Not yet."
+       }
+      ]
+     },
+     {
+      "id": "g2_called",
+      "words": "Called. A second fifth of the gate, entered from tonight. He will say it was you. He will be right, which is unusual for him."
+     }
+    ]
+   }
+  }
+ }
+}

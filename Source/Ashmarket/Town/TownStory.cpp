@@ -123,6 +123,11 @@ int32 ATownGameMode::GetMark(const FName& Key) const
 	// yet fought. Read from the cage's own roll of the dead: Sable is the third of the first rank.
 	if (Named == TEXT("sable"))
 	{
+		if (const int32 Said = GameInstance->Story.Marks.FindRef(FName("sable.test")))
+		{
+			return Said;
+		}
+
 		return GameInstance->Roster.Dead.Contains(2) ? 1 : (GameInstance->bLadderStarted && GameInstance->Ladder.Rank >= 1) ? 2 : 0;
 	}
 
@@ -144,6 +149,11 @@ int32 ATownGameMode::GetMark(const FName& Key) const
 
 	if (Named == TEXT("fighter"))
 	{
+		if (const int32 Said = GameInstance->Story.Marks.FindRef(FName("fighter.test")))
+		{
+			return Said;
+		}
+
 		return GameInstance->bLadderStarted ? 1 : 0;
 	}
 
