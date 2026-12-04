@@ -85,12 +85,17 @@
    "set": "took.byard.out=1"
   },
   {
+   "place": "The Book Room"
+  },
+  {
+   "here": "Mother Ledger"
+  },
+  {
    "talk": "Mother Ledger",
    "hears": "I heard you on the plate",
    "say": [
     "Show me my line"
-   ],
-   "when": "burn=4"
+   ]
   },
   {
    "talk": "Mother Ledger",
@@ -98,14 +103,16 @@
    "say": [
     "Hold the lamp to it",
     "Stay here"
-   ],
-   "when": "burn=4"
+   ]
   },
   {
    "wait": 9.5
   },
   {
    "expect": "burn=5 ledger=5 burn.read=1"
+  },
+  {
+   "place": "Block Square"
   },
   {
    "door": "Go and stand at the pump house"

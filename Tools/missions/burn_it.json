@@ -1,5 +1,5 @@
 {
- "about": "Act 3's first ending, Burn it (for-review/design/faction-quests.md, 4.1). Burning the book voids every debt in town in one night. It is open to somebody with a cell of their own (F5), or with the Free Tags at +50 and Lights out done; and shut to somebody who held the long lot straight, has a seat at the Block, or stands at -20 or worse with the Free Tags. Dita Vance speaks for the cell, by the still shed on Rotgut Row. B1, where she sleeps: Mother Ledger's night and the book room's lock are learned from Rue at the Velvet Tin (15 L), by watching the counting house three nights, or are known already to somebody who has sat at the open book (C3). B2, three doors: a way in (the cell digs up from the gallery, 30 L; or a collector's coat), a draw (80 L to Voss for a turn-out at the far end of the Square; or the player's own name on the Gut's card, with a Name of 8), a way out (the wall drain; 30 L to the gate shift; or a Guild cart, with the Scrappers at +20). Each door not prepared is a fight on the night. B3, the burning: into the Block's yard by night; whoever is still at the stair and in the yard is put down (deed 'beat'); Mother Ledger is awake at the top of the stair. She does not run and does not shout. The player's own line can be read first; pages can be torn out first (the cell sees it); the book is burned; and she is left there, taken out by the tunnel, or killed. Or, by somebody who has been to the meeting or holds the badge, the book is carried out to be sold. B4, the morning after: the town riots, and the player stands in one place: the pump house, the truck line, or the gate. Whether Ashmarket survives is five things, and three are wanted: the pump house unbroken at dawn (the player stood there, or the Wardens are paid by somebody); water besides the Pump's (the Guild's tank with its pump, or the Meridian road open); the Wardens still answering to somebody (they are paid, or the player holds the badge); the trucks opened by people with a plan (the player stood there, or has a cell); somebody the crowd trusts spoke (Trust at 50, or Okafor-Reyes with the plate and the Scrappers at +40). Then the ending 'burn' is told. Marks: burn.open, burn (1 asked, 2 her night is known, 3 it is tonight, 4 in the yard, 5 burned, 100 the morning after), burn.knows, burn.watch, burn.in (1 dug, 2 coats), burn.draw (1 the card, 2 Voss), burn.out (1 the drain, 2 the gate, 3 a cart), burn.n, burn.read, burn.tore, ledger (3 killed, 5 left in the counting house, 6 taken out by the tunnel), burn.stood (1 the pump house, 2 the truck line, 3 the gate), burn.pts, took.bstair.out, took.byard.out. CALLS THAT ARE MINE: the book room is not a place, and she is met at the foot of its stair; the way out prepared or not changes nothing but the count of fights, since nobody is chased; a rival Sable is not the last fight before the fire; nothing is seen to burn, and the riot is told.",
+ "about": "Act 3's first ending, Burn it (for-review/design/faction-quests.md, 4.1). Burning the book voids every debt in town in one night. It is open to somebody with a cell of their own (F5), or with the Free Tags at +50 and Lights out done; and shut to somebody who held the long lot straight, has a seat at the Block, or stands at -20 or worse with the Free Tags. Dita Vance speaks for the cell, by the still shed on Rotgut Row. B1, where she sleeps: Mother Ledger's night and the book room's lock are learned from Rue at the Velvet Tin (15 L), by watching the counting house three nights, or are known already to somebody who has sat at the open book (C3). B2, three doors: a way in (the cell digs up from the gallery, 30 L; or a collector's coat), a draw (80 L to Voss for a turn-out at the far end of the Square; or the player's own name on the Gut's card, with a Name of 8), a way out (the wall drain; 30 L to the gate shift; or a Guild cart, with the Scrappers at +20). Each door not prepared is a fight on the night. B3, the burning: into the Block's yard by night; whoever is still at the stair and in the yard is put down (deed 'beat'); Mother Ledger is awake at the top of the stair. She does not run and does not shout. The player's own line can be read first; pages can be torn out first (the cell sees it); the book is burned; and she is left there, taken out by the tunnel, or killed. Or, by somebody who has been to the meeting or holds the badge, the book is carried out to be sold. B4, the morning after: the town riots, and the player stands in one place: the pump house, the truck line, or the gate. Whether Ashmarket survives is five things, and three are wanted: the pump house unbroken at dawn (the player stood there, or the Wardens are paid by somebody); water besides the Pump's (the Guild's tank with its pump, or the Meridian road open); the Wardens still answering to somebody (they are paid, or the player holds the badge); the trucks opened by people with a plan (the player stood there, or has a cell); somebody the crowd trusts spoke (Trust at 50, or Okafor-Reyes with the plate and the Scrappers at +40). Then the ending 'burn' is told. Marks: burn.open, burn (1 asked, 2 her night is known, 3 it is tonight, 4 in the yard, 5 burned, 100 the morning after), burn.knows, burn.watch, burn.in (1 dug, 2 coats), burn.draw (1 the card, 2 Voss), burn.out (1 the drain, 2 the gate, 3 a cart), burn.n, burn.read, burn.tore, ledger (3 killed, 5 left in the counting house, 6 taken out by the tunnel), burn.stood (1 the pump house, 2 the truck line, 3 the gate), burn.pts, took.bstair.out, took.byard.out. CALLS THAT ARE MINE: the way out prepared or not changes nothing but the count of fights, since nobody is chased; nothing is seen to burn, and the riot is told. THE BOOK ROOM is a place (Tools/town_book_room.json) since 3 December: the stair's head in the yard is a way up, Mother Ledger is at the far end, and Sable is in it: a rival between the door and the book (a fight, mark took.bsable, or her sixty litres paid), an ally at the door.",
  "key": "burn",
  "name": "Burn it",
  "faction": "freetags",
@@ -19,7 +19,7 @@
   ],
   [
    4,
-   "You are in the Block's yard, in the dark. The stair to the book room is by the counting house."
+   "You are in the Block's yard, in the dark. The stair to the book room is by the counting house: up it."
   ],
   [
    5,
@@ -72,6 +72,11 @@
    "when": "burn=4 took.byard.out=3",
    "does": "burn=3 took.byard.out=0 took.byard=0",
    "said": "You wake in Pen Lane with your pockets turned out and one eye shut. The yard is closed. Tomorrow night, then."
+  },
+  {
+   "when": "burn=4 took.bsable.out=3",
+   "does": "burn=3 took.bsable.out=0 took.bsable=0",
+   "said": "You come round on the plate at the head of the stair, with the door shut above you. It is still tonight."
   }
  ],
  "places": {
@@ -334,26 +339,157 @@
        ]
       }
      ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Up the stair, to the book room",
+     "x": 30.0,
+     "y": 165.4,
+     "when": "burn=4 burn.in|took.bstair.out=1|took.bstair.out=2 burn.draw|took.byard.out=1|took.byard.out=2",
+     "deed": "go",
+     "to": "/Game/Town/Lvl_BookRoom",
+     "arrive": "from_the_stair"
+    },
+    {
+     "prompt": "Watch the counting house through the night",
+     "x": 24.6,
+     "y": 163.8,
+     "when": "burn=1 !burn.knows",
+     "does": "burn.watch+1 dark:5",
+     "said": "A night against the fence with your collar up. The lamp in the upper box does not go out.",
+     "log": "Watched the counting house through a night."
+    },
+    {
+     "prompt": "Go into the Block's yard, by night. There is no way back from this",
+     "x": 25.6,
+     "y": 161.6,
+     "when": "burn=3",
+     "does": "burn=4 dark:6",
+     "said": "Past the truck line with your face turned away, and in under the counting house, where the floodlights do not reach.",
+     "log": "Went into the Block's yard on the night of the burning."
+    },
+    {
+     "prompt": "Stand at the truck line",
+     "x": 20.0,
+     "y": 146.0,
+     "when": "burn=5",
+     "does": "burn.stood=2 burn.pts=0 (burn.stood=1|wardens.paid)burn.pts+1 (tank=1|meridian)burn.pts+1 (wardens.paid|badge)burn.pts+1 (burn.stood=2|cell)burn.pts+1 burn.h5=0 (guildmaster!=2)burn.h5=1 (st.scrappers<40)burn.h5=0 (trust>=50|burn.h5)burn.pts+1 burn=100 end:burn",
+     "said": "You stand at the truck line with the cell while Ashmarket finds out.",
+     "log": "The morning after the burning, stood at the Block's truck line."
+    },
+    {
+     "prompt": "Go and stand at the pump house",
+     "x": 14.0,
+     "y": 146.0,
+     "when": "burn=5",
+     "does": "burn.stood=1 burn.pts=0 (burn.stood=1|wardens.paid)burn.pts+1 (tank=1|meridian)burn.pts+1 (wardens.paid|badge)burn.pts+1 (burn.stood=2|cell)burn.pts+1 burn.h5=0 (guildmaster!=2)burn.h5=1 (st.scrappers<40)burn.h5=0 (trust>=50|burn.h5)burn.pts+1 burn=100 end:burn",
+     "said": "You go to the pump house, and stand in its door while Ashmarket finds out.",
+     "log": "The morning after the burning, stood at the door of the pump house."
+    },
+    {
+     "prompt": "Go and stand at the gate",
+     "x": 8.0,
+     "y": 146.0,
+     "when": "burn=5",
+     "does": "burn.stood=3 burn.pts=0 (burn.stood=1|wardens.paid)burn.pts+1 (tank=1|meridian)burn.pts+1 (wardens.paid|badge)burn.pts+1 (burn.stood=2|cell)burn.pts+1 burn.h5=0 (guildmaster!=2)burn.h5=1 (st.scrappers<40)burn.h5=0 (trust>=50|burn.h5)burn.pts+1 burn=100 end:burn",
+     "said": "You go to the gate, and stand under the gantry while Ashmarket finds out.",
+     "log": "The morning after the burning, stood at the gate."
+    }
+   ]
+  },
+  "The Book Room": {
+   "people": [
+    {
+     "name": "Sable",
+     "prompt": "Sable is between you and the book",
+     "body": "Sable2",
+     "cloth": [
+      0.05,
+      0.04,
+      0.03
+     ],
+     "x": -1.6,
+     "y": 0.0,
+     "facing": 270,
+     "stand": "crossed",
+     "taken": "took.bsable",
+     "fights": [
+      5,
+      4,
+      4,
+      3
+     ],
+     "when": "burn=4 sab.side=2",
+     "lines": [
+      {
+       "id": "burn_sable",
+       "opens": true,
+       "words": "Four litres a walk, I told you. Tonight's is forty, to stand here. I know what you've come to do. I'd have done it myself, once, if I'd thought of it before I owed. Now I owe, and she's in there, and you're here. I said if they ever sent me for you I'd come. Nobody sent me. You came to me.",
+       "answers": [
+        {
+         "words": "Step back, Sable. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Sixty litres. Your whole debt, in your hand, and you walk down that stair.",
+         "needs": "water>=60",
+         "next": "burn_sable_paid",
+         "does": "water-60 took.bsable=1 took.bsable.out=1 sab.paid=1 trust+1",
+         "log": "Paid Sable's sixty litres at the door of the book room, and she walked down the stair."
+        },
+        {
+         "words": "Not yet."
+        }
+       ]
+      },
+      {
+       "id": "burn_sable_paid",
+       "words": "... Sixty. Then I don't owe, and I'm not standing in anybody's door. I never was any good at it. Burn it quick. She doesn't sleep."
+      }
+     ]
+    },
+    {
+     "name": "Sable",
+     "prompt": "Talk to Sable, at the door",
+     "body": "Sable1",
+     "cloth": [
+      0.05,
+      0.045,
+      0.04
+     ],
+     "x": -3.3,
+     "y": 0.75,
+     "facing": 110,
+     "stand": "stand",
+     "when": "burn=4 sab.side=1",
+     "lines": [
+      {
+       "id": "burn_sable_ally",
+       "opens": true,
+       "words": "I'll hold the stair. Nobody comes up it while I'm on it. She's at the far end, and she's awake: she always is. Don't let her talk long. She's good at it."
+      }
+     ]
     },
     {
      "name": "Mother Ledger",
-     "prompt": "Go up to Mother Ledger, at the foot of the stair",
+     "prompt": "Go up to Mother Ledger",
      "body": "Lani",
      "cloth": [
       0.02,
       0.02,
       0.022
      ],
-     "x": 30.0,
-     "y": 165.4,
-     "facing": 250,
+     "x": 1.6,
+     "y": 0.0,
+     "facing": 270,
      "stand": "clasp",
-     "when": "burn=4 burn.in|took.bstair.out=1|took.bstair.out=2 burn.draw|took.byard.out=1|took.byard.out=2",
+     "when": "burn=4 sab.side!=2|took.bsable.out=1|took.bsable.out=2",
      "lines": [
       {
        "id": "burn_her",
        "opens": true,
-       "words": "I heard you on the plate. I have come down, to save you the lock. I do not run, and I shall not shout: who would come that I would want? Here it is. One book. No copy. Thirty-one years, and it has never once been wrong. Your line is in it. Most people would want to read their line first.",
+       "words": "I heard you on the plate. I have drawn the bolt, to save you the lock. I do not run, and I shall not shout: who would come that I would want? Here it is. One book. No copy. Thirty-one years, and it has never once been wrong. Your line is in it. Most people would want to read their line first.",
        "answers": [
         {
          "words": "Show me my line.",
@@ -412,7 +548,7 @@
         {
          "words": "Stay here. Nobody will touch you.",
          "does": "ledger=5 burn=5 dark:8",
-         "log": "Burned Mother Ledger's book: one book, no copy. Left her sitting in the counting house."
+         "log": "Burned Mother Ledger's book: one book, no copy. Left her sitting in the book room."
         },
         {
          "words": "You are coming out with us, by the tunnel.",
@@ -427,53 +563,6 @@
        ]
       }
      ]
-    }
-   ],
-   "doors": [
-    {
-     "prompt": "Watch the counting house through the night",
-     "x": 24.6,
-     "y": 163.8,
-     "when": "burn=1 !burn.knows",
-     "does": "burn.watch+1 dark:5",
-     "said": "A night against the fence with your collar up. The lamp in the upper box does not go out.",
-     "log": "Watched the counting house through a night."
-    },
-    {
-     "prompt": "Go into the Block's yard, by night. There is no way back from this",
-     "x": 25.6,
-     "y": 161.6,
-     "when": "burn=3",
-     "does": "burn=4 dark:6",
-     "said": "Past the truck line with your face turned away, and in under the counting house, where the floodlights do not reach.",
-     "log": "Went into the Block's yard on the night of the burning."
-    },
-    {
-     "prompt": "Stand at the truck line",
-     "x": 20.0,
-     "y": 146.0,
-     "when": "burn=5",
-     "does": "burn.stood=2 burn.pts=0 (burn.stood=1|wardens.paid)burn.pts+1 (tank=1|meridian)burn.pts+1 (wardens.paid|badge)burn.pts+1 (burn.stood=2|cell)burn.pts+1 burn.h5=0 (guildmaster!=2)burn.h5=1 (st.scrappers<40)burn.h5=0 (trust>=50|burn.h5)burn.pts+1 burn=100 end:burn",
-     "said": "You stand at the truck line with the cell while Ashmarket finds out.",
-     "log": "The morning after the burning, stood at the Block's truck line."
-    },
-    {
-     "prompt": "Go and stand at the pump house",
-     "x": 14.0,
-     "y": 146.0,
-     "when": "burn=5",
-     "does": "burn.stood=1 burn.pts=0 (burn.stood=1|wardens.paid)burn.pts+1 (tank=1|meridian)burn.pts+1 (wardens.paid|badge)burn.pts+1 (burn.stood=2|cell)burn.pts+1 burn.h5=0 (guildmaster!=2)burn.h5=1 (st.scrappers<40)burn.h5=0 (trust>=50|burn.h5)burn.pts+1 burn=100 end:burn",
-     "said": "You go to the pump house, and stand in its door while Ashmarket finds out.",
-     "log": "The morning after the burning, stood at the door of the pump house."
-    },
-    {
-     "prompt": "Go and stand at the gate",
-     "x": 8.0,
-     "y": 146.0,
-     "when": "burn=5",
-     "does": "burn.stood=3 burn.pts=0 (burn.stood=1|wardens.paid)burn.pts+1 (tank=1|meridian)burn.pts+1 (wardens.paid|badge)burn.pts+1 (burn.stood=2|cell)burn.pts+1 burn.h5=0 (guildmaster!=2)burn.h5=1 (st.scrappers<40)burn.h5=0 (trust>=50|burn.h5)burn.pts+1 burn=100 end:burn",
-     "said": "You go to the gate, and stand under the gantry while Ashmarket finds out.",
-     "log": "The morning after the burning, stood at the gate."
     }
    ]
   }

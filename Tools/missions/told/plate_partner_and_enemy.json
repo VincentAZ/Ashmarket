@@ -1,0 +1,32 @@
+{
+ "about": "Needle's counter knows a partner, an enemy and the drought, as a stall does: fifteen in the hundred off for a partner; half in the drought; and an enemy is not served.",
+ "water": 200,
+ "marks": "",
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "asks": "Needle",
+   "for": "vest",
+   "litres": 20
+  },
+  {
+   "set": "plate=1"
+  },
+  {
+   "asks": "Needle",
+   "for": "vest",
+   "litres": 17
+  },
+  {
+   "set": "plate=-1"
+  },
+  {
+   "asks": "Needle",
+   "for": "vest",
+   "litres": 0,
+   "shut": true
+  }
+ ]
+}

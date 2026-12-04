@@ -96,7 +96,7 @@ void UGutGameInstance::KeepLoudness() const
 	UGameplayStatics::SaveGameToSlot(Kept, SettingsSlotName, 0);
 }
 
-bool UGutGameInstance::BuyArmor(const UGutLadderData* Rank, int32 ShopIndex, float Credit)
+bool UGutGameInstance::BuyArmor(const UGutLadderData* Rank, int32 ShopIndex, float Credit, float Asked)
 {
 	if (!bLadderStarted || !Rank || !Rank->ArmorShop.IsValidIndex(ShopIndex) || !Rank->ArmorShop[ShopIndex])
 	{
@@ -105,8 +105,11 @@ bool UGutGameInstance::BuyArmor(const UGutLadderData* Rank, int32 ShopIndex, flo
 
 	const UGutArmorData* Piece = Rank->ArmorShop[ShopIndex];
 
+	// what is asked for it: as it is written, unless whoever sells it asks otherwise (a partner's price, the drought's)
+	const float Price = Asked >= 0.0f ? Asked : Piece->Price;
+
 	// already on, or it cannot be paid for
-	if (Ladder.Armor.Contains(Piece->GetFName()) || Ladder.Water - Piece->Price < -Credit)
+	if (Ladder.Armor.Contains(Piece->GetFName()) || Ladder.Water - Price < -Credit)
 	{
 		return false;
 	}
@@ -121,10 +124,10 @@ bool UGutGameInstance::BuyArmor(const UGutLadderData* Rank, int32 ShopIndex, flo
 	}
 
 	Ladder.Armor.Add(Piece->GetFName());
-	Ladder.Water -= Piece->Price;
-	Ladder.ArmorSpend += Piece->Price;
+	Ladder.Water -= Price;
+	Ladder.ArmorSpend += Price;
 
-	UE_LOG(LogGut, Log, TEXT("Ladder: bought %s for %.0f L, leaving %.0f L"), *Piece->GetName(), Piece->Price, Ladder.Water);
+	UE_LOG(LogGut, Log, TEXT("Ladder: bought %s for %.1f L, leaving %.0f L"), *Piece->GetName(), Price, Ladder.Water);
 
 	return true;
 }

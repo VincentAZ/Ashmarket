@@ -36,6 +36,12 @@
    "x": -3.0,
    "y": 154.6,
    "facing": 90
+  },
+  {
+   "name": "from_book_room",
+   "x": 30.0,
+   "y": 164.8,
+   "facing": 200
   }
  ],
  "errand": [

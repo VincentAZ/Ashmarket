@@ -5359,8 +5359,12 @@ TArray<FTownShopLine> ATownGameMode::GetShopLines() const
 
 		FTownShopLine Line;
 
+		// what Needle asks: what is written on it, as a stall would ask it (a partner's price, the drought's)
+		const float Asked = GetCounterPrice(Piece->Price, ShopKeeper);
+
 		Line.Name = Piece->DisplayName.ToString();
-		Line.Price = Piece->Price;
+		Line.Price = Asked;
+		Line.PriceText = TownConstants::Litres(Asked);
 
 		// what it takes off a blow that lands on the part it covers
 		Line.Detail = FString::Printf(TEXT("%s:  %.0f%% off a club, %.0f%% off a blade"), Parts[FMath::Clamp<int32>(static_cast<int32>(Piece->Slot), 0, 2)],
@@ -5377,9 +5381,9 @@ TArray<FTownShopLine> ATownGameMode::GetShopLines() const
 		{
 			Line.Why = TEXT("worn");
 		}
-		else if (Held < Piece->Price)
+		else if (Held < Asked)
 		{
-			Line.Why = FString::Printf(TEXT("%.0f L short"), Piece->Price - Held);
+			Line.Why = FString::Printf(TEXT("%s short"), *TownConstants::Litres(Asked - Held));
 		}
 		else
 		{
@@ -5394,6 +5398,13 @@ TArray<FTownShopLine> ATownGameMode::GetShopLines() const
 
 void ATownGameMode::OpenShop(int32 Keeper)
 {
+	// an enemy is not served, at this counter as at a stall
+	if (PlaceData && PlaceData->People.IsValidIndex(Keeper) && !PlaceData->People[Keeper].Shut.IsEmpty() && Holds(PlaceData->People[Keeper].Shut))
+	{
+		ShowNotice(FString::Printf(TEXT("%s will not serve you."), *PlaceData->People[Keeper].Name));
+		return;
+	}
+
 	const UGutLadderData* Shelf = GetShelfRank();
 	const UGutLadderData* Own = GetFighterRank();
 
@@ -5511,6 +5522,7 @@ bool ATownGameMode::BuyAtShop(int32 Line)
 	}
 
 	const UGutArmorData* Piece = Shelf->ArmorShop[Line];
+	const float Asked = Lines[Line].Price;
 
 	if (!Lines[Line].bCanBuy)
 	{
@@ -5521,7 +5533,7 @@ bool ATownGameMode::BuyAtShop(int32 Line)
 		}
 		else if (Lines[Line].Why.EndsWith(TEXT("short")))
 		{
-			ShopSaid = FString::Printf(TEXT("The %s is %.0f L and you hold %.0f. Nothing here goes on a slate."), *Lines[Line].Name.ToLower(), Piece->Price, GetShopWater());
+			ShopSaid = FString::Printf(TEXT("The %s is %s and you hold %s. Nothing here goes on a slate."), *Lines[Line].Name.ToLower(), *TownConstants::Litres(Asked), *TownConstants::Litres(GetShopWater()));
 		}
 		else
 		{
@@ -5532,7 +5544,7 @@ bool ATownGameMode::BuyAtShop(int32 Line)
 			ShopSaid = !HasFighter()
 				? FString::Printf(TEXT("%s leaves the %s where it hangs. It is cut for the Gut's fighters, and you are not one yet: go in at the fighters' door first."), *GetShopKeeper(), *Lines[Line].Name.ToLower())
 				: FString::Printf(TEXT("%s leaves the %s where it hangs. Nobody below %s rank is sold armor, and you are fighting at %s rank. Win your way up and it is yours for %.0f L."),
-					*GetShopKeeper(), *Lines[Line].Name.ToLower(), *Shelf->RankName.ToString(), Own ? *Own->RankName.ToString() : TEXT("no"), Piece->Price);
+					*GetShopKeeper(), *Lines[Line].Name.ToLower(), *Shelf->RankName.ToString(), Own ? *Own->RankName.ToString() : TEXT("no"), Asked);
 		}
 
 		ShopRefusedAt = GetWorld()->GetTimeSeconds();
@@ -5566,24 +5578,24 @@ bool ATownGameMode::BuyAtShop(int32 Line)
 			From = &GameInstance->Ladder.Water;
 		}
 
-		if (*From < Piece->Price)
+		if (*From < Asked)
 		{
 			return false;
 		}
 
-		*From -= Piece->Price;
+		*From -= Asked;
 
 		if (From == &GameInstance->Ladder.Water)
 		{
-			GameInstance->LadderAtRungStart.Water -= Piece->Price;
+			GameInstance->LadderAtRungStart.Water -= Asked;
 		}
 
 		GameInstance->AddToBag(Piece->GetFName(), 1);
 		GameInstance->ShareWater();
 		GameInstance->SaveRun();
 
-		ShopSaid = FString::Printf(TEXT("Bought: the %s, %.0f L. It is in your bag (I, or D-pad right): give it there to a fighter of yours who is with you, or put it on one in your yard."),
-			*Lines[Line].Name.ToLower(), Piece->Price);
+		ShopSaid = FString::Printf(TEXT("Bought: the %s, %s. It is in your bag (I, or D-pad right): give it there to a fighter of yours who is with you, or put it on one in your yard."),
+			*Lines[Line].Name.ToLower(), *TownConstants::Litres(Asked));
 
 		if (UGutSoundSubsystem* Sounds = UGutSoundSubsystem::Get(this))
 		{
@@ -5596,20 +5608,20 @@ bool ATownGameMode::BuyAtShop(int32 Line)
 	}
 
 	// with water in hand: the armorers keep no slate
-	if (!GameInstance->BuyArmor(Shelf, Line, 0.0f))
+	if (!GameInstance->BuyArmor(Shelf, Line, 0.0f, Asked))
 	{
 		return false;
 	}
 
 	// the fight the fighter is waiting for is come to as it now is, wearing it and without the water
 	GameInstance->LadderAtRungStart.Armor = GameInstance->Ladder.Armor;
-	GameInstance->LadderAtRungStart.Water -= Piece->Price;
-	GameInstance->LadderAtRungStart.ArmorSpend += Piece->Price;
+	GameInstance->LadderAtRungStart.Water -= Asked;
+	GameInstance->LadderAtRungStart.ArmorSpend += Asked;
 	GameInstance->SaveRun();
 
 	ShopSaid = Off.IsEmpty()
-		? FString::Printf(TEXT("Bought: the %s, %.0f L. You will have it on in your next fight."), *Lines[Line].Name.ToLower(), Piece->Price)
-		: FString::Printf(TEXT("Bought: the %s, %.0f L, in place of the %s."), *Lines[Line].Name.ToLower(), Piece->Price, *Off);
+		? FString::Printf(TEXT("Bought: the %s, %s. You will have it on in your next fight."), *Lines[Line].Name.ToLower(), *TownConstants::Litres(Asked))
+		: FString::Printf(TEXT("Bought: the %s, %s, in place of the %s."), *Lines[Line].Name.ToLower(), *TownConstants::Litres(Asked), *Off);
 
 	if (UGutSoundSubsystem* Sounds = UGutSoundSubsystem::Get(this))
 	{

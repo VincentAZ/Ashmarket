@@ -172,7 +172,7 @@
   {
    "name": "Doc Stitch", "prompt": "Talk to Doc Stitch", "body": "Stitch", "cloth": [0.06, 0.06, 0.055],
    "x": -164.5, "y": 29.2, "facing": 90, "stand": "crossed", "when": "truck>=0",
-   "sells": ["splint"],
+   "sells": ["splint"], "partner": "truck>=1",
    "bumped": ["Watch it. Sterile. Mostly.", "If you break something on me, I charge.", "Hands."],
    "lines": [
     {"id": "truck", "words": "Stitch. Fight nights I'm behind the Gut. Other days I'm here, because the queue faints and the Pump would rather they fainted near me. Bindings and splints. I don't ask whose blood it is.",

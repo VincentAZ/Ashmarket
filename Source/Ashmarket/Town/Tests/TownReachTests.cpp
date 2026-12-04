@@ -65,6 +65,7 @@ bool FTownReachTest::RunTest(const FString& Parameters)
 		TEXT("/Game/Town/DA_Town_UnderDam"),
 		TEXT("/Game/Town/DA_Town_Flats"),
 		TEXT("/Game/Town/DA_Town_Bones"),
+		TEXT("/Game/Town/DA_Town_BookRoom"),
 		TEXT("/Game/Town/DA_Town_Kiln"),
 	};
 

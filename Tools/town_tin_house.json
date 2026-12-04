@@ -112,7 +112,7 @@
   {
    "name": "Dram", "prompt": "Talk to Dram, at the bar", "body": "Dram", "cloth": [0.05, 0.045, 0.04],
    "x": -5.0, "y": 1.85, "facing": 180, "stand": "stand_f",
-   "sells": ["beer"],
+   "sells": ["beer"], "partner": "tin>=1",
    "lines": [
     {"id": "bar", "words": "Dram. I pour. I don't go through the curtain, so don't ask. A cup's a cup. The top shelf is for the Captain and it's the same stuff.",
      "answers": [

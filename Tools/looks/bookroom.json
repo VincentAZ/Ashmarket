@@ -1,0 +1,62 @@
+{
+ "place": "The Book Room",
+ "marks": "burn=4 burn.in=1 burn.draw=1",
+ "views": [
+  {
+   "name": "bookroom_1_from_the_door",
+   "from": [
+    -2.4,
+    0.0,
+    1.9
+   ],
+   "at": [
+    3.2,
+    0.0,
+    1.1
+   ],
+   "fov": 80
+  },
+  {
+   "name": "bookroom_2_mother_ledger",
+   "from": [
+    -0.6,
+    -0.3,
+    1.6
+   ],
+   "at": [
+    1.6,
+    0.0,
+    1.45
+   ],
+   "fov": 55
+  },
+  {
+   "name": "bookroom_3_the_desk_and_the_book",
+   "from": [
+    1.0,
+    -0.7,
+    1.8
+   ],
+   "at": [
+    3.1,
+    0.1,
+    0.8
+   ],
+   "fov": 70
+  },
+  {
+   "name": "bookroom_4_back_to_the_door",
+   "from": [
+    2.3,
+    0.0,
+    1.9
+   ],
+   "at": [
+    -4.6,
+    0.0,
+    1.0
+   ],
+   "fov": 80
+  }
+ ]
+}

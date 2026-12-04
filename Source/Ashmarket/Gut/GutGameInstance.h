@@ -560,7 +560,7 @@ public:
 	 *  worn or there is not the water for it. Whoever calls this says where it can be done: the cage at its card, the
 	 *  armorers at their counter.
 	 */
-	bool BuyArmor(const UGutLadderData* Rank, int32 ShopIndex, float Credit);
+	bool BuyArmor(const UGutLadderData* Rank, int32 ShopIndex, float Credit, float Asked = -1.0f);
 
 	/** Puts the player back at the foot of the ladder, whole, with the given water, and forgets the run on disk */
 	UFUNCTION(BlueprintCallable, Category="Gut")

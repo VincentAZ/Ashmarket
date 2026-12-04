@@ -1,0 +1,18 @@
+{
+ "about": "The book room, with Sable an ally: she is inside the door, and says one thing.",
+ "water": 20,
+ "marks": "drought=1 act3=1 f5=100 cell=1 burn.open=1 burn=4 burn.in=1 burn.draw=1 sable.test=2 sab.side=1 trust=52",
+ "steps": [
+  {
+   "place": "The Book Room"
+  },
+  {
+   "here": "Mother Ledger"
+  },
+  {
+   "talk": "Sable",
+   "hears": "I'll hold the stair",
+   "when": "sab.side=1"
+  }
+ ]
+}

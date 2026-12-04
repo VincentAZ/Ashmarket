@@ -265,7 +265,7 @@
  "people": [
   {
    "name": "Needle", "prompt": "Talk to Needle, at Hide & Plate", "body": "Ada", "cloth": [0.32, 0.31, 0.28],
-   "x": -9.45, "y": 96.16, "facing": 90, "on": true, "stand": "hip_l", "when": "needle!=2",
+   "x": -9.45, "y": 96.16, "facing": 90, "on": true, "stand": "hip_l", "when": "needle!=2", "shut": "plate<0", "partner": "plate>=1",
    "lines": [
     {"id": "counter", "words": "Arms up. Turn. You stand like somebody who gets the shit hit out of him on the left. We cut ring armor for the Gut: tire rubber for what is swung at you, road sign for what is edged. Water in hand. Nothing here goes on a slate.",
      "answers": [

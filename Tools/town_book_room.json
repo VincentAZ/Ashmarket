@@ -1,0 +1,342 @@
+{
+ "about": "The book room (for-review/design/faction-quests.md, 4.1, B1 and B3; map-of-ashmarket.md, the counting house): the welded upper container of the counting house beside the Block, where the book and Mother Ledger spend the night. One steel box nine metres by two and a half, lit by two bulbs and her lamp, come into from the head of the outside stair in the Block's yard (Tools/town_block_square.json), and only on the night the book is burned (Tools/missions/burn_it.json). Read by Tools/build_town_level.py (GUT_TOWN_LIST=$PWD/Tools/town_book_room.json Tools/build_town_level.sh). Metres, x east, y north, from the middle of the floor. Built of what other places already have: the Velvet Tin's desk, chair, lamp and card cabinets, the dam's cot. The book is the one that lies open on the desk. Nothing lights it that is not seen to burn.",
+ "name": "The Book Room",
+ "level": "/Game/Town/Lvl_BookRoom",
+ "data": "/Game/Town/DA_Town_BookRoom",
+ "origin_about": "The same as every other place's, so that the tests' map metres mean here what they mean everywhere.",
+ "origin": {
+  "x": 95.0,
+  "y": 208.0,
+  "z": 3.0
+ },
+ "street_height": 0,
+ "alley": {
+  "from_y": 1000,
+  "rise_per_metre": 0
+ },
+ "sky": {
+  "x": 0.0,
+  "y": 0.0,
+  "z": -3.0,
+  "size": 300
+ },
+ "start": {
+  "x": -3.7,
+  "y": 0.0,
+  "facing": 90
+ },
+ "arrivals": [
+  {
+   "name": "from_the_stair",
+   "x": -3.7,
+   "y": 0.0,
+   "facing": 90
+  }
+ ],
+ "led_wait_outside": true,
+ "beds": [],
+ "errand": [
+  "THE BOOK ROOM",
+  "A welded box over the counting house. Two bulbs and her lamp.",
+  "The book is open on her desk, at the far end.",
+  "The stair is behind you."
+ ],
+ "surfaces": {
+  "Tin": {
+   "from": "rusty_corrugated_iron",
+   "size": 185
+  },
+  "Boards": {
+   "from": "worn_planks",
+   "size": 240
+  }
+ },
+ "walk": [
+  {
+   "x": [
+    -4.4,
+    4.4
+   ],
+   "y": [
+    -1.05,
+    1.05
+   ]
+  }
+ ],
+ "ground": [
+  {
+   "label": "Floor",
+   "x": [
+    -4.7,
+    4.7
+   ],
+   "y": [
+    -1.35,
+    1.35
+   ],
+   "z": 0,
+   "surface": "Boards"
+  },
+  {
+   "label": "Roof",
+   "x": [
+    -4.7,
+    4.7
+   ],
+   "y": [
+    -1.35,
+    1.35
+   ],
+   "z": 2.5,
+   "surface": "Tin"
+  }
+ ],
+ "walls": [
+  {
+   "label": "North",
+   "x": [
+    -4.7,
+    4.7
+   ],
+   "y": [
+    1.25,
+    1.45
+   ],
+   "height": 2.5,
+   "surface": "Tin"
+  },
+  {
+   "label": "South",
+   "x": [
+    -4.7,
+    4.7
+   ],
+   "y": [
+    -1.45,
+    -1.25
+   ],
+   "height": 2.5,
+   "surface": "Tin"
+  },
+  {
+   "label": "East",
+   "x": [
+    4.6,
+    4.8
+   ],
+   "y": [
+    -1.45,
+    1.45
+   ],
+   "height": 2.5,
+   "surface": "Tin"
+  },
+  {
+   "label": "WestSouth",
+   "x": [
+    -4.8,
+    -4.6
+   ],
+   "y": [
+    -1.45,
+    -0.5
+   ],
+   "height": 2.5,
+   "surface": "Tin"
+  },
+  {
+   "label": "WestNorth",
+   "x": [
+    -4.8,
+    -4.6
+   ],
+   "y": [
+    0.5,
+    1.45
+   ],
+   "height": 2.5,
+   "surface": "Tin"
+  },
+  {
+   "label": "WestDoorHead",
+   "x": [
+    -4.8,
+    -4.6
+   ],
+   "y": [
+    -0.5,
+    0.5
+   ],
+   "raise": 2.1,
+   "height": 0.4,
+   "surface": "Tin"
+  },
+  {
+   "label": "WestDoor",
+   "x": [
+    -4.8,
+    -4.6
+   ],
+   "y": [
+    -0.5,
+    0.5
+   ],
+   "height": 2.1,
+   "surface": "Tin"
+  }
+ ],
+ "rows": [],
+ "runs": [],
+ "things_about": "A model's front (its drawers, its seat) faces east at yaw 0, south at 90, west at 180 and north at 270.",
+ "things": [
+  {
+   "model": "tin_desk",
+   "x": 3.1,
+   "y": 0.0,
+   "yaw": 0,
+   "note": "her desk, across the far end, with the book open on it: her side is to the east wall"
+  },
+  {
+   "model": "tin_chair",
+   "x": 3.9,
+   "y": 0.0,
+   "yaw": 180,
+   "note": "her chair, behind it"
+  },
+  {
+   "model": "wooden_crate_02",
+   "x": 2.1,
+   "y": -0.92,
+   "yaw": 6,
+   "loose": false
+  },
+  {
+   "model": "tin_lamp",
+   "x": 2.1,
+   "y": -0.92,
+   "z": 0.62,
+   "yaw": 0,
+   "light": {
+    "colour": "bulb",
+    "candela": 520,
+    "reach": 7,
+    "off": 0.0,
+    "size": 0.08,
+    "note": "the one lamp, on a crate by the desk"
+   }
+  },
+  {
+   "model": "dam_cot",
+   "x": 0.9,
+   "y": 0.85,
+   "yaw": 90,
+   "note": "where she sleeps, with the book in reach"
+  },
+  {
+   "model": "plastic_bottle_gallon",
+   "x": -0.45,
+   "y": 1.0,
+   "yaw": 40,
+   "note": "a gallon by the cot"
+  },
+  {
+   "model": "tin_card_cabinet",
+   "x": -2.9,
+   "y": -0.92,
+   "yaw": 270,
+   "note": "slips, by year"
+  },
+  {
+   "model": "tin_card_cabinet",
+   "x": -1.95,
+   "y": -0.92,
+   "yaw": 270
+  },
+  {
+   "model": "tin_card_cabinet",
+   "x": -1.0,
+   "y": -0.92,
+   "yaw": 270
+  },
+  {
+   "model": "cardboard_box_01",
+   "x": 0.1,
+   "y": -0.95,
+   "yaw": 15
+  },
+  {
+   "model": "cardboard_box_01",
+   "x": 0.7,
+   "y": -0.98,
+   "yaw": 80
+  },
+  {
+   "model": "metal_jerrycan",
+   "x": -3.9,
+   "y": 0.95,
+   "yaw": 30
+  },
+  {
+   "model": "tin_rug",
+   "x": 0.6,
+   "y": 0.0,
+   "yaw": 0,
+   "blocking": false,
+   "hollow": true
+  }
+ ],
+ "pictures": [],
+ "pasted": [],
+ "bulbs": [
+  {
+   "x": -2.7,
+   "y": 0.0,
+   "up": 2.25,
+   "candela": 460,
+   "reach": 7,
+   "hung": true,
+   "note": "a bulb on a cord, inside the door"
+  },
+  {
+   "x": 0.5,
+   "y": 0.0,
+   "up": 2.25,
+   "candela": 420,
+   "reach": 7,
+   "hung": true,
+   "note": "and one over the rug, before her desk"
+  }
+ ],
+ "bystanders": [],
+ "people": [],
+ "doors": [
+  {
+   "prompt": "Down the stair, to the yard",
+   "x": -4.1,
+   "y": 0.0,
+   "when": "burn!=4",
+   "deed": "go",
+   "to": "/Game/Town/Lvl_BlockSquare",
+   "arrive": "from_book_room"
+  },
+  {
+   "prompt": "Look at the cabinets",
+   "x": -1.95,
+   "y": -0.45,
+   "shut": "Card slips, by year, in a hand that does not change in thirty-one years. A slip for every litre lent under a litre: those do not go in the book until they have grown."
+  },
+  {
+   "prompt": "Look at the cot",
+   "x": 0.9,
+   "y": 0.15,
+   "shut": "An army cot, one blanket, folded. A gallon of water with a line drawn on it in pencil for each day. Nothing else in here is hers."
+  },
+  {
+   "prompt": "Look at the book",
+   "x": 2.5,
+   "y": -0.55,
+   "shut": "Open at today. Two columns to a page, in one hand, for thirty-one years: what was said, and under it what was meant. The spine is broken, and has been bound round with collar wire."
+  }
+ ],
+ "finds": []
+}

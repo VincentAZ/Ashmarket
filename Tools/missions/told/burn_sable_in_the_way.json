@@ -1,0 +1,49 @@
+{
+ "about": "The book room, with Sable a rival: she stands between the door and the book, and Mother Ledger is not reached until she is down; beaten by her, the player is on the plate outside again with the night still to do.",
+ "water": 20,
+ "marks": "drought=1 act3=1 f5=100 cell=1 burn.open=1 burn=4 burn.in=1 burn.draw=1 sable.test=2 sab.side=2 trust=52",
+ "steps": [
+  {
+   "place": "The Book Room"
+  },
+  {
+   "here": "Sable"
+  },
+  {
+   "gone": "Mother Ledger"
+  },
+  {
+   "talk": "Sable",
+   "hears": "Four litres a walk",
+   "say": [
+    "Not yet"
+   ]
+  },
+  {
+   "set": "took.bsable.out=3"
+  },
+  {
+   "expect": "burn=3 took.bsable=0"
+  },
+  {
+   "set": "burn=4 took.bsable.out=1"
+  },
+  {
+   "here": "Mother Ledger"
+  },
+  {
+   "talk": "Mother Ledger",
+   "hears": "I heard you on the plate",
+   "say": [
+    "Hold the lamp to it",
+    "Stay here"
+   ]
+  },
+  {
+   "wait": 9.5
+  },
+  {
+   "expect": "burn=5 ledger=5"
+  }
+ ]
+}

@@ -583,7 +583,18 @@ bool FTownToldTest::RunTest(const FString& Parameters)
 				}
 				else
 				{
-					Town->OpenStall(Who);
+					// a stall, or (of somebody who keeps none) the armour counter
+					const bool bStall = Town->GetPlace() && Town->GetPlace()->People.IsValidIndex(Who)
+						&& (!Town->GetPlace()->People[Who].Sells.IsEmpty() || !Town->GetPlace()->People[Who].Buys.IsEmpty());
+
+					if (bStall)
+					{
+						Town->OpenStall(Who);
+					}
+					else
+					{
+						Town->OpenShop(Who);
+					}
 
 					// somebody who will not serve the player: the stall does not open
 					if (Step->HasField(TEXT("shut")))
@@ -603,7 +614,7 @@ bool FTownToldTest::RunTest(const FString& Parameters)
 						return;
 					}
 
-					const TArray<FTownShopLine> Lines = Town->GetStallLines();
+					const TArray<FTownShopLine> Lines = bStall ? Town->GetStallLines() : Town->GetShopLines();
 					const FTownShopLine* Line = Lines.FindByPredicate([&Thing](const FTownShopLine& One) { return One.Name.Contains(Thing); });
 
 					if (!Line)

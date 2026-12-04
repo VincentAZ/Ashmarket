@@ -548,6 +548,15 @@
   },
   "The Kiln/A man who ran": {
    "design": "American English, plain working speech. A man of about twenty-five who has run from a hanging and has not slept. A fast, breathless, hoarse voice, frightened and still angry. A natural, unpolished speaking voice."
+  },
+  "The Book Room/Mother Ledger": {
+   "same_as": "Block Square/Mother Ledger"
+  },
+  "The Book Room/Sable": {
+   "same_as": "Pool Street/Sable"
+  },
+  "The Book Room/Sable#2": {
+   "same_as": "Pool Street/Sable"
   }
  },
  "format_about": "Uncompressed, 44.1 kHz: each line is a WAV. 'mp3_44100_128' is what any plan allows, and makes MP3s.",
