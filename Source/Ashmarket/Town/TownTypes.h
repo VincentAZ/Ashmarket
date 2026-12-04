@@ -595,6 +595,32 @@ struct FTownBlock
  *  One place in the town that can be walked in: who stands in it, its ways out, and where the ground ends.
  *  Written by Tools/build_town_level.py from the place's own list, with the level it describes.
  */
+/**
+ *  Something that stands in a place until the story says it has gone (a cart that is taken, a tanker that is towed):
+ *  from then on it is not seen, lights nothing and stops nobody. In a place's list: "gone" on a thing.
+ */
+USTRUCT(BlueprintType)
+struct FTownGoneThing
+{
+	GENERATED_BODY()
+
+	/** The model's name, for whoever asks after it */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Gone")
+	FString Name;
+
+	/** What has to hold for it to be gone, as a person's "when" is written */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Gone")
+	FString When;
+
+	/** The tag its actor, and the light it burns with, carry in the level */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Gone")
+	FName Tag;
+
+	/** Which of the place's blocks are its own: their places in the list */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Gone")
+	TArray<int32> Blocks;
+};
+
 UCLASS(BlueprintType)
 class UTownPlaceData : public UDataAsset
 {
@@ -706,4 +732,8 @@ public:
 	 */
 	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Place")
 	TArray<FTownBlock> Blocks;
+
+	/** What of all that can be gone: see FTownGoneThing */
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category="Place")
+	TArray<FTownGoneThing> GoneThings;
 };

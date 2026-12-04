@@ -83,12 +83,12 @@
 
   {"model": "flats_van", "x": -24.0, "y": -71.0, "yaw": 200, "note": "the drifters' van, bonnet up"},
   {"model": "flats_handcart", "x": -18.2, "y": -67.6, "yaw": 140},
-  {"model": "flats_handcart", "x": -29.6, "y": -66.0, "yaw": 20},
-  {"model": "flats_lean_to", "x": -27.4, "y": -77.6, "yaw": 300, "note": "where the drifters sleep"},
+  {"model": "flats_handcart", "x": -29.6, "y": -66.0, "yaw": 20, "gone": "c2.warned|c2.lied"},
+  {"model": "flats_lean_to", "x": -27.4, "y": -77.6, "yaw": 300, "gone": "c2.warned|c2.lied", "note": "where the drifters sleep"},
   {"model": "flats_lean_to", "x": -33.6, "y": -84.6, "yaw": 320, "note": "the far tarp: the four who sleep furthest out"},
   {"model": "main_fire_drum", "x": -21.2, "y": -75.4, "yaw": 40, "light": {"candela": 4200, "reach": 13, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "shadows": true, "note": "the drifters' fire"}},
 
-  {"model": "flats_tanker", "x": 0.4, "y": -84.0, "yaw": 180, "note": "the Pump's tanker, nose south, stopped at the block"},
+  {"model": "flats_tanker", "x": 0.4, "y": -84.0, "yaw": 180, "gone": "j8.how=2 !drought", "note": "the Pump's tanker, nose south, stopped at the block (towed away by the board's card with no name on it; it is the Meridian one in the drought)"},
   {"model": "flats_parts_cart", "x": 3.4, "y": -77.6, "yaw": 0, "note": "the cart the filter parts come home on"},
   {"model": "flats_buggy", "x": -1.0, "y": -93.4, "yaw": 90, "note": "the raiders' buggy, across the road"},
   {"model": "main_fire_drum", "x": 5.6, "y": -91.0, "yaw": 80, "light": {"candela": 4200, "reach": 13, "colour": "fire", "flicker": true, "off": 0.3, "size": 0.2, "shadows": true, "note": "the fire at the block"}},

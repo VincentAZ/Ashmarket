@@ -605,7 +605,8 @@
    "x": -391.6,
    "y": 100.4,
    "yaw": 60,
-   "note": "a cart of sheet metal: somebody's roof"
+   "note": "a cart of sheet metal: somebody's roof",
+   "gone": "j9>=3"
   },
   {
    "model": "bones_tent",
@@ -662,7 +663,8 @@
     "size": 0.1,
     "shadows": true,
     "note": "a lantern hung on the cart of sheet metal"
-   }
+   },
+   "gone": "j9>=3"
   },
   {
    "model": "Barrel_01",
@@ -801,7 +803,8 @@
     3,
     2,
     2
-   ]
+   ],
+   "when": "j9<3"
   }
  ],
  "doors": [

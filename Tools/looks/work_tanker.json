@@ -1,0 +1,34 @@
+{
+ "place": "The Flats",
+ "marks": "gate.out=1 j8=2",
+ "views": [
+  {
+   "name": "work_flats_the_pump_driver",
+   "from": [
+    2.2,
+    -79.6,
+    2.9
+   ],
+   "at": [
+    4.5,
+    -81.7,
+    2.65
+   ],
+   "fov": 55
+  },
+  {
+   "name": "work_flats_the_tanker_stands",
+   "from": [
+    9.5,
+    -74.0,
+    4.0
+   ],
+   "at": [
+    2.5,
+    -81.5,
+    1.6
+   ],
+   "fov": 70
+  }
+ ]
+}

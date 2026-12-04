@@ -25,6 +25,9 @@
    ]
   },
   {
+   "thing_here": "bones_cart"
+  },
+  {
    "door": "Take the cart of sheet metal"
   },
   {
@@ -32,6 +35,9 @@
   },
   {
    "expect": "j9=3 water=13"
+  },
+  {
+   "thing_gone": "bones_cart"
   },
   {
    "place": "The Scrappers' Yard"

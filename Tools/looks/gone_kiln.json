@@ -1,0 +1,20 @@
+{
+ "place": "The Kiln",
+ "marks": "gate.out=1 j9=3",
+ "views": [
+  {
+   "name": "gone_kiln_the_cart_taken",
+   "from": [
+    -389.6,
+    94.6,
+    2.9
+   ],
+   "at": [
+    -392.6,
+    99.4,
+    2.5
+   ],
+   "fov": 60
+  }
+ ]
+}

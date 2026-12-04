@@ -1,0 +1,111 @@
+{
+ "about": "Side job J8, Somebody else's tanker (once; for-review/design/faction-quests.md, the board). Posted with no name: take a Pump tanker on the Flats. It is the one stopped at the raiders' block where the road goes into the Narrows, with a dead lift pump and its driver. The driver is paid 40 L to walk in at the wicket and say raiders took it, or is fought (deed 'beat'), and then it is known whose doing it was: Heat 4. What is in it is sold where it stands, to the Drive-In, for 150 L; or, by somebody the Scrappers think well of (+20), it is towed up to the Bones by night for 400 L. Either way the Pump thinks far less of the player (-30), the price is a tenth up from then on (the mark 'tanker.took', read by UGutGameInstance::GetPumpPrice), and the drought comes three days sooner than it would have come by itself. The card is not on the board once the drought has begun: the tanker on the Flats is then the Meridian one. Marks: j8 (2 pulled, 100 done), j8.clear (the driver is out of it), j8.known, j8.how (1 sold where it stood, 2 towed), tanker.took, took.j8driver.out. CALLS THAT ARE MINE: 'if it can be moved' is whether the Guild will tow it; the drought comes sooner only where it would have come by the calendar (day 40), since the other way it begins is by what the player has done.",
+ "key": "j8",
+ "name": "Somebody else's tanker",
+ "faction": "",
+ "giver": "The jobs board at the Last Call",
+ "steps": [
+  [
+   2,
+   "Somebody else's tanker: a Pump tanker is stopped at the raiders' block on the Flats road, outside the wall, with its driver. There is no name on the card."
+  ],
+  [
+   100,
+   "Somebody else's tanker: done. The price is a tenth up, and it is your doing."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "j8=2 !j8.clear took.j8driver.out=1|took.j8driver.out=2",
+   "does": "j8.clear=1 j8.known=1 heat+4",
+   "said": "The driver is down in the dust beside his own front wheel. He has seen your face, and he has a tag, and a wife inside the wall. By morning Captain Voss will have your name."
+  },
+  {
+   "when": "j8=2 took.j8driver.out=3",
+   "does": "took.j8driver.out=0 took.j8driver=0",
+   "said": "You come round against the tanker's wheel. The driver is back in his cab with the door locked, watching you in the mirror."
+  },
+  {
+   "when": "tanker.took !drought day>=37",
+   "does": "drought=1 drought.day=@day drought.ends=@day+12",
+   "said": "THE DROUGHT, three days before the clerks had said. This morning the Pipe read a price twice what it read yesterday, and read it once. THE WELL IS RESTING. THE PRICE IS UP. A tanker did not come home, and four thousand litres of the town's water went somewhere else. Every debt in the book is still written in litres.",
+   "log": "The drought began, three days early. A tanker did not come home."
+  }
+ ],
+ "places": {
+  "The Flats": {
+   "people": [
+    {
+     "name": "A Pump driver",
+     "prompt": "Talk to the tanker's driver",
+     "body": "Folk08",
+     "cloth": [
+      0.045,
+      0.045,
+      0.05
+     ],
+     "x": 4.5,
+     "y": -81.7,
+     "facing": 300,
+     "stand": "crossed",
+     "taken": "took.j8driver",
+     "fights": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "when": "j8=2 !j8.clear !drought",
+     "lines": [
+      {
+       "id": "j8_driver",
+       "opens": true,
+       "words": "Four thousand litres, and a lift pump that won't lift. I've been sat here since noon with raiders counting my tyres. The Pump'll send a tow at first light, and dock me the day. ... You're not the tow. What do you want?",
+       "answers": [
+        {
+         "words": "Forty litres. Walk in at the wicket, and say raiders took it.",
+         "needs": "water>=40",
+         "next": "j8_paid",
+         "does": "water-40 j8.clear=1",
+         "log": "Paid a Pump driver forty litres to walk away from his tanker and say raiders took it."
+        },
+        {
+         "words": "Get down from the cab. (It will be a fight.)",
+         "deed": "beat"
+        },
+        {
+         "words": "Nothing. Mind your tyres."
+        }
+       ]
+      },
+      {
+       "id": "j8_paid",
+       "words": "Forty. That's two months of what they dock me. ... Raiders. There were six of them, and they had a truck. I never saw a face. I'm going to walk very slowly, and you'd better be done before I get to the gate."
+      }
+     ]
+    }
+   ],
+   "doors": [
+    {
+     "prompt": "Sell what is in the tanker to the Drive-In, where it stands (150 L)",
+     "x": 2.6,
+     "y": -83.6,
+     "when": "j8=2 j8.clear",
+     "does": "water+150 j8=100 j8.how=1 tanker.took=1 st.pump-30 fear+2 dark:5",
+     "said": "Crane's people come up the road with every drum the Drive-In owns, and a hand pump, and no lamp. It takes them until the moon is down. A hundred and fifty litres for four thousand: he says it twice, to hear it. In the morning the Pump will chalk a new price, and nobody in the queue will know why.",
+     "log": "Sold a Pump tanker's water to the Drive-In where it stood: 150 L. The price is a tenth up."
+    },
+    {
+     "prompt": "Have the Guild tow the tanker up to the Bones by night (400 L)",
+     "x": 2.6,
+     "y": -86.0,
+     "when": "j8=2 j8.clear st.scrappers>=20",
+     "does": "water+400 j8=100 j8.how=2 tanker.took=1 st.pump-30 st.scrappers+3 fear+2 dark:6",
+     "said": "A Guild winch crew, a cable, and eight people leaning on a tanker in the dark. It goes up the Zigzag a metre at a time. By first light it is under a tarp in Ridgeline's yard with its plates off, and four hundred litres are in your hands. In the morning the Pump will chalk a new price, and nobody in the queue will know why.",
+     "log": "Had the Guild tow a Pump tanker up to the Bones: 400 L. The price is a tenth up."
+    }
+   ]
+  }
+ }
+}

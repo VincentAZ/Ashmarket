@@ -630,6 +630,21 @@ bool FTownToldTest::RunTest(const FString& Parameters)
 				}
 			}
 
+			// a thing that can be gone (a place list's "gone"), by its model's name: there, or taken away
+			for (const TCHAR* Asked : { TEXT("thing_here"), TEXT("thing_gone") })
+			{
+				if (Step->HasField(Asked))
+				{
+					const FString Name = Step->GetStringField(Asked);
+					const bool bWanted = FString(Asked) == TEXT("thing_gone");
+
+					if (Town->IsThingGone(Name) != bWanted)
+					{
+						AddError(FString::Printf(TEXT("%s: the %s %s"), *Where, *Name, bWanted ? TEXT("was to be gone, and stands there") : TEXT("was to stand there, and is gone")));
+					}
+				}
+			}
+
 			for (const TCHAR* Asked : { TEXT("here"), TEXT("gone") })
 			{
 				if (Step->HasField(Asked))
@@ -862,6 +877,10 @@ bool FTownLookListedTest::RunTest(const FString& Parameters)
 
 		Steps.Add({ 1.2f, [Name]() { GutTests::Screenshot(Name); } });
 	}
+
+	// The last picture is taken a frame or more after it is asked for: the story is not put back until it has been.
+	// (Put back at once, whatever the story had taken away stood again in the last picture of every list: 4 December.)
+	Steps.Add({ 1.5f, []() {} });
 
 	ADD_LATENT_AUTOMATION_COMMAND(FScript(this, MoveTemp(Steps)));
 	ADD_LATENT_AUTOMATION_COMMAND(FPutBack(Was));

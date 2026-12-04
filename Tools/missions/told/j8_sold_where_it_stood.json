@@ -1,0 +1,52 @@
+{
+ "about": "Somebody else's tanker: the driver paid to walk away, the water sold where it stands, and the price a tenth up from then on.",
+ "water": 60,
+ "marks": "gate.out=1",
+ "steps": [
+  {
+   "place": "The Last Call"
+  },
+  {
+   "talk": "The jobs board",
+   "hears": "JOBS",
+   "say": [
+    "The raiding cards",
+    "SOMEBODY ELSE'S TANKER"
+   ]
+  },
+  {
+   "expect": "j8=2 water=59 price=100"
+  },
+  {
+   "place": "The Flats"
+  },
+  {
+   "here": "A Pump driver"
+  },
+  {
+   "talk": "A Pump driver",
+   "hears": "a lift pump that won't lift",
+   "say": [
+    "Forty litres"
+   ]
+  },
+  {
+   "expect": "j8.clear=1 water=19"
+  },
+  {
+   "gone": "A Pump driver"
+  },
+  {
+   "door": "Sell what is in the tanker"
+  },
+  {
+   "wait": 6.5
+  },
+  {
+   "expect": "j8=100 j8.how=1 tanker.took=1 water=169 st.pump=-30 price=110 heat=0"
+  },
+  {
+   "thing_here": "flats_tanker"
+  }
+ ]
+}

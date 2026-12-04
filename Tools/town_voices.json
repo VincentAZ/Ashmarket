@@ -566,6 +566,9 @@
   },
   "Main Street/A net-mender": {
    "design": "American English, plain working speech. A woman of about fifty who mends nets and sacking for a living and is frightened of a debt. A low, careful, proud voice that is trying not to plead, and nearly manages it. A natural, unpolished speaking voice."
+  },
+  "The Flats/A Pump driver": {
+   "design": "American English, plain working speech. A man of about thirty-five who drives a water tanker for wages. A flat, tired, aggrieved voice, used to being blamed for what is not his fault, wary of strangers. A natural, unpolished speaking voice."
   }
  },
  "format_about": "Uncompressed, 44.1 kHz: each line is a WAV. 'mp3_44100_128' is what any plan allows, and makes MP3s.",

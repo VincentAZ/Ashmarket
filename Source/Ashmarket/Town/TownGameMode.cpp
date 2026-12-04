@@ -456,6 +456,7 @@ void ATownGameMode::Tick(float DeltaTime)
 	UpdateLed(DeltaTime);
 	UpdateBumps(DeltaTime);
 	UpdateDark();
+	UpdateGoneThings();
 
 	// whoever is a thing that is read stays unseen, body and clothes, as those arrive
 	for (int32 i = 0; PlaceData && i < People.Num() && i < PlaceData->People.Num(); ++i)
@@ -4663,6 +4664,89 @@ bool ATownGameMode::Bump(int32 Index, const AGutFighter* Follower)
 		BarkUntil > Now ? *FString::Printf(TEXT(" and says \"%s\""), *BarkCall.Words) : TEXT(""), Cost.IsEmpty() ? TEXT("") : *FString::Printf(TEXT(" (%s)"), *Cost));
 
 	return true;
+}
+
+void ATownGameMode::UpdateGoneThings()
+{
+	if (!PlaceData || PlaceData->GoneThings.IsEmpty())
+	{
+		return;
+	}
+
+	if (GoneNow.Num() != PlaceData->GoneThings.Num())
+	{
+		GoneNow.Init(false, PlaceData->GoneThings.Num());
+		bGoneLooked = false;
+	}
+
+	for (int32 i = 0; i < PlaceData->GoneThings.Num(); ++i)
+	{
+		const FTownGoneThing& Thing = PlaceData->GoneThings[i];
+		const bool bGone = Holds(Thing.When);
+
+		if (bGoneLooked && bGone == GoneNow[i])
+		{
+			continue;
+		}
+
+		GoneNow[i] = bGone;
+
+		// not seen, and what it burned with is out
+		for (TActorIterator<AActor> It(GetWorld()); It; ++It)
+		{
+			if (!It->ActorHasTag(Thing.Tag))
+			{
+				continue;
+			}
+
+			It->SetActorHiddenInGame(bGone);
+
+			if (const ALight* Lamp = Cast<ALight>(*It); Lamp && Lamp->GetLightComponent())
+			{
+				Lamp->GetLightComponent()->SetVisibility(!bGone);
+			}
+		}
+
+		// and it stops nobody: its blocks are kept in the list, where others are known by their places, and stand nowhere
+		if (LiveBlocks.IsEmpty())
+		{
+			LiveBlocks = PlaceData->Blocks;
+		}
+
+		for (const int32 Block : Thing.Blocks)
+		{
+			if (LiveBlocks.IsValidIndex(Block) && PlaceData->Blocks.IsValidIndex(Block))
+			{
+				LiveBlocks[Block] = PlaceData->Blocks[Block];
+
+				if (bGone)
+				{
+					LiveBlocks[Block].Middle = FVector2D(1.0e7, 1.0e7);
+					LiveBlocks[Block].HalfSize = FVector2D::ZeroVector;
+				}
+			}
+		}
+
+		if (bGoneLooked)
+		{
+			UE_LOG(LogTown, Log, TEXT("Street: the %s %s"), *Thing.Name, bGone ? TEXT("is gone") : TEXT("stands again"));
+		}
+	}
+
+	bGoneLooked = true;
+}
+
+bool ATownGameMode::IsThingGone(const FString& Name) const
+{
+	for (int32 i = 0; PlaceData && i < PlaceData->GoneThings.Num(); ++i)
+	{
+		if (PlaceData->GoneThings[i].Name == Name)
+		{
+			return GoneNow.IsValidIndex(i) && GoneNow[i];
+		}
+	}
+
+	return false;
 }
 
 void ATownGameMode::BumpBystander(AGutCrowd* Crowd, int32 Who, const FVector& Home, const AGutFighter* Follower)

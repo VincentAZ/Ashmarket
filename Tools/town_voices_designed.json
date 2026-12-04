@@ -2494,6 +2494,43 @@
   "to_be_looked_at": [],
   "voice_id": "m2xAH2aII2L5XGwFXWQU"
  },
+ "The Flats/A Pump driver": {
+  "chosen": "2026-12-04",
+  "description": "American English, plain working speech. A man of about thirty-five who drives a water tanker for wages. A flat, tired, aggrieved voice, used to being blamed for what is not his fault, wary of strangers. A natural, unpolished speaking voice.",
+  "first_said": "Four thousand litres, and a lift pump that won't lift. I've been sat here since noon with raiders counting my tyres. The Pump'll send a tow at first light, and dock me the day. ... You're not the tow. What do you want? Forty. That's two months of what they dock me. ... Raiders. There were six of them, and they had a truck. I never saw a face.",
+  "generated_voice_id": "Bb3Tnjd4CiDuuEaUspyN",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.009,
+   "air": -14.937,
+   "background": 4.237,
+   "body": 0.183,
+   "coloration": 4.584,
+   "low": 0.183,
+   "nisqa": 4.914,
+   "note": 127.089,
+   "read_back": 0.948,
+   "roll": 7848.853,
+   "utmos": 4.441
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.01,
+   "air": -14.895,
+   "background": 4.21,
+   "body": 0.238,
+   "coloration": 4.602,
+   "low": 0.238,
+   "nisqa": 5.002,
+   "note": 116.878,
+   "read_back": 0.933,
+   "roll": 8021.118,
+   "utmos": 4.467
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "Bb3Tnjd4CiDuuEaUspyN"
+ },
  "The Flats/A carter with collar blanks": {
   "chosen": "2026-12-03",
   "description": "American English, plain working speech. A haulier of about fifty who has pulled a cart for eleven days. A worn, hoarse, flat baritone, tired past caring, with a dry sense of humour. A natural, unpolished speaking voice.",

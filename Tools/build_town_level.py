@@ -1070,7 +1070,20 @@ def main():
 
     loose_count = 0
 
+    # 'gone' on a thing is what has to hold for it not to be there any more (a cart that is taken): its actor and its
+    # light carry a tag, and the place keeps which of its blocks are that thing's, so that the game can take it away
+    gone_things = []
+
+    def close_gone():
+        if gone_things and gone_things[-1].get("first") is not None:
+            gone_things[-1]["blocks"] = list(range(gone_things[-1].pop("first"), len(blocks)))
+
     for entry in listed["things"]:
+        close_gone()
+
+        if entry.get("gone"):
+            gone_things.append({"name": entry["model"], "when": entry["gone"], "tag": "TownGone_{:02d}".format(len(gone_things)), "first": len(blocks)})
+
         # 'z' is the ground it stands on where that is not the street's, and 'scale' how much bigger than itself it is made
         own_block = entry.get("block")
         size = float(entry.get("scale", 1.0))
@@ -1083,6 +1096,9 @@ def main():
                               base=entry.get("z"), scale=size, pitch=float(entry.get("pitch", 0.0)),
                               blocking="legs" if entry.get("legs") else own_block is None and entry.get("blocking", True) and not loose)
         part = actor.get_editor_property("static_mesh_component")
+
+        if entry.get("gone"):
+            actor.set_editor_property("tags", list(actor.get_editor_property("tags")) + [unreal.Name(gone_things[-1]["tag"])])
 
         # 'block' is what of it stops a walker, where that is not everything of it that is lower than a head: a shop is
         # walked up to under its awnings (x from and to, y from and to, on the map)
@@ -1148,11 +1164,16 @@ def main():
                 aimed = place(spec["aim"][0], spec["aim"][1], height(spec["aim"][1]) + spec["aim"][2]) - where
                 way = aimed * (1.0 / max(1.0, aimed.length()))
 
-            light(where, spec, way)
+            burning = light(where, spec, way)
+
+            if entry.get("gone"):
+                burning.set_editor_property("tags", list(burning.get_editor_property("tags")) + [unreal.Name(gone_things[-1]["tag"])])
 
             # whatever burns in it does not throw its own shadow
             part.set_editor_property("cast_shadow", not spec.get("shadows", False))
             lit.append(entry["model"])
+
+    close_gone()
 
     # bills and painted words. Each is a picture thrown onto whatever stands there: 'faces' is the way the surface looks,
     # 'out' how far that surface stands toward the looker from the place given, 'up' the height of the picture's middle.
@@ -1633,6 +1654,22 @@ def main():
         standing.append(block)
 
     data.set_editor_property("blocks", standing)
+
+    taken = []
+
+    for one in gone_things:
+        thing = unreal.TownGoneThing()
+        thing.set_editor_property("name", one["name"])
+        thing.set_editor_property("when", one["when"])
+        thing.set_editor_property("tag", unreal.Name(one["tag"]))
+        thing.set_editor_property("blocks", one.get("blocks", []))
+        taken.append(thing)
+
+    data.set_editor_property("gone_things", taken)
+
+    if taken:
+        log("{} things can be gone: {}".format(len(taken), ", ".join("{} ({})".format(one["name"], one["when"]) for one in gone_things)))
+
     save(data)
 
     # nobody is to be stopped by nothing: wherever the ground ends, something has to stand

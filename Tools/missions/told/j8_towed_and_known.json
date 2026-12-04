@@ -1,0 +1,31 @@
+{
+ "about": "Somebody else's tanker: the driver beaten, so that it is known; and the Guild tows it for somebody it thinks well of.",
+ "water": 20,
+ "marks": "gate.out=1 j8=2 st.scrappers=20",
+ "steps": [
+  {
+   "place": "The Flats"
+  },
+  {
+   "set": "took.j8driver=1 took.j8driver.out=1"
+  },
+  {
+   "expect": "j8.clear=1 j8.known=1 heat=4"
+  },
+  {
+   "thing_here": "flats_tanker"
+  },
+  {
+   "door": "Have the Guild tow the tanker"
+  },
+  {
+   "wait": 7.5
+  },
+  {
+   "expect": "j8=100 j8.how=2 water=420 st.scrappers=23 price=110"
+  },
+  {
+   "thing_gone": "flats_tanker"
+  }
+ ]
+}

@@ -726,6 +726,16 @@ protected:
 
 	const TArray<FTownBlock>& GetBlocks() const { return LiveBlocks.IsEmpty() && PlaceData ? PlaceData->Blocks : LiveBlocks; }
 
+	/**
+	 *  Which of the place's things that can be gone are gone now (FTownGoneThing), and whether that has been looked at
+	 *  since the place opened: a thing is hidden, its light put out and its blocks taken out of the way as the story
+	 *  comes to say it has gone, and put back if the story comes to say otherwise (a card that is on the board again).
+	 */
+	TArray<bool> GoneNow;
+	bool bGoneLooked = false;
+
+	void UpdateGoneThings();
+
 	/** Somebody of a crowd who has been walked into and has stepped aside */
 	struct FTownShoved
 	{
@@ -1496,6 +1506,9 @@ public:
 	FString GetShopPurse() const;
 
 	bool IsShopping() const { return bShopping; }
+
+	/** Whether the thing of that model's name that can be gone (a place list's "gone") is gone now: the first of that name */
+	bool IsThingGone(const FString& Name) const;
 
 	/** Who keeps the counter the player is at */
 	FString GetShopKeeper() const;
