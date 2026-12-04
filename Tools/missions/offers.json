@@ -1,0 +1,101 @@
+{
+ "about": "What two of the offers give, beyond what their own lists already pay (for-review/design/faction-quests.md, C5 and F5, 'Reward'). A seat at the Block: sight of any line in the book on request, which Margin reads out (four lines that the story turns on); and no cut on the player's own lots, which is in the code (UGutGameInstance::GetSaleShare: the Block keeps a fifth of what somebody sold fetches; with a seat it keeps nothing, and a second caller gives up a tenth). A cell of the player's own: forged tags at 10 L from Hollis Quay under the dam, while he still works. Marks: seat.read (how many lines have been read out). CALLS THAT ARE MINE: the lines Margin reads are fixed, and are the ones other work is about; a forged tag is the good 'forged' that Fen's crate and the Pump's work already use.",
+ "key": "offers",
+ "name": "What the offers give",
+ "faction": "",
+ "giver": "Margin, at the Block, for somebody with a seat; Hollis Quay, under the dam, for somebody with a cell",
+ "steps": [],
+ "tally": [],
+ "places": {
+  "Block Square": {
+   "lines": {
+    "Margin": [
+     {
+      "id": "seat_read",
+      "ask": "I have a seat. Read me a line from the book.",
+      "when": "seat=1 !ended",
+      "words": "A seat may ask. Which page?",
+      "answers": [
+       {
+        "words": "Captain Voss.",
+        "next": "seat_voss",
+        "does": "seat.read+1"
+       },
+       {
+        "words": "Ham Rask.",
+        "next": "seat_rask",
+        "does": "seat.read+1"
+       },
+       {
+        "words": "Big Lottie, on the Row.",
+        "next": "seat_lottie",
+        "does": "seat.read+1"
+       },
+       {
+        "words": "The Velvet Tin.",
+        "next": "seat_tin",
+        "does": "seat.read+1"
+       },
+       {
+        "words": "My own.",
+        "next": "seat_own",
+        "does": "seat.read+1"
+       },
+       {
+        "words": "None, today."
+       }
+      ]
+     },
+     {
+      "id": "seat_voss",
+      "words": "Voss, Captain of Wardens. A hundred and forty litres. Lost at the Gut's window over one winter, and bought up from the window's lender at seventy. She pays nothing on it. She is not asked to. It is worth more to the book unpaid."
+     },
+     {
+      "id": "seat_rask",
+      "words": "Rask, Hammond. Two hundred litres, borrowed against the Gut to cover purses in the last dry year. He pays the interest on the day, to the litre, and has never once looked at this table while he did it."
+     },
+     {
+      "id": "seat_lottie",
+      "words": "Achebe, Lottie. Seventy-five litres, against the two camper shells behind The Sump. It was forty. She borrowed thirty-five more to pay a fine, and the fine was to the Captain, who owes us. I find that neat."
+     },
+     {
+      "id": "seat_tin",
+      "words": "The house on Tin Lane. Twelve names, two pages. Three hundred and sixty litres, in her hand. The notice that went out says five hundred and forty. I wrote the notice. She does not read notices: I read them to her."
+     },
+     {
+      "id": "seat_own",
+      "words": "Yours. One litre, in the Kiln, the first line. Then the forty you fetched. Then what you said on the bed, and under it what she judged you meant. She has written beside it, in pencil, in the margin: 'will sit here one day'. I do not know when she wrote that. The pencil is old."
+     }
+    ]
+   }
+  },
+  "Under the Dam": {
+   "lines": {
+    "Hollis Quay": [
+     {
+      "id": "cell_tags",
+      "ask": "A tag for one of mine.",
+      "when": "cell=1",
+      "words": "For a cell that keeps its own house, ten litres. The Pump charges thirty and writes a name beside it. I charge ten and write nothing. It'll pass a lamp at the gate. It won't pass a clerk with the register open, so don't send anybody to the desk in it.",
+      "answers": [
+       {
+        "words": "One tag. (10 L)",
+        "needs": "water>=10",
+        "next": "cell_tag_struck",
+        "does": "water-10 bag.forged+1",
+        "log": "Had a tag struck by Hollis Quay under the dam, for ten litres."
+       },
+       {
+        "words": "Not today."
+       }
+      ]
+     },
+     {
+      "id": "cell_tag_struck",
+      "words": "There. Still warm. Hang it on somebody before it's cold, I always think. It takes better."
+     }
+    ]
+   }
+  }
+ }
+}

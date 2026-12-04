@@ -210,7 +210,11 @@ bool AGutGameMode::TakeBlockOffer(FGutStableState& State, const FGutStableFighte
 
 void AGutGameMode::GetBlockOffersFor(const FGutStableState& State, TArray<FGutStableFighter>& OutOffers, int32 Count) const
 {
-	const int32 Offered = Count > 0 ? Count : BlockOffersPerDay;
+	// (twice as many while the drought has the price up: the Block fills with people who could not pay)
+	const UGutGameInstance* Run = GetGutGameInstance();
+	const bool bDrought = Run && Run->Story.Marks.FindRef(FName("drought")) != 0 && Run->GetPumpPrice() > 1.25f;
+
+	const int32 Offered = Count > 0 ? Count : BlockOffersPerDay * (bDrought ? 2 : 1);
 
 	OutOffers.Reset();
 
@@ -429,7 +433,7 @@ bool AGutGameMode::SellFighter(int32 FighterIndex)
 	if (Gone.bOwned)
 	{
 		// the Chainmen take their fifth, and a fighter with a limb gone is worth half
-		State.Water += FMath::RoundToFloat(Gone.Price * 0.8f * (Gone.IsCrippled() ? 0.5f : 1.0f));
+		State.Water += FMath::RoundToFloat(Gone.Price * GetGutGameInstance()->GetSaleShare() * (Gone.IsCrippled() ? 0.5f : 1.0f));
 
 		// the rest of the yard watched it be led off
 		for (FGutStableFighter& Other : State.Fighters)

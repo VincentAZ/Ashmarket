@@ -1,5 +1,5 @@
 {
- "about": "Heat (for-review/design/numbers-pass.md, 8): what the Wardens hold against the player, 0 to 5. It is a mark like any other ('heat+1' in what something does), and this list is what it costs. Every Warden in every place is given the same few lines by Tools/town_lists.py (see heat() there): at Heat 1 a fine of 5 L on contact, at Heat 2 a fine of 20 L, each doubled in the drought; refused, Heat goes up one. At Heat 3 and 4 there is no fine: the Warden names Captain Voss's price. Somebody with the badge is not stopped at 1 or 2. Captain Voss, at the Velvet Tin, clears any Heat for her price: 10, 40, 120, 300, 1,000 L. Heat 1 fades by itself after two clean days ('heat.cool' is the day, set as Heat rises). Heat 5 seals the gate. Its key is 'heat', so that its lines are work in hand while there is any, and are said before anything else a Warden has to say; and so that the bag's WORK page says how things stand. CALLS THAT ARE MINE: Heat is whole numbers, not tenths; nobody is arrested, shot at, hunted or sold for it yet; fines are not the weapon in hand; lying low outside the walls is not built; Rook as Captain does not change it.",
+ "about": "Heat (for-review/design/numbers-pass.md, 8): what the Wardens hold against the player, 0 to 5. It is a mark like any other ('heat+1' in what something does), and this list is what it costs. Every Warden in every place is given the same few lines by Tools/town_lists.py (see heat() there): at Heat 1 a fine of 5 L on contact, at Heat 2 a fine of 20 L, each doubled in the drought; refused, Heat goes up one. At Heat 3 and 4 there is no fine: the Warden names Captain Voss's price. Somebody with the badge is not stopped at 1 or 2. Captain Voss, at the Velvet Tin, clears any Heat for her price: 10, 40, 120, 300, 1,000 L. Heat 1 fades by itself after two clean days ('heat.cool' is the day, set as Heat rises). Heat 5 seals the gate. Its key is 'heat', so that its lines are work in hand while there is any, and are said before anything else a Warden has to say; and so that the bag's WORK page says how things stand. CALLS THAT ARE MINE: Heat is whole numbers, not tenths; nobody is arrested, shot at, hunted or sold for it yet; fines are not the weapon in hand; lying low outside the walls is not built; Rook as Captain does not change it. A game kept from before Heat did anything may hold some with no day set for it to fade: the first rule gives it one.",
  "key": "heat",
  "name": "Heat",
  "faction": "wardens",
@@ -28,6 +28,10 @@
  ],
  "tally": [],
  "always": [
+  {
+   "when": "heat>=1 !heat.cool",
+   "does": "heat.cool=@day+2"
+  },
   {
    "when": "heat=1 heat.cool day>=@heat.cool",
    "does": "heat=0",

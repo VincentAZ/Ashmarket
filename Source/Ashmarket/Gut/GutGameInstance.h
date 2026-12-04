@@ -333,6 +333,13 @@ public:
 	float GetPumpPrice() const;
 
 	/**
+	 *  What of somebody's price comes to the player who sells them at the Block: the Block keeps a fifth; a second caller
+	 *  on the flatbed gives up a tenth; somebody with a seat, or the caller's concession, gives up nothing
+	 *  (faction quests, C5: "no cut on the player's own lots").
+	 */
+	float GetSaleShare() const;
+
+	/**
 	 *  Who at the Block was bid for and went to somebody else: the lines of the day's book, who each went to, and the day
 	 *  and the book they were of. Of no account on any other day. Kept apart from the stable, which somebody who has only
 	 *  ever lost at the Block has not got.
@@ -444,6 +451,9 @@ public:
 	/** Name of the save the run is kept in */
 	UPROPERTY(BlueprintReadWrite, Category="Gut")
 	FString SaveSlotName = TEXT("GutRun");
+
+	/** True once the game on disk in this slot is known to load: it was loaded, or was written whole here. Only then is it kept as the last good one when the next is written. */
+	bool bDiskGameGood = false;
 
 	/**
 	 *  Several games, each kept apart ("add a way to save - multiple games", 26 November). There are GameCount places

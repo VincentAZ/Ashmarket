@@ -14,6 +14,9 @@
 #include "Misc/PackageName.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+#include "HAL/FileManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 
 void UGutGameInstance::Init()
 {
@@ -25,6 +28,15 @@ void UGutGameInstance::Init()
 	if (FParse::Param(FCommandLine::Get(), TEXT("GutNoSave")))
 	{
 		bSaveEnabled = false;
+	}
+
+	// -GutSlot=Name keeps this run's games and settings under another name, apart from the player's own: to try saving
+	// and loading without touching them
+	if (FString Named; FParse::Value(FCommandLine::Get(), TEXT("GutSlot="), Named) && !Named.IsEmpty())
+	{
+		GameSlotStem = Named;
+		SaveSlotName = GetGameSlot(Game);
+		SettingsSlotName = Named + TEXT("Settings");
 	}
 
 	// which of the kept games was being played when the game was last shut: that one is taken up again
@@ -140,6 +152,8 @@ void UGutGameInstance::ResetLadder(float StartingWater)
 		else
 		{
 			UGameplayStatics::DeleteGameInSlot(SaveSlotName, 0);
+			IFileManager::Get().Delete(*(FPaths::ProjectSavedDir() / TEXT("SaveGames") / (SaveSlotName + TEXT(".sav.bak"))), false, true, true);
+			bDiskGameGood = false;
 		}
 	}
 }
@@ -179,6 +193,16 @@ void UGutGameInstance::SettleStoryCard(const FGutStoryCard& Card, int32 Out)
 		// the town reads this when the player is next in it, and tells what came of it
 		Story.Marks.Add(FName(*(Card.Mark + TEXT(".out"))), Out);
 	}
+}
+
+float UGutGameInstance::GetSaleShare() const
+{
+	if (Story.Marks.FindRef(FName("seat")) != 0 || Story.Marks.FindRef(FName("flatbed")) == 2)
+	{
+		return 1.0f;
+	}
+
+	return Story.Marks.FindRef(FName("flatbed")) == 1 ? 0.9f : 0.8f;
 }
 
 float UGutGameInstance::GetPumpPrice() const
@@ -374,6 +398,30 @@ void UGutGameInstance::ShareWater()
 	bPurseSeen = true;
 }
 
+namespace
+{
+	/**
+	 *  True if the file in this slot begins as one of the engine's saved games does and is long enough to be one. The
+	 *  engine is not asked to read anything else: given a file of something else it reads a length out of the rubbish and
+	 *  stops the whole program (found by Ashmarket.Gut.SavedWhole, 3 December).
+	 */
+	bool LooksLikeAGame(const FString& Slot)
+	{
+		const FString Path = FPaths::ProjectSavedDir() / TEXT("SaveGames") / (Slot + TEXT(".sav"));
+		const TUniquePtr<FArchive> Reader(IFileManager::Get().CreateFileReader(*Path));
+
+		if (!Reader || Reader->TotalSize() < 32)
+		{
+			return false;
+		}
+
+		uint8 Tag[4] = { 0, 0, 0, 0 };
+		Reader->Serialize(Tag, 4);
+
+		return Tag[0] == 'G' && Tag[1] == 'V' && Tag[2] == 'A' && Tag[3] == 'S';
+	}
+}
+
 bool UGutGameInstance::SaveRun()
 {
 	// (Something done in the town is a game begun, as a fight, a bet or a yard is: with several games kept, one in which
@@ -412,6 +460,38 @@ bool UGutGameInstance::SaveRun()
 	Save->DebtBook = DebtBook;
 	Save->BlockSoldSeed = BlockSoldSeed;
 
+	// Written beside the game that is on disk, and moved over it only when it is whole; and the one it replaces is kept
+	// as the last good one. (The engine writes a slot in place: a crash in the middle of that left a file that would not
+	// load, and the next save put a new game over it.)
+	TArray<uint8> Bytes;
+
+	if (UGameplayStatics::SaveGameToMemory(Save, Bytes) && Bytes.Num() > 0)
+	{
+		const FString Path = FPaths::ProjectSavedDir() / TEXT("SaveGames") / (SaveSlotName + TEXT(".sav"));
+		const FString Fresh = Path + TEXT(".new");
+		const FString Last = Path + TEXT(".bak");
+
+		IFileManager& Files = IFileManager::Get();
+
+		if (FFileHelper::SaveArrayToFile(Bytes, *Fresh) && Files.FileSize(*Fresh) == Bytes.Num())
+		{
+			// the one on disk is kept only if it is known to be one that loads (it was loaded, or written here): a broken
+			// file must not push out the last good one
+			if (bDiskGameGood && Files.FileExists(*Path) && Files.FileSize(*Path) > 0)
+			{
+				Files.Move(*Last, *Path, true, true);
+			}
+
+			if (Files.Move(*Path, *Fresh, true, true))
+			{
+				bDiskGameGood = true;
+				return true;
+			}
+		}
+
+		UE_LOG(LogTemp, Warning, TEXT("[gut] the game could not be written beside itself and moved: written in place"));
+	}
+
 	return UGameplayStatics::SaveGameToSlot(Save, SaveSlotName, 0);
 }
 
@@ -422,7 +502,33 @@ bool UGutGameInstance::LoadRun()
 		return false;
 	}
 
-	const UGutSaveGame* Save = Cast<UGutSaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlotName, 0));
+	const UGutSaveGame* Save = LooksLikeAGame(SaveSlotName) ? Cast<UGutSaveGame>(UGameplayStatics::LoadGameFromSlot(SaveSlotName, 0)) : nullptr;
+
+	// a game that will not load: the last good one, kept beside it, and the broken one put aside and not written over
+	if (!Save)
+	{
+		const FString Path = FPaths::ProjectSavedDir() / TEXT("SaveGames") / (SaveSlotName + TEXT(".sav"));
+		const FString Last = Path + TEXT(".bak");
+
+		TArray<uint8> Bytes;
+
+		if (FFileHelper::LoadFileToArray(Bytes, *Last) && Bytes.Num() > 0)
+		{
+			Save = Cast<UGutSaveGame>(UGameplayStatics::LoadGameFromMemory(Bytes));
+		}
+
+		IFileManager::Get().Move(*(Path + TEXT(".broken")), *Path, true, true);
+
+		UE_LOG(LogTemp, Warning, TEXT("[gut] the game in %s would not load: %s. The broken file is kept as %s.broken"), *Path,
+			Save ? TEXT("the last good one is taken up in its place") : TEXT("and there is no last good one"), *Path);
+
+		if (Save)
+		{
+			IFileManager::Get().Copy(*Path, *Last, true, true);
+		}
+	}
+
+	bDiskGameGood = Save != nullptr;
 
 	if (!Save)
 	{
@@ -518,7 +624,7 @@ void UGutGameInstance::ClearRun()
 FString UGutGameInstance::DescribeGame(int32 Which) const
 {
 	// the one being played, as it stands now; another, as it was written down
-	const UGutSaveGame* Kept = Which == Game ? nullptr : Cast<UGutSaveGame>(UGameplayStatics::DoesSaveGameExist(GetGameSlot(Which), 0) ? UGameplayStatics::LoadGameFromSlot(GetGameSlot(Which), 0) : nullptr);
+	const UGutSaveGame* Kept = Which == Game ? nullptr : Cast<UGutSaveGame>((UGameplayStatics::DoesSaveGameExist(GetGameSlot(Which), 0) && LooksLikeAGame(GetGameSlot(Which))) ? UGameplayStatics::LoadGameFromSlot(GetGameSlot(Which), 0) : nullptr);
 
 	if (Which != Game && !Kept)
 	{
@@ -565,6 +671,7 @@ void UGutGameInstance::PlayGame(int32 Which)
 
 	Game = Which;
 	SaveSlotName = GetGameSlot(Which);
+	bDiskGameGood = false;
 
 	ClearRun();
 	LoadRun();
@@ -582,6 +689,7 @@ void UGutGameInstance::ForgetGame(int32 Which)
 	if (bSaveEnabled && UGameplayStatics::DoesSaveGameExist(GetGameSlot(Which), 0))
 	{
 		UGameplayStatics::DeleteGameInSlot(GetGameSlot(Which), 0);
+		IFileManager::Get().Delete(*(FPaths::ProjectSavedDir() / TEXT("SaveGames") / (GetGameSlot(Which) + TEXT(".sav.bak"))), false, true, true);
 	}
 
 	if (Which == Game)
@@ -594,7 +702,9 @@ void UGutGameInstance::ForgetGame(int32 Which)
 
 bool UGutGameInstance::HasSavedRun() const
 {
-	return UGameplayStatics::DoesSaveGameExist(SaveSlotName, 0);
+	// (or the last good one, if the game itself has gone)
+	return UGameplayStatics::DoesSaveGameExist(SaveSlotName, 0)
+		|| IFileManager::Get().FileExists(*(FPaths::ProjectSavedDir() / TEXT("SaveGames") / (SaveSlotName + TEXT(".sav.bak"))));
 }
 
 bool UGutGameInstance::IsStreetOpen() const

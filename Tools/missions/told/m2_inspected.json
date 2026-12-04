@@ -1,0 +1,46 @@
+{
+ "about": "Unstated origin: Tolliver asks three days after the half-price water; the Gut's contract made exclusive and inspected, and Tongs pays on the third day.",
+ "water": 10,
+ "marks": "p1=100 p2=100 m1=100 m1.how=2 m2.at=1",
+ "steps": [
+  {
+   "place": "The Pump"
+  },
+  {
+   "gone": "Tongs"
+  },
+  {
+   "talk": "Meter Tolliver",
+   "hears": "The price is on the board",
+   "say": [
+    "I will talk to Tongs"
+   ]
+  },
+  {
+   "expect": "m2=2"
+  },
+  {
+   "place": "The Pump"
+  },
+  {
+   "talk": "Tongs",
+   "hears": "Eleven. I heard",
+   "say": [
+    "The Gut sells to you and only you"
+   ]
+  },
+  {
+   "expect": "m2=100 m2.how=2 trust=39"
+  },
+  {
+   "set": "m2.paid=0"
+  },
+  {
+   "expect": "water=15"
+  },
+  {
+   "talk": "Tongs",
+   "hears": "they all look at it first"
+  }
+ ]
+}

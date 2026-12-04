@@ -520,6 +520,9 @@
   },
   "Block Square/A collector at the pens": {
    "same_as": "Main Street/A collector"
+  },
+  "The Pump/Tongs": {
+   "design": "American English, plain working speech. A street cook of about forty-five who runs a row of grill carts. A warm, loud, hoarse voice made for calling orders, gone tight and defensive. A natural, unpolished speaking voice."
   }
  },
  "format_about": "Uncompressed, 44.1 kHz: each line is a WAV. 'mp3_44100_128' is what any plan allows, and makes MP3s.",

@@ -3738,7 +3738,7 @@ void ATownGameMode::GetSalePage(TArray<FTownShopLine>& OutLines, TArray<int32>& 
 		Line.Name = FString::Printf(TEXT("Sell %s"), *Who.FighterName.ToString());
 		Line.Detail = FString::Printf(TEXT("strength %d, speed %d, nerve %d, cunning %d%s"), Who.Strength, Who.Speed, Who.Nerve, Who.Cunning, Who.IsCrippled() ? TEXT("  \u00B7  lame") : TEXT(""));
 		Line.bCanBuy = Who.bOwned;
-		Line.PriceText = Who.bOwned ? FString::Printf(TEXT("+%.0f L"), FMath::RoundToFloat(Who.Price * 0.8f * (Who.IsCrippled() ? 0.5f : 1.0f))) : FString(TEXT(" "));
+		Line.PriceText = Who.bOwned ? FString::Printf(TEXT("+%.0f L"), FMath::RoundToFloat(Who.Price * (GetGameInstance<UGutGameInstance>() ? GetGameInstance<UGutGameInstance>()->GetSaleShare() : 0.8f) * (Who.IsCrippled() ? 0.5f : 1.0f))) : FString(TEXT(" "));
 		Line.Why = Who.bOwned ? FString() : FString(TEXT("signed"));
 		Line.About = Who.bOwned ? FString::Printf(TEXT("%s goes up on the Block at the next sale, and is nothing to do with you after."), Sex.HeCap())
 			: FString::Printf(TEXT("%s signed with you for a wage. Somebody with a tag is nobody's to sell."), Sex.HeCap());
@@ -8235,7 +8235,7 @@ void ATownGameMode::GetYardPage(TArray<FTownShopLine>& OutLines, TArray<int32>& 
 	Add(WalkOut, TEXT("Come with me"), FString::Printf(TEXT("%s walks behind you, out to the street"), Sex.He()), 0.0f, TEXT(" "), true, FString());
 
 	Add(Sell, Who.bOwned ? FString(TEXT("Sell at the Block")) : FString::Printf(TEXT("Let %s go"), Sex.Him()), Who.bOwned ? FString(TEXT("gone for good")) : FString::Printf(TEXT("%s owes you nothing"), Sex.He()), 0.0f,
-		Who.bOwned ? FString::Printf(TEXT("about %.0f L back"), FMath::RoundToFloat(Who.Price * 0.8f * (Who.IsCrippled() ? 0.5f : 1.0f))) : FString(TEXT(" ")), true, FString());
+		Who.bOwned ? FString::Printf(TEXT("about %.0f L back"), FMath::RoundToFloat(Who.Price * (GetGameInstance<UGutGameInstance>() ? GetGameInstance<UGutGameInstance>()->GetSaleShare() : 0.8f) * (Who.IsCrippled() ? 0.5f : 1.0f))) : FString(TEXT(" ")), true, FString());
 }
 
 bool ATownGameMode::DoYardLine(int32 Line)

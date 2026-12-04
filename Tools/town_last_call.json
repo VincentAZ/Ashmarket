@@ -120,7 +120,7 @@
  "people": [
   {
    "name": "Captain Dolores", "prompt": "Talk to Captain Dolores", "body": "Dolores", "cloth": [0.09, 0.1, 0.14],
-   "x": -39.5, "y": 258.6, "facing": 90, "stand": "stand_f",
+   "x": -39.5, "y": 258.6, "facing": 90, "stand": "stand_f", "when": "call!=3",
    "sells": ["beer", "jerky"], "shut": "dolores<0", "partner": "call>=1",
    "lines": [
     {"id": "aboard", "words": "Welcome aboard the Last Call. Exits are here, here, and through anybody who starts something. We don't expect turbulence, but then we didn't last time.",

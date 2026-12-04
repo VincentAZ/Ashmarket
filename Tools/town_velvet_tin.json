@@ -97,7 +97,7 @@
  "people": [
   {
    "name": "Madam Corazon", "prompt": "Talk to Madam Corazon", "body": "Corazon", "cloth": [0.16, 0.025, 0.035],
-   "x": -95.2, "y": 206.5, "facing": 180, "stand": "stand_f",
+   "x": -95.2, "y": 206.5, "facing": 180, "stand": "stand_f", "when": "tin>=0",
    "lines": [
     {"id": "open", "words": "Corazon. Everybody is corazon here, so you may as well start. The house is open. Front door, under the lamp. You pay whoever you go with, first, and whoever you lead waits out here in my court.",
      "answers": [

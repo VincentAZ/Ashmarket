@@ -1,0 +1,33 @@
+{
+ "about": "A seat reads a line of the book; a cell has a tag struck for ten litres; and somebody with a seat is paid the whole of what a person fetches.",
+ "water": 30,
+ "marks": "c5=100 seat=1 seat.paid=999 f5=100 cell=1 cell.paid=999 gallery=1 hatch=1",
+ "steps": [
+  {
+   "place": "Block Square"
+  },
+  {
+   "talk": "Margin",
+   "say": [
+    "I have a seat",
+    "The Velvet Tin"
+   ]
+  },
+  {
+   "expect": "seat.read=1"
+  },
+  {
+   "place": "Under the Dam"
+  },
+  {
+   "talk": "Hollis Quay",
+   "say": [
+    "A tag for one of mine",
+    "One tag"
+   ]
+  },
+  {
+   "expect": "bag.forged=1 water=20"
+  }
+ ]
+}

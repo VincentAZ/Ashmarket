@@ -3279,6 +3279,43 @@
   "to_be_looked_at": [],
   "voice_id": "QiKNglzgeW3AwzTZTBq9"
  },
+ "The Pump/Tongs": {
+  "chosen": "2026-12-03",
+  "description": "American English, plain working speech. A street cook of about forty-five who runs a row of grill carts. A warm, loud, hoarse voice made for calling orders, gone tight and defensive. A natural, unpolished speaking voice.",
+  "first_said": "Eleven. I heard. Don't look at me like that: I buy what the Gut sells, same as every row before mine, and I don't ask, because there's nothing I could do with the answer. One of them was bad. It happens. If I shut for three days I can't make rent, and then it's my cooks on the truck bed. Tell me how I get meat nobody has to ask about. Twenty.",
+  "generated_voice_id": "Z96Kpd5mW9f3XnCx6j9W",
+  "inspired_by": null,
+  "measured": {
+   "above": 0.003,
+   "air": -20.799,
+   "background": 4.191,
+   "body": 0.18,
+   "coloration": 4.346,
+   "low": 0.18,
+   "nisqa": 4.601,
+   "note": 158.283,
+   "read_back": 1.0,
+   "roll": 5587.866,
+   "utmos": 3.904
+  },
+  "offered": 3,
+  "preview": {
+   "above": 0.004,
+   "air": -20.686,
+   "background": 4.217,
+   "body": 0.2,
+   "coloration": 4.401,
+   "low": 0.2,
+   "nisqa": 4.703,
+   "note": 126.357,
+   "read_back": 0.972,
+   "roll": 5760.132,
+   "utmos": 4.355
+  },
+  "route": "designed",
+  "to_be_looked_at": [],
+  "voice_id": "Z96Kpd5mW9f3XnCx6j9W"
+ },
  "The Scrappers' Yard/Coyle": {
   "chosen": "2026-12-03",
   "description": "American English, plain working speech. A woman of about fifty who runs a salvage crew. A blunt, loud-grained, rough voice kept low, sour and direct, with a grudge in it. A natural, unpolished speaking voice.",

@@ -265,7 +265,7 @@
  "people": [
   {
    "name": "Needle", "prompt": "Talk to Needle, at Hide & Plate", "body": "Ada", "cloth": [0.32, 0.31, 0.28],
-   "x": -9.45, "y": 96.16, "facing": 90, "on": true, "stand": "hip_l",
+   "x": -9.45, "y": 96.16, "facing": 90, "on": true, "stand": "hip_l", "when": "needle!=2",
    "lines": [
     {"id": "counter", "words": "Arms up. Turn. You stand like somebody who gets the shit hit out of him on the left. We cut ring armor for the Gut: tire rubber for what is swung at you, road sign for what is edged. Water in hand. Nothing here goes on a slate.",
      "answers": [
@@ -282,14 +282,14 @@
   },
   {
    "name": "Thread", "prompt": "Talk to Thread", "body": "Ada", "cloth": [0.3, 0.3, 0.29],
-   "x": -7.3, "y": 100.4, "facing": 180, "stand": "stand_f",
+   "x": -7.3, "y": 100.4, "facing": 180, "stand": "stand_f", "when": "thread!=1 thread!=2",
    "lines": [
     {"id": "line", "words": "Needle sells you the plate. I would sooner know who it is for. Come by when the line is not running, and sit. Tonight it is running."}
    ]
   },
   {
    "name": "Brass", "prompt": "Talk to Brass, at Tooth & Trigger", "body": "Mix02", "cloth": [0.05, 0.07, 0.05],
-   "x": 4.25, "y": 60.6, "facing": 270, "stand": "crossed",
+   "x": 4.25, "y": 60.6, "facing": 270, "stand": "crossed", "when": "brass>-2",
    "lines": [
     {"id": "drawer", "words": "Scrap, tuned or relic. Scrap is cheap because you'll be back. Relic is dear because you won't.",
      "answers": [

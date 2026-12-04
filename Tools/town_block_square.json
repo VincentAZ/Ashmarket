@@ -1078,6 +1078,7 @@
   },
   {
    "name": "Caller Strand",
+   "when": "strand>=0",
    "prompt": "Talk to Caller Strand",
    "body": "Orlando",
    "cloth": [

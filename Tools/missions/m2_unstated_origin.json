@@ -1,0 +1,145 @@
+{
+ "about": "The Pump's second piece of work at its windows, 'Unstated origin' (for-review/design/characters-and-vendor-quests.md, Part C, 5, Part 2). Three days after the half-price water is settled, eleven people in the queue are sick from the grill carts: a body Tongs bought from the Gut was diseased. Doc Stitch wants the row shut for three days, the clerks want the rent, and Tongs wants meat that does not have to be asked about. Hunt for it on the Flats (a day; 15 L; it does not last). Make the Gut's contract exclusive and inspected: 2 L more a body to Ham Rask and 1 L to Doc Stitch, arranged with Tongs (5 L every third day from Tongs; the carts now sell people on purpose, with a certificate). Buy from the gantry, through Captain Voss (the meat is cheaper, and worse). Let Doc Stitch shut the row. Or tell the queue what it is eating (Heat 1 for being there when it starts; the town thinks the better of it and the Pump much the worse). Marks: m2 (2 asked, 100 settled), m2.at, m2.how (1 hunted, 2 the Gut inspected, 3 the gantry, 4 the row shut, 5 the queue told), m2.paid. CALLS THAT ARE MINE: nobody is sick to be seen; the sickness of cheap meat and what food costs are not changed by any of it; Edda Calder does not say which cart.",
+ "key": "m2",
+ "name": "Unstated origin",
+ "faction": "",
+ "giver": "Meter Tolliver, by the price board at the Pump, three days after Half price",
+ "steps": [
+  [
+   2,
+   "Unstated origin: eleven people in the Pump's queue are sick from the grill carts. Tongs, who rents the row, is at the grills' fire on the east side of the yard. Doc Stitch wants the row shut."
+  ],
+  [
+   100,
+   "Unstated origin: settled."
+  ]
+ ],
+ "tally": [],
+ "always": [
+  {
+   "when": "m1>=100 m1.how!=5 !m2 !m2.at",
+   "does": "m2.at=@day+3"
+  },
+  {
+   "when": "m2.how=2 day>=@m2.paid",
+   "does": "water+5 m2.paid=@day+3",
+   "said": "Five litres from Tongs: your part of a row that sells what it says it sells."
+  }
+ ],
+ "places": {
+  "The Pump": {
+   "people": [
+    {
+     "name": "Tongs",
+     "prompt": "Talk to Tongs, at the grills",
+     "body": "Tongs",
+     "cloth": [
+      0.07,
+      0.05,
+      0.04
+     ],
+     "x": -136.4,
+     "y": 34.4,
+     "facing": 250,
+     "stand": "hips",
+     "when": "m2=2|m2>=100",
+     "bumped": [
+      "Hot! Mind the fat.",
+      "Round the cart, not through it.",
+      "Easy."
+     ],
+     "lines": [
+      {
+       "id": "m2_tongs",
+       "opens": true,
+       "when": "m2=2",
+       "words": "Eleven. I heard. Don't look at me like that: I buy what the Gut sells, same as every row before mine, and I don't ask, because there's nothing I could do with the answer. One of them was bad. It happens. If I shut for three days I can't make rent, and then it's my cooks on the truck bed. Tell me how I get meat nobody has to ask about.",
+       "answers": [
+        {
+         "words": "I will hunt it. A day on the Flats, twenty carcasses.",
+         "next": "m2_hunted",
+         "does": "m2=100 m2.how=1 water+15 st.pump+5 dark:6",
+         "log": "Hunted twenty carcasses on the Flats for the grill-cart row. It will not last."
+        },
+        {
+         "words": "The Gut sells to you and only you, and Doc Stitch looks at every one first. Three litres more a body.",
+         "next": "m2_inspected",
+         "does": "m2=100 m2.how=2 m2.paid=@day+3 trust-1",
+         "log": "Made the Gut's contract with the grill carts exclusive, and inspected by Doc Stitch. The carts sell people on purpose now, with a certificate."
+        },
+        {
+         "words": "The gantry. Voss sells what comes down after the three days.",
+         "when": "!voss",
+         "next": "m2_gantry",
+         "does": "m2=100 m2.how=3 st.wardens+5 trust-2",
+         "log": "Sent the grill carts to buy from the gantry."
+        },
+        {
+         "words": "Shut the row. Three days.",
+         "next": "m2_shut",
+         "does": "m2=100 m2.how=4 st.pump-5 trust+1",
+         "log": "Had the grill-cart row shut for three days."
+        },
+        {
+         "words": "I am going to tell that queue what it is eating.",
+         "next": "m2_told",
+         "does": "m2=100 m2.how=5 heat+1 trust+2 st.pump-15",
+         "log": "Told the Pump's queue what the grill carts sell."
+        },
+        {
+         "words": "I do not know yet."
+        }
+       ]
+      },
+      {
+       "id": "m2_hunted",
+       "words": "Twenty. Coyote, mostly, and something with a shell. It's meat nobody has to ask about, for nine days. Then I'm back at the Gut's back door with a barrow. Fifteen litres. You've bought the queue a week."
+      },
+      {
+       "id": "m2_inspected",
+       "words": "So she cuts them open before I do, and stamps the ones that are clean, and I pay for the stamp. A certificate. For what I'm selling. ... It'll stop the sickness. It'll stop it for good. Five litres every third day, and I'll never sleep right again, because now it's a trade and not a thing I don't look at."
+      },
+      {
+       "id": "m2_gantry",
+       "words": "After the three days. In this heat. It's a fifth cheaper and it'll make twice as many sick, and nobody will ever be able to say it came from the cage. The Captain gets three litres a body. I get to stay open. Go on, then."
+      },
+      {
+       "id": "m2_shut",
+       "words": "Three days dark. Food's up a quarter all over town by tomorrow, and hungry people do what hungry people do to kiosks. But nobody else goes blind in my queue this week. I'll find the rent. Somebody always finds the rent."
+      },
+      {
+       "id": "m2_told",
+       "words": "Don't. Don't you... they can hear you. Put that plate down, love, he doesn't know what he's... Every one of them. They're just standing there holding their plates. I've fed these people for six years. You're right. That's the worst of it. You're right."
+      },
+      {
+       "id": "m2_after",
+       "opens": true,
+       "when": "m2>=100",
+       "words": "It's meat. Don't ask. Nobody asks, here, any more than they did. Only now they all look at it first."
+      }
+     ]
+    }
+   ],
+   "lines": {
+    "Meter Tolliver": [
+     {
+      "id": "m2_offer",
+      "opens": true,
+      "when": "m2.at day>=@m2.at !m2",
+      "words": "Eleven sick in my queue since yesterday. Not the water: I have had the water tested twice. The carts. The surgeon wants the row shut for three days. The Boss wants the row's rent. Tongs wants to go on not knowing what is in the barrow. I should like it settled by somebody who is none of the three.",
+      "answers": [
+       {
+        "words": "I will talk to Tongs.",
+        "does": "m2=2",
+        "log": "Took Meter Tolliver's work: eleven people sick from the grill carts."
+       },
+       {
+        "words": "Not this."
+       }
+      ]
+     }
+    ]
+   }
+  }
+ }
+}
