@@ -4903,6 +4903,195 @@ bool FTownBeatThroughBookRoomTest::RunTest(const FString& Parameters)
 }
 
 /**
+ *  Ashmarket.Town.Champion       whoever kills the Champion holds a tenth of the Gut, and goes out to the street by the
+ *                                gate: they are not sold into the pool again. The fighters' door has no card for them,
+ *                                until the town's story posts one (Mother Ledger's, under Law 4): then it is theirs to
+ *                                answer, though the ladder has no fight left. (Until 4 December the cage said "a piece of
+ *                                it is yours now", paid nothing, and sent whoever heard it back to the foot of the ladder.)
+ */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownChampionTest, "Ashmarket.Town.Champion", GutTests::Flags)
+
+bool FTownChampionTest::RunTest(const FString& Parameters)
+{
+	using namespace TownTests;
+	using namespace StoryTests;
+
+	struct FNotes
+	{
+		FTownStoryState Story;
+		FGutLadderState Ladder;
+		FGutLadderState RungStart;
+		FGutStableState Stable;
+		TOptional<bool> Forced;
+		FName Level;
+		bool bLadder = false;
+		bool bKept = false;
+		bool bOut = false;
+		bool bIn = false;
+	};
+
+	TSharedRef<FNotes> Notes = MakeShared<FNotes>();
+
+	// somebody who has just won the last fight of the last rank (the Champion's, which is one fight), and was not spared
+	if (UGutGameInstance* Run = GetRun())
+	{
+		Notes->Story = Run->Story;
+		Notes->Ladder = Run->Ladder;
+		Notes->RungStart = Run->LadderAtRungStart;
+		Notes->Stable = Run->Stable;
+		Notes->Forced = Run->bStreetForced;
+		Notes->bLadder = Run->bLadderStarted;
+		Notes->Level = Run->TownLevel;
+		Notes->bKept = true;
+
+		// (who has not been out in the town before: the street they go out to is the one the cage stands in)
+		Run->TownLevel = NAME_None;
+
+		// (and who is in the cage as a fighter on the ladder, whatever the test before this one left the cage as)
+		Run->bSandbox = false;
+		Run->bWindow = false;
+		Run->bStable = false;
+		Run->bAtDoor = false;
+		Run->bGoingToStreet = false;
+
+		Run->Story = FTownStoryState();
+		Run->Stable = FGutStableState();
+		Run->Taking = FGutTaking();
+		Run->bLadderStarted = true;
+		Run->Ladder = FGutLadderState();
+		Run->Ladder.Rank = 3;
+		Run->Ladder.Rung = 1;
+		Run->Ladder.bFinished = true;
+		Run->Ladder.Water = 60.0f;
+		Run->LadderAtRungStart = Run->Ladder;
+		Run->bStreetForced = true;
+	}
+
+	if (!AutomationOpenMap(TEXT("/Game/Gut/Lvl_Gut"), true))
+	{
+		AddError(TEXT("Could not open the cage's level"));
+		return false;
+	}
+
+	TArray<FScript::FStep> Steps;
+
+	// the gate, at the top of the ladder
+	Steps.Add({ 0.5f, [this, Notes]()
+	{
+		const GutTests::FFight Fight = GutTests::GetFight();
+		UGutGameInstance* Run = GetRun();
+
+		if (!TestTrue(TEXT("The cage opens on the gate"), Fight.IsValid() && Fight.GameMode->GetPhase() == EGutFightPhase::Gate))
+		{
+			return;
+		}
+
+		TestTrue(TEXT("Whoever killed the Champion holds a tenth of the Gut"), Run->IsChampion());
+		TestEqual(TEXT("Paid from the day after this"), Run->Story.Marks.FindRef(FName("champion.paid")), Run->GetDay());
+
+		Fight.GameMode->LeaveGate();
+
+		Notes->bOut = true;
+	}, []()
+	{
+		const GutTests::FFight Fight = GutTests::GetFight();
+
+		return Fight.IsValid() && Fight.GameMode->GetPhase() == EGutFightPhase::Gate;
+	} });
+
+	// the street
+	Steps.Add({ 0.8f, [this, Notes]()
+	{
+		ATownGameMode* Town = GetTown();
+		UGutGameInstance* Run = GetRun();
+
+		if (!Notes->bOut || !TestTrue(TEXT("The Champion goes out by the gate, to the street"), Town && Town->GetPlace()))
+		{
+			Notes->bOut = false;
+			return;
+		}
+
+		TestEqual(TEXT("To Pool Street"), Town->GetPlace()->Name, FString(TEXT("Pool Street")));
+		TestTrue(TEXT("And is not sold into the pool again: still at the top of the ladder, with nothing of it left to fight"), Run->Ladder.Rank == 3 && Run->Ladder.bFinished && Run->IsChampion());
+		TestEqual(TEXT("With what they held"), Town->GetMark(FName("water")), 60);
+
+		const UTownPlaceData* Place = Town->GetPlace();
+		const int32 Door = Place->Doors.IndexOfByPredicate([](const FTownDoor& One) { return One.Deed == ETownDeed::Fight; });
+
+		if (!TestTrue(TEXT("There is a fighters' door"), Door != INDEX_NONE))
+		{
+			Notes->bOut = false;
+			return;
+		}
+
+		TestFalse(TEXT("With no card for the Champion, the fighters' door is not gone in at"), Town->Holds(Place->Doors[Door].When));
+		TestEqual(TEXT("No card is posted"), Town->GetMark(FName("card")), 0);
+
+		// the question of the book is put to the Gut under Law 4: Mother Ledger's card is posted
+		Town->Apply(TEXT("take=2 take.card=1"));
+
+		TestEqual(TEXT("A card is posted"), Town->GetMark(FName("card")), 1);
+		TestTrue(TEXT("And the fighters' door is the Champion's to go in at"), Town->Holds(Place->Doors[Door].When));
+
+		StandOn(FVector2D(Place->Doors[Door].Place.X - 60.0f, Place->Doors[Door].Place.Y), 0.0f);
+
+		Town->Tick(0.0f);
+
+		if (TestEqual(TEXT("It is in reach"), Town->GetDoorInReach(), Door))
+		{
+			Town->Interact();
+
+			Notes->bIn = true;
+		}
+	}, [Notes]() { return !Notes->bOut || IsStreetReady(); } });
+
+	// the cage again: the card, and not the gate
+	Steps.Add({ 0.5f, [this, Notes]()
+	{
+		const GutTests::FFight Fight = GutTests::GetFight();
+
+		if (Notes->bIn && TestTrue(TEXT("The cage opens on a card for the Champion"), Fight.IsValid() && Fight.GameMode->GetPhase() == EGutFightPhase::Card))
+		{
+			TestTrue(TEXT("It is the card the town's story posted"), Fight.GameMode->IsStoryFight());
+			TestEqual(TEXT("Mother Ledger's"), Fight.GameMode->GetStoryCard().Whose, FString(TEXT("Mother Ledger")));
+		}
+	}, [Notes]()
+	{
+		const GutTests::FFight Fight = GutTests::GetFight();
+
+		return !Notes->bIn || (Fight.IsValid() && (Fight.GameMode->GetPhase() == EGutFightPhase::Card || Fight.GameMode->GetPhase() == EGutFightPhase::Gate));
+	} });
+
+	// (the card as the Champion sees it, when pictures are being taken)
+	Steps.Add({ 1.2f, [Notes]()
+	{
+		if (Notes->bIn)
+		{
+			GutTests::Screenshot(TEXT("champion_card_law_4"));
+		}
+	} });
+
+	Steps.Add({ 0.6f, [Notes]()
+	{
+		// everything as it was
+		if (UGutGameInstance* Run = GetRun(); Run && Notes->bKept)
+		{
+			Run->Story = Notes->Story;
+			Run->Ladder = Notes->Ladder;
+			Run->LadderAtRungStart = Notes->RungStart;
+			Run->Stable = Notes->Stable;
+			Run->bStreetForced = Notes->Forced;
+			Run->bLadderStarted = Notes->bLadder;
+			Run->TownLevel = Notes->Level;
+		}
+	} });
+
+	ADD_LATENT_AUTOMATION_COMMAND(FScript(this, MoveTemp(Steps)));
+
+	return true;
+}
+
+/**
  *  Ashmarket.Town.Sleep          somebody who keeps nobody sleeps in the cells by the fighters' door on Pool Street, and
  *                                it is tomorrow: a night is a day, a day's thirst and a day's hunger, and a day's mending
  *                                of whatever hurt they carry, night by night. (Until 4 December nobody without a yard

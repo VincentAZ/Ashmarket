@@ -142,6 +142,12 @@ int32 ATownGameMode::GetMark(const FName& Key) const
 		return GameInstance->Stable.Fighters.Num();
 	}
 
+	// a card the town's story has posted in the Gut is waiting to be fought (Ham Rask's; Mother Ledger's, under Law 4)
+	if (Named == TEXT("card"))
+	{
+		return GameInstance->GetStoryCard().bPosted ? 1 : 0;
+	}
+
 	if (Named == TEXT("name"))
 	{
 		return GameInstance->Ladder.Name;

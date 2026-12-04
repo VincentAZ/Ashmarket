@@ -580,6 +580,14 @@ public:
 	 */
 	bool IsStreetOpen() const;
 
+	/**
+	 *  Has killed the Champion, and was not spared: a tenth of the Gut is theirs for as long as they live (the mark
+	 *  "champion": 12 L a day, by a rule of the town's story), and the ladder has nothing more to ask of them. They go
+	 *  out to the street from the gate, and are not sold into the pool again. (for-review/design/numbers-pass.md, 8.
+	 *  Until 4 December the cage said "a piece of it is yours now" and sent whoever heard it back to the foot of the ladder.)
+	 */
+	bool IsChampion() const { return Story.Marks.FindRef(FName("champion")) != 0; }
+
 	/** Returns true if the lender is somebody the player can walk to: then she lends at her table, and not unasked at the window */
 	bool IsLenderInTown() const;
 

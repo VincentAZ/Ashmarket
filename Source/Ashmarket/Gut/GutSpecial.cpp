@@ -30,6 +30,12 @@ void AGutGameMode::BeginStoryCard()
 	TArray<const UGutLadderData*> Ranks;
 	GetRanks(Ranks);
 
+	// (the Champion has no fight of the ladder's own left: theirs is the top of it)
+	if (!Own && GameInstance->IsChampion() && !Ranks.IsEmpty() && !Ranks.Last()->Rungs.IsEmpty())
+	{
+		Own = &Ranks.Last()->Rungs.Last();
+	}
+
 	if (!Posted.bPosted || (!Posted.bSingle && Posted.Names.Num() < 3) || !Own || Ranks.IsEmpty() || Ranks[0]->Rungs.IsEmpty() || Ranks.Last()->Rungs.IsEmpty())
 	{
 		return;
@@ -68,6 +74,24 @@ void AGutGameMode::BeginStoryCard()
 
 			StoryRung.OpponentName = FText::FromString(Posted.Names[0]);
 		}
+
+		// The Champion's own answer: whoever stood at the top of the ladder is dead by the Champion's hand. She names
+		// somebody else: not the dead one's name, and not the dead one's face (the best of the rank below, as they fight
+		// at the top).
+		if (Posted.Names.IsEmpty() && GameInstance->IsChampion())
+		{
+			if (Ranks.Num() >= 2 && !Ranks[Ranks.Num() - 2]->Rungs.IsEmpty())
+			{
+				StoryRung.Body = Ranks[Ranks.Num() - 2]->Rungs.Last().Body;
+				StoryRung.BodyTint = Ranks[Ranks.Num() - 2]->Rungs.Last().BodyTint;
+			}
+
+			StoryRung.OpponentName = FText::FromString(TEXT("The Book's Champion"));
+		}
+
+		// what the card says is this fight's, and not the top of the ladder's ("Win it and a piece of the Gut is yours")
+		StoryRung.Card = { FText::FromString(FString::Printf(TEXT("The question of the book is put to the Gut, under Law 4."))),
+			FText::FromString(FString::Printf(TEXT("%s has named who stands for it. One of you answers."), *Posted.Whose)) };
 
 		StoryRung.Billing = FText::FromString(FString::Printf(TEXT("Stands for %s's book, under Law 4. To the death."), *Posted.Whose));
 		StoryRung.Purse = 0.0f;

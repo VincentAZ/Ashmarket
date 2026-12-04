@@ -750,7 +750,9 @@ void AGutHUD::DrawCard(const AGutGameMode* GameMode, float CenterX)
 
 	float Y = Top + 24.0f;
 
-	DrawLabel(FString::Printf(TEXT("%s  \u00B7  FIGHT %d OF %d"), *Ladder->RankName.ToString().ToUpper(), State.Rung + 1, Ladder->Rungs.Num()), CenterX, Y, 16, GutHUDColors::DimText, true);
+	// (the Champion has no fight of the ladder's left: the card is one the town's story posted)
+	DrawLabel(State.Rung >= Ladder->Rungs.Num() ? FString::Printf(TEXT("THE CHAMPION  \u00B7  %s'S CARD"), *GameMode->GetStoryCard().Whose.ToUpper())
+		: FString::Printf(TEXT("%s  \u00B7  FIGHT %d OF %d"), *Ladder->RankName.ToString().ToUpper(), State.Rung + 1, Ladder->Rungs.Num()), CenterX, Y, 16, GutHUDColors::DimText, true);
 
 	Y += 34.0f;
 

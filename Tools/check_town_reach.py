@@ -31,7 +31,7 @@ import town_lists  # noqa: E402
 
 # worked out by the game as they are read (ATownGameMode::GetMark), or set by its code: they may be anything
 ANY = {"water", "day", "tow", "owns", "name", "fighter", "done", "bill", "bill.half", "bill.fifth", "price", "sable", "ended", "take.out", "dr4.out",
-       "heat.cool", "sable.test", "fighter.test", "days.alone"}
+       "heat.cool", "sable.test", "fighter.test", "days.alone", "card", "champion"}
 ANY_BEGINS = ("held.", "bag.", "robbed.", "done.")
 ANY_ENDS = (".sold", ".to", ".went")
 

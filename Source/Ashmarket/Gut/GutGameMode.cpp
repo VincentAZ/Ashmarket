@@ -631,9 +631,19 @@ void AGutGameMode::LeaveGate()
 		return;
 	}
 
-	// the top of the ladder: there is nowhere to go but back to the bottom
+	// The top of the ladder. The Champion goes out to the street, with a tenth of the Gut, and is not sold into it again.
+	// (Until 4 December the only way on was back to the bottom, whoever stood here: with no street to go out to, and for
+	// somebody who was spared at the top, it still is.)
 	if (!Rank->NextLadder)
 	{
+		if (GameInstance->IsChampion() && GameInstance->IsStreetOpen())
+		{
+			UE_LOG(LogGut, Log, TEXT("Ladder: the Champion goes out by the gate, into the street"));
+
+			GameInstance->GoToStreet(this);
+			return;
+		}
+
 		StartNewLadder();
 		return;
 	}
@@ -2295,8 +2305,22 @@ bool AGutGameMode::FindFighters()
 	}
 	else if (IsOnLadder())
 	{
+		UGutGameInstance* Run = GetGutGameInstance();
+
+		// The Champion has no fight of the ladder's own left: but a card the town's story has posted (Ham Rask's, in the
+		// drought; Mother Ledger's, under Law 4) is still theirs to answer.
+		const bool bChampionsCard = GetLadderState().bFinished && Run && Run->IsChampion() && Run->GetStoryCard().bPosted;
+
+		// The Champion, come in again with no card to answer or having answered it, has seen the gate and its sums: straight
+		// out to the street.
+		if (GetLadderState().bFinished && !bChampionsCard && Run && Run->IsChampion() && Run->IsStreetOpen())
+		{
+			UE_LOG(LogGut, Log, TEXT("Ladder: nothing in the cage for the Champion: out to the street"));
+
+			Run->GoToStreet(this);
+		}
 		// the last fight is behind the player: all that is left is the gate
-		if (GetLadderState().bFinished)
+		else if (GetLadderState().bFinished && !bChampionsCard)
 		{
 			SetPhase(EGutFightPhase::Gate);
 
@@ -2306,7 +2330,21 @@ bool AGutGameMode::FindFighters()
 				TArray<const UGutLadderData*> Ranks;
 				GetRanks(Ranks);
 
-				TellStory(GetLadderState().Rank == 0 ? EGutStory::Tagged : (GetLadderState().Rank == Ranks.Num() - 1 ? EGutStory::Champion : EGutStory::None));
+				const bool bTop = GetLadderState().Rank == Ranks.Num() - 1;
+
+				// (told once: the Champion who comes back to the gate has heard it)
+				TellStory(GetLadderState().Rank == 0 ? EGutStory::Tagged : ((bTop && !(Run && Run->IsChampion())) ? EGutStory::Champion : EGutStory::None));
+
+				// A tenth of the Gut, from this day: the town's story pays it (Tools/town_story.json), and reads it.
+				if (bTop && Run && !Run->IsChampion())
+				{
+					Run->Story.Marks.Add(FName("champion"), 1);
+					Run->Story.Marks.Add(FName("champion.paid"), Run->GetDay());
+
+					UE_LOG(LogGut, Log, TEXT("Ladder: the Champion is dead. A tenth of the Gut is the player's from day %d"), Run->GetDay());
+
+					Run->SaveRun();
+				}
 			}
 		}
 		else

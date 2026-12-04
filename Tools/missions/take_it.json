@@ -42,7 +42,7 @@
  ],
  "always": [
   {
-   "when": "drought c5>=100|w5>=100|p5>=100|f5>=100|s5>=100 !act3",
+   "when": "drought c5>=100|w5>=100|p5>=100|f5>=100|s5>=100|champion !act3",
    "does": "act3=1",
    "said": "A card has gone up at the Block in Mother Ledger's own hand: THE BOOK NOW HOLDS A LINE ON MORE THAN HALF OF ASHMARKET. By noon every power in the town has sent for you, or sent somebody after you.",
    "log": "Mother Ledger posted that the book holds a line on more than half the town."

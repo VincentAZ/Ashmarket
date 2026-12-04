@@ -98,6 +98,10 @@ class Game:
         if mark in ("fighter", "name"):
             return 1
 
+        # a card the town's story has posted in the Gut and that has not been fought (UGutGameInstance::GetStoryCard)
+        if mark == "card":
+            return 1 if (self.marks.get("dr4.card", 0) > 0 and not self.get("dr4.out")) or (self.marks.get("take.card", 0) > 0 and not self.get("take.out")) else 0
+
         if mark == "done" or mark.startswith("done."):
             power = mark[5:]
 
@@ -375,6 +379,12 @@ class Game:
             self.always()
         elif throw < 0.98:
             self.water += self.dice.choice((10, 30, 60, 150, 400))
+
+            # (and now and then the ladder is won: whoever kills the Champion holds a tenth of the Gut from that day)
+            if not self.marks.get("champion") and self.dice.random() < 0.02:
+                self.marks["champion"] = 1
+                self.marks["champion.paid"] = self.day
+                self.always()
         else:
             # somebody put up at the Block is bought
             up = [lot for lot in self.lots if self.holds(lot.get("when", "")) and lot["mark"] not in self.held and not self.marks.get(lot["mark"] + ".sold")]

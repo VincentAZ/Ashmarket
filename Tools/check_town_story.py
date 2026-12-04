@@ -26,8 +26,8 @@ sys.path.insert(0, TOOLS)
 import town_lists  # noqa: E402
 
 # worked out by the game as they are read (TownStory.cpp), or set by its code and not by a list
-WORKED_OUT = {"water", "day", "tow", "owns", "name", "fighter", "done", "bill", "bill.half", "bill.fifth", "price", "sable"}
-SET_BY_CODE = {"ended", "take.out", "dr4.out", "heat.cool"}
+WORKED_OUT = {"water", "day", "tow", "owns", "name", "fighter", "done", "bill", "bill.half", "bill.fifth", "price", "sable", "card"}
+SET_BY_CODE = {"ended", "take.out", "dr4.out", "heat.cool", "champion", "champion.paid"}
 SET_BY_CODE_ENDS = (".sold", ".to", ".went")           # the auction, for whoever is knocked down
 SET_BY_CODE_BEGINS = ("held.", "bag.", "robbed.")
 

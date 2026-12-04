@@ -1,0 +1,31 @@
+{
+ "about": "The Champion's stake: whoever has killed the Champion holds a tenth of the Gut, 12 L a day, and the drought finds them at the head of things (Act 3 opens). The fighters' door has no card for them. (Until 4 December the cage said 'a piece of it is yours now', paid nothing, and sent whoever heard it back to the foot of the ladder.)",
+ "water": 40,
+ "marks": "champion=1 champion.paid=1",
+ "steps": [
+  {
+   "place": "Pool Street"
+  },
+  {
+   "expect": "water=40 card=0"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "expect": "water=52 champion.paid=2"
+  },
+  {
+   "door": "Sleep in the cells until tomorrow"
+  },
+  {
+   "expect": "water=64 !act3"
+  },
+  {
+   "set": "drought=1"
+  },
+  {
+   "expect": "act3=1"
+  }
+ ]
+}

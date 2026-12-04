@@ -838,10 +838,38 @@ bool FGutRanksTest::RunTest(const FString& Parameters)
 
 	RunThenWaitForNextFight(this, Steps);
 
-	Steps.Add({ 0.3f, [this](const FFight& Fight)
+	Steps.Add({ 0.3f, [this, GetInstance](const FFight& Fight)
 	{
 		TestEqual(TEXT("The cage opens on the gate"), Fight.GameMode->GetPhase(), EGutFightPhase::Gate);
 		TestEqual(TEXT("There is no bill at the top"), GetLadder(Fight)->bBillAtGate, false);
+
+		// Whoever killed the Champion holds a tenth of the Gut from that day (the mark the town's story pays on and reads).
+		// Until 4 December the cage said "a piece of it is yours now" and nothing was.
+		UGutGameInstance* GameInstance = GetInstance(Fight);
+
+		TestTrue(TEXT("Whoever killed the Champion holds a tenth of the Gut"), GameInstance->IsChampion());
+		TestEqual(TEXT("From this day"), GameInstance->Story.Marks.FindRef(FName("champion.paid")), GameInstance->GetDay());
+
+		// with a street to go out to, the Champion goes out to it and is not sold into the pool again
+		GameInstance->bStreetForced = true;
+
+		TestTrue(TEXT("The Champion has a street to go out to"), GameInstance->IsStreetOpen());
+
+		// and a card the town's story has posted is still the Champion's to answer, though the ladder has no fight left
+		GameInstance->Story.Marks.Add(FName("take.card"), 1);
+
+		TestTrue(TEXT("Mother Ledger's card is posted for the Champion"), GameInstance->GetStoryCard().bPosted);
+
+		GameInstance->Story.Marks.Remove(FName("take.card"));
+
+		// (here the street is not gone out to: this is a test of the cage, which is opened again below. That the gate
+		// leads to it for a Champion is the three lines of AGutGameMode::LeaveGate.)
+		GameInstance->bStreetForced.Reset();
+
+		// With no street (as the tests and the simulations run), the top of the ladder still leads back to its foot: and
+		// the town's tests come after this one in the same sitting, so the mark is taken off again.
+		GameInstance->Story.Marks.Remove(FName("champion"));
+		GameInstance->Story.Marks.Remove(FName("champion.paid"));
 	} });
 
 	Steps.Add({ 0.8f, [](const FFight& Fight)

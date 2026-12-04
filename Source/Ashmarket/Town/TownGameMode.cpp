@@ -2952,13 +2952,19 @@ void ATownGameMode::Do(ETownDeed Deed, const FTownDoor* Door)
 			}
 
 			GameInstance->DaySeen = GameInstance->GetDay();
+
+			// What the morning brings is brought now: whatever in the town's story was waiting on the day (a card back on
+			// the board, a share paid, the drought). Until 4 December it waited for the next thing done or the next place.
+			const FString Came = ApplyAlways();
+
 			GameInstance->SaveRun();
 
 			const int32 Dry = FGutNeeds::GetLevel(GameInstance->Needs.Thirst);
 			const int32 Empty = FGutNeeds::GetLevel(GameInstance->Needs.Hunger);
 
-			ShowNotice(FString::Printf(TEXT("You sleep. It is day %d.%s"), GameInstance->GetDay(), (Dry == 0 && Empty == 0) ? TEXT("")
-				: *FString::Printf(TEXT(" You wake %s and %s."), FGutNeeds::ThirstWord(GameInstance->Needs.Thirst), FGutNeeds::HungerWord(GameInstance->Needs.Hunger))));
+			ShowNotice(FString::Printf(TEXT("You sleep. It is day %d.%s%s"), GameInstance->GetDay(), (Dry == 0 && Empty == 0) ? TEXT("")
+				: *FString::Printf(TEXT(" You wake %s and %s."), FGutNeeds::ThirstWord(GameInstance->Needs.Thirst), FGutNeeds::HungerWord(GameInstance->Needs.Hunger)),
+				Came.IsEmpty() ? TEXT("") : *(FString(TEXT("  \u00B7  ")) + Came)));
 
 			NoticeUntil = GetWorld()->GetTimeSeconds() + TownConstants::GivenTime;
 

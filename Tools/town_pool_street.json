@@ -187,9 +187,9 @@
    "lines": [
     {"id": "rack", "words": "Rack's inside. The club for most of them. The blade for anybody wearing rubber. And nobody ever fucking thanked me for handing them a chain against a shield. That's free. Are you going in?",
      "answers": [
-      {"words": "I'm fighting. Let me in.", "deed": "fight"},
+      {"words": "I'm fighting. Let me in.", "deed": "fight", "when": "!champion|card"},
       {"words": "A spar. One fight, nothing on it.", "deed": "spar"},
-      {"words": "Start me again from the first fight.", "deed": "fight_afresh"},
+      {"words": "Start me again from the first fight.", "deed": "fight_afresh", "when": "!champion"},
       {"words": "Not yet."}
      ]}
    ]
@@ -215,7 +215,8 @@
  ],
 
  "doors": [
-  {"prompt": "Go in at the fighters' door", "x": 95.0, "y": 179.4, "deed": "fight"},
+  {"prompt": "Go in at the fighters' door", "x": 95.0, "y": 179.4, "deed": "fight", "when": "!champion|card"},
+  {"prompt": "Look in at the fighters' door", "x": 95.0, "y": 179.4, "when": "champion !card", "shut": "The fighters' door. The line of the collared parts for you without being told. There is no card for the Champion tonight: nobody is left on the ladder to put on one. A tenth of what this door takes is yours whether you go in or not."},
   {"prompt": "Sleep in the cells until tomorrow", "x": 104.0, "y": 179.0, "deed": "rest", "when": "owns<1"},
   {"prompt": "Try the public gate", "x": 81.2, "y": 201.2, "shut": "Chained. It opens to the public on fight nights."},
   {"prompt": "In at the Scrappers' gate", "x": 111.6, "y": 176.1, "deed": "go", "to": "/Game/Town/Lvl_ScrappersYard", "arrive": "from_pool_street", "walk_through": true,
