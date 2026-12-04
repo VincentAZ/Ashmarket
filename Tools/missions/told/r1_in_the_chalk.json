@@ -30,6 +30,10 @@
    "hears": "She says it's you"
   },
   {
+   "can_fight": "The Sump's house fighter",
+   "under": "took.sumpfighter"
+  },
+  {
    "set": "took.sumpfighter.out=1"
   },
   {

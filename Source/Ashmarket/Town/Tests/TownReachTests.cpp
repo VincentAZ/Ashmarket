@@ -46,10 +46,9 @@ namespace ReachTests
 	}
 }
 
-bool FTownReachTest::RunTest(const FString& Parameters)
+namespace ReachTests
 {
-	using namespace ReachTests;
-
+	/** Every place of the town, as built: a new one is added here, and is then walked and asked after with the rest */
 	static const TCHAR* Places[] =
 	{
 		TEXT("/Game/Town/DA_Town_PoolStreet"),
@@ -68,6 +67,11 @@ bool FTownReachTest::RunTest(const FString& Parameters)
 		TEXT("/Game/Town/DA_Town_BookRoom"),
 		TEXT("/Game/Town/DA_Town_Kiln"),
 	};
+}
+
+bool FTownReachTest::RunTest(const FString& Parameters)
+{
+	using namespace ReachTests;
 
 	// the ways anybody would take, in the map's own metres (x east, y north): each a line from one place to the next
 	struct FWay
@@ -332,6 +336,78 @@ bool FTownReachTest::RunTest(const FString& Parameters)
 		AddInfo(FString::Printf(TEXT("%s: %d of %d things can be walked to, over %.0f square metres of open ground"), *Place->Name, Asked - Missed, Asked,
 			Got * Cell * Cell / 10000.0f));
 	}
+
+	return true;
+}
+
+/**
+ *  Ashmarket.Town.Fought       everybody in every place who can be gone for by something the player says (fought,
+ *                              taken, robbed, stood up to) has a mark for the game to begin it under and to write how
+ *                              it came out, and whoever is fought has figures to fight by. Without the mark the game
+ *                              begins nothing (Sergeant Rook in "The badge", from build 16 to build 26); with a mark
+ *                              other than the one a mission's rules read, the story never hears how it came out (six
+ *                              people, builds 17 to 26: Tools/check_town_story.py looks for that in the lists).
+ */
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FTownFoughtTest, "Ashmarket.Town.Fought", GutTests::Flags)
+
+bool FTownFoughtTest::RunTest(const FString& Parameters)
+{
+	using namespace ReachTests;
+
+	int32 Asked = 0;
+	TSet<FName> Marks;
+
+	for (const TCHAR* Path : Places)
+	{
+		const UTownPlaceData* Place = LoadObject<UTownPlaceData>(nullptr, Path);
+
+		if (!Place)
+		{
+			AddError(FString::Printf(TEXT("%s is not there"), Path));
+			continue;
+		}
+
+		for (const FTownPerson& Person : Place->People)
+		{
+			bool bGoneFor = false;
+			bool bFought = false;
+
+			for (const FTownLine& Line : Person.Lines)
+			{
+				for (const FTownAnswer& Answer : Line.Answers)
+				{
+					const bool bThis = Answer.Deed == ETownDeed::Beat || Answer.Deed == ETownDeed::Take || Answer.Deed == ETownDeed::Rob || Answer.Deed == ETownDeed::Stand;
+
+					bGoneFor |= bThis;
+					bFought |= Answer.Deed == ETownDeed::Beat;
+					Asked += bThis ? 1 : 0;
+				}
+			}
+
+			if (!bGoneFor)
+			{
+				continue;
+			}
+
+			if (Person.Taken.IsNone())
+			{
+				AddError(FString::Printf(TEXT("%s: %s can be gone for by an answer and has no mark: the game will begin nothing"), *Place->Name, *Person.Name));
+			}
+			else
+			{
+				Marks.Add(Person.Taken);
+			}
+
+			if (bFought && Person.Fights.Num() < 4)
+			{
+				AddError(FString::Printf(TEXT("%s: %s can be fought and has no figures to fight by"), *Place->Name, *Person.Name));
+			}
+		}
+	}
+
+	TestTrue(TEXT("Somebody in the town can be gone for"), Asked > 0);
+
+	AddInfo(FString::Printf(TEXT("%d answers go for somebody, under %d marks"), Asked, Marks.Num()));
 
 	return true;
 }

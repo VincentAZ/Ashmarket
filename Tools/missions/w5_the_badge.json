@@ -1,74 +1,180 @@
 {
- "about": "W5, The badge (for-review/design/faction-quests.md, 2.2). Captain Voss, at the Velvet Tin: Sergeant Rook has stopped the gate shift taking orders until it is paid. Her charge is that Rook takes Free Tags water to leave the wall drain unwatched. It is false: Rook takes nothing from anybody. She wants him on the gantry by the week's end, and gives a writ, and four caps with a clipped corner. Ways: arrest Rook at the tally desk (the shift fights for him: one fight in the dead end, deed 'beat'; the writ covers it); put up the shift's back pay, 100 L, so that it takes orders again, and Rook leaves by the gate alive; put the clipped caps in his locker at the Gate Post, so that his own shift turns on him; or side with Rook, walk the shift into the Velvet Tin and take the Captain's badge off her. Whoever is Captain then offers the badge, and the badge's first duty is the lever at a hanging: refusing the lever is refusing the badge. Marks: w5 (2 in hand, 100 the badge taken, 101 the lever refused), rook (1 on the gantry, 2 gone out by the gate, 3 Captain), voss (1 no longer Captain, and gone), w5.side (the player stands with the shift), w5.planted, w5.paid, badge (1), drain.open, took.rook.out. CALLS THAT ARE MINE: nobody is seen to hang; what the badge does (no Heat at one and two, no toll, somebody downed inside the walls sold as sentenced) is told and not built, but for the key to the wall drain; Rook as Captain is still called Sergeant Rook on the screen, and stands at the desk.",
+ "about": "W5, The badge (for-review/design/faction-quests.md, 2.2). Captain Voss, at the Velvet Tin: Sergeant Rook has stopped the gate shift taking orders until it is paid. Her charge is that Rook takes Free Tags water to leave the wall drain unwatched. It is false: Rook takes nothing from anybody. She wants him on the gantry by the week's end, and gives a writ, and four caps with a clipped corner. Ways: arrest Rook at the tally desk (the shift fights for him: one fight in the dead end, deed 'beat'; the writ covers it); put up the shift's back pay, 100 L, so that it takes orders again, and Rook leaves by the gate alive; put the clipped caps in his locker at the Gate Post, so that his own shift turns on him; or side with Rook, walk the shift into the Velvet Tin and take the Captain's badge off her. Whoever is Captain then offers the badge, and the badge's first duty is the lever at a hanging: refusing the lever is refusing the badge. Marks: w5 (2 in hand, 100 the badge taken, 101 the lever refused), rook (1 on the gantry, 2 gone out by the gate, 3 Captain), voss (1 no longer Captain, and gone), w5.side (the player stands with the shift), w5.planted, w5.paid, badge (1), drain.open, took.rook.out. CALLS THAT ARE MINE: nobody is seen to hang; what the badge does (no Heat at one and two, no toll, somebody downed inside the walls sold as sentenced) is told and not built, but for the key to the wall drain; Rook as Captain is still called Sergeant Rook on the screen, and stands at the desk. FIXED 4 December (build 27): Sergeant Rook had no 'taken' mark, so the answer that goes for him did nothing, from build 16 on; he has one now (took.rook), and stands again if the player is the one beaten.",
  "key": "w5",
  "name": "The badge",
  "faction": "wardens",
  "giver": "Captain Voss, at the back table in the Velvet Tin's court",
  "steps": [
-  [2, "Captain Voss wants Sergeant Rook on the gantry: she says he takes Free Tags water to leave the wall drain unwatched. Rook is at the tally desk in the Gate Yard. She has given you a writ, and four caps with a clipped corner; his locker is in the Gate Post, by the desk. His shift wants its back pay: 100 L."],
-  [100, "You carry a Warden's badge."],
-  [101, "The badge was offered, and you would not work the lever for it."]
+  [
+   2,
+   "Captain Voss wants Sergeant Rook on the gantry: she says he takes Free Tags water to leave the wall drain unwatched. Rook is at the tally desk in the Gate Yard. She has given you a writ, and four caps with a clipped corner; his locker is in the Gate Post, by the desk. His shift wants its back pay: 100 L."
+  ],
+  [
+   100,
+   "You carry a Warden's badge."
+  ],
+  [
+   101,
+   "The badge was offered, and you would not work the lever for it."
+  ]
  ],
  "tally": [
-  {"words": "Sergeant Rook: the gantry, the gate, or the Captain's table", "when": "rook"},
-  {"words": "The badge", "when": "w5>=100"}
+  {
+   "words": "Sergeant Rook: the gantry, the gate, or the Captain's table",
+   "when": "rook"
+  },
+  {
+   "words": "The badge",
+   "when": "w5>=100"
+  }
  ],
  "always": [
-  {"when": "took.rook.out=1 !rook w5=2", "does": "rook=1 w5.how=1", "said": "Rook is in the gatehouse cells. His shift stood in two lines and did not look at you as you went through them.", "log": "Arrested Sergeant Rook on Captain Voss's writ."},
-  {"when": "took.rook.out=2 !rook w5=2", "does": "rook=1 w5.how=1 w5.dead=1 st.wardens-10", "said": "Rook is dead at his own gate. The writ covers it. Nothing covers the way his shift is looking at you.", "log": "Killed Sergeant Rook at the gate, on Captain Voss's writ."},
-  {"when": "took.rook.out=3 w5=2 !w5.beaten", "does": "w5.beaten=1 st.wardens-5", "said": "Rook had you carried up to the Velvet Tin and left on the Captain's table, with her writ folded in your mouth."},
-  {"when": "w5.planted=1 !rook w5=2", "does": "rook=1 w5.how=3 w5.planted=2", "said": "By morning the shift has opened its sergeant's locker in front of the whole Gate Yard. Nobody had ever seen Rook take a cap. Now sixty people have.", "log": "The gate shift found Free Tags caps in Sergeant Rook's locker."}
+  {
+   "when": "took.rook.out=1 !rook w5=2",
+   "does": "rook=1 w5.how=1",
+   "said": "Rook is in the gatehouse cells. His shift stood in two lines and did not look at you as you went through them.",
+   "log": "Arrested Sergeant Rook on Captain Voss's writ."
+  },
+  {
+   "when": "took.rook.out=2 !rook w5=2",
+   "does": "rook=1 w5.how=1 w5.dead=1 st.wardens-10",
+   "said": "Rook is dead at his own gate. The writ covers it. Nothing covers the way his shift is looking at you.",
+   "log": "Killed Sergeant Rook at the gate, on Captain Voss's writ."
+  },
+  {
+   "when": "took.rook.out=3 w5=2 !w5.beaten",
+   "does": "w5.beaten=1 st.wardens-5 took.rook=0 took.rook.out=0",
+   "said": "Rook had you carried up to the Velvet Tin and left on the Captain's table, with her writ folded in your mouth."
+  },
+  {
+   "when": "w5.planted=1 !rook w5=2",
+   "does": "rook=1 w5.how=3 w5.planted=2",
+   "said": "By morning the shift has opened its sergeant's locker in front of the whole Gate Yard. Nobody had ever seen Rook take a cap. Now sixty people have.",
+   "log": "The gate shift found Free Tags caps in Sergeant Rook's locker."
+  },
+  {
+   "when": "took.rook.out=3 w5.beaten",
+   "does": "took.rook=0 took.rook.out=0",
+   "said": "Rook has you put outside the Gate Post again. He does not trouble to have you carried anywhere this time."
+  }
  ],
  "places": {
   "The Velvet Tin": {
    "lines": {
     "Captain Voss": [
      {
-      "id": "w5_offer", "opens": true, "when": "w4>=100 !w5 !voss st.wardens>=40",
+      "id": "w5_offer",
+      "opens": true,
+      "when": "w4>=100 !w5 !voss st.wardens>=40",
       "words": "Rook's shift has put its lamps down. No orders from me until the back pay's in their hands, he says, standing at my gate, in front of my people. So. Sergeant Rook takes Free Tags water to leave the wall drain unwatched. I've written it down, and I've signed it. I want him on the gantry by the end of the week. Do that, and there's a badge in it.",
       "answers": [
-       {"words": "Is it true?", "next": "w5_true"},
-       {"words": "I will see to Rook.", "next": "w5_how", "does": "w5=2", "log": "Took Captain Voss's writ against Sergeant Rook."},
-       {"words": "No. Not Rook."}
+       {
+        "words": "Is it true?",
+        "next": "w5_true"
+       },
+       {
+        "words": "I will see to Rook.",
+        "next": "w5_how",
+        "does": "w5=2",
+        "log": "Took Captain Voss's writ against Sergeant Rook."
+       },
+       {
+        "words": "No. Not Rook."
+       }
       ]
      },
      {
       "id": "w5_true",
       "words": "The drain's unwatched. That's true. Rook's the sergeant. That's true. I've put the two next to each other on a piece of paper, and that's as true as anything needs to be to hang. He's never taken a cap in his life. That's exactly why they'll follow him, and exactly why he has to go.",
       "answers": [
-       {"words": "I will see to Rook.", "next": "w5_how", "does": "w5=2", "log": "Took Captain Voss's writ against Sergeant Rook."},
-       {"words": "No. Not Rook."}
+       {
+        "words": "I will see to Rook.",
+        "next": "w5_how",
+        "does": "w5=2",
+        "log": "Took Captain Voss's writ against Sergeant Rook."
+       },
+       {
+        "words": "No. Not Rook."
+       }
       ]
      },
-     {"id": "w5_how", "words": "Here's the writ. It covers you for anything you do to him inside the walls. And here: four caps with the corner clipped, the way the Free Tags mark theirs. His locker's in the Gate Post. A shift that finds those won't fight for him. Or pay them yourself, a hundred litres, and they'll remember who their Captain is. I don't mind how."},
-     {"id": "w5_waiting", "opens": true, "when": "w5=2 !rook !w5.side", "words": "He's still at my gate. I can see the lamp from here."},
      {
-      "id": "w5_hanged", "opens": true, "when": "w5=2 rook=1",
+      "id": "w5_how",
+      "words": "Here's the writ. It covers you for anything you do to him inside the walls. And here: four caps with the corner clipped, the way the Free Tags mark theirs. His locker's in the Gate Post. A shift that finds those won't fight for him. Or pay them yourself, a hundred litres, and they'll remember who their Captain is. I don't mind how."
+     },
+     {
+      "id": "w5_waiting",
+      "opens": true,
+      "when": "w5=2 !rook !w5.side",
+      "words": "He's still at my gate. I can see the lamp from here."
+     },
+     {
+      "id": "w5_hanged",
+      "opens": true,
+      "when": "w5=2 rook=1",
       "words": "It's done. He's in my cells, and the shift's taking orders again, quietly. First light, the gantry. A badge's first duty is the lever. That's how my people know the badge means it. You brought him in. You'll finish it.",
       "answers": [
-       {"words": "I will work the lever.", "next": "w5_badge", "does": "badge=1 w5=100 st.wardens+30 st.freetags-30 (!drain.barred)drain.open=1 dark:7", "log": "First light, under the gantry in the Gate Yard. Rook looked at the shift and not at me. I worked the lever. The badge was in my hand before he had stopped swinging."},
-       {"words": "No. I brought him. I will not hang him.", "next": "w5_refused", "does": "w5=101 st.wardens+10 st.freetags-10 water+60"}
+       {
+        "words": "I will work the lever.",
+        "next": "w5_badge",
+        "does": "badge=1 w5=100 st.wardens+30 st.freetags-30 (!drain.barred)drain.open=1 dark:7",
+        "log": "First light, under the gantry in the Gate Yard. Rook looked at the shift and not at me. I worked the lever. The badge was in my hand before he had stopped swinging."
+       },
+       {
+        "words": "No. I brought him. I will not hang him.",
+        "next": "w5_refused",
+        "does": "w5=101 st.wardens+10 st.freetags-10 water+60"
+       }
       ]
      },
      {
-      "id": "w5_left", "opens": true, "when": "w5=2 rook=2",
+      "id": "w5_left",
+      "opens": true,
+      "when": "w5=2 rook=2",
       "words": "You paid them. Out of your own neck. And Rook walked out through my gate with his head up and his pack on, and sixty Wardens watched him do it. That's not what I asked for. But they're taking orders, and he's gone. There's a line cutter in the cells for first light. A badge's first duty is the lever.",
       "answers": [
-       {"words": "I will work the lever.", "next": "w5_badge", "does": "badge=1 w5=100 st.wardens+30 st.freetags-20 (!drain.barred)drain.open=1 dark:7", "log": "First light, under the gantry in the Gate Yard. A man I had never seen, for a line I had never seen him cut. I worked the lever, and was given a badge for it."},
-       {"words": "No.", "next": "w5_refused", "does": "w5=101 st.wardens+10 water+60"}
+       {
+        "words": "I will work the lever.",
+        "next": "w5_badge",
+        "does": "badge=1 w5=100 st.wardens+30 st.freetags-20 (!drain.barred)drain.open=1 dark:7",
+        "log": "First light, under the gantry in the Gate Yard. A man I had never seen, for a line I had never seen him cut. I worked the lever, and was given a badge for it."
+       },
+       {
+        "words": "No.",
+        "next": "w5_refused",
+        "does": "w5=101 st.wardens+10 water+60"
+       }
       ]
      },
-     {"id": "w5_badge", "words": "There. Pin it where a collector can see it. No toll at my gate. No fine for anything a fine would cover. The keys to the wall and the drain. And when you put somebody down inside these walls who's broken a Law, they're sentenced, and what's sentenced can be sold. Welcome to the only honest trade in Ashmarket."},
-     {"id": "w5_refused", "words": "Then you're not a Warden. You're a hand I hired. Sixty litres for the errand. A badge that won't work the lever is a piece of tin, and I've a drawer full of tin."},
      {
-      "id": "w5_coup", "opens": true, "when": "w5=2 w5.side !voss",
+      "id": "w5_badge",
+      "words": "There. Pin it where a collector can see it. No toll at my gate. No fine for anything a fine would cover. The keys to the wall and the drain. And when you put somebody down inside these walls who's broken a Law, they're sentenced, and what's sentenced can be sold. Welcome to the only honest trade in Ashmarket."
+     },
+     {
+      "id": "w5_refused",
+      "words": "Then you're not a Warden. You're a hand I hired. Sixty litres for the errand. A badge that won't work the lever is a piece of tin, and I've a drawer full of tin."
+     },
+     {
+      "id": "w5_coup",
+      "opens": true,
+      "when": "w5=2 w5.side !voss",
       "words": "You've brought him in. With his hands free. And his whole shift behind him, in my court, with their lamps lit. I see. I gave you a writ, and you've read it to the wrong side of the gate.",
       "answers": [
-       {"words": "Take off the badge, Captain.", "next": "w5_gone", "does": "voss=1 rook=3 walk:out", "log": "Walked the gate shift into the Velvet Tin, and took the Captain's badge from Voss."},
-       {"words": "Not yet."}
+       {
+        "words": "Take off the badge, Captain.",
+        "next": "w5_gone",
+        "does": "voss=1 rook=3 walk:out",
+        "log": "Walked the gate shift into the Velvet Tin, and took the Captain's badge from Voss."
+       },
+       {
+        "words": "Not yet."
+       }
       ]
      },
-     {"id": "w5_gone", "words": "Twelve years. I kept this town from eating itself for twelve years, with sixty people and a price list. He'll hang somebody every week and call it the Law. You'll miss me. Everybody who ever paid me to look away will miss me. Here. It's only tin."}
+     {
+      "id": "w5_gone",
+      "words": "Twelve years. I kept this town from eating itself for twelve years, with sixty people and a price list. He'll hang somebody every week and call it the Law. You'll miss me. Everybody who ever paid me to look away will miss me. Here. It's only tin."
+     }
     ]
    }
   },
@@ -76,33 +182,82 @@
    "lines": {
     "Sergeant Rook": [
      {
-      "id": "w5_rook", "opens": true, "when": "w5=2 !rook !w5.side",
+      "id": "w5_rook",
+      "opens": true,
+      "when": "w5=2 !rook !w5.side",
       "words": "You've a paper in your coat with my name on it. I can see the corner. Twenty years on this gate. I've never taken a cap from a living soul, and the Captain knows it, because she's the one who offers. Say what you came to say.",
       "answers": [
-       {"words": "By the Captain's writ, you are for the gantry. (His shift will not have it: it will be a fight.)", "deed": "beat"},
-       {"words": "The shift's back pay. A hundred litres, from me and not from her.", "needs": "water>=100", "next": "w5_paid", "does": "water-100 rook=2 w5.paid=1 w5.how=2", "log": "Put up the gate shift's back pay, a hundred litres. Sergeant Rook left by the gate."},
-       {"words": "She means to hang you for something you never did. I am standing with the shift.", "next": "w5_side", "does": "w5.side=1", "log": "Told Sergeant Rook what the writ said, and stood with the gate shift."},
-       {"words": "Nothing yet."}
+       {
+        "words": "By the Captain's writ, you are for the gantry. (His shift will not have it: it will be a fight.)",
+        "deed": "beat"
+       },
+       {
+        "words": "The shift's back pay. A hundred litres, from me and not from her.",
+        "needs": "water>=100",
+        "next": "w5_paid",
+        "does": "water-100 rook=2 w5.paid=1 w5.how=2",
+        "log": "Put up the gate shift's back pay, a hundred litres. Sergeant Rook left by the gate."
+       },
+       {
+        "words": "She means to hang you for something you never did. I am standing with the shift.",
+        "next": "w5_side",
+        "does": "w5.side=1",
+        "log": "Told Sergeant Rook what the writ said, and stood with the gate shift."
+       },
+       {
+        "words": "Nothing yet."
+       }
       ]
      },
-     {"id": "w5_paid", "words": "A hundred. Counted out to the shift, man by man. They'll take her orders again. I won't. I'll not serve under a Captain who writes a rope for a sergeant and sends a stranger with it. I'm going out by the gate I kept. Open the wicket, corporal. No. I'll open it."},
-     {"id": "w5_side", "words": "So it's a rope. I thought it might be a fine. Then we stop asking for our pay and go and get it. Lamps, all of you. We're walking up to the Tin. You as well. You started this by telling the truth, and that's a thing you finish."},
-     {"id": "w5_walking", "opens": true, "when": "w5=2 w5.side !voss", "words": "We're behind you. The Tin. She'll be at her table. She always is."},
      {
-      "id": "w5_captain", "opens": true, "when": "w5=2 rook=3",
+      "id": "w5_paid",
+      "words": "A hundred. Counted out to the shift, man by man. They'll take her orders again. I won't. I'll not serve under a Captain who writes a rope for a sergeant and sends a stranger with it. I'm going out by the gate I kept. Open the wicket, corporal. No. I'll open it."
+     },
+     {
+      "id": "w5_side",
+      "words": "So it's a rope. I thought it might be a fine. Then we stop asking for our pay and go and get it. Lamps, all of you. We're walking up to the Tin. You as well. You started this by telling the truth, and that's a thing you finish."
+     },
+     {
+      "id": "w5_walking",
+      "opens": true,
+      "when": "w5=2 w5.side !voss",
+      "words": "We're behind you. The Tin. She'll be at her table. She always is."
+     },
+     {
+      "id": "w5_captain",
+      "opens": true,
+      "when": "w5=2 rook=3",
       "words": "Captain. I never wanted the word. There'll be no more looking away at this gate. Fines at the posted sum, every time. And every sentence carried out. There's a line cutter in the cells for first light. The badge is yours, if you'll work the lever. I'll not ask anybody to do a thing I won't stand beside.",
       "answers": [
-       {"words": "I will work the lever.", "next": "w5_badge_rook", "does": "badge=1 w5=100 st.wardens+30 st.freetags-20 (!drain.barred)drain.open=1 dark:7", "log": "First light, under the gantry. Rook stood beside me, as he said he would. I worked the lever. He pinned the badge on himself, and it took him three tries."},
-       {"words": "No. I did not do this to hang people.", "next": "w5_refused_rook", "does": "w5=101 st.wardens+15 trust+2"}
+       {
+        "words": "I will work the lever.",
+        "next": "w5_badge_rook",
+        "does": "badge=1 w5=100 st.wardens+30 st.freetags-20 (!drain.barred)drain.open=1 dark:7",
+        "log": "First light, under the gantry. Rook stood beside me, as he said he would. I worked the lever. He pinned the badge on himself, and it took him three tries."
+       },
+       {
+        "words": "No. I did not do this to hang people.",
+        "next": "w5_refused_rook",
+        "does": "w5=101 st.wardens+15 trust+2"
+       }
       ]
      },
-     {"id": "w5_badge_rook", "words": "That's the worst of it done, and it's never done. No toll for you. The keys to the wall and the drain. And you'll not be offered a litre to look away by anybody while I'm Captain, because they'll know I'd hang the pair of you."},
-     {"id": "w5_refused_rook", "words": "Then I'll do it myself, as I've done the rest. I think the better of you for it, and I'd not have you on my wall. Both of those are true. Go on."}
+     {
+      "id": "w5_badge_rook",
+      "words": "That's the worst of it done, and it's never done. No toll for you. The keys to the wall and the drain. And you'll not be offered a litre to look away by anybody while I'm Captain, because they'll know I'd hang the pair of you."
+     },
+     {
+      "id": "w5_refused_rook",
+      "words": "Then I'll do it myself, as I've done the rest. I think the better of you for it, and I'd not have you on my wall. Both of those are true. Go on."
+     }
     ]
    },
    "doors": [
     {
-     "prompt": "Put the clipped caps in Rook's locker, in the Gate Post", "x": 8.6, "y": 7.6, "when": "w5=2 !rook !w5.side !w5.planted",
+     "prompt": "Put the clipped caps in Rook's locker, in the Gate Post",
+     "x": 8.6,
+     "y": 7.6,
+     "when": "w5=2 !rook !w5.side !w5.planted",
      "does": "w5.planted=1",
      "said": "The Gate Post is empty while the shift eats. Rook's locker has no lock on it: a folded coat, a spare lamp glass, a tin of tally chalk. You put the four clipped caps under the coat, where a hand would find them, and shut the door on twenty years.",
      "log": "Put four clipped Free Tags caps in Sergeant Rook's locker."

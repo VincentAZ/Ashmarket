@@ -6,6 +6,8 @@
 #   Tools/measure_town_frame_rate.sh                    every place
 #   Tools/measure_town_frame_rate.sh kiln bookroom      those places (the names GUT_MODE takes; "street" is Pool Street)
 #   GUT_MARKS=drought=1 Tools/measure_town_frame_rate.sh pump     with marks set
+#   GUT_ARGS="-ResX=960 -ResY=540" Tools/measure_town_frame_rate.sh square     with more on the game's command line
+#                                                       (a smaller picture at the same rate: it is not the graphics card)
 #
 # Each line: the place, how many people stand in it, then a figure for every five seconds (frames a second, and the
 # slowest frame of those five seconds in milliseconds). The first figure includes the place being made ready.
@@ -35,9 +37,9 @@ for MODE in "${PLACES[@]}"; do
 
 	# (the start scripts hand over to the game itself, so this is the game's own process, and the only one stopped below)
 	if [[ "$MODE" == "street" ]]; then
-		"$PROJECT_DIR/Tools/play_frozen.sh" -GutNoSave -RenderOffscreen -nosound -GutFrameRate -forcelogflush "-GutMarks=$MARKS" >/dev/null 2>&1 &
+		"$PROJECT_DIR/Tools/play_frozen.sh" -GutNoSave -RenderOffscreen -nosound -GutFrameRate -forcelogflush "-GutMarks=$MARKS" ${GUT_ARGS:-} >/dev/null 2>&1 &
 	else
-		GUT_MODE="$MODE" "$PROJECT_DIR/Tools/play_frozen.sh" -GutNoSave -RenderOffscreen -nosound -GutFrameRate -forcelogflush "-GutMarks=$MARKS" >/dev/null 2>&1 &
+		GUT_MODE="$MODE" "$PROJECT_DIR/Tools/play_frozen.sh" -GutNoSave -RenderOffscreen -nosound -GutFrameRate -forcelogflush "-GutMarks=$MARKS" ${GUT_ARGS:-} >/dev/null 2>&1 &
 	fi
 
 	GAME=$!

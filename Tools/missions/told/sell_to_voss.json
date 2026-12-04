@@ -32,6 +32,10 @@
    "here": "A collector at the counting-house door"
   },
   {
+   "can_fight": "A collector at the counting-house door",
+   "under": "took.cdoor"
+  },
+  {
    "set": "took.cdoor.out=1"
   },
   {

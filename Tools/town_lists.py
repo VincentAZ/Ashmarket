@@ -54,10 +54,16 @@ def untagged(listed):
             continue
 
         seen[person["name"]] = seen.get(person["name"], 0) + 1
-        key = "took.{}_{}_{}".format(re.sub(r"[^a-z0-9]+", "_", listed["name"].lower()).strip("_"), re.sub(r"[^a-z0-9]+", "_", person["name"].lower()).strip("_"), seen[person["name"]])
+        # (somebody a mission has given a mark of their own keeps it: the mission's rules read how the fight came out by
+        # that name. Given the place's own instead, six people's fights told the story nothing, from build 17 to build
+        # 26: found by Tools/check_town_story.py on 4 December)
+        made = "took.{}_{}_{}".format(re.sub(r"[^a-z0-9]+", "_", listed["name"].lower()).strip("_"), re.sub(r"[^a-z0-9]+", "_", person["name"].lower()).strip("_"), seen[person["name"]])
+        key = person.get("taken") or made
 
         person["taken"] = key
-        person["when"] = (person.get("when", "") + " !" + key).strip()
+
+        if "!" + key not in person.get("when", "").split():
+            person["when"] = (person.get("when", "") + " !" + key).strip()
 
         if not person.get("lines"):
             first = int(hashlib.sha1(key.encode()).hexdigest(), 16) % len(said)

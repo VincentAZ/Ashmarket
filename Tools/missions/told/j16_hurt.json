@@ -7,6 +7,10 @@
    "place": "The Flats"
   },
   {
+   "can_fight": "A mechanic",
+   "under": "j16.who"
+  },
+  {
    "set": "j16.who=1 j16.who.out=1"
   },
   {

@@ -7,6 +7,10 @@
    "place": "The Flats"
   },
   {
+   "can_fight": "A Pump driver",
+   "under": "took.j8driver"
+  },
+  {
    "set": "took.j8driver=1 took.j8driver.out=1"
   },
   {

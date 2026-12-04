@@ -1,0 +1,45 @@
+{
+ "about": "The badge, by the writ: the fight with Sergeant Rook told by word of its outcome. Beaten by him once, the player is carried to the Captain and Rook stands at his post again; then he is put down, and is in the cells.",
+ "water": 40,
+ "marks": "d1=100 w1=100 w2=100 w3=100 w4=100 w5=2",
+ "steps": [
+  {
+   "place": "Main Street"
+  },
+  {
+   "here": "Sergeant Rook"
+  },
+  {
+   "can_fight": "Sergeant Rook",
+   "under": "took.rook"
+  },
+  {
+   "set": "took.rook=1 took.rook.out=3"
+  },
+  {
+   "expect": "w5.beaten=1 took.rook=0 st.wardens=-5"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "here": "Sergeant Rook"
+  },
+  {
+   "can_fight": "Sergeant Rook",
+   "under": "took.rook"
+  },
+  {
+   "set": "took.rook=1 took.rook.out=1"
+  },
+  {
+   "expect": "rook=1 w5.how=1"
+  },
+  {
+   "place": "Main Street"
+  },
+  {
+   "gone": "Sergeant Rook"
+  }
+ ]
+}

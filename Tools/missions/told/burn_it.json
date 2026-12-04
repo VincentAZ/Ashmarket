@@ -82,6 +82,10 @@
    "here": "A collector in the yard"
   },
   {
+   "can_fight": "A collector in the yard",
+   "under": "took.byard"
+  },
+  {
    "set": "took.byard.out=1"
   },
   {

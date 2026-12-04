@@ -521,6 +521,51 @@ bool FTownToldTest::RunTest(const FString& Parameters)
 				Town->Thrown = static_cast<int32>(Step->GetNumberField(TEXT("thrown")));
 			}
 
+			// Somebody here can be fought now, by an answer of theirs whose time it is, and how it comes out will be written
+			// under this mark: the one the story reads. (A test cannot fight in the cage: it says how the fight came out
+			// with "set". Until 4 December nothing looked at whether the game would begin the fight, or under what name,
+			// and for seven people it began nothing or wrote the outcome where no rule read it.)
+			if (Step->HasField(TEXT("can_fight")))
+			{
+				const FString Name = Step->GetStringField(TEXT("can_fight"));
+				const FString Mark = Step->HasField(TEXT("under")) ? Step->GetStringField(TEXT("under")) : FString();
+				const int32 Who = Find(Name, Step->HasField(TEXT("when")) ? Step->GetStringField(TEXT("when")) : FString());
+				const UTownPlaceData* Place = Town->GetPlace();
+
+				if (Who == INDEX_NONE || !Place || !Place->People.IsValidIndex(Who))
+				{
+					AddError(FString::Printf(TEXT("%s: %s is not here to be fought"), *Where, *Name));
+				}
+				else
+				{
+					const FTownPerson& Person = Place->People[Who];
+					bool bOffered = false;
+
+					for (const FTownLine& Line : Person.Lines)
+					{
+						for (const FTownAnswer& Answer : Line.Answers)
+						{
+							bOffered |= (Answer.Deed == ETownDeed::Beat || Answer.Deed == ETownDeed::Take || Answer.Deed == ETownDeed::Rob || Answer.Deed == ETownDeed::Stand)
+								&& Town->Holds(Line.When) && Town->Holds(Answer.When);
+						}
+					}
+
+					if (!bOffered)
+					{
+						AddError(FString::Printf(TEXT("%s: %s has no answer now that begins a fight"), *Where, *Name));
+					}
+
+					if (Person.Taken.IsNone())
+					{
+						AddError(FString::Printf(TEXT("%s: %s has no mark to be fought under, and the game will begin nothing"), *Where, *Name));
+					}
+					else if (!Mark.IsEmpty() && Person.Taken.ToString() != Mark)
+					{
+						AddError(FString::Printf(TEXT("%s: the fight with %s will be told under %s, and %s was expected"), *Where, *Name, *Person.Taken.ToString(), *Mark));
+					}
+				}
+			}
+
 			// an ending is being told: which, what is on its cards and what is not; and its cards are turned to the last
 			if (Step->HasField(TEXT("ending")))
 			{

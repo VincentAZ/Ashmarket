@@ -3825,7 +3825,15 @@ bool FTownLookTiedTest::RunTest(const FString& Parameters)
 		Run->Stable = FGutStableState();
 		Run->Taking = FGutTaking();
 
-		const int32 Who = Place->People.IndexOfByPredicate([Town](const FTownPerson& Person) { return !Person.Taken.IsNone() && Town->GetMark(Person.Taken) == 0; });
+		const int32 Who = Place->People.IndexOfByPredicate([Town](const FTownPerson& Person)
+		{
+			// (somebody with no tag, who can be taken hold of: not somebody a mission has given a mark to be fought under,
+			// as Sergeant Rook has since 4 December)
+			return !Person.Taken.IsNone() && Town->GetMark(Person.Taken) == 0 && Person.Lines.ContainsByPredicate([](const FTownLine& Line)
+			{
+				return Line.Answers.ContainsByPredicate([](const FTownAnswer& Answer) { return Answer.Deed == ETownDeed::Take; });
+			});
+		});
 
 		Town->bWaysHeld = true;
 
@@ -4339,7 +4347,15 @@ bool FTownTakingTest::RunTest(const FString& Parameters)
 		Run->Stable = FGutStableState();
 		Run->Taking = FGutTaking();
 
-		Notes->Who = Place->People.IndexOfByPredicate([Town](const FTownPerson& Person) { return !Person.Taken.IsNone() && Town->GetMark(Person.Taken) == 0; });
+		Notes->Who = Place->People.IndexOfByPredicate([Town](const FTownPerson& Person)
+		{
+			// (somebody with no tag, who can be taken hold of: not somebody a mission has given a mark to be fought under,
+			// as Sergeant Rook has since 4 December)
+			return !Person.Taken.IsNone() && Town->GetMark(Person.Taken) == 0 && Person.Lines.ContainsByPredicate([](const FTownLine& Line)
+			{
+				return Line.Answers.ContainsByPredicate([](const FTownAnswer& Answer) { return Answer.Deed == ETownDeed::Take; });
+			});
+		});
 
 		if (!TestTrue(TEXT("Somebody on Main Street has no tag"), Notes->Who != INDEX_NONE && Town->GetPeople().IsValidIndex(Notes->Who) && Town->GetPeople()[Notes->Who]))
 		{
@@ -4598,7 +4614,15 @@ bool FTownTakingThroughTest::RunTest(const FString& Parameters)
 		Run->Stable = FGutStableState();
 		Run->Taking = FGutTaking();
 
-		const int32 Who = Place->People.IndexOfByPredicate([Town](const FTownPerson& Person) { return !Person.Taken.IsNone() && Town->GetMark(Person.Taken) == 0; });
+		const int32 Who = Place->People.IndexOfByPredicate([Town](const FTownPerson& Person)
+		{
+			// (somebody with no tag, who can be taken hold of: not somebody a mission has given a mark to be fought under,
+			// as Sergeant Rook has since 4 December)
+			return !Person.Taken.IsNone() && Town->GetMark(Person.Taken) == 0 && Person.Lines.ContainsByPredicate([](const FTownLine& Line)
+			{
+				return Line.Answers.ContainsByPredicate([](const FTownAnswer& Answer) { return Answer.Deed == ETownDeed::Take; });
+			});
+		});
 
 		if (!TestTrue(TEXT("Somebody on Main Street has no tag"), Who != INDEX_NONE && Town->GetPeople().IsValidIndex(Who) && Town->GetPeople()[Who]))
 		{

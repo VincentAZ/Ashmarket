@@ -21,6 +21,10 @@
    "hears": "The Pump's sixty"
   },
   {
+   "can_fight": "Ansel Red",
+   "under": "took.red"
+  },
+  {
    "set": "took.red.out=1"
   },
   {
